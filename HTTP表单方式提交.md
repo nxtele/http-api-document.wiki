@@ -14,3 +14,7 @@
 ```
     String body = "phone=8411111111&content=" + URLEncoder.encode("您的 短信内容 ，您的 短链内容", "UTF-8") + "&.....";
 ```
+
+一个使用 postman 提交的示例截图
+
+![使用postman截图](http://doc.nxtele.com/Public/Uploads/2021-01-25/600e301d74dd6.png)
