@@ -1,5 +1,5 @@
 短信
-* [短信下行发送]()
+* [短信下行发送](https://github.com/nxtele/http-api-document/wiki/%E7%9F%AD%E4%BF%A1%E4%B8%8B%E8%A1%8C%E5%8F%91%E9%80%81)
 * [短信回填率上报]()
 * [短信回执回调]()
 * [短信记录查询]()
