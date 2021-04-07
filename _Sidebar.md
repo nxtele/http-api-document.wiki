@@ -25,10 +25,10 @@
 * [短链转换接口](https://github.com/nxtele/http-api-document/wiki/短链转换接口)
 * [查询短链](https://github.com/nxtele/http-api-document/wiki/查询短链)
 
-邮件
-* [发送邮件](https://github.com/nxtele/http-api-document/wiki/发送邮件)
-* [邮件回执回调](https://github.com/nxtele/http-api-document/wiki/邮件回执回调)
-* [邮件记录查询](https://github.com/nxtele/http-api-document/wiki/邮件记录查询)
+邮件验证码
+* [发送邮件验证码](https://github.com/nxtele/http-api-document/wiki/发送邮件验证码)
+* [邮件验证码回执回调](https://github.com/nxtele/http-api-document/wiki/邮件验证码回执回调)
+* [邮件验证码记录查询](https://github.com/nxtele/http-api-document/wiki/邮件验证码记录查询)
 
 DID号码
 * [通过DID号码进行短信上行](https://github.com/nxtele/http-api-document/wiki/通过DID号码进行短信上行)
