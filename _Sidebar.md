@@ -22,7 +22,7 @@
 * [空号检测回执回调](https://github.com/nxtele/http-api-document/wiki/空号检测回执回调)
 
 短链
-* [生成短链](https://github.com/nxtele/http-api-document/wiki/生成短链)
+* [短链转换接口](https://github.com/nxtele/http-api-document/wiki/短链转换接口)
 * [查询短链](https://github.com/nxtele/http-api-document/wiki/查询短链)
 
 邮件
