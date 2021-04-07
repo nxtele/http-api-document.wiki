@@ -1,4 +1,4 @@
-欢迎使用 API 调用 [NxCloud](https://www.nxcloud.com/) 提供的各项云通讯服务！
+欢迎使用 API 调用 [NXcloud](https://www.nxcloud.com/) 提供的各项云通讯服务！
 
 在开始之前，请参考： [以 http form方式提交](https://github.com/nxtele/http-api-document/wiki/HTTP%E8%A1%A8%E5%8D%95%E6%96%B9%E5%BC%8F%E6%8F%90%E4%BA%A4) 和 [以 http json 方式提交](https://github.com/nxtele/http-api-document/wiki/HTTP%E8%A1%A8%E5%8D%95%E6%96%B9%E5%BC%8F%E6%8F%90%E4%BA%A4)
 
