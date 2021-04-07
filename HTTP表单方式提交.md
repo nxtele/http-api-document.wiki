@@ -1,4 +1,4 @@
-大部分 [NxCloud](https://www.nxcloud.com) 的接口都是以这种方式提交的。
+大部分 [NXcloud](https://www.nxcloud.com) 的接口都是以这种方式提交的。
 
 * 需要设置 HTTP METHOD 为 `POST`
 ``` 
