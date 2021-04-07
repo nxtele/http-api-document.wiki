@@ -8,7 +8,7 @@
 语音
 * [上传语音录音文件](https://github.com/nxtele/http-api-document/wiki/上传语音录音文件)
 * [已上传录音文件查询](https://github.com/nxtele/http-api-document/wiki/已上传录音文件查询)
-* [发送语音群呼]()
+* [发送语音群呼](https://github.com/nxtele/http-api-document/wiki/发送语音群呼)
 * [发送语音通知]()
 * [发送语音验证码]()
 * [语音回执回调]()
