@@ -14,8 +14,8 @@
 * [语音回执回调](https://github.com/nxtele/http-api-document/wiki/语音回执回调)
 * [语音记录查询](https://github.com/nxtele/http-api-document/wiki/语音记录查询)
 
-座席
-* [查询座席CDR](https://github.com/nxtele/http-api-document/wiki/查询座席CDR)
+坐席
+* [预测试外呼接口](https://github.com/nxtele/http-api-document/wiki/预测试外呼接口)
 
 空号检测
 * [提交空号检测](https://github.com/nxtele/http-api-document/wiki/提交空号检测)
