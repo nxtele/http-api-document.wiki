@@ -6,7 +6,7 @@
 * [短信对账单/报表](https://github.com/nxtele/http-api-document/wiki/%E7%9F%AD%E4%BF%A1%E5%AF%B9%E8%B4%A6%E5%8D%95-%E6%8A%A5%E8%A1%A8)
 
 语音
-* [上传语音录音文件]()
+* [上传语音录音文件](https://github.com/nxtele/http-api-document/wiki/上传语音录音文件)
 * [已上传录音文件查询](https://github.com/nxtele/http-api-document/wiki/已上传录音文件查询)
 * [发送语音群呼]()
 * [发送语音通知]()
