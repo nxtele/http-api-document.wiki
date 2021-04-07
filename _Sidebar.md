@@ -9,27 +9,27 @@
 * [上传语音录音文件](https://github.com/nxtele/http-api-document/wiki/上传语音录音文件)
 * [已上传录音文件查询](https://github.com/nxtele/http-api-document/wiki/已上传录音文件查询)
 * [发送语音群呼](https://github.com/nxtele/http-api-document/wiki/发送语音群呼)
-* [发送语音通知]()
-* [发送语音验证码]()
-* [语音回执回调]()
-* [语音记录查询]()
+* [发送语音通知](https://github.com/nxtele/http-api-document/wiki/发送语音通知)
+* [发送语音验证码](https://github.com/nxtele/http-api-document/wiki/发送语音验证码)
+* [语音回执回调](https://github.com/nxtele/http-api-document/wiki/语音回执回调)
+* [语音记录查询](https://github.com/nxtele/http-api-document/wiki/语音记录查询)
 
 座席
-* [查询座席CDR]()
+* [查询座席CDR](https://github.com/nxtele/http-api-document/wiki/查询座席CDR)
 
 空号检测
-* [提交空号检测]()
-* [空号检测回执回调]()
+* [提交空号检测](https://github.com/nxtele/http-api-document/wiki/提交空号检测)
+* [空号检测回执回调](https://github.com/nxtele/http-api-document/wiki/空号检测回执回调)
 
 短链
-* [生成短链]()
-* [查询短链]()
+* [生成短链](https://github.com/nxtele/http-api-document/wiki/生成短链)
+* [查询短链](https://github.com/nxtele/http-api-document/wiki/查询短链)
 
 邮件
-* [发送邮件]()
-* [邮件回执回调]()
-* [邮件记录查询]()
+* [发送邮件](https://github.com/nxtele/http-api-document/wiki/发送邮件)
+* [邮件回执回调](https://github.com/nxtele/http-api-document/wiki/邮件回执回调)
+* [邮件记录查询](https://github.com/nxtele/http-api-document/wiki/邮件记录查询)
 
 DID号码
-* [通过DID号码进行短信上行]()
-* [通过DID号码进行短信下行]()
+* [通过DID号码进行短信上行](https://github.com/nxtele/http-api-document/wiki/通过DID号码进行短信上行)
+* [通过DID号码进行短信下行](https://github.com/nxtele/http-api-document/wiki/通过DID号码进行短信下行)
