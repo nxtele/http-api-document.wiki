@@ -5,7 +5,7 @@
 
 # 获取token
 **简要描述：** 
-获取调用token，每次API调用需要带上token 过期时间默认1200秒
+获取调用token，每次API调用需要带上token 过期时间默认1200秒  
 **请求URL：** 
 - `https://as01.nxcloud.com/v1/call/token `
   
