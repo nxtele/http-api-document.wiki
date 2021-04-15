@@ -6,7 +6,7 @@
 - 每个审批单，每秒钟只允许调用一次本接口，多余调用会被限流，
 返回：appkey access rate limit。
 
-**调用方式：** 
+**调用方式：**   
 POST BODY形式
 `https://api.nxcloud.com/api/voiceSms/getSipCdrByOrderid`
 
@@ -17,7 +17,9 @@ POST BODY形式
 |orderid|是|string|orderid，唯一值，由用户提供;可以查询多个，用逗号隔开：比如：orderid=1000001,1000002....一次最多查询20个|
 |appkey|是|string|任何一个坐席审批单的appkey|
 |secretkey|是|string|任何一个坐席审批单的secretkey|
-{"orderid":"1000001,1000002","appkey":"yourappkey","secretkey":"yoursecretkey"}
+
+示例：{"orderid":"1000001,1000002","appkey":"yourappkey","secretkey":"yoursecretkey"}
+
 **返回结果示例：**
 
 ``` 
