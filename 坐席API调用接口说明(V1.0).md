@@ -40,7 +40,7 @@
 # 发起呼叫
 **简要描述：** 
 调用nxcloud api拨打电话
-**请求URL：** 
+**请求URL：**  
 - `https://as01.nxcloud.com/v1/call/makecall `
   
 **请求方式：**
@@ -56,7 +56,7 @@
 |showphone    |否  |string | 话机显示号码，默认：nxcloud  |
 |orderid  |否  |string | 订单ID 每次调用需要保证唯一，4-32位，只能数字和字母    |
 
-**返回结果示例：** 
+**返回结果示例：**  
 **成功返回**
 ```
 {
@@ -100,9 +100,9 @@
 
 
 # 终止呼叫
-**简要描述：** 
+**简要描述：**  
 调用nxcloud api终止正在通话的呼叫
-**请求URL：** 
+**请求URL：**  
 - `https://as01.nxcloud.com/v1/call/killcall `
   
 **请求方式：**
@@ -117,7 +117,7 @@
 |sessionid  |否  |string | 调用拨打接口返回的sessionid    |
 username和sessionid只需要其中一个就可以
 
-**返回结果示例：** 
+**返回结果示例：**  
 **成功返回**
 ```
 {
