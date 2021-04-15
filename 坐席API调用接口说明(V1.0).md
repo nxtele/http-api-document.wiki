@@ -19,7 +19,7 @@
 |appkey|是|string|审批单appkey，可以在审批单列表中获取|
 |secretkey|是|string|审批单secretkey，可以在审批单列表中获取|
 
-**返回结果示例：** 
+**返回结果示例：**  
 **成功返回**
 ```
  {"code":0,"token":"05804537D2A6693DC7E6CC5E0ADA09B9","expireinterval":1200}
