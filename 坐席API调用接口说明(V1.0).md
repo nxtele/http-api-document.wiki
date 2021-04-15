@@ -39,7 +39,7 @@
 
 # 发起呼叫
 **简要描述：** 
-调用nxcloud api拨打电话
+调用nxcloud api拨打电话  
 **请求URL：**  
 - `https://as01.nxcloud.com/v1/call/makecall `
   
@@ -101,7 +101,7 @@
 
 # 终止呼叫
 **简要描述：**  
-调用nxcloud api终止正在通话的呼叫
+调用nxcloud api终止正在通话的呼叫  
 **请求URL：**  
 - `https://as01.nxcloud.com/v1/call/killcall `
   
