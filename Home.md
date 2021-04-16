@@ -10,7 +10,6 @@
 * [短信回执回调](https://github.com/nxtele/http-api-document/wiki/短信回执回调)
 * [短信记录查询](https://github.com/nxtele/http-api-document/wiki/短信记录查询)
 * [短信对账单\报表](https://github.com/nxtele/http-api-document/wiki/短信对账单\报表)
-* [余额查询](https://github.com/nxtele/http-api-document/wiki/余额查询)
 
 语音
 * [上传语音录音文件](https://github.com/nxtele/http-api-document/wiki/上传语音录音文件)
@@ -54,3 +53,6 @@
 DID号码
 * [通过DID号码进行短信上行](https://github.com/nxtele/http-api-document/wiki/通过DID号码进行短信上行)
 * [通过DID号码进行短信下行](https://github.com/nxtele/http-api-document/wiki/通过DID号码进行短信下行)
+
+通用
+* [余额查询](https://github.com/nxtele/http-api-document/wiki/余额查询)
