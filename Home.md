@@ -24,7 +24,7 @@
 * [NX坐席系统简介](https://github.com/nxtele/http-api-document/wiki/NX坐席系统简介)
 * [NXPhone话机使用说明](https://github.com/nxtele/http-api-document/wiki/NXPhone话机使用说明)
 * [安卓版NXCall](https://github.com/nxtele/http-api-document/wiki/安卓版NXCall)
-* [hangup cause 解释](https://github.com/nxtele/http-api-document/wiki/hangup-cause-解释)
+* [呼叫挂断原因解释](https://github.com/nxtele/http-api-document/wiki/呼叫挂断原因解释)
 * [话单CDR查询接口](https://github.com/nxtele/http-api-document/wiki/话单CDR查询接口)
 * [话单CDR回调接口说明(V1.0)](https://github.com/nxtele/http-api-document/wiki/话单CDR回调接口说明(V1.0))
 * [坐席API调用接口说明(V1.0)](https://github.com/nxtele/http-api-document/wiki/坐席API调用接口说明(V1.0))
