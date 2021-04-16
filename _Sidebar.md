@@ -15,7 +15,6 @@
 * [语音记录查询](https://github.com/nxtele/http-api-document/wiki/语音记录查询)
 
 坐席
-* [NX坐席系统简介](https://github.com/nxtele/http-api-document/wiki/NX坐席系统简介)
 * [NXPhone话机使用说明](https://github.com/nxtele/http-api-document/wiki/NXPhone话机使用说明)
 * [安卓版NXCall](https://github.com/nxtele/http-api-document/wiki/安卓版NXCall)
 * [呼叫挂断原因解释](https://github.com/nxtele/http-api-document/wiki/呼叫挂断原因解释)
