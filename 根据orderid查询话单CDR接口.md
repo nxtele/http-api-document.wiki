@@ -8,7 +8,7 @@
 
 **调用方式：**   
 - POST BODY，Body 以 json 形式传递输入参数
-`https://api.nxcloud.com/api/voiceSms/getSipCdrByOrderid`
+- 接口地址： `https://api.nxcloud.com/api/voiceSms/getSipCdrByOrderid`
 
 **请求参数说明：** 
 
