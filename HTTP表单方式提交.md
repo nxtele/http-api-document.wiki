@@ -17,4 +17,4 @@
 
 一个使用 postman 提交的示例截图
 
-![使用postman截图](http://doc.nxtele.com/Public/Uploads/2021-01-25/600e301d74dd6.png)
+![使用postman截图](https://raw.githubusercontent.com/nxtele/http-api-document/main/600e301a94912.png)
