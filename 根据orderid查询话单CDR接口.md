@@ -18,7 +18,14 @@
 |appkey|是|string|任何一个坐席审批单的appkey|
 |secretkey|是|string|任何一个坐席审批单的secretkey|
 
-示例：{"orderid":"1000001,1000002","appkey":"yourappkey","secretkey":"yoursecretkey"}
+示例：
+```
+    {
+        "orderid":"1000001,1000002",
+        "appkey":"yourappkey",
+        "secretkey":"yoursecretkey"
+    }
+```
 
 **返回结果示例：**
 
