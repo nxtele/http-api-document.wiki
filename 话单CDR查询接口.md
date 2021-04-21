@@ -90,7 +90,7 @@
 |sipid|是|string|sipid,可忽略|
 |id|是|string|通话记录ID，保证唯一，可用来对比数据是否重复获取|
 |username |是  |string | 话机用户名  |
-|duration |是 |string |通话时长(秒)   |
+|duration |是 |string |通话时长（秒）   |
 |phone|是|string|原始被叫号码|
 |start_time  |是 | string|通话开始时间 |
 |end_time|是|string|通话结束时间|
