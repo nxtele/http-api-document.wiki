@@ -27,14 +27,13 @@
 * [话单CDR查询接口](https://github.com/nxtele/http-api-document/wiki/话单CDR查询接口)
 * [话单CDR回调接口说明(V1.0)](https://github.com/nxtele/http-api-document/wiki/话单CDR回调接口说明(V1.0))
 * [坐席API调用接口说明(V1.0)](https://github.com/nxtele/http-api-document/wiki/坐席API调用接口说明(V1.0))
-* [呼叫状态回调推送接口(V1.0)](https://github.com/nxtele/http-api-document/wiki/呼叫状态回调推送接口(V1.0))
 * [根据orderid查询话单CDR接口](https://github.com/nxtele/http-api-document/wiki/根据orderid查询话单CDR接口)
 * [坐席系统sip链接调用方式(推荐)](https://github.com/nxtele/http-api-document/wiki/坐席系统sip链接调用方式(推荐))
 * [号码脱敏处理](https://github.com/nxtele/http-api-document/wiki/号码脱敏处理)
 * [修改话机密码接口](https://github.com/nxtele/http-api-document/wiki/修改话机密码接口)
 * [查询审批单](https://github.com/nxtele/http-api-document/wiki/查询审批单)
 * [查询话机](https://github.com/nxtele/http-api-document/wiki/查询话机)
-
+<！--* [呼叫状态回调推送接口(V1.0)](https://github.com/nxtele/http-api-document/wiki/呼叫状态回调推送接口(V1.0))-->
 
 空号检测
 * [提交空号检测](https://github.com/nxtele/http-api-document/wiki/提交空号检测)
