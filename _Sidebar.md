@@ -15,8 +15,8 @@
 * [语音记录查询](https://github.com/nxtele/http-api-document/wiki/语音记录查询)
 
 坐席
-* [NXPhone话机使用说明](https://github.com/nxtele/http-api-document/wiki/NXphone pc使用说明)
-* [安卓版NXCall](https://github.com/nxtele/http-api-document/wiki/版NXphone android使用说明)
+* [NXphone PC 使用说明](https://github.com/nxtele/http-api-document/wiki/NXPhone话机使用说明)
+* [NXphone android 使用说明](https://github.com/nxtele/http-api-document/wiki/安卓版NXCall)
 * [呼叫挂断原因解释](https://github.com/nxtele/http-api-document/wiki/呼叫挂断原因解释)
 * [话单CDR查询接口](https://github.com/nxtele/http-api-document/wiki/话单CDR查询接口)
 * [话单CDR回调接口说明(V1.0)](https://github.com/nxtele/http-api-document/wiki/话单CDR回调接口说明(V1.0))
