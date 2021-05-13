@@ -72,7 +72,7 @@ sip基础上集成开发SDK。
 
 返回值  
 `
-返回NxcallStateCode，具体状态码下面会列出
+返回NxcallStateCode，具体状态码下面列出
 `  
 <br>
 　　7）销毁  
