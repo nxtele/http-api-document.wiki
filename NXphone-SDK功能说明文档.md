@@ -4,7 +4,6 @@
 **SDK使用**  
 NXphone-SDK的项目已开源至Sonatype中央仓库，您可在配置文件中添加jar包依赖如下所示。  
 Username和Password是您调用NXphone-SDK的账密，可以在牛信云平台生成和管理；  
-orderid是供您自定义的参数，对应拨打号码的电话批次，以便您进行系统对接。
 - 引入工程配置  
 1）主工程gradle 配置  
 `
