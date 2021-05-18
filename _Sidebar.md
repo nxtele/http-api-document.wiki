@@ -29,6 +29,13 @@
 * [查询审批单](https://github.com/nxtele/http-api-document/wiki/查询审批单)
 * [查询话机](https://github.com/nxtele/http-api-document/wiki/查询话机)
 <!--* [呼叫状态回调推送接口(V1.0)](https://github.com/nxtele/http-api-document/wiki/呼叫状态回调推送接口(V1.0))-->
+
+Flash Call
+* [发送FlashCall验证请求](https://github.com/nxtele/http-api-document/wiki/发送FlashCall验证请求)
+* [查询单条记录](https://github.com/nxtele/http-api-document/wiki/查询单条记录)
+* [查询某段时间内的所有记录](https://github.com/nxtele/http-api-document/wiki/查询某段时间内的所有记录)
+* [上报FlashCall回填信息](https://github.com/nxtele/http-api-document/wiki/上报FlashCall回填信息)
+* [FlashCall回执回调](https://github.com/nxtele/http-api-document/wiki/FlashCall回执回调)
   
 预测试外呼
 * [新增队列](https://github.com/nxtele/http-api-document/wiki/新增队列)
