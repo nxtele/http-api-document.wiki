@@ -17,6 +17,6 @@ GET http://api2.nxcloud.com/otp/call/convertion?requestId=xxxxx&action=1
   |requestId |string   |发送flash call验证请求接口返回的 requestId |
   |action |int   |0 未回填； 1 已回填 |
 
-**返回参数**  
+**返回参数说明**  
 
 `ok`，类型为 string
