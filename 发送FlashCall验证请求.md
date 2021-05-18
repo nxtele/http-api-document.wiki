@@ -17,7 +17,7 @@ appkey=aaa&appsecret=bbb&msisdn=62xxxxxxxxx
   |secretkey |string   |牛信平台，flash call 应用的 secret key |
   |msisdn |string   |需要验证的客户号码 |  
 
-**返回参数：**
+**返回参数说明**
   
   |参数名|类型|说明|
   |:-----  |:-----|-----|
