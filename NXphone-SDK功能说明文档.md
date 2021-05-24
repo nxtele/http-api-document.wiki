@@ -4,15 +4,26 @@
 **SDK使用**  
 NXphone-SDK的项目已开源至Sonatype中央仓库，您可在配置文件中添加jar包依赖如下所示。  
 Username和Password是您调用NXphone-SDK的账密，可以在牛信云平台生成和管理；  
-- 引入工程配置  
-1）主工程gradle 配置  
+
+引入工程配置  
+- 主工程gradle 配置  
 `
 maven { url 'https://repo1.maven.org/maven2/' }
 `  
-2）app工程gradle配置  
+- app工程gradle配置  
 `
-implementation 'com.nxcloud.nxphone:sips:0.0.13'
+implementation 'com.nxcloud.nxphone:sips:0.0.19'
 `  
+- Module模块enable dataBinding
+```
+android {
+    ...
+    dataBinding {
+        enabled = true
+    }
+    ...
+}
+```
 
 **软件架构**  
 sip基础上集成开发SDK。  
