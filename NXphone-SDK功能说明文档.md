@@ -7,13 +7,13 @@ Username和Password是您调用NXphone-SDK的账密，可以在牛信云平台�
 
 引入工程配置  
 - 主工程gradle 配置  
-`
+```
 maven { url 'https://repo1.maven.org/maven2/' }
-`  
+```
 - app工程gradle配置  
-`
+```
 implementation 'com.nxcloud.nxphone:sips:0.0.19'
-`  
+```
 - Module模块enable dataBinding
 ```
 android {
