@@ -1,5 +1,5 @@
 **前言**  
-本文为您介绍了NXphone-SDK的功能说明以及参数和返回值描述。  
+本文为您介绍了NXphone Android SDK的功能说明以及参数和返回值描述。  
 
 **SDK使用**  
 NXphone-SDK的项目已开源至Sonatype中央仓库，您可在配置文件中添加jar包依赖如下所示。  
