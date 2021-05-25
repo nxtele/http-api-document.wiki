@@ -31,7 +31,7 @@ android {
 
 |参数名|必选|类型|说明|
 |:----     |:---|:----- |-----              |
-|context    |是  |Context |   界面activity的引用。**注意不要误用到 application context，要使用当前 activity 的context!!!**   |  
+|context    |是  |Context |   界面activity的引用。<br/>**注意不要误用到 application context，要使用当前 activity 的context!!!**   |  
 <br>
 
 
@@ -42,7 +42,7 @@ android {
 |nxcallListener    |是  |NxcallListener |   无   |  
 <br>
 
-3）初始化（必须初始化，只能初始化一次）。NxcallSdkUtil.init(Activity activity, View view, Chronometer mChronometer)  
+3）初始化（必须初始化，只能初始化一次）。`NxcallSdkUtil.init(Activity activity, View view, Chronometer mChronometer) ` <br/>
 
 |参数名|必选|类型|说明|
 |:----     |:---|:----- |-----              |
@@ -51,7 +51,7 @@ android {
 |mChronometer |否  |Chronometer|   悬浮窗口时间显示控件，可null   |  
 <br>
 
-4）登录账户。boolean nxLogin(String username, String password)  
+4）登录账户。`boolean nxLogin(String username, String password) ` <br/>
 普通登录，速度快，但是选择的牛信话机接入点不一定是最优的，如果有通话问题，需要我们 noc 介入去调节通话质量
 
 |参数名|必选|类型|说明|
@@ -60,7 +60,7 @@ android {
 |password |是  |String |   密码   |  
 <br>
 
-5）测速登录。`boolean nxPreLogin(String username, String password) `
+5）测速登录。`boolean nxPreLogin(String username, String password) ` <br/>
 牛信全球有很多接入点，测速登录，会花数十秒去自动侦测到每个接入点的网络连接质量，登录上后，是最优通话质量。注意此登录比较耗时。 
 
 |参数名|必选|类型|说明|
@@ -69,7 +69,7 @@ android {
 |password |是  |String |   密码   |  
 <br>
 
-6）拨打号码。int nxcall(String number, String orderid)  
+6）拨打号码。`int nxcall(String number, String orderid) ` <br/> 
 
 |参数名|必选|类型|说明|
 |:----     |:---|:----- |-----              |
@@ -90,14 +90,14 @@ android {
 
 <br>
 
-7）销毁。void onDestroy()  
+7）销毁。`void onDestroy()` <br/>  
 |参数名|必选|类型|说明|
 |:----     |:---|:----- |-----              |
 |无 |  |  |     |  
 <br>  
 
 - 具体代码步骤示例  
-1）初始化  
+　　1）初始化  
 ```
 NxcallSdkUtil.getInstance(getApplicationContext())
             .setNxcallListener(this) 
