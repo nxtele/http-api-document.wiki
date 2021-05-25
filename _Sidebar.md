@@ -19,7 +19,7 @@
 
 坐席
 * [NXphone PC 使用说明](https://github.com/nxtele/http-api-document/wiki/NXPhone话机使用说明)
-* [NXphone Android 使用说明](https://github.com/nxtele/http-api-document/wiki/安Nxphone-Android)
+* [NXphone Android 使用说明](https://github.com/nxtele/http-api-document/wiki/Nxphone-Android)
 * [NXphone Android SDK 接入文档](https://github.com/nxtele/http-api-document/wiki/NXphone-Android-SDK功能说明文档)
 * [呼叫挂断原因解释](https://github.com/nxtele/http-api-document/wiki/呼叫挂断原因解释)
 * [话单CDR查询接口](https://github.com/nxtele/http-api-document/wiki/话单CDR查询接口)
