@@ -2,10 +2,10 @@
 - 发送FlashCall验证请求  
 
 **请求URL：**
-- `http://api.nxcloud.com/opt/call`
+- `http://api2.nxcloud.com/opt/call`
 
 **请求方式：**
-- POST http://api.nxcloud.com/otp/call
+- POST http://api2.nxcloud.com/otp/call
 - Content-Type: application/x-www-form-urlencoded  
 appkey=aaa&appsecret=bbb&msisdn=62xxxxxxxxx
 
