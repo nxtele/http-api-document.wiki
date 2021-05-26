@@ -27,7 +27,7 @@ android {
 
 **软功能使用(NxcallSdkUtil)**   
  
-1）获取NxcallUtil实例。NxcallSdkUtil.getInstance(Context context)  
+1）获取NxcallUtil实例。`NxcallSdkUtil.getInstance(Context context)   ` <br/>
 
 |参数名|必选|类型|说明|
 |:----     |:---|:----- |-----              |
@@ -35,7 +35,7 @@ android {
 <br>
 
 
-2）设置nxcall电话监听（非必须）。NxcallSdkUtil.setNxcallListener(NxcallListener nxcallListener)  
+2）设置nxcall电话监听（非必须）。`NxcallSdkUtil.setNxcallListener(NxcallListener nxcallListener)   ` <br/>
 
 |参数名|必选|类型|说明|
 |:----     |:---|:----- |-----              |
