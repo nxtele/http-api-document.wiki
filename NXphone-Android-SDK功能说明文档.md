@@ -99,6 +99,7 @@ android {
 <br>  
 
 - 具体代码步骤示例  
+
 　　1）初始化  
 ```
 NxcallSdkUtil.getInstance(getApplicationContext())
