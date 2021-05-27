@@ -12,7 +12,7 @@ maven { url 'https://repo1.maven.org/maven2/' }
 ```
 - app工程gradle配置  
 ```
-implementation 'com.nxcloud.nxphone:sips:0.0.19'
+implementation 'com.nxcloud.nxphone:sips:0.0.20'
 ```
 - Module模块enable dataBinding
 ```
