@@ -12,11 +12,12 @@ appkey=aaa&appsecret=bbb&msisdn=62xxxxxxxxx
 
 **请求参数：**
   
-  |参数名|类型|说明|
-  |:-----  |:-----|-----|
-  |appkey |string   |牛信平台，flash call 应用的 app key |
-  |secretkey |string   |牛信平台，flash call 应用的 secret key |
-  |msisdn |string   |需要验证的客户号码 |  
+  |参数名|类型|是否可选|说明|
+  |:-----  |:-----|:-----|-----|
+  |appkey |string  | 必填 |牛信平台，flash call 应用的 app key |
+  |secretkey |string | 必填  |牛信平台，flash call 应用的 secret key |
+  |msisdn |string  | 必填 |需要验证的客户号码 |  
+  |from |string | 选填  |您也可以指定，用来拨打用户号码的主叫号码，客户将会收到该号码的呼叫。<br/> 注意，如果此号码如果不存在、或者已经失效，会返回错误码 8。 |  
 
 **返回参数说明**
   
@@ -38,4 +39,4 @@ appkey=aaa&appsecret=bbb&msisdn=62xxxxxxxxx
 |5 |msisdn 错误   |
 |6 |同个客户号码（msisdn）请求过于频繁   |
 |7 |日期时间格式不正确，必须是： yyyy-MM-dd HH:mm:ss 格式  |
-|8 |该国家尚未开通 flash call |
+|8 |该国家尚未开通 flash call，或者您提供的 from 号码暂时无法用于发起呼叫 |
