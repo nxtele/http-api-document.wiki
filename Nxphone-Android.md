@@ -1,7 +1,7 @@
 
 * ### **安卓NXCall话机**
 下载地址：	
-	下载最新版的NXCall APK, 链接地址: [NXCall](http://as01.nxcloud.com/soft/nxcall.apk "NXCall")
+	下载最新版的NXCall APK, 链接地址: [NXCall](http://as01.nxcloud.com/soft/nxcall.apk "NXCall")  
 	NXCall支持的安卓版本包括Android8 Android9 Android10
  
 * ### **H5通过URL调用NXCall话机** 
