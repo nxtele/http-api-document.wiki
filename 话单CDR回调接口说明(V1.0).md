@@ -20,7 +20,7 @@
 |orderid |是  |string（50） | 订单ID    |
 |code |是  |string（10） | 国家代码    |
 |phone     |是  |string（10） | 呼叫号码    |
-|show_phone     |是  |string（10） | 显示号码    |
+|show_phone     |是  |string（15） | 显示号码    |
 |duration     |是  |int（5） | 通话时长(秒)    |
 |direction     |是  |int（5） | 呼叫方向  1，呼出 0，呼入  |
 |record     |是  |int（1） | 是否录音  0，不录音 1，录音    |
@@ -49,4 +49,4 @@
 删除了id,fee字段
 修改了部分字段名称
 时间统一使用时间戳
-
+show_phone字段长度增加到15位
