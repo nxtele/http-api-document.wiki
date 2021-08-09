@@ -24,7 +24,7 @@
 |duration     |是  |int（5） | 通话时长(秒)    |
 |direction     |是  |int（5） | 呼叫方向  1，呼出 0，呼入  |
 |record     |是  |int（1） | 是否录音  0，不录音 1，录音    |
-|record_url     |否  |string（100） | 录音访问地址    |
+|record_url     |否  |string（100） | 录音访问地址(非最终录音文件地址[302跳转]。如果通过程序拉取，请先抓取302的跳转地址，再抓取新地址录音文件)    |
 |start_time     |是  |string（20） | 开始时间(Unix timestamp)    |
 |answer_time     |是  |string（20） | 接通时间(Unix timestamp)    |
 |end_time     |是  |string（20） | 结束时间(Unix timestamp)    |
