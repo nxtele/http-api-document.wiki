@@ -6,6 +6,7 @@
 **请求URL：** 
 - 客户短信上行推送地址：由客户提供，客户接口必须按照如下格式编写
 - ` 例如： http://did.nxcloud.com/didsms/smsUpPushTest `
+- 该推送地址同时会作为短信下行之后的回执推送地址
   
 **请求方式：**
 - POST，以HTTP FORM表单格式提交
@@ -17,9 +18,9 @@
 |参数名|必选|类型|说明|
 |:----    |:---|:----- |-----   |
 |messageId   |是|string |短信id  |
-|toPhone   |是|string |短信接收号码 |
-|fromPhone   |是|string |短信发送号码 |
-|content   |是|string |短信内容 |
+|toPhone   |是|string |接收短信的号码（DID号码） |
+|fromPhone   |是|string |发送短信的号码 |
+|content   |是|string |接收的短信内容 |
 |size   |是|string |计费条数 |
 |price   |是|string |单价 |
 |receiveTime   |是|string |接收时间 |
