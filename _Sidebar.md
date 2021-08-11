@@ -66,7 +66,7 @@ Flash Call
 DID号码
 * [通过DID号码进行短信上行](https://github.com/nxtele/http-api-document/wiki/通过DID号码进行短信上行)
 * [通过DID号码进行短信下行](https://github.com/nxtele/http-api-document/wiki/通过DID号码进行短信下行)
-* [短信下行回执回调]（https://github.com/nxtele/http-api-document/wiki/短信下行回执回调）
+* [短信下行回执回调(https://github.com/nxtele/http-api-document/wiki/短信下行回执回调)
 
 通用
 * [余额查询](https://github.com/nxtele/http-api-document/wiki/余额查询)
