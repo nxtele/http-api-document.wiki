@@ -9,6 +9,7 @@
 **请求方式：**
 - POST ，以HTTP FORM 表单格式提交
 - Content-Type：application/x-www-form-urlencoded
+- 客户的短信上行推送地址同时会作为本接口的回执推送地址
 
 
 **参数：** 
@@ -18,8 +19,8 @@
 |userName   |是|string |客户登录用户名  |
 |passWord   |是|string |客户登录密码  |
 |sender   |是|string |DID号码(国码+手机号，比如：8615088888888)  |
-|phone   |是|string |短信接收号码(国码+手机号，比如：8615088888888)目前仅支持单个手机号码下行  |
-|content   |是|string |短信内容  |
+|phone   |是|string |短信被叫号码(国码+手机号，比如：8615088888888)目前仅支持单个手机号码下行  |
+|content   |是|string |发送的短信内容  |
 
 
  **返回示例**
