@@ -2,7 +2,7 @@
 - 查询DID号码的上下行短信记录  
 
 **请求URL：**
-<!-- - `http://dapi.nxtele.com/didsms/getSmsCdr`  -->
+- `http://did.nxcloud.com/didsms/getSmsCdr`  
 
 **请求方式：**
 - POST ，以HTTP FORM 表单格式提交
