@@ -20,7 +20,7 @@
 |page |是|string| 起始页|
 |type |否 |string|短信类型：0上行，1下行，2全部，默认2全部|
 |didNumber| 否|string| did号码|
-|sortType |否 |string|排序类型: 0=升序，1=降序；默认为0|  
+|sortType |否 |string|排序类型(按时间): 0=升序，1=降序；默认为0|  
 
 **返回示例**  
 ```
@@ -35,8 +35,8 @@
             {
                 "countryCode": 86,
                 "messageId": "36e35ab225b94205a238ba81bb0fd67a",
-                "toPhone": "8618380338306",
-                "fromPhone": "18184505018",
+                "toPhone": "8618380338033",
+                "fromPhone": "18188888888",
                 "type": 1,
                 "content": "test",
                 "size": 1,
@@ -48,8 +48,8 @@
             {
                 "countryCode": 86,
                 "messageId": "7a1d214633cd4fb29cfdf05d6be47faf",
-                "toPhone": "8618380338306",
-                "fromPhone": "+18184505018",
+                "toPhone": "8618380338033",
+                "fromPhone": "+18188888888",
                 "type": 1,
                 "content": "test - send",
                 "size": 1,
