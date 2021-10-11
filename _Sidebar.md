@@ -41,14 +41,14 @@ Flash Call
 * [上报FlashCall回填信息](https://github.com/nxtele/http-api-document/wiki/上报FlashCall回填信息)
 * [FlashCall回执回调](https://github.com/nxtele/http-api-document/wiki/FlashCall回执回调)
   
-预测试外呼
+<!--预测试外呼
 * [新增队列](https://github.com/nxtele/http-api-document/wiki/新增队列)
 * [修改队列](https://github.com/nxtele/http-api-document/wiki/修改队列)
 * [查询队列状态](https://github.com/nxtele/http-api-document/wiki/查询队列状态)
 * [修改队列状态](https://github.com/nxtele/http-api-document/wiki/修改队列状态)
 * [呼叫状态管理](https://github.com/nxtele/http-api-document/wiki/呼叫状态管理)
 * [呼叫话机接入队列](https://github.com/nxtele/http-api-document/wiki/呼叫话机接入队列)
-* [预测试外呼回执回调](https://github.com/nxtele/http-api-document/wiki/预测试外呼回执回调)  
+* [预测试外呼回执回调](https://github.com/nxtele/http-api-document/wiki/预测试外呼回执回调)  -->
 
 空号检测
 * [提交空号检测](https://github.com/nxtele/http-api-document/wiki/提交空号检测)
