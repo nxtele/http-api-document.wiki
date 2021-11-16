@@ -16,7 +16,7 @@
 |secretkey|是|string|审批单secretkey，可以在审批单列表中获取|
 |username |否  |string |话机用户名  |
 |start_time |是  |string | 呼叫起始时间 区间开始，格式为yyyy-MM-dd HH:mm:ss 2018-12-10 10:00:00  |
-|end_time |是 |string |呼叫起始时间 区间结束，格式为yyyy-MM-dd HH:mm:ss 2018-12-10 20:00:00  |
+|end_time |是 |string |呼叫起始时间 区间结束，格式为yyyy-MM-dd HH:mm:ss 2018-12-10 20:00:00  最多查询15天内的通话记录  |
 |direction |否  |string |呼叫方向，0为呼出，1为呼入   |
 |page_size  |是  |string | 每页数据量，范围：1<=x<=1000  |
 |page  |是 |string | 查询第几页，从1开始    |  
