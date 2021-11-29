@@ -11,6 +11,7 @@
   
 **请求方式：**
 - POST 
+- Content-Type: application/x-www-form-urlencoded
 
 **请求参数说明：** 
 
