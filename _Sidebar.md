@@ -16,7 +16,7 @@
 * [发送语音群呼](https://github.com/nxtele/http-api-document/wiki/发送语音群呼)
 * [发送语音通知](https://github.com/nxtele/http-api-document/wiki/发送语音通知)
 * [发送语音验证码](https://github.com/nxtele/http-api-document/wiki/发送语音验证码)
-* [语音验证码回填上报](https://github.com/nxtele/http-api-document/wiki/语音验证码回填率上报)
+* [语音验证码回填上报](https://github.com/nxtele/http-api-document/wiki/语音验证码回填上报)
 * [语音回执回调](https://github.com/nxtele/http-api-document/wiki/语音回执回调)
 * [语音记录查询](https://github.com/nxtele/http-api-document/wiki/语音记录查询)
 
