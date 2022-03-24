@@ -94,7 +94,7 @@
 |show_phone|是|string|呼叫显示号码|
 |record_url |是  |number |录音文件，通话时长等于0的，没有录音文件 |
 |answer_time|是|string|呼叫接通时间|
-|direction|是|string|呼叫方向，0为呼出，1为呼入 |
+|direction|是|string|呼叫方向，0为呼入，1为呼出 |
 |effective_called_number|是|string|规整后的被叫号码 |
 |hangup_cause |是  |string |呼叫挂断原因 |
  
