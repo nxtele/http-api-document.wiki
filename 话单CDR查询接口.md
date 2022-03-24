@@ -17,7 +17,7 @@
 |username |否  |string |话机用户名  |
 |start_time |是  |string | 呼叫起始时间 区间开始，格式为yyyy-MM-dd HH:mm:ss 2018-12-10 10:00:00  |
 |end_time |是 |string |呼叫起始时间 区间结束，格式为yyyy-MM-dd HH:mm:ss 2018-12-10 20:00:00  最多查询15天内的通话记录  |
-|direction |否  |string |呼叫方向，0为呼出，1为呼入   |
+|direction |否  |string |呼叫方向，0为呼入，1为呼出   |
 |page_size  |是  |string | 每页数据量，范围：1<=x<=1000  |
 |page  |是 |string | 查询第几页，从1开始    |  
 
@@ -98,7 +98,7 @@
 |show_phone|是|string|呼叫显示号码|
 |record_url |是  |number |录音文件，通话时长等于0的，没有录音文件 |
 |answer_time|是|string|呼叫接通时间|
-|direction|是|string|呼叫方向，0为呼出，1为呼入 |
+|direction|是|string|呼叫方向，0为呼入，1为呼出 |
 |effective_called_number|是|string|规整后的被叫号码 |
 |hangup_cause |是  |string |呼叫挂断原因 |
  
