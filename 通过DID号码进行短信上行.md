@@ -18,6 +18,7 @@
 |参数名|必选|类型|说明|
 |:----    |:---|:----- |-----   |
 |messageId   |是|string |短信id  |
+|type   |是|string |0上行，1下行  |
 |toPhone   |是|string |接收短信的号码（DID号码） |
 |fromPhone   |是|string |发送短信的号码 |
 |content   |是|string |接收的短信内容 |
