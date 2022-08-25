@@ -73,3 +73,6 @@ DID号码
 
 通用
 * [余额查询](https://github.com/nxtele/http-api-document/wiki/余额查询)
+
+号码检测
+* [发起号码检测并获取响应结果](https://github.com/nxtele/http-api-document/wiki/余额查询)
