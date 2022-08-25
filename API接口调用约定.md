@@ -1,6 +1,7 @@
 # 请求方式
 必须是**application/json**请求。
 
+<br/>
 
 
 # 公共参数
@@ -15,6 +16,7 @@
 | action | String | 是 | send | API接口方法，参数值参照各API接口文档中的说明 |
 | sign | String | 是 | 6e9506557d1f289501d333ee2c365826 | API入参参数签名，[签名算法](#yFiqL) |
 
+<br/>
 <a name="hGhKK"></a>
 
 **bizType参数说明：**
@@ -25,9 +27,11 @@
 
 <a name="yFiqL"></a>
 
+<br/>
+
 # 签名算法
 
-为了防止API调用过程中被恶意篡改，调用API接口都需要携带请求签名。开放平台服务端会根据请求参数，对签名进行验证，签名不合法的请求将会被拒绝。<br />签名算法为：`**hex(md5(headersStr + bodyStr + accessSecretStr))**`，签名说明：
+为了防止API调用过程中被恶意篡改，调用API接口都需要携带请求签名。开放平台服务端会根据请求参数，对签名进行验证，签名不合法的请求将会被拒绝。<br />签名算法为：**`hex(md5(headersStr + bodyStr + accessSecretStr))`**，签名说明：
 
 1. **headersStr** ：取全部必传的header参数（除了`sign`以外），字段排序按ASCII码升序，按`key=val`格式，字段之间以`&`拼接。得到拼接后字符串`accessKey=YOUR_ACCESS_KEY&action=ACTION&bizType=BIZ_TYPE&ts=CURRENT_TIMESTAMP`
 1. **bodyStr**：在上一步骤得到的字符串后拼接上 `&body=body中的json字符串`。注意事项：
@@ -36,7 +40,7 @@
 3. **accessSecretStr**：账号对应密钥，最后以`&accessSecret=YOUR_ACCESS_SECRET`结尾
 3. 使用**MD5算法**生成签名，MD5算法得到的字节流结果转换成**十六进制小写**
 
-
+<br/>
 
 ## 计算签名代码示例
 
@@ -101,7 +105,7 @@ private String calcSign(Map<String, String> headers, String body, String accessS
 }
 ```
 
-
+<br/>
 
 ### C#
 
@@ -168,7 +172,7 @@ public static string calcSign(IDictionary<string, string> headers, String body, 
 }
 ```
 
-
+<br/>
 
 ### PHP
 
@@ -219,7 +223,7 @@ function calcSign($headers, $body, $accessSecret) {
 ?>
 ```
 
-
+<br/>
 
 ### Python
 
@@ -262,7 +266,7 @@ sign = calc_sign(headers, body, accessSecret)
 print("sign=", sign) # sign= d0c24a9886c629330d7f3f2056c65bc2
 ```
 
-
+<br/>
 
 ### Go
 
@@ -337,7 +341,7 @@ func calcSign(headers map[string]string, body string, accessSecret string) strin
 }
 ```
 
-
+<br/>
 
 # 调用示例
 
@@ -373,7 +377,7 @@ func calcSign(headers map[string]string, body string, accessSecret string) strin
 
 `{"name":"牛小信","id":10001}`
 
-
+<br/>
 
 # 常见错误码
 
