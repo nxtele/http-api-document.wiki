@@ -76,6 +76,7 @@ DID号码
 * [DID号码短信记录查询](https://github.com/nxtele/http-api-document/wiki/DID号码短信记录查询)
 
 号码检测
-* [发起号码检测并获取检测结果](https://github.com/nxtele/http-api-document/发起号码检测)
+* [发起号码检测并获取检测结果](https://github.com/nxtele/http-api-document/wiki/发起号码检测)
+
 通用
 * [余额查询](https://github.com/nxtele/http-api-document/wiki/余额查询)
