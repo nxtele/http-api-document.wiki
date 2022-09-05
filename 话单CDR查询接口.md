@@ -4,6 +4,7 @@
 
 - 通过调用API接口获取呼叫记录，分页查询。
 - 每个IP地址2秒钟内只限拉取一次cdr
+- 只允许，查询最近15天内的cdr；请及时查询，并自行落库
 
 **调用方式：** 
 `https://api.nxcloud.com/api/voiceSms/getSipCdr`
