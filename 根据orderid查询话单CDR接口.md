@@ -3,9 +3,9 @@
 **简要描述：** 
 
 - 根据orderid查询话单CDR接口。
-- 每个审批单，每秒钟只允许调用一次本接口，多余调用会被限流，
+- 每个审批单，每秒钟只允许调用一次本接口，多余调用会被限流，返回：appkey access rate limit。
 - 只允许，查询最近15天内的cdr；请及时查询，并自行落库
-返回：appkey access rate limit。
+
 
 **调用方式：**   
 - POST BODY，Body 以 json 形式传递输入参数
