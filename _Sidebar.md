@@ -52,10 +52,6 @@ Flash Call
 * [呼叫话机接入队列](https://github.com/nxtele/http-api-document/wiki/呼叫话机接入队列)
 * [预测试外呼回执回调](https://github.com/nxtele/http-api-document/wiki/预测试外呼回执回调)  -->
 
-空号检测
-* [提交空号检测](https://github.com/nxtele/http-api-document/wiki/提交空号检测)
-* [空号检测回执回调](https://github.com/nxtele/http-api-document/wiki/空号检测回执回调)
-
 短链
 * [生成短链](https://github.com/nxtele/http-api-document/wiki/生成短链)
 * [查询短链](https://github.com/nxtele/http-api-document/wiki/查询短链)
