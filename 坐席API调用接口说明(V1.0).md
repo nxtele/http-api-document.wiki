@@ -45,7 +45,8 @@
 - `https://as01.nxcloud.com/v1/call/makecall `
   
 **请求方式：**
-- POST 
+- POST
+- Content-Type: application/x-www-form-urlencoded
 
 **请求参数说明：** 
 
@@ -99,7 +100,6 @@
 |1200|Parameter  error! |参数错误  |
 |10000|unknown error|未知错误  |
 
-
 # 终止呼叫
 **简要描述：**  
 调用nxcloud api终止正在通话的呼叫  
@@ -107,7 +107,8 @@
 - `https://as01.nxcloud.com/v1/call/killcall `
   
 **请求方式：**
-- POST 
+- POST
+- Content-Type: application/x-www-form-urlencoded
 
 **请求参数说明：** 
 
