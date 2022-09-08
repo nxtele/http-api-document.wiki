@@ -1,6 +1,4 @@
-# WhatsApp-API
-
-## 下发消息
+# 下发消息
 
 接口描述：
 - 通过API发起WhatsApp号码消息发送服务
