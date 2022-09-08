@@ -42,7 +42,7 @@ type | 是 | string | 消息类型：text，template，不同的消息类型，�
 参数名 | 必选 | 类型 | 说明
 -- | -- | -- | --
 preview_url | 否 | boolean | 是否开启 URL 预览，设置为 true 为开启预 览，设置为 false 为关闭预览。URL 需是以 http://或者https://开头，后续以域名表达 的链接地址信息（不识别以 IP 地址表达的 链接地址）。URL 预览是 WhatsApp 客户端 支持的消息呈现功能
-text | 否 | object | 发送消息的通道，应用于 WhatsApp 消息的发送时，值必须为“whatsApp”
+text | 否 | json | 发送消息的通道，应用于 WhatsApp 消息的发送时，值必须为“whatsApp”
 
 text：
 
@@ -54,7 +54,7 @@ body | 是 | string | 文本消息体，可以包含 URL 或者格式化标 识�
 
 参数名 | 必选 | 类型 | 说明
 -- | -- | -- | --
-template | 否 | object | 模板消息内容
+template | 否 | json | 模板消息内容
 
 template：
 
@@ -69,4 +69,85 @@ template_params：
 参数名 | 必选 | 类型 | 说明
 -- | -- | -- | --
 value | 否 | string | 对应占位符内容
+
+请求示例
+
+- 文本消息
+```json
+{
+    "appkey": "f543xxx",
+    "channel": "whatsApp",
+    "from": "185xxxxxxxx",
+    "to": "86176xxxxxxxx",
+    "type": "text",
+    "preview_url": false,
+    "text": {
+        "body": "text test[NXCloud]"
+    }
+}
+```
+
+- 模板消息
+```json
+{
+    "appkey": "f543xxx",
+    "channel": "whatsApp",
+    "from": "185xxxxxxxx",
+    "to": "86176xxxxxxxx",
+    "type": "template",
+    "template": {
+        "name": "web_test1",
+        "template_params": [
+            {
+                "value": "David"
+            },
+            {
+                "value": "20220825"
+            }
+        ],
+        "language_code": "en_US"
+    }
+}
+```
+
+返回参数说明
+
+参数名 | 类型 | 说明
+-- | -- | --
+code | integer | 结果编码
+data | json | 请求结果
+message | string | 请求结果说明
+
+data
+参数名 | 类型 | 说明
+-- | -- | --
+message_id | string | 消息id
+
+返回成功示例
+```json
+{
+    "code": 0,
+    "data": {
+        "message_id": "gBGHhhdgYFCBnwIJgSKmYC98B1BD"
+    },
+    "message": "请求成功"
+}
+```
+
+错误码说明
+
+code | message | 解决办法
+-- | -- | --
+0 | 请求成功 | 
+-1 | 请求失败 | 
+1000~ | 鉴权问题 | 详情查看API鉴权
+9000 | 参数异常 | 
+9001 | 系统业务错误 | 请联系相关技术人员排除问题
+9002 | 商户手机号错误 | 
+9003 | 应用不存在/不可用 | 联系业务人员处理云平台应用创建/禁用问题
+9004 | 应用没有对应国家报价 | 联系业务人员处理应用报价问题
+9005 | 账号余额不足 | 
+
+
+
 
