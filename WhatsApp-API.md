@@ -39,7 +39,7 @@ type | 是 | string | 消息类型：text，template，不同的消息类型，�
 
 参数名 | 必选 | 类型 | 说明
 -- | -- | -- | --
-preview_url | 否 | boolean | 是否开启 URL 预览，设置为 true 为开启预 览，设置为 false 为关闭预览。URL 需是以 http://或者https://开头，后续以域名表达 的链接地址信息（不识别以 IP 地址表达的 链接地址）。URL 预览是 WhatsApp 客户端 支持的消息呈现功能
+preview_url | 否 | boolean | 是否开启 URL 预览，`设置为 true 为开启预 览，设置为 false 为关闭预览。URL 需是以http://或者https://开头，后续以域名表达 的链接地址信息（不识别以 IP 地址表达的 链接地址）。URL 预览是 WhatsApp 客户端 支持的消息呈现功能`
 text | 否 | json | 发送消息的通道，应用于 WhatsApp 消息的发送时，值必须为“whatsApp”
 
 text：
