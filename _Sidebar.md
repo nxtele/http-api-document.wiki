@@ -73,5 +73,5 @@ DID号码
 号码检测
 * [发起号码检测并获取响应结果](https://github.com/nxtele/http-api-document/wiki/发起号码检测)
 
-WhatsApp-API
+WhatsApp
 * [下发消息](https://github.com/nxtele/http-api-document/wiki/WhatsApp-API)
