@@ -38,14 +38,14 @@ type | String | 是 | text | 支持以下消息类型的发送：<br> 1. text �
 
 参数名 | 类型 | 必选 | 示例值 | 说明
 -- | -- | -- | -- | --
-text | JsonObject| 否 | - | 文本消息内容，type=text必填
+text | JsonObject| 否 | 参照请求示例 | 文本消息内容，type=text必填
 
 - text object参数：
 
 参数名 | 类型 | 必选 | 示例值 | 说明
 -- | -- | -- | -- | --
-body | String | 是 | Your total is | 文本消息体，可以包含 URL 或者格式化标 识。 格式化标识说明如下： 加粗：*需要加粗的文字*，如 Your total is *$10.50*. 斜体：_需要斜体的文字_，如 Your total is _$10.50_. 划线：~需要划线的文字~，如 Your total is ~$10.50~.
-preview_url | boolean | 否 | false | 是否开启 URL 预览，`设置为 true 为开启预 览，设置为 false 为关闭预览。URL 需是以http://或者https://开头，后续以域名表达 的链接地址信息（不识别以 IP 地址表达的 链接地址）。URL 预览是 WhatsApp 客户端 支持的消息呈现功能`
+body | String | 是 | - | 文本消息体，可以包含 URL 或者格式化标 识。 格式化标识说明如下： 加粗：*需要加粗的文字*，如 Your total is *$10.50*. 斜体：_需要斜体的文字_，如 Your total is _$10.50_. 划线：~需要划线的文字~，如 Your total is ~$10.50~.
+preview_url | boolean | 否 | - | 是否开启 URL 预览，`设置为 true 为开启预 览，设置为 false 为关闭预览。URL 需是以http://或者https://开头，后续以域名表达 的链接地址信息（不识别以 IP 地址表达的 链接地址）。URL 预览是 WhatsApp 客户端 支持的消息呈现功能`
 
 ***
 
@@ -53,7 +53,7 @@ preview_url | boolean | 否 | false | 是否开启 URL 预览，`设置为 true 
 
 参数名 | 类型 | 必选 | 示例值 | 说明
 -- | -- | -- | -- | --
-image | JsonObject| 否 | - | 图片消息内容，type=image必填
+image | JsonObject| 否 | 参照请求示例 | 图片消息内容，type=image必填
 
 - image object参数：
 
@@ -69,7 +69,7 @@ caption | String | 否 | - | 图片描述
 
 参数名 | 类型 | 必选 | 示例值 | 说明
 -- | -- | -- | -- | --
-video | JsonObject| 否 | - | 视频消息内容，type=video必填
+video | JsonObject| 否 | 参照请求示例 | 视频消息内容，type=video必填
 
 - video object参数：
 
@@ -85,7 +85,7 @@ caption | String | 否 | - | 视频描述
 
 参数名 | 类型 | 必选 | 示例值 | 说明
 -- | -- | -- | -- | --
-audio | JsonObject| 否 | - | 音频消息内容，type=audio必填
+audio | JsonObject| 否 | 参照请求示例 | 音频消息内容，type=audio必填
 
 - audio object参数：
 
@@ -100,7 +100,7 @@ id | String | 否（与link 二选一） | - | 音频文件的存储ID，通过M
 
 参数名 | 类型 | 必选 | 示例值 | 说明
 -- | -- | -- | -- | --
-document | JsonObject| 否 | - | 文档消息内容，type=document必填
+document | JsonObject| 否 | 参照请求示例 | 文档消息内容，type=document必填
 
 - document object参数：
 
@@ -116,7 +116,7 @@ filename | String | 否 | - | 文档文件名称。
 
 参数名 | 类型 | 必选 | 示例值 | 说明
 -- | -- | -- | -- | --
-location | JsonObject| 否 | - | 位置消息内容，type=location必填
+location | JsonObject| 否 | 参照请求示例 | 位置消息内容，type=location必填
 
 - location object参数：
 
@@ -131,7 +131,7 @@ address | String | 否 | - | 位置的详细地址信息。
 
 参数名 | 类型 | 必选 | 示例值 | 说明
 -- | -- | -- | -- | --
-sticker | JsonObject| 否 | - | 贴图表情消息内容，type=sticker必填
+sticker | JsonObject| 否 | 参照请求示例 | 贴图表情消息内容，type=sticker必填
 
 - sticker object参数：
 
@@ -146,7 +146,7 @@ id | String | 否（与link 二选一） | - | 贴图表情文件的存储ID，�
 
 参数名 | 类型 | 必选 | 示例值 | 说明
 -- | -- | -- | -- | --
-template | JsonObject| 否 | - | 模板消息内容，type=template必填
+template | JsonObject| 否 | 参照请求示例 | 模板消息内容，type=template必填
 
 - template object参数：
 
@@ -161,82 +161,331 @@ components | array[component JsonObject] | 否 | - | 模板内组件的变量设
 参数名 | 类型 | 必选 | 示例值 | 说明
 -- | -- | -- | -- | --
 code | String | 是 | - | 语言代码，参照支持的模板语言。
-policy | String | 是 | deterministic | 固定值为deterministic。
+policy | String | 是 | - | 固定值为deterministic。
 
 - component object参数：
 
 参数名 | 类型 | 必选 | 示例值 | 说明
 -- | -- | -- | -- | --
-type | String | 是 | - | 组件类型，可以是header，body，button <br> 1）当type=header时，设置模板头部的变量信息；
-2）当type=body时，设置模板内容的变量信息；
-3）当type=button时，设置模板按钮的变量信息
-policy | String | 是 | deterministic | 固定值为deterministic。
+type | String | 是 | - | 组件类型，可以是header，body，button <br> 1）当type=header时，设置模板头部的变量信息；<br>2）当type=body时，设置模板内容的变量信息；<br>3）当type=button时，设置模板按钮的变量信息
+sub_type | String | 否 | - | 所创建的按钮类型，仅type=button时为必须，可以是url, quick_reply。type为其它类型时无该项。
+index | String | 否 | - | 按钮的位置索引，仅type=button时为必须，仅type=button时为必须，按钮的序号，值域是0-2。
+parameters | array[parameter JsonObject] | 否 | - | 组件参数列表。
 
-请求示例
+- parameter object参数：
+
+参数名 | 类型 | 必选 | 示例值 | 说明
+-- | -- | -- | -- | --
+type | String | 是 | - | 其中：<br>1）当component object的 type=header时，可以为text，image，video，document；<br>2）当component object的 type=body时，取值为text； <br>3）当component object的 type=button且sub_type=url时，取值为text；当component object的 type=button且sub_type= quick_reply时，取值为payload
+text | String | 否 | - | 仅type= text时为必须，设置对应参数的文本内容。type为其它类型时无该项
+payload | String | 否 | - | 仅type= payload时为必须，设置对应参数的负载内容，payload object定义参照视频消息。type为其它类型时无该项
+image | JsonObject | 否 | - | 仅type= image时为必须，设置对应参数的图片内容，image object定义参照图片消息。type为其它类型时无该项
+video | JsonObject | 否 | - | 仅type= video时为必须，设置对应参数的视频内容，video object定义参照视频消息。type为其它类型时无该项
+document | JsonObject | 否 | - | 仅type= document时为必须，设置对应参数的文档内容，document object定义参照文档消息。type为其它类型时无该项
+
+## 请求示例
 
 - 文本消息
 ```json
 {
-    "appkey": "f543xxx",
-    "channel": "whatsApp",
-    "from": "185xxxxxxxx",
-    "to": "86176xxxxxxxx",
+    "appkey": "f543ertg",
+    "business_phone": "185xxxx8399",
+    "messaging_product": "whatsapp",
+    "recipient_type": "individual",
+    "to": "86136xxxx9759",
     "type": "text",
-    "preview_url": false,
     "text": {
-        "body": "text test[NXCloud]"
+        "body": "text-message-content",
+        "preview_url": false
     }
 }
 ```
 
-- 模板消息
+- 图片消息
 ```json
 {
-    "appkey": "f543xxx",
-    "channel": "whatsApp",
-    "from": "185xxxxxxxx",
-    "to": "86176xxxxxxxx",
-    "type": "template",
-    "template": {
-        "name": "web_test1",
-        "template_params": [
-            {
-                "value": "David"
-            },
-            {
-                "value": "20220825"
-            }
-        ],
-        "language_code": "en_US"
+    "appkey": "f543ertg",
+    "business_phone": "185xxxx8399",
+    "messaging_product": "whatsapp",
+    "recipient_type": "individual",
+    "to": "86136xxxx9759",
+    "type": "image",
+    "image": {
+        "id": "5867096a-a9be-4a56-94d6-89377623b4ac",
+        "caption":"image test"
     }
 }
 ```
 
-返回参数说明
+- 视频消息
+```json
+{
+    "appkey": "f543ertg",
+    "business_phone": "185xxxx8399",
+    "messaging_product": "whatsapp",
+    "recipient_type": "individual",
+    "to": "86136xxxx9759",
+    "type": "video",
+    "video": {
+        "id": "5867096a-a9be-4a56-94d6-89377623b4ac",
+        "caption":"video test"
+    }
+}
+```
+
+- 音频消息
+```json
+{
+    "appkey": "f543ertg",
+    "business_phone": "185xxxx8399",
+    "messaging_product": "whatsapp",
+    "recipient_type": "individual",
+    "to": "86136xxxx9759",
+    "type": "audio",
+    "audio": {
+        "id": "a51ca059-e12e-4838-b28b-d471773efb71"
+    }
+}
+```
+
+- 文档消息
+```json
+{
+    "appkey": "f543ertg",
+    "business_phone": "185xxxx8399",
+    "messaging_product": "whatsapp",
+    "recipient_type": "individual",
+    "to": "86136xxxx9759",
+    "type": "document",
+    "document": {
+        "id": "5867096a-a9be-4a56-94d6-89377623b4ac",
+        "filename":"document-test"
+    }
+}
+```
+
+- 贴图表情消息
+```json
+{
+    "appkey": "f543ertg",
+    "business_phone": "185xxxx8399",
+    "messaging_product": "whatsapp",
+    "recipient_type": "individual",
+    "to": "86136xxxx9759",
+    "type": "sticker",
+    "sticker": {
+        "id": "5867096a-a9be-4a56-94d6-89377623b4ac"
+    }
+}
+```
+
+- 位置消息
+```json
+{
+    "appkey": "f543ertg",
+    "business_phone": "185xxxx8399",
+    "messaging_product": "whatsapp",
+    "recipient_type": "individual",
+    "to": "86136xxxx9759",
+    "type": "location",
+    "location": {
+        "latitude": "22.550802897696343",
+        "longitude": "113.93844723701477",
+        "name": "广东深圳",
+        "address": "科兴科学园"
+    }
+}
+```
+
+- 模板消息（参数模板消息）
+```json
+{
+    "appkey": "f543ertg",
+    "business_phone": "185xxxx8399",
+    "messaging_product": "whatsapp",
+    "recipient_type": "individual",
+    "to": "86136xxxx9759",
+    "type": "template",
+    "template": {
+		"name": "text_template",
+		"language": {
+			"code": "en_US",
+			"policy": "deterministic"
+		},
+		"components": [
+			{
+				"type": "body",
+				"parameters": [
+					{
+						"type": "text",
+						"text": "David"
+					},
+					{
+						"type": "text",
+						"text": "B520"
+					}
+				]
+			}
+		]
+	}
+}
+```
+
+- 模板消息（行动号召消息）
+```json
+{
+    "appkey": "f543ertg",
+    "business_phone": "185xxxx8399",
+    "messaging_product": "whatsapp",
+    "recipient_type": "individual",
+    "to": "86136xxxx9759",
+    "type": "template",
+    "template": {
+		"name": "tempalte_media_button_1",
+		"language": {
+			"code": "en_US",
+			"policy": "deterministic"
+		},
+		"components": [
+			{
+				"type": "body",
+				"parameters": [
+					{
+						"type": "text",
+						"text": "David"
+					}
+				]
+			},
+			{
+				"type": "header",
+				"parameters": [
+					{
+						"type": "image",
+						"image":{
+							"link": "http://www.yjz8.cn/xx/1.png"
+						}
+					}
+				]
+			},
+			{
+				"type": "button",
+				"sub_type": "url",
+				"index": "0",
+				"parameters": [
+					{
+						"type": "text",
+						"text": "a"
+					}
+				]
+			}
+		]
+	}
+}
+```
+
+- 模板消息（快速回复消息）
+```json
+{
+    "appkey": "f543ertg",
+    "business_phone": "185xxxx8399",
+    "messaging_product": "whatsapp",
+    "recipient_type": "individual",
+    "to": "86136xxxx9759",
+    "type": "template",
+    "template": {
+		"name": "xy_button_tempalte",
+		"language": {
+			"code": "en_US",
+			"policy": "deterministic"
+		},
+		"components": [
+			{
+				"type": "header",
+				"parameters": [
+					{
+						"type": "text",
+						"text": "header"
+					}
+				]
+			},
+			{
+				"type": "button",
+				"sub_type": "quick_reply",
+				"index": "0",
+				"parameters": [
+					{
+						"type": "payload",
+						"payload": "text1"
+					}
+				]
+			},
+			{
+				"type": "button",
+				"sub_type": "quick_reply",
+				"index": "1",
+				"parameters": [
+					{
+						"type": "payload",
+						"payload": "text2"
+					}
+				]
+			},
+			{
+				"type": "button",
+				"sub_type": "quick_reply",
+				"index": "2",
+				"parameters": [
+					{
+						"type": "payload",
+						"payload": "text3"
+					}
+				]
+			}
+		]
+	}
+}
+```
+
+## 响应参数
 
 参数名 | 类型 | 说明
 -- | -- | --
-code | integer | 结果编码
-data | json | 请求结果
-message | string | 请求结果说明
+code | Integer | 结果编码
+data | JsonObject | 请求结果
+message | String | 请求结果说明
 
-data
+- data object参数：
+
 参数名 | 类型 | 说明
 -- | -- | --
-message_id | string | 消息id
+messaging_product | String | 通信通道类型
+messages | array[message JsonObject] | 消息序列
 
-返回成功示例
+- message object参数：
+
+参数名 | 类型 | 说明
+-- | -- | --
+id | String | 系统生成的唯一的ID
+
+## 响应示例
+
+### 成功示例
 ```json
 {
     "code": 0,
     "data": {
-        "message_id": "gBGHhhdgYFCBnwIJgSKmYC98B1BD"
+        "messaging_product": "whatsapp",
+        "messages": [
+            {
+                "id": "gBGHhhdgYFCBnwIJ6QRYvhwQk7Nc"
+            }
+        ]
     },
     "message": "请求成功"
 }
 ```
 
-返回失败示例
+### 失败示例
 ```json
 {
     "code": -1,
@@ -245,7 +494,7 @@ message_id | string | 消息id
 }
 ```
 
-错误码说明
+## 响应码说明
 
 code | message | 解决办法
 -- | -- | --
