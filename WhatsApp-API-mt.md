@@ -38,7 +38,7 @@ type | String | 是 | text | 支持以下消息类型的发送：<br> 1. text �
 
 参数名 | 类型 | 必选 | 示例值 | 说明
 -- | -- | -- | -- | --
-text | JsonObject| 否 | 参照请求示例 | 文本消息内容，type=text必填
+text | JsonObject| 否 | [参照请求示例](#文本消息请求示例) | 文本消息内容，type=text必填
 
 - text object参数：
 
@@ -53,7 +53,7 @@ preview_url | boolean | 否 | - | 是否开启 URL 预览，`设置为 true 为�
 
 参数名 | 类型 | 必选 | 示例值 | 说明
 -- | -- | -- | -- | --
-image | JsonObject| 否 | 参照请求示例 | 图片消息内容，type=image必填
+image | JsonObject| 否 | [参照请求示例](#图片消息请求示例)  | 图片消息内容，type=image必填
 
 - image object参数：
 
@@ -69,7 +69,7 @@ caption | String | 否 | - | 图片描述
 
 参数名 | 类型 | 必选 | 示例值 | 说明
 -- | -- | -- | -- | --
-video | JsonObject| 否 | 参照请求示例 | 视频消息内容，type=video必填
+video | JsonObject| 否 | [参照请求示例](#视频消息请求示例)  | 视频消息内容，type=video必填
 
 - video object参数：
 
@@ -85,7 +85,7 @@ caption | String | 否 | - | 视频描述
 
 参数名 | 类型 | 必选 | 示例值 | 说明
 -- | -- | -- | -- | --
-audio | JsonObject| 否 | 参照请求示例 | 音频消息内容，type=audio必填
+audio | JsonObject| 否 | [参照请求示例](#音频消息请求示例)  | 音频消息内容，type=audio必填
 
 - audio object参数：
 
@@ -100,7 +100,7 @@ id | String | 否（与link 二选一） | - | 音频文件的存储ID，通过M
 
 参数名 | 类型 | 必选 | 示例值 | 说明
 -- | -- | -- | -- | --
-document | JsonObject| 否 | 参照请求示例 | 文档消息内容，type=document必填
+document | JsonObject| 否 | [参照请求示例](#文档消息请求示例)  | 文档消息内容，type=document必填
 
 - document object参数：
 
@@ -116,7 +116,7 @@ filename | String | 否 | - | 文档文件名称。
 
 参数名 | 类型 | 必选 | 示例值 | 说明
 -- | -- | -- | -- | --
-location | JsonObject| 否 | 参照请求示例 | 位置消息内容，type=location必填
+location | JsonObject| 否 | [参照请求示例](#位置消息请求示例)  | 位置消息内容，type=location必填
 
 - location object参数：
 
@@ -131,7 +131,7 @@ address | String | 否 | - | 位置的详细地址信息。
 
 参数名 | 类型 | 必选 | 示例值 | 说明
 -- | -- | -- | -- | --
-sticker | JsonObject| 否 | 参照请求示例 | 贴图表情消息内容，type=sticker必填
+sticker | JsonObject| 否 | [参照请求示例](#贴图表情消息请求示例)  | 贴图表情消息内容，type=sticker必填
 
 - sticker object参数：
 
@@ -146,7 +146,7 @@ id | String | 否（与link 二选一） | - | 贴图表情文件的存储ID，�
 
 参数名 | 类型 | 必选 | 示例值 | 说明
 -- | -- | -- | -- | --
-template | JsonObject| 否 | 参照请求示例 | 模板消息内容，type=template必填
+template | JsonObject| 否 | [参照请求示例](#模板消息请求示例)  | 模板消息内容，type=template必填
 
 - template object参数：
 
@@ -185,7 +185,7 @@ document | JsonObject | 否 | - | 仅type= document时为必须，设置对应�
 
 ## 请求示例
 
-- 文本消息
+### 文本消息请求示例
 ```json
 {
     "appkey": "f543ertg",
@@ -201,7 +201,7 @@ document | JsonObject | 否 | - | 仅type= document时为必须，设置对应�
 }
 ```
 
-- 图片消息
+### 图片消息请求示例
 ```json
 {
     "appkey": "f543ertg",
@@ -233,7 +233,7 @@ document | JsonObject | 否 | - | 仅type= document时为必须，设置对应�
 }
 ```
 
-- 音频消息
+### 音频消息请求示例
 ```json
 {
     "appkey": "f543ertg",
@@ -248,7 +248,7 @@ document | JsonObject | 否 | - | 仅type= document时为必须，设置对应�
 }
 ```
 
-- 文档消息
+### 文档消息请求示例
 ```json
 {
     "appkey": "f543ertg",
@@ -264,7 +264,7 @@ document | JsonObject | 否 | - | 仅type= document时为必须，设置对应�
 }
 ```
 
-- 贴图表情消息
+### 贴图表情消息请求示例
 ```json
 {
     "appkey": "f543ertg",
@@ -279,7 +279,7 @@ document | JsonObject | 否 | - | 仅type= document时为必须，设置对应�
 }
 ```
 
-- 位置消息
+### 位置消息请求示例
 ```json
 {
     "appkey": "f543ertg",
@@ -296,7 +296,7 @@ document | JsonObject | 否 | - | 仅type= document时为必须，设置对应�
     }
 }
 ```
-
+### 模板消息请求示例
 - 模板消息（参数模板消息）
 ```json
 {
