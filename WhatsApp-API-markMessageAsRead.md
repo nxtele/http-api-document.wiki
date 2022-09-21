@@ -56,7 +56,7 @@ message | String | 请求结果说明
     "data": null,
     "message": "请求成功"
 }
-```json
+```
 
 ### 失败示例
 ```json
