@@ -217,7 +217,7 @@ document | JsonObject | 否 | - | 仅type= document时为必须，设置对应�
 }
 ```
 
-- 视频消息
+### 视频消息请求示例
 ```json
 {
     "appkey": "f543ertg",
