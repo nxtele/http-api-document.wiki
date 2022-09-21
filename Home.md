@@ -76,6 +76,7 @@ DID号码
 
 WhatsApp
 * [发送消息](https://github.com/nxtele/http-api-document/wiki/WhatsApp-API-mt)
+* [标记入站消息已读](https://github.com/nxtele/http-api-document/wiki/WhatsApp-API-markMessageAsRead)
 
 通用
 * [余额查询](https://github.com/nxtele/http-api-document/wiki/余额查询)
