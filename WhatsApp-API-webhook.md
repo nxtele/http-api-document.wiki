@@ -188,9 +188,374 @@ id | String | 消息标识，此 ID 可用于将消息标记为已读
 timestamp | String | 消息接收时间戳
 type | String | 支持接收的消息类型<br>1. text 文本<br>2. image  图片<br>3. video  视频<br>4. voice  语音<br>5. audio  音频<br>6. document  文件<br>7. location 位置<br>8. sticker 贴图表情
 
-消息类型
+- 消息类型
 1. 文本消息参数：
 
 参数名 | 类型 | 说明
 -- | -- | --
-text | JsonObject | [参照请求示例](#文本消息请求示例) 文本消息内容
+text | JsonObject | [参照请求示例](#文本消息请求示例) 文本消息内容，type=text时有值
+
+- text object参数：
+
+参数名 | 类型 | 说明
+-- | -- | --
+body | String | 消息文本
+
+***
+
+2. 图片消息参数：
+
+参数名 | 类型 | 说明
+-- | -- | --
+image | JsonObject | [参照请求示例](#图片消息请求示例) 图片消息内容，type=image时有值
+
+- image object参数：
+
+参数名 | 类型 | 说明
+-- | -- | --
+id | String | 媒体存储的id，可用于获取媒体链接
+caption | String | 图片的描述
+mime_type | String | 媒体文件的MiME类型
+sha256 | String | 媒体文件的校验签名
+
+***
+
+3. 视频消息参数：
+
+参数名 | 类型 | 说明
+-- | -- | --
+video | JsonObject | [参照请求示例](#视频消息请求示例) 视频消息内容，type=video时有值
+
+- video object参数：
+
+参数名 | 类型 | 说明
+-- | -- | --
+id | String | 媒体存储的id，可用于获取媒体链接
+caption | String | 视频的描述
+mime_type | String | 媒体文件的MiME类型
+sha256 | String | 媒体文件的校验签名
+
+***
+
+4. 语音消息参数：
+
+参数名 | 类型 | 说明
+-- | -- | --
+voice | JsonObject | [参照请求示例](#语音消息请求示例) 语音消息内容，type=voice时有值
+
+- voice object参数：
+
+参数名 | 类型 | 说明
+-- | -- | --
+id | String | 媒体存储的id，可用于获取媒体链接
+mime_type | String | 媒体文件的MiME类型
+sha256 | String | 媒体文件的校验签名
+
+***
+
+5. 音频消息参数：
+
+参数名 | 类型 | 说明
+-- | -- | --
+audio | JsonObject | [参照请求示例](#音频消息请求示例) 音频消息内容，type=audio时有值
+
+- audio object参数：
+
+参数名 | 类型 | 说明
+-- | -- | --
+id | String | 媒体存储的id，可用于获取媒体链接
+mime_type | String | 媒体文件的MiME类型
+sha256 | String | 媒体文件的校验签名
+
+***
+
+6. 文档消息参数：
+
+参数名 | 类型 | 说明
+-- | -- | --
+document | JsonObject | [参照请求示例](#文档消息请求示例) 文档消息内容，type=document时有值
+
+- document object参数：
+
+参数名 | 类型 | 说明
+-- | -- | --
+id | String | 媒体存储的id，可用于获取媒体链接
+mime_type | String | 媒体文件的MiME类型
+sha256 | String | 媒体文件的校验签名
+filename | String | 文档文件名称
+
+***
+
+7. 位置消息参数：
+
+参数名 | 类型 | 说明
+-- | -- | --
+location | JsonObject | [参照请求示例](#位置消息请求示例) 位置消息内容，type=location时有值
+
+- location object参数：
+
+参数名 | 类型 | 说明
+-- | -- | --
+longitude | String | 位置的经度信息
+latitude | String | 位置的维度信息
+name | String | 位置的名称
+address | String | 位置的详细地址信息
+
+***
+
+8. 贴图表情消息参数：
+
+参数名 | 类型 | 说明
+-- | -- | --
+sticker | JsonObject | [参照请求示例](#贴图表情消息请求示例) 贴图表情消息内容，type=sticker时有值
+
+- sticker object参数：
+
+参数名 | 类型 | 说明
+-- | -- | --
+id | String | 媒体存储的id，可用于获取媒体链接
+
+***
+
+### 请求示例
+#### 文本消息请求示例
+```json
+{
+  "contacts": [
+    {
+      "profile": {
+        "name": "Jay"
+      },
+      "wa_id": "8617606050819"
+    }
+  ],
+  "messages": [
+    {
+      "from": "8617606050819",
+      "id": "ABGHhhdgYFCBnwIQNkLO2ipL1_ZpZ41mwgMHEg",
+      "text": {
+        "body": "你好"
+      },
+      "timestamp": "1663053831",
+      "type": "text"
+    }
+  ],
+  "merchant_phone": "8617606050819",
+  "messaging_product": "whatsapp"
+}
+```
+
+#### 图片消息请求示例
+```json
+{
+  "contacts": [
+    {
+      "profile": {
+        "name": "Jay"
+      },
+      "wa_id": "8617606050819"
+    }
+  ],
+  "messages": [
+    {
+      "from": "8617606050819",
+      "id": "ABGHhhdgYFCBnwIQk5kC-xMSoi3XpEwoF2ZkIg",
+      "image": {
+        "id": "2bc7102f-5491-40b1-a92f-338303eab9d3",
+        "mime_type": "image/jpeg",
+        "sha256": "0ed3d9d4db83ed7751314af5f2e9bf008edc49a101bebb9054a97f824cf2136b"
+      },
+      "timestamp": "1663053029",
+      "type": "image"
+    }
+  ],
+  "merchant_phone": "8617606050819",
+  "messaging_product": "whatsapp"
+}
+```
+
+#### 视频消息请求示例
+```json
+{
+  "contacts": [
+    {
+      "profile": {
+        "name": "Jay"
+      },
+      "wa_id": "8617606050819"
+    }
+  ],
+  "messages": [
+    {
+      "from": "8617606050819",
+      "id": "ABGHhhdgYFCBnwIQysyxXFholwoQ-lCwUTTWfw",
+      "timestamp": "1663054466",
+      "type": "video",
+      "video": {
+        "id": "bfc0619d-995e-49da-9869-e911a34c43b9",
+        "mime_type": "video/mp4",
+        "sha256": "e0ceec95f44fec6282ab02f947ee92dbe481dacf0478618a997580a822acc88b"
+      }
+    }
+  ],
+  "merchant_phone": "8617606050819",
+  "messaging_product": "whatsapp"
+}
+```
+
+#### 语音消息请求示例
+```json
+{
+  "contacts": [
+    {
+      "profile": {
+        "name": "Jay"
+      },
+      "wa_id": "8617606050819"
+    }
+  ],
+  "messages": [
+    {
+      "from": "8617606050819",
+      "id": "ABGHhhdgYFCBnwIQyrJn0a5IBKlmHZqf_uAuFw",
+      "timestamp": "1663055136",
+      "type": "voice",
+      "voice": {
+        "id": "25fdf335-d846-4e6c-9aa8-35f25abc564c",
+        "mime_type": "audio/ogg; codecs=opus",
+        "sha256": "f321ac774459c50e376048d6f2c02fc2c14f13be85c5e52a67ec16a358b34de7"
+      }
+    }
+  ],
+  "merchant_phone": "8617606050819",
+  "messaging_product": "whatsapp"
+}
+```
+
+#### 音频消息请求示例
+```json
+{
+  "contacts": [
+    {
+      "profile": {
+        "name": "Jay"
+      },
+      "wa_id": "8617606050819"
+    }
+  ],
+  "messages": [
+    {
+      "audio": {
+        "id": "aab95384-fc19-4136-a330-97e1f8a4cb02",
+        "mime_type": "audio/mpeg",
+        "sha256": "9a73ab6362694fba48a5027c8443ceb34838009601ce480d85f08c600cf520f1"
+      },
+      "from": "8617606050819",
+      "id": "ABGHhhdgYFCBnwIQdSLi6R7UCDSsCqNkjrtczg",
+      "timestamp": "1663053098",
+      "type": "audio"
+    }
+  ],
+  "merchant_phone": "8617606050819",
+  "messaging_product": "whatsapp"
+}
+```
+
+#### 文档消息请求示例
+```json
+{
+  "contacts": [
+    {
+      "profile": {
+        "name": "Jay"
+      },
+      "wa_id": "8617606050819"
+    }
+  ],
+  "messages": [
+    {
+      "document": {
+        "caption": "null.txt",
+        "filename": "null.txt",
+        "id": "806bb2f3-d8cc-4477-8b4d-d89df862f6c0",
+        "mime_type": "text/plain",
+        "sha256": "90c7bd7c509aa1d68c09a67b9ba2d17022a6861681fbd75c8845ee48193e8646"
+      },
+      "from": "8617606050819",
+      "id": "ABGHhhdgYFCBnwIQGvyQjDNptdnjvjN0dkD90Q",
+      "timestamp": "1663052759",
+      "type": "document"
+    }
+  ],
+  "merchant_phone": "8617606050819",
+  "messaging_product": "whatsapp"
+}
+```
+
+#### 位置消息请求示例
+```json
+{
+  "contacts": [
+    {
+      "profile": {
+        "name": "Jay"
+      },
+      "wa_id": "8617606050819"
+    }
+  ],
+  "messages": [
+    {
+      "from": "8617606050819",
+      "id": "ABGHhhdgYFCBnwIQO8HTCPOtJUZLNLRo2dPufw",
+      "location": {
+        "address": "深圳市, 广东",
+        "latitude": 22.550802897696343,
+        "longitude": 113.93844723701477,
+        "name": "KFC (肯德基)",
+        "url": "http://www.kfc.com.cn"
+      },
+      "timestamp": "1663053163",
+      "type": "location"
+    }
+  ],
+  "merchant_phone": "8617606050819",
+  "messaging_product": "whatsapp"
+}
+```
+
+#### 贴图表情消息请求示例
+```json
+{
+  "contacts": [
+    {
+      "profile": {
+        "name": "Jay"
+      },
+      "wa_id": "8617606050819"
+    }
+  ],
+  "messages": [
+    {
+      "from": "8617606050819",
+      "id": "ABGHhhdgYFCBnwIQ1kuKFSU5LfuDxSUPOjKIwA",
+      "sticker": {
+        "id": "1b0a4c77-c5e7-44fa-b2a3-b69941ed3c64",
+        "metadata": {
+          "emojis": [
+            "☕",
+            "🙂"
+          ],
+          "is-first-party-sticker": 1,
+          "sticker-pack-id": "whatsappcuppy"
+        },
+        "mime_type": "image/webp",
+        "sha256": "98267fedaeac67a4cc6b5e18a2444249fba5b6363a690115139675d53a63b0ff"
+      },
+      "timestamp": "1663054803",
+      "type": "sticker"
+    }
+  ],
+  "merchant_phone": "8617606050819",
+  "messaging_product": "whatsapp"
+}
+```
