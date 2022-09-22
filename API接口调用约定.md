@@ -388,4 +388,4 @@ func calcSign(headers map[string]string, body string, accessSecret string) strin
 | 1002 | 参数错误 | 检查Header和Body中的参数是否正确 |
 | 1003 | 无效签名 | 检查sign值签名计算是否有问题 |
 | 1004 | 时间戳已过期 | Header中ts参数有误，牛信服务端允许用户端请求最大时间误差为60秒 |
-| 1005 | 权限不足 | 当前账号没有相应业务的权限 |
+| 1005 | 权限不足 | accessKey错误或当前账号没有相应业务的权限 |
