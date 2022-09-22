@@ -28,6 +28,7 @@ messaging_product | String | 是 | whatsapp | 发送消息的通道，应用于W
 Media-ID | String | 是 | fd81acff-eea8-4d9d-acc9-6c62904d6615 | 媒体文件ID
 
 ## 请求示例
+body（application/json） 参数：
 ```json
 {
     "business_phone": "86158xxxx1795",
