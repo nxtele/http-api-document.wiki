@@ -29,12 +29,12 @@ file | file | 是 | - | 媒体文件
 type | String | 是 | [参照媒体文件格式说明](#媒体文件格式说明) | 媒体文件的上传类型
 
 ## 请求示例
-Body 类型 : multipart/form-data
+body（multipart/form-data） 参数：
 ```
-messaging_product | whatsapp
-business_phone | 18506008399
-file |  
-type | image/jpeg
+messaging_product = whatsapp
+business_phone = 18506008399
+type = image/jpeg
+file = 
 
 ```
 
