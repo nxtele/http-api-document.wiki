@@ -58,7 +58,7 @@ title| String | 错误信息
       "id": "wamid.HBgNODYxNzYwNjA1MDgxORUCABEYEjI4RTcyNzFGRDVGQTQwQkQ1RAA=",
       "status": "sent",
       "timestamp": "1660019986",
-      "recipient_id": "8617606050819",
+      "recipient_id": "86176xxxx0819",
       "conversation": {
         "id": "72569257438b471cae074da84bed1b83",
         "expiration_timestamp": "1660106400",
@@ -84,7 +84,7 @@ title| String | 错误信息
       "id": "wamid.HBgNODYxNzYwNjA1MDgxORUCABEYEjI4RTcyNzFGRDVGQTQwQkQ1RAA=",
       "status": "delivered",
       "timestamp": "1660019987",
-      "recipient_id": "8617606050819",
+      "recipient_id": "86176xxxx0819",
       "conversation": {
         "id": "72569257438b471cae074da84bed1b83",
         "origin": {
@@ -109,7 +109,7 @@ title| String | 错误信息
       "id": "wamid.HBgNODYxNzYwNjA1MDgxORUCABEYEjI4RTcyNzFGRDVGQTQwQkQ1RAA=",
       "status": "read",
       "timestamp": "1660019990",
-      "recipient_id": "8617606050819"
+      "recipient_id": "86176xxxx0819"
     }
   ]
 }
@@ -326,12 +326,12 @@ id | String | 媒体存储的id，可用于获取媒体链接
       "profile": {
         "name": "Jay"
       },
-      "wa_id": "8617606050819"
+      "wa_id": "86176xxxx0819"
     }
   ],
   "messages": [
     {
-      "from": "8617606050819",
+      "from": "86176xxxx0819",
       "id": "ABGHhhdgYFCBnwIQNkLO2ipL1_ZpZ41mwgMHEg",
       "text": {
         "body": "你好"
@@ -340,7 +340,7 @@ id | String | 媒体存储的id，可用于获取媒体链接
       "type": "text"
     }
   ],
-  "merchant_phone": "8617606050819",
+  "merchant_phone": "86176xxxx0819",
   "messaging_product": "whatsapp"
 }
 ```
@@ -353,12 +353,12 @@ id | String | 媒体存储的id，可用于获取媒体链接
       "profile": {
         "name": "Jay"
       },
-      "wa_id": "8617606050819"
+      "wa_id": "86176xxxx0819"
     }
   ],
   "messages": [
     {
-      "from": "8617606050819",
+      "from": "86176xxxx0819",
       "id": "ABGHhhdgYFCBnwIQk5kC-xMSoi3XpEwoF2ZkIg",
       "image": {
         "id": "2bc7102f-5491-40b1-a92f-338303eab9d3",
@@ -369,7 +369,7 @@ id | String | 媒体存储的id，可用于获取媒体链接
       "type": "image"
     }
   ],
-  "merchant_phone": "8617606050819",
+  "merchant_phone": "86176xxxx0819",
   "messaging_product": "whatsapp"
 }
 ```
@@ -382,12 +382,12 @@ id | String | 媒体存储的id，可用于获取媒体链接
       "profile": {
         "name": "Jay"
       },
-      "wa_id": "8617606050819"
+      "wa_id": "86176xxxx0819"
     }
   ],
   "messages": [
     {
-      "from": "8617606050819",
+      "from": "86176xxxx0819",
       "id": "ABGHhhdgYFCBnwIQysyxXFholwoQ-lCwUTTWfw",
       "timestamp": "1663054466",
       "type": "video",
@@ -398,7 +398,7 @@ id | String | 媒体存储的id，可用于获取媒体链接
       }
     }
   ],
-  "merchant_phone": "8617606050819",
+  "merchant_phone": "86176xxxx0819",
   "messaging_product": "whatsapp"
 }
 ```
@@ -411,12 +411,12 @@ id | String | 媒体存储的id，可用于获取媒体链接
       "profile": {
         "name": "Jay"
       },
-      "wa_id": "8617606050819"
+      "wa_id": "86176xxxx0819"
     }
   ],
   "messages": [
     {
-      "from": "8617606050819",
+      "from": "86176xxxx0819",
       "id": "ABGHhhdgYFCBnwIQyrJn0a5IBKlmHZqf_uAuFw",
       "timestamp": "1663055136",
       "type": "voice",
@@ -427,7 +427,7 @@ id | String | 媒体存储的id，可用于获取媒体链接
       }
     }
   ],
-  "merchant_phone": "8617606050819",
+  "merchant_phone": "86176xxxx0819",
   "messaging_product": "whatsapp"
 }
 ```
@@ -440,7 +440,7 @@ id | String | 媒体存储的id，可用于获取媒体链接
       "profile": {
         "name": "Jay"
       },
-      "wa_id": "8617606050819"
+      "wa_id": "86176xxxx0819"
     }
   ],
   "messages": [
@@ -450,13 +450,13 @@ id | String | 媒体存储的id，可用于获取媒体链接
         "mime_type": "audio/mpeg",
         "sha256": "9a73ab6362694fba48a5027c8443ceb34838009601ce480d85f08c600cf520f1"
       },
-      "from": "8617606050819",
+      "from": "86176xxxx0819",
       "id": "ABGHhhdgYFCBnwIQdSLi6R7UCDSsCqNkjrtczg",
       "timestamp": "1663053098",
       "type": "audio"
     }
   ],
-  "merchant_phone": "8617606050819",
+  "merchant_phone": "86176xxxx819",
   "messaging_product": "whatsapp"
 }
 ```
@@ -469,7 +469,7 @@ id | String | 媒体存储的id，可用于获取媒体链接
       "profile": {
         "name": "Jay"
       },
-      "wa_id": "8617606050819"
+      "wa_id": "86176xxxx0819"
     }
   ],
   "messages": [
@@ -481,13 +481,13 @@ id | String | 媒体存储的id，可用于获取媒体链接
         "mime_type": "text/plain",
         "sha256": "90c7bd7c509aa1d68c09a67b9ba2d17022a6861681fbd75c8845ee48193e8646"
       },
-      "from": "8617606050819",
+      "from": "86176xxxx0819",
       "id": "ABGHhhdgYFCBnwIQGvyQjDNptdnjvjN0dkD90Q",
       "timestamp": "1663052759",
       "type": "document"
     }
   ],
-  "merchant_phone": "8617606050819",
+  "merchant_phone": "86176xxxx0819",
   "messaging_product": "whatsapp"
 }
 ```
@@ -500,12 +500,12 @@ id | String | 媒体存储的id，可用于获取媒体链接
       "profile": {
         "name": "Jay"
       },
-      "wa_id": "8617606050819"
+      "wa_id": "86176xxxx0819"
     }
   ],
   "messages": [
     {
-      "from": "8617606050819",
+      "from": "86176xxxx0819",
       "id": "ABGHhhdgYFCBnwIQO8HTCPOtJUZLNLRo2dPufw",
       "location": {
         "address": "深圳市, 广东",
@@ -518,7 +518,7 @@ id | String | 媒体存储的id，可用于获取媒体链接
       "type": "location"
     }
   ],
-  "merchant_phone": "8617606050819",
+  "merchant_phone": "86176xxxx0819",
   "messaging_product": "whatsapp"
 }
 ```
@@ -531,12 +531,12 @@ id | String | 媒体存储的id，可用于获取媒体链接
       "profile": {
         "name": "Jay"
       },
-      "wa_id": "8617606050819"
+      "wa_id": "86176xxxx0819"
     }
   ],
   "messages": [
     {
-      "from": "8617606050819",
+      "from": "86176xxxx0819",
       "id": "ABGHhhdgYFCBnwIQ1kuKFSU5LfuDxSUPOjKIwA",
       "sticker": {
         "id": "1b0a4c77-c5e7-44fa-b2a3-b69941ed3c64",
@@ -555,7 +555,7 @@ id | String | 媒体存储的id，可用于获取媒体链接
       "type": "sticker"
     }
   ],
-  "merchant_phone": "8617606050819",
+  "merchant_phone": "86176xxxx0819",
   "messaging_product": "whatsapp"
 }
 ```
