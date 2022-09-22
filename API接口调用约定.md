@@ -1,7 +1,5 @@
 # 请求方式
 必须是**application/json**请求。
-必须是**application/json**请求。
-必须是**application/json**请求。
 
 
 <br/>
