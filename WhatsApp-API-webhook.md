@@ -65,11 +65,6 @@ title| String | 错误信息
         "origin": {
           "type": "business_initiated"
         }
-      },
-      "pricing": {
-        "billable": true,
-        "pricing_model": "CBP",
-        "category": "business_initiated"
       }
     }
   ]
@@ -90,11 +85,6 @@ title| String | 错误信息
         "origin": {
           "type": "business_initiated"
         }
-      },
-      "pricing": {
-        "billable": true,
-        "pricing_model": "CBP",
-        "category": "business_initiated"
       }
     }
   ]
