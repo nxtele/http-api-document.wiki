@@ -186,6 +186,7 @@ document | JsonObject | 否 | - | 仅type= document时为必须，设置对应�
 ## 请求示例
 
 ### 文本消息请求示例
+body（application/json） 参数：
 ```json
 {
     "appkey": "f543ertg",
@@ -202,6 +203,7 @@ document | JsonObject | 否 | - | 仅type= document时为必须，设置对应�
 ```
 
 ### 图片消息请求示例
+body（application/json） 参数：
 ```json
 {
     "appkey": "f543ertg",
@@ -218,6 +220,7 @@ document | JsonObject | 否 | - | 仅type= document时为必须，设置对应�
 ```
 
 ### 视频消息请求示例
+body（application/json） 参数：
 ```json
 {
     "appkey": "f543ertg",
@@ -234,6 +237,7 @@ document | JsonObject | 否 | - | 仅type= document时为必须，设置对应�
 ```
 
 ### 音频消息请求示例
+body（application/json） 参数：
 ```json
 {
     "appkey": "f543ertg",
@@ -249,6 +253,7 @@ document | JsonObject | 否 | - | 仅type= document时为必须，设置对应�
 ```
 
 ### 文档消息请求示例
+body（application/json） 参数：
 ```json
 {
     "appkey": "f543ertg",
@@ -265,6 +270,7 @@ document | JsonObject | 否 | - | 仅type= document时为必须，设置对应�
 ```
 
 ### 贴图表情消息请求示例
+body（application/json） 参数：
 ```json
 {
     "appkey": "f543ertg",
@@ -280,6 +286,7 @@ document | JsonObject | 否 | - | 仅type= document时为必须，设置对应�
 ```
 
 ### 位置消息请求示例
+body（application/json） 参数：
 ```json
 {
     "appkey": "f543ertg",
@@ -298,6 +305,7 @@ document | JsonObject | 否 | - | 仅type= document时为必须，设置对应�
 ```
 ### 模板消息请求示例
 - 模板消息（参数模板消息）
+body（application/json） 参数：
 ```json
 {
     "appkey": "f543ertg",
@@ -332,6 +340,7 @@ document | JsonObject | 否 | - | 仅type= document时为必须，设置对应�
 ```
 
 - 模板消息（行动号召消息）
+body（application/json） 参数：
 ```json
 {
     "appkey": "f543ertg",
@@ -384,6 +393,7 @@ document | JsonObject | 否 | - | 仅type= document时为必须，设置对应�
 ```
 
 - 模板消息（快速回复消息）
+body（application/json） 参数：
 ```json
 {
     "appkey": "f543ertg",
