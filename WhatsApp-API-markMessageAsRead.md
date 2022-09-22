@@ -29,6 +29,7 @@ message_id | String | 是 | gBGHhhdgYFCBnwIJRtOSxJNsbq7p | 入站消息ID
 status | String | 是 | read | 固定值为read
 
 ## 请求示例
+body（application/json） 参数：
 ```json
 {
     "business_phone": "185xxxx8399",
