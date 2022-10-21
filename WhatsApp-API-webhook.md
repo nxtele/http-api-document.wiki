@@ -183,7 +183,7 @@ type | String | 支持接收的消息类型<br>1. text 文本<br>2. image  图�
 
 参数名 | 类型 | 说明
 -- | -- | --
-text | JsonObject | [参照请求示例](#文本消息请求示例) 文本消息内容，type=text时有值
+text | JsonObject | [参照响应示例](#文本消息响应示例) 文本消息内容，type=text时有值
 
 - text object参数：
 
@@ -197,7 +197,7 @@ body | String | 消息文本
 
 参数名 | 类型 | 说明
 -- | -- | --
-image | JsonObject | [参照请求示例](#图片消息请求示例) 图片消息内容，type=image时有值
+image | JsonObject | [参照响应示例](#图片消息响应示例) 图片消息内容，type=image时有值
 
 - image object参数：
 
@@ -214,7 +214,7 @@ sha256 | String | 媒体文件的校验签名
 
 参数名 | 类型 | 说明
 -- | -- | --
-video | JsonObject | [参照请求示例](#视频消息请求示例) 视频消息内容，type=video时有值
+video | JsonObject | [参照响应示例](#视频消息响应示例) 视频消息内容，type=video时有值
 
 - video object参数：
 
@@ -231,7 +231,7 @@ sha256 | String | 媒体文件的校验签名
 
 参数名 | 类型 | 说明
 -- | -- | --
-voice | JsonObject | [参照请求示例](#语音消息请求示例) 语音消息内容，type=voice时有值
+voice | JsonObject | [参照响应示例](#语音消息响应示例) 语音消息内容，type=voice时有值
 
 - voice object参数：
 
@@ -247,7 +247,7 @@ sha256 | String | 媒体文件的校验签名
 
 参数名 | 类型 | 说明
 -- | -- | --
-audio | JsonObject | [参照请求示例](#音频消息请求示例) 音频消息内容，type=audio时有值
+audio | JsonObject | [参照响应示例](#音频消息响应示例) 音频消息内容，type=audio时有值
 
 - audio object参数：
 
@@ -263,7 +263,7 @@ sha256 | String | 媒体文件的校验签名
 
 参数名 | 类型 | 说明
 -- | -- | --
-document | JsonObject | [参照请求示例](#文档消息请求示例) 文档消息内容，type=document时有值
+document | JsonObject | [参照响应示例](#文档消息响应示例) 文档消息内容，type=document时有值
 
 - document object参数：
 
@@ -280,7 +280,7 @@ filename | String | 文档文件名称
 
 参数名 | 类型 | 说明
 -- | -- | --
-location | JsonObject | [参照请求示例](#位置消息请求示例) 位置消息内容，type=location时有值
+location | JsonObject | [参照响应示例](#位置消息响应示例) 位置消息内容，type=location时有值
 
 - location object参数：
 
@@ -297,7 +297,7 @@ address | String | 位置的详细地址信息
 
 参数名 | 类型 | 说明
 -- | -- | --
-sticker | JsonObject | [参照请求示例](#贴图表情消息请求示例) 贴图表情消息内容，type=sticker时有值
+sticker | JsonObject | [参照响应示例](#贴图表情消息响应示例) 贴图表情消息内容，type=sticker时有值
 
 - sticker object参数：
 
