@@ -23,7 +23,7 @@ messaging_product | String | 消息类型，固定值”whatsapp“
 -- | -- | --
 conversation | JsonObject | 会话信息
 errors | array[error JsonObject] | 错误信息
-conversation | String | 收件人WhatsApp_id
+recipient_id | String | 收件人WhatsApp_id
 timestamp | String | 回调时间戳
 status | String | 消息的状态，[sent（已发送）](#消息已发送)，[delivered（已送达)](#消息已送达)，[read（已读）](#消息已读)，[failed（发送失败）](#消息发送失败)，[deleted（已删除）](#消息已删除)
 id | String | 消息ID
