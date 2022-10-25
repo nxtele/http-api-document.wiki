@@ -36,11 +36,13 @@
 为了防止API调用过程中被恶意篡改，调用API接口都需要携带请求签名。开放平台服务端会根据请求参数，对签名进行验证，签名不合法的请求将会被拒绝。<br />签名算法为：**`hex(md5(headersStr + bodyStr + accessSecretStr))`**，签名说明：
 
 1. **headersStr** ：取全部必传的header参数（除了`sign`以外），字段排序按ASCII码升序，按`key=val`格式，字段之间以`&`拼接。得到拼接后字符串`accessKey=YOUR_ACCESS_KEY&action=ACTION&bizType=BIZ_TYPE&ts=CURRENT_TIMESTAMP`
-1. **bodyStr**：在上一步骤得到的字符串后拼接上 `&body=body中的json字符串`。注意事项：
+2. **bodyStr**：在上一步骤得到的字符串后拼接上 `&body=body中的json字符串`。注意事项：
    1. 如果body中的json字符串为null或者为空字符串，无需拼接，跳过该步骤
-   1. 计算签名时取的body中的json字符串一定要和实际发起请求时的body中的json串一样
+   2. 计算签名时取的body中的json字符串一定要和实际发起请求时的body中的json串一样
+   3. 计算签名时取的body中的json字符串一定要和实际发起请求时的body中的json串一样
+   4. 计算签名时取的body中的json字符串一定要和实际发起请求时的body中的json串一样
 3. **accessSecretStr**：账号对应密钥，最后以`&accessSecret=YOUR_ACCESS_SECRET`结尾
-3. 使用**MD5算法**生成签名，MD5算法得到的字节流结果转换成**十六进制小写**
+4. 使用**MD5算法**生成签名，MD5算法得到的字节流结果转换成**十六进制小写**
 
 <br/>
 
