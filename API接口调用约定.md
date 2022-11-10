@@ -1,3 +1,8 @@
+# 请求方式
+请参照各API接口文档中的说明，指定正确的Content-Type
+
+<br/>
+
 <a name="ggcs"></a>
 # 公共参数
 
