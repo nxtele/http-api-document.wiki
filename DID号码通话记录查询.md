@@ -7,7 +7,7 @@ DID号码通话记录查询
 
 ## 鉴权机制
 
-鉴权规则请参考地址：[API接口调用约定](https://github.com/nxtele/http-api-document/wiki/API%E6%8E%A5%E5%8F%A3%E8%B0%83%E7%94%A8%E7%BA%A6%E5%AE%9A)
+鉴权规则请参考地址：[API接口调用约定](https://github.com/nxtele/http-api-document/wiki/API接口调用约定)
 
 ### header参数：
 
@@ -17,7 +17,7 @@ DID号码通话记录查询
 | ts         | String   | 是       | 1655710885431                    | 当前请求的时间戳（单位是毫秒），牛信服务端允许用户端请求最大时间误差为60秒 |
 | bizType    | String   | 是       | 4                                | 业务类型，取固定值“4”                                        |
 | action     | String   | 是       | cdr                              | 业务操作，取固定值“cdr”                                      |
-| sign       | String   | 是       | 6e9506557d1f289501d333ee2c365826 | API入参参数签名，[签名算法](https://www.nxcloud.com/document/common/interface-contract) |
+| sign       | String   | 是       | 6e9506557d1f289501d333ee2c365826 | API入参参数签名，[签名算法](https://github.com/nxtele/http-api-document/wiki/API接口调用约定) |
 
 ### body参数：
 
