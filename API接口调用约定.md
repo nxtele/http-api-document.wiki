@@ -1,5 +1,7 @@
 # 请求方式
-请参照各API接口文档中的说明，指定正确的Content-Type
+- 请参照各API接口文档中的说明，指定正确的Content-Type
+- 请参照各API接口文档中的说明，指定正确的Content-Type
+- 请参照各API接口文档中的说明，指定正确的Content-Type
 
 <br/>
 
@@ -25,6 +27,8 @@
 | --- | --- |
 | 1 | 号码检测 |
 | 2 | whatsapp业务 |
+| 3 | 短信 |
+| 4 | DID业务 |
 
 <a name="yFiqL"></a>
 
