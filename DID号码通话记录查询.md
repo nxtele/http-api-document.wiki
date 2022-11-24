@@ -5,6 +5,7 @@ DID号码通话记录查询
 - Content-Type：`applicatin/json`
 - 需要鉴权：`是`
 
+<br>
 ## 鉴权机制
 
 鉴权规则请参考地址：[API接口调用约定](https://github.com/nxtele/http-api-document/wiki/API接口调用约定)
@@ -30,6 +31,7 @@ DID号码通话记录查询
 | callNumber | string | 否 |   123456789 | 对方号码，为空时将不限制对方号码 |
 | type       | integer| 否 |  0  | 通话类型：0呼入，1呼出。为空时将不限制通话类型 |
 
+<br>
 ## 请求示例
 
 ```json
@@ -42,7 +44,7 @@ DID号码通话记录查询
 ```
 
 
-
+<br>
 ## 响应参数
 
 | 参数名  | 类型       | 说明         |
@@ -82,6 +84,7 @@ DID号码通话记录查询
 | startTime | string     | 通话接通时间              |
 | endTime | string     | 通话挂断时间              |
 
+<br>
 ## 响应示例
 
 ### 成功示例
@@ -129,6 +132,7 @@ DID号码通话记录查询
 }
 ```
 
+<br>
 ## 响应码说明
 
 | code      | message      | 解决办法                   |
