@@ -1,4 +1,4 @@
-# 请求方式
+## 请求方式 ##
 - 请参照各API接口文档中的说明，指定正确的Content-Type
 - 请参照各API接口文档中的说明，指定正确的Content-Type
 - 请参照各API接口文档中的说明，指定正确的Content-Type
@@ -6,17 +6,17 @@
 <br/>
 
 <a name="ggcs"></a>
-# 公共参数
+## 公共参数 ##
 
 调用API接口时请求头Header中必须传入的参数，目前支持的公共参数有：
 
-| **参数名称** | **参数类型** | **是否必填** | **示例值** | **参数描述** |
-| --- | --- | --- | --- | --- |
-| accessKey | String | 是 | fme2na3kdi3ki | 用户身份标识 |
-| ts | String | 是 | 1655710885431 | 当前请求的时间戳（单位是毫秒），牛信服务端允许用户端请求最大时间误差为60秒 |
-| bizType | String | 是 | 1 | [业务类型](#hGhKK) |
-| action | String | 是 | send | API接口方法，参数值参照各API接口文档中的说明 |
-| sign | String | 是 | 6e9506557d1f289501d333ee2c365826 | API入参参数签名，[签名算法](#yFiqL) |
+| **参数名称** | **参数类型** | **是否必填** | **示例值**                       | **参数描述**                                                 |
+| ------------ | ------------ | ------------ | -------------------------------- | ------------------------------------------------------------ |
+| accessKey    | String       | 是           | fme2na3kdi3ki                    | 用户身份标识                                                 |
+| ts           | String       | 是           | 1655710885431                    | 当前请求的时间戳（单位是毫秒），牛信服务端允许用户端请求最大时间误差为60秒 |
+| bizType      | String       | 是           | 1                                | [业务类型](#hGhKK)                                           |
+| action       | String       | 是           | send                             | API接口方法，参数值参照各API接口文档中的说明                 |
+| sign         | String       | 是           | 6e9506557d1f289501d333ee2c365826 | API入参参数签名，[签名算法](#yFiqL)                          |
 
 <br/>
 <a name="hGhKK"></a>
@@ -24,17 +24,17 @@
 **bizType参数说明：**
 
 | **参数值** | **业务描述** |
-| --- | --- |
-| 1 | 号码检测 |
-| 2 | whatsapp业务 |
-| 3 | 短信 |
-| 4 | DID业务 |
+| ---------- | ------------ |
+| 1          | 号码检测     |
+| 2          | whatsapp业务 |
+| 3          | 短信         |
+| 4          | DID业务      |
 
 <a name="yFiqL"></a>
 
 <br/>
 
-# 签名算法
+## 签名算法 ##
 
 为了防止API调用过程中被恶意篡改，调用API接口都需要携带请求签名。开放平台服务端会根据请求参数，对签名进行验证，签名不合法的请求将会被拒绝。<br />签名算法为：**`hex(md5(headersStr + bodyStr + accessSecretStr))`**，签名说明：
 
@@ -49,9 +49,9 @@
 
 <br/>
 
-## 计算签名代码示例
+### 计算签名代码示例 ###
 
-### Java
+#### Java ####
 ```java
 /**
  * 生成接口参数签名demo
@@ -114,7 +114,7 @@ private String calcSign(Map<String, String> headers, String body, String accessS
 
 <br/>
 
-### C#
+#### C# ####
 
 ```csharp
 public static void Main() {
@@ -181,7 +181,7 @@ public static string calcSign(IDictionary<string, string> headers, String body, 
 
 <br/>
 
-### PHP
+#### PHP ####
 
 ```php
 <?php
@@ -232,7 +232,7 @@ function calcSign($headers, $body, $accessSecret) {
 
 <br/>
 
-### Python
+#### Python ####
 
 ```python
 '''
@@ -275,7 +275,7 @@ print("sign=", sign) # sign= d0c24a9886c629330d7f3f2056c65bc2
 
 <br/>
 
-### Go
+#### Go ####
 
 ```go
 func main() {
@@ -350,7 +350,7 @@ func calcSign(headers map[string]string, body string, accessSecret string) strin
 
 <br/>
 
-# 调用示例
+## 调用示例 ##
 
 1. **设置参数值**
 - Header中的公共参数：
@@ -386,12 +386,12 @@ func calcSign(headers map[string]string, body string, accessSecret string) strin
 
 <br/>
 
-# 常见错误码
+## 常见错误码 ##
 
-| **错误码** | **错误信息** | **错误原因/解决方案** |
-| --- | --- | --- |
-| 1001 | 公共参数缺失 | Header中必须携带所有必填的[公共参数](#ggcs) |
-| 1002 | 参数错误 | 检查Header中`bizType` 、`action` 参数是否正确；<br/>检查Body中的参数是否正确 |
-| 1003 | 无效签名 | 检查sign值签名计算是否有问题。常见的几种错误原因：<br>1、请求方式错误，需要设置正确的Content-Type（Content-Type参照各API接口文档说明）; <br>2、计算签名时取的body中的json字符串和实际发起请求时的body中的json串不一样;<br>3、签名计算错误，请参照[签名算法](#yFiqL)进行检查 |
-| 1004 | 时间戳已过期 | Header中ts参数有误，牛信服务端允许用户端请求最大时间误差为60秒 |
-| 1005 | 权限不足 | accessKey错误或当前账号没有相应业务的权限 |
+| **错误码** | **错误信息** | **错误原因/解决方案**                                        |
+| ---------- | ------------ | ------------------------------------------------------------ |
+| 1001       | 公共参数缺失 | Header中必须携带所有必填的[公共参数](#ggcs)                  |
+| 1002       | 参数错误     | 检查Header中`bizType` 、`action` 参数是否正确；<br/>检查Body中的参数是否正确 |
+| 1003       | 无效签名     | 检查sign值签名计算是否有问题。常见的几种错误原因：<br>1、请求方式错误，需要设置正确的Content-Type（Content-Type参照各API接口文档说明）; <br>2、计算签名时取的body中的json字符串和实际发起请求时的body中的json串不一样;<br>3、签名计算错误，请参照[签名算法](#yFiqL)进行检查 |
+| 1004       | 时间戳已过期 | Header中ts参数有误，牛信服务端允许用户端请求最大时间误差为60秒 |
+| 1005       | 权限不足     | accessKey错误或当前账号没有相应业务的权限                    |
