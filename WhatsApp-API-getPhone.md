@@ -32,7 +32,7 @@ messaging_product | String | 是 | whatsapp | 发送消息的通道，应用于W
 body（application/json） 参数：
 ```json
 {
-    "business_phones": "8613***000,8613***001",
+    "business_phones": "185***99,861***24",
     "appkey": "jh42**d434",
     "messaging_product": "whatsapp"
 }
