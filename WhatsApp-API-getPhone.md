@@ -32,8 +32,8 @@ messaging_product | String | 是 | whatsapp | 发送消息的通道，应用于W
 body（application/json） 参数：
 ```json
 {
-    "business_phones": "185***99,861***24",
-    "appkey": "jh42**d434",
+    "business_phones": "185xxx99,861xxx24",
+    "appkey": "jh42xxxd434",
     "messaging_product": "whatsapp"
 }
 ```
@@ -80,25 +80,25 @@ code_verification_status | string | 号码验证状态枚举<br> 枚举值:<br> 
                 "name_status": "APPROVED",
                 "verified_name": "GLORY JACK",
                 "new_name_status": "APPROVED",
-                "id": "11******81",
+                "id": "11xxx81",
                 "code_verification_status": "VERIFIED",
                 "current_limit": "",
-                "waba_id": "10*****6",
+                "waba_id": "10xxx6",
                 "status": "CONNECTED",
                 "register_status": 5
             }
         ],
-        "1***99": [
+        "1xxx99": [
             {
                 "display_phone_number": "+1 xxx99",
                 "quality_rating": "GREEN",
                 "name_status": "APPROVED",
                 "verified_name": "Glory HK",
                 "new_name_status": "NONE",
-                "id": "100***131",
+                "id": "100xxx131",
                 "code_verification_status": "NOT_VERIFIED",
                 "current_limit": "",
-                "waba_id": "10***25",
+                "waba_id": "10xxx25",
                 "status": "CONNECTED",
                 "register_status": 5
             }
