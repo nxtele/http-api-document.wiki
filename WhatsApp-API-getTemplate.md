@@ -115,7 +115,6 @@ previous| string| previous不为空可向前翻页
 
 参数名 | 类型 | 说明
 -- | -- | --
-cursors| object | 游标
 before| string| 游标值(上一页)
 after| string| 游标值(下一页)
 
