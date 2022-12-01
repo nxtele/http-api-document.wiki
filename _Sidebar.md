@@ -83,3 +83,4 @@ WhatsApp
 * [webhook](https://github.com/nxtele/http-api-document/wiki/WhatsApp-API-webhook)
 * [号码信息查询](https://github.com/nxtele/http-api-document/wiki/WhatsApp-API-getPhone)
 * [模板信息查询](https://github.com/nxtele/http-api-document/wiki/WhatsApp-API-getTemplate)
+* [删除模板信息](https://github.com/nxtele/http-api-document/wiki/WhatsApp-API-deleteTemplate)
