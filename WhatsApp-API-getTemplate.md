@@ -76,13 +76,9 @@ code_verification_status | string | 号码验证状态枚举<br> 枚举值:<br> 
                 "quality_rating": "GREEN",
                 "name_status": "APPROVED",
                 "verified_name": "GLORY JACK",
-                "new_name_status": "APPROVED",
-                "id": "11xxx81",
                 "code_verification_status": "VERIFIED",
                 "current_limit": "",
-                "waba_id": "10xxx6",
                 "status": "CONNECTED",
-                "register_status": 5
             }
         ],
         "1xxx99": [
@@ -91,13 +87,9 @@ code_verification_status | string | 号码验证状态枚举<br> 枚举值:<br> 
                 "quality_rating": "GREEN",
                 "name_status": "APPROVED",
                 "verified_name": "Glory HK",
-                "new_name_status": "NONE",
-                "id": "100xxx131",
                 "code_verification_status": "NOT_VERIFIED",
                 "current_limit": "",
-                "waba_id": "10xxx25",
-                "status": "CONNECTED",
-                "register_status": 5
+                "status": "CONNECTED"
             }
         ]
     },
