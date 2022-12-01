@@ -59,10 +59,10 @@ business_phones | array[business_phone object]| 号码信息序列，对于只�
 display_phone_number | string | 注册WhatsApp的号码
 quality_rating       | string | 号码质量枚举 枚举值: GREEN: 高质量；YELLOW:中质量；RED:低质量 ；UNKNOW:质量未知
 verified_name        | string | 号码的显示名
-name_status          | string | 名称审核状态枚举 枚举值: APPROVED: 名称尚未获得批准。 NONE: 没有可用证书 AVAILABLE_WITHOUT_REVIEW: 可下载电话号码的证书，而且无需进行审核，即可使用显示名 DECLINED: 名称尚未获得批准。您不能下载证书 EXPIRED: 您的证书已过期，不可再下载 PENDING_REVIEW: 您的名称请求正在审核中。您不能下载证书
-status               | string | 号码状态枚举 枚举值: PENDING, DELETED, MIGRATED, BANNED, RESTRICTED, RATE_LIMITED, FLAGGED, CONNECTED,DISCONNECTED,UNKNOWN, UNVERIFIED
-current_limit        | string | 商户发起会话24小时限制等级枚举 枚举值: TIER_1K: 1 千位客户/24 小时 TIER_10K: 1 万位客户/24 小时 TIER_100K: 10万位客户/24 小时TIER_50: 50 位客户/24 小时 TIER_250: 250 位客户/24 小时 TIER_UNLIMITED: 不适用
-code_verification_status | string | 号码验证状态枚举 枚举值: NOT_VERIFIED: 未验证 VERIFIED: 已验证
+name_status          | string | 名称审核状态枚举 <br>枚举值: <br>APPROVED: 名称尚未获得批准。 <br>NONE: 没有可用证书 <br>AVAILABLE_WITHOUT_REVIEW: 可下载电话号码的证书，而且无需进行审核，即可使用显示名 <br>DECLINED: 名称尚未获得批准。您不能下载证书 <br>EXPIRED: 您的证书已过期，不可再下载 <br>PENDING_REVIEW: 您的名称请求正在审核中。您不能下载证书
+status               | string | 号码状态枚举 <br>枚举值: <br>PENDING, <br>DELETED, <br>MIGRATED, <br>BANNED, <br>RESTRICTED, <br>RATE_LIMITED, <br>FLAGGED, <br>CONNECTED,<br>DISCONNECTED,<br>UNKNOWN, <br>UNVERIFIED
+current_limit        | string | 商户发起会话24小时限制等级枚举 <br>枚举值: <br>TIER_1K: 1 千位客户/24 小时 <br>TIER_10K: 1 万位客户/24 小时 <br>TIER_100K: 10万位客户/24 小时<br>TIER_50: 50 位客户/24 小时<br> TIER_250: 250 位客户/24 小时<br> TIER_UNLIMITED: 不适用
+code_verification_status | string | 号码验证状态枚举<br> 枚举值:<br> NOT_VERIFIED: 未验证 <br>VERIFIED: 已验证
 
 ## 响应示例
 ### 成功示例
@@ -125,14 +125,5 @@ code | message | 解决办法
 9001 | 系统业务错误 | 请联系技术人员排除问题
 9002 | 商户手机号错误 | 请确认商户号码是否属于whatsapp号码
 9006 | 该whatsapp号码未绑定应用 | 请联系业务人员处理应用和手机号绑定操作
-
-## 媒体文件格式说明
-媒体类型 | 支持的格式 | 最大文件大小限制
--- | -- | --
-image | image/jpeg, image/png<br> * Images must be 8-bit, RGB or RGBA | 5MB
-audio | audio/aac, audio/mp4, audio/mpeg, audio/amr, audio/ogg (only opus codecs, base audio/ogg is not supported) | 16MB
-video | video/mp4, video/3gp<br> *only H.264 video codec and AAC audio codec is supported.<br> *support videos with a single audio stream or no audio stream. | 16MB
-document | text/plain, application/pdf, application/vnd.ms-powerpoint, application/msword, application/vnd.ms-excel, application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/vnd.openxmlformats-officedocument.presentationml.presentation,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet | 100MB
-sticker | image/webp | 100KB
 
 
