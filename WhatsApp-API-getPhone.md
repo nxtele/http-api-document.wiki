@@ -60,8 +60,7 @@ display_phone_number | string | 注册WhatsApp的号码
 quality_rating       | string | 号码质量枚举 枚举值: GREEN: 高质量；YELLOW:中质量；RED:低质量 ；UNKNOW:质量未知
 verified_name        | string | 号码的显示名
 name_status          | string | 名称审核状态枚举 枚举值: APPROVED: 名称尚未获得批准。 NONE: 没有可用证书 AVAILABLE_WITHOUT_REVIEW: 可下载电话号码的证书，而且无需进行审核，即可使用显示名 DECLINED: 名称尚未获得批准。您不能下载证书 EXPIRED: 您的证书已过期，不可再下载 PENDING_REVIEW: 您的名称请求正在审核中。您不能下载证书
-
-status               | string | 号码状态枚举 枚举值: PENDING, DELETED, MIGRATED, BANNED, RESTRICTED, RATE_LIMITED, FLAGGED, CONNECTED, DISCONNECTED, UNKNOWN, UNVERIFIED
+status               | string | 号码状态枚举 枚举值: PENDING, DELETED, MIGRATED, BANNED, RESTRICTED, RATE_LIMITED, FLAGGED, CONNECTED,DISCONNECTED,UNKNOWN, UNVERIFIED
 current_limit        | string | 商户发起会话24小时限制等级枚举 枚举值: TIER_1K: 1 千位客户/24 小时 TIER_10K: 1 万位客户/24 小时 TIER_100K: 10万位客户/24 小时TIER_50: 50 位客户/24 小时 TIER_250: 250 位客户/24 小时 TIER_UNLIMITED: 不适用
 code_verification_status | string | 号码验证状态枚举 枚举值: NOT_VERIFIED: 未验证 VERIFIED: 已验证
 
@@ -71,7 +70,36 @@ code_verification_status | string | 号码验证状态枚举 枚举值: NOT_VERI
 {
     "code": 0,
     "data": {
-        "id": "a75c6d9b-a7c8-4f41-8f61-94548e92cbee"
+        "86***24": [
+            {
+                "display_phone_number": "+86 *** **** **24",
+                "quality_rating": "GREEN",
+                "name_status": "APPROVED",
+                "verified_name": "GLORY JACK",
+                "new_name_status": "APPROVED",
+                "id": "11******81",
+                "code_verification_status": "VERIFIED",
+                "current_limit": "",
+                "waba_id": "10*****6",
+                "status": "CONNECTED",
+                "register_status": 5
+            }
+        ],
+        "1***99": [
+            {
+                "display_phone_number": "+1 ***99",
+                "quality_rating": "GREEN",
+                "name_status": "APPROVED",
+                "verified_name": "Glory HK",
+                "new_name_status": "NONE",
+                "id": "100***131",
+                "code_verification_status": "NOT_VERIFIED",
+                "current_limit": "",
+                "waba_id": "10***25",
+                "status": "CONNECTED",
+                "register_status": 5
+            }
+        ]
     },
     "message": "请求成功"
 }
