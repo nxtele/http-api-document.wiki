@@ -2,7 +2,7 @@
 通过API查询WhatsApp的号码信息查询
 - URL：`https://api2.nxcloud.com/api/wa/getPhone`
 - Method：`POST`
-- Content-Type：`multipart/form-data`
+- Content-Type：`multipart/json`
 - 需要鉴权：`是`
 
 ## 鉴权机制
