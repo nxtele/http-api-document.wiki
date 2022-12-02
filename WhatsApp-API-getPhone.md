@@ -1,4 +1,4 @@
-# 号码信息查询
+# 查询号码信息
 通过API查询WhatsApp的号码信息查询
 - URL：`https://api2.nxcloud.com/api/wa/getPhone`
 - Method：`POST`
