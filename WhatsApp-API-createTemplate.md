@@ -1,5 +1,5 @@
 # 创建模板信息
-在WhatsApp应用下的指定的单个号码创建新的消息模板。
+在WhatsApp应用下的指定的单个号码创建新的消息模板。<br>
 需要注意的是，如果创建模板时使用了富媒体交互模板，需要同时提交富媒体示例文件，富媒体示例文件通过“模板示例媒体上传”API接口上传。
 
 - URL：`https://api2.nxcloud.com/api/wa/createTemplate`
@@ -281,13 +281,4 @@ Finnish | fi |   | Persian | fa |   | Urdu | ur
 French | fr |   | Polish | pl |   | Uzbek | uz
 German | de |   |   |   |   | Vietnamese | vi
 
-
-
-<p class=MsoNormal><span lang=EN-PH style='font-family:宋体;mso-fareast-language:
-ZH-CN'><o:p>&nbsp;</o:p></span></p>
-
-<!--EndFragment-->
-</body>
-
-</html>
 
