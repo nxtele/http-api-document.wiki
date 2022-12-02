@@ -131,31 +131,3 @@ code | message | 解决办法
 9002 | 商户手机号错误 | 请确认商户号码是否属于whatsapp号码
 9006 | 该whatsapp号码未绑定应用 | 请联系业务人员处理应用和手机号绑定操作
 
-### 支持的模板语言
-
-语言 | 代码 |   | 语言 | 代码 |   | 语言 | 代码
--- | -- | -- | -- | -- | -- | -- | --
-Afrikaans | af |   | Greek | el |   | Portuguese   (BR) | pt_BR
-Albanian | sq |   | Gujarati | gu |   | Portuguese   (POR) | pt_PT
-Arabic | ar |   | Hebrew | he |   | Punjabi | pa
-Azerbaijani | az |   | Hindi | hi |   | Romanian | ro
-Bengali | bn |   | Hungarian | hu |   | Russian | ru
-Bulgarian | bg |   | Indonesian | id |   | Serbian | sr
-Catalan | ca |   | Irish | ga |   | Slovak | sk
-Chinese (CHN) | zh_CN |   | Italian | it |   | Slovenian | sl
-Chinese   (HKG) | zh_HK |   | Japanese | ja |   | Spanish | es
-Chinese   (TAI) | zh_TW |   | Kannada | kn |   | Spanish   (ARG) | es_AR
-Croatian | hr |   | Kazakh | kk |   | Spanish   (SPA) | es_ES
-Czech | cs |   | Korean | ko |   | Spanish   (MEX) | es_MX
-Danish | da |   | Lao | lo |   | Swahili | sw
-Dutch | nl |   | Latvian | lv |   | Swedish | sv
-English | en |   | Lithuanian | lt |   | Tamil | ta
-English   (UK) | en_GB |   | Macedonian | mk |   | Telugu | te
-English   (US) | en_US |   | Malay | ms |   | Thai | th
-Estonian | et |   | Marathi | mr |   | Turkish | tr
-Filipino | fil |   | Norwegian | nb |   | Ukrainian | uk
-Finnish | fi |   | Persian | fa |   | Urdu | ur
-French | fr |   | Polish | pl |   | Uzbek | uz
-German | de |   |   |   |   | Vietnamese | vi
-
-
