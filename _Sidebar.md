@@ -84,5 +84,5 @@ WhatsApp
 * [号码信息查询](https://github.com/nxtele/http-api-document/wiki/WhatsApp-API-getPhone)
 * [查询模板信息](https://github.com/nxtele/http-api-document/wiki/WhatsApp-API-getTemplate)
 * [创建模板信息](https://github.com/nxtele/http-api-document/wiki/WhatsApp-API-createTemplate)
-* [编辑模板信息](https://github.com/nxtele/http-api-document/wiki/WhatsApp-API-uploadTemplate)
+* [编辑模板信息](https://github.com/nxtele/http-api-document/wiki/WhatsApp-API-updateTemplate)
 * [删除模板信息](https://github.com/nxtele/http-api-document/wiki/WhatsApp-API-deleteTemplate)
