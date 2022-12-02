@@ -1,0 +1,161 @@
+# 编辑模板信息
+在WhatsApp应用下的指定的单个号码编辑指定的消息模板。<br>
+需要注意的是，如果创建模板时使用了富媒体交互模板，需要同时提交富媒体示例文件，富媒体示例文件通过“模板示例媒体上传”API接口上传。
+
+- URL：`https://api2.nxcloud.com/api/wa/updateTemplate`
+- Method：`POST`
+- Content-Type：`application/json`
+- 需要鉴权：`是`
+
+## 鉴权机制
+鉴权规则请参考地址：[API接口调用约定](https://github.com/nxtele/http-api-document/wiki/API%E6%8E%A5%E5%8F%A3%E8%B0%83%E7%94%A8%E7%BA%A6%E5%AE%9A)
+
+## 请求参数
+### header参数：
+
+| **参数名** | **类型** | **必选** | **示例值**               | **说明**                                                 |
+| ------------ | ------------ | ------------ | -------------------------------- | ------------------------------------------------------------ |
+| accessKey    | String       | 是           | fmexxx3ki                    | 用户身份标识                                                 |
+| ts           | String       | 是           | 1655710885431                    | 当前请求的时间戳（单位是毫秒），牛信服务端允许用户端请求最大时间误差为60秒 |
+| bizType      | String       | 是           | 2                                | WhatsApp业务类型，取固定值“2”                      |
+| action       | String       | 是           | updateTemplate                      | WhatsApp业务操作，取固定值“updateTemplate”                     |
+| sign         | String       | 是           | 6e95xxx826 | API入参参数签名，[签名算法](https://github.com/nxtele/http-api-document/wiki/API接口调用约定) |
+
+### body参数：
+
+参数名 | 类型 | 必选 | 示例值 | 说明
+-- | -- | -- | -- | --
+appkey| String | 是 | | 牛信云WhatsApp应用的appkey
+**business_phone** | String | 是 | 86158xxx1795 | 商户的WhatsApp号码列表，需要带国码,如185xxx99
+messaging_product | String | 是 | whatsapp | 发送消息的通道，应用于WhatsApp消息的发送时，值必须为“whatsapp”
+template_id| String | 是 | | 模板id
+components| array[component object]| 是 | | 模板组件
+
+- component object参数:
+
+参数名 | 类型 |是否必须| 说明
+-- | -- | -- | --
+type      | string |必须| 组件类型，取值包括：HEADER, BODY, FOOTER, BUTTONS
+format    | string |必须/无| 仅type= HEADER时有此项且为必须项，type!=HEADER时，无此项。<br>描述HEADER里内容的类型。取值范围包括：TEXT，DOCUMENT，IMAGE， VIDEO
+text      | string | 必须/无| type= HEADER且format=text时，为必须项；type=BODY时，为必须项；<br>type=FOOTER时，为必须项；type=BUTTONS时，无此项。
+example   | object | 必须/无| 变量示例，当HEADER或者BODY内容中配置了变量时，为必须项。否则无此项。
+buttons   | array[button object]| 必须/无| 仅type=BUTTONS时，为必须项，否则无此项。
+
+- example object参数:
+
+参数名 | 类型 |是否必须| 说明
+-- | -- | -- | --
+header_handle| string |必须/无 | 当HEADER中 format=DOCUMENT或format=IMAGE或format=VIDEO时，为必须项，否则无此项
+header_text| array[string]| 必须/无 |当HEADER中 format=TEXT时为必须项，否则无此项
+body_text| array[string]| 必须/无 |当BODY内容文本中配置了变量时为必须项，根据变量配置，数组中可能有1个或多个值。当BODY内容文本中未配置变量则无此项。
+
+- button object参数: 
+
+参数名 | 类型 | 是否必须|说明
+-- | --| -- | --
+type| string | 必须/无 | 按钮类型，包括QUICK_REPLY, URL , PHONE_NUMBER<br>QUICK_REPLY即快速回复按钮；<br>URL即行动号召url按钮<br>PHONE_NUMBER即行动号召phone_number按钮
+text| string | 必须 | 按钮的显示文字
+url| string | 必须/无 | 行动号召按钮上配置的网址，仅type=URL时为必须项。如果是动态url，则需带上后缀变量{{1}}。
+phone_number| string | 必须/无 | 行动号召按钮上配置的电话，仅type= PHONE_NUMBER时为必须项
+example| array[string]| 必须/无 | 示例的URL, type=URL，且为动态url时为必须项，例如:https://www.baidu.com/user
+
+
+## 请求示例
+body（application/json） 参数：
+```json
+{
+	"appkey": "8exxxs",
+	"messaging_product": "whatsapp",
+	"business_phone": "185xxx99",
+	"template_id": "15125xxxx5168",
+	"components": [
+		{
+			"type": "BODY",
+			"text": "Your code is {{1}},  please do not share with others update.",
+			"example": {
+				"body_text": [
+					[
+                        "10086"
+                    ]
+				]
+			}
+		}
+	]
+}
+```
+
+## 响应参数
+
+参数名 | 类型 | 说明
+-- | -- | --
+code | Integer | 结果编码
+data | JsonObject | 请求结果
+message | String | 请求结果说明
+
+- data JsonObject 参数：
+
+参数名 | 类型 | 说明
+-- | -- | --
+id| String| 模板id
+
+## 响应示例
+### 成功示例
+```json
+{
+    "code": 0,
+    "data": {
+        "id": "900xxx0755"
+    },
+    "message": "请求成功"
+}
+```
+
+### 失败示例
+```json
+{
+    "code": -1,
+    "message": "请求失败",
+    "data": null
+}
+```
+
+## 响应码说明
+
+code | message | 解决办法
+-- | -- | --
+0 | 请求成功 | 
+-1 | 请求失败 | 请联系技术人员排除问题
+1000~100X | 鉴权问题 | 详情查看API鉴权部分
+9000 | 参数异常 | 参数遗漏，请检查必须的参数
+9001 | 系统业务错误 | 请联系技术人员排除问题
+9002 | 商户手机号错误 | 请确认商户号码是否属于whatsapp号码
+9006 | 该whatsapp号码未绑定应用 | 请联系业务人员处理应用和手机号绑定操作
+
+### 支持的模板语言
+
+语言 | 代码 |   | 语言 | 代码 |   | 语言 | 代码
+-- | -- | -- | -- | -- | -- | -- | --
+Afrikaans | af |   | Greek | el |   | Portuguese   (BR) | pt_BR
+Albanian | sq |   | Gujarati | gu |   | Portuguese   (POR) | pt_PT
+Arabic | ar |   | Hebrew | he |   | Punjabi | pa
+Azerbaijani | az |   | Hindi | hi |   | Romanian | ro
+Bengali | bn |   | Hungarian | hu |   | Russian | ru
+Bulgarian | bg |   | Indonesian | id |   | Serbian | sr
+Catalan | ca |   | Irish | ga |   | Slovak | sk
+Chinese (CHN) | zh_CN |   | Italian | it |   | Slovenian | sl
+Chinese   (HKG) | zh_HK |   | Japanese | ja |   | Spanish | es
+Chinese   (TAI) | zh_TW |   | Kannada | kn |   | Spanish   (ARG) | es_AR
+Croatian | hr |   | Kazakh | kk |   | Spanish   (SPA) | es_ES
+Czech | cs |   | Korean | ko |   | Spanish   (MEX) | es_MX
+Danish | da |   | Lao | lo |   | Swahili | sw
+Dutch | nl |   | Latvian | lv |   | Swedish | sv
+English | en |   | Lithuanian | lt |   | Tamil | ta
+English   (UK) | en_GB |   | Macedonian | mk |   | Telugu | te
+English   (US) | en_US |   | Malay | ms |   | Thai | th
+Estonian | et |   | Marathi | mr |   | Turkish | tr
+Filipino | fil |   | Norwegian | nb |   | Ukrainian | uk
+Finnish | fi |   | Persian | fa |   | Urdu | ur
+French | fr |   | Polish | pl |   | Uzbek | uz
+German | de |   |   |   |   | Vietnamese | vi
+
+
