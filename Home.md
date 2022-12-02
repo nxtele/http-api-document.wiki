@@ -87,5 +87,6 @@ WhatsApp
 * [编辑模板信息](https://github.com/nxtele/http-api-document/wiki/WhatsApp-API-updateTemplate)
 * [删除模板信息](https://github.com/nxtele/http-api-document/wiki/WhatsApp-API-deleteTemplate)
 * [上传模板示例文件](https://github.com/nxtele/http-api-document/wiki/WhatsApp-API-uploadTemplateFile)
+
 通用
 * [余额查询](https://github.com/nxtele/http-api-document/wiki/余额查询)
