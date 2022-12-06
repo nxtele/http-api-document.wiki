@@ -1,5 +1,5 @@
 # 上传模板示例文件
-上传媒体文件用于配置模板示例。媒体文件通过HTTP POST上传
+上传媒体文件用于配置模板示例。媒体文件通过HTTP multipart/form-data上传
 - URL：`https://api2.nxcloud.com/api/wa/uploadTemplateFile`
 - Method：`POST`
 - Content-Type：`multipart/form-data`
