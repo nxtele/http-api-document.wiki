@@ -7,6 +7,7 @@
 **推送请求URL：** 
 - 客户开发接收接口，提供回调推送
   
+
 **请求方式：**
 - POST 
 
@@ -16,10 +17,11 @@
 |:----    |:---|:----- |-----   |
 |sessionid     |是  |string（50） | sessionid 全局唯一    |
 |username     |是  |string（20） | 话机用户名    |
+|mobile_name  |是  |string（20） | 话机昵称 |
 |sipid     |是  |string（10） | 话机id    |
 |orderid |是  |string（50） | 订单ID    |
 |code |是  |string（10） | 国家代码    |
-|phone     |是  |string（10） | 呼叫号码    |
+|phone     |是  |string（15） | 呼叫号码    |
 |show_phone     |是  |string（15） | 显示号码    |
 |duration     |是  |int（5） | 通话时长(秒)    |
 |direction     |是  |int（5） | 呼叫方向  1，呼出 0，呼入  |
@@ -35,7 +37,7 @@
 
 
  ``` 
-{"show_phone":"6298881888","direction":0,"end_time":"1555484089","record":1,"answer_time":"1555484086","sipid":"1049002","code":"86","start_time":"1555484075","duration":3,"phone":"4444","username":"6298881888","orderid":"1001233","record_url":"https://as01.nxcloud.com/record/bf1b9043-cb9f-048f-cc97-0f939dc94609","hangup_cause":"NORMAL_CLEARING","sessionid":"bf1b9043-cb9f-048f-cc97-0f939dc94609"} 
+{"show_phone":"6298881888","direction":0,"end_time":"1555484089","record":1,"answer_time":"1555484086","sipid":"1049002","code":"86","start_time":"1555484075","duration":3,"phone":"4444","username":"6298881888","mobile_name":"first mobile","orderid":"1001233","record_url":"https://as01.nxcloud.com/record/bf1b9043-cb9f-048f-cc97-0f939dc94609","hangup_cause":"NORMAL_CLEARING","sessionid":"bf1b9043-cb9f-048f-cc97-0f939dc94609"} 
 
  ```
 
@@ -49,4 +51,4 @@
 删除了id,fee字段  
 修改了部分字段名称  
 时间统一使用时间戳  
-show_phone字段长度增加到15位
+增加mobile_name
