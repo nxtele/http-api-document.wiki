@@ -87,3 +87,9 @@ WhatsApp
 * [编辑模板信息](https://github.com/nxtele/http-api-document/wiki/WhatsApp-API-updateTemplate)
 * [删除模板信息](https://github.com/nxtele/http-api-document/wiki/WhatsApp-API-deleteTemplate)
 * [上传模板示例文件](https://github.com/nxtele/http-api-document/wiki/WhatsApp-API-uploadTemplateFile)
+
+隐私号
+* [提交AB进行绑定](https://github.com/nxtele/http-api-document/wiki/PNS-API-bind)
+* [解绑AB绑定关系](https://github.com/nxtele/http-api-document/wiki/PNS-API-unbind)
+* [查询AXB关系列表](https://github.com/nxtele/http-api-document/wiki/PNS-API-list)
+* [错误码](https://github.com/nxtele/http-api-document/wiki/PNS-API-Error-Code)
