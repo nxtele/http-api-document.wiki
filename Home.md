@@ -92,6 +92,7 @@ WhatsApp
 * [提交AB进行绑定](https://github.com/nxtele/http-api-document/wiki/PNS-API-bind)
 * [解绑AB绑定关系](https://github.com/nxtele/http-api-document/wiki/PNS-API-unbind)
 * [查询AXB关系列表](https://github.com/nxtele/http-api-document/wiki/PNS-API-list)
+* [错误码](https://github.com/nxtele/http-api-document/wiki/PNS-API-Error-Code)
 
 通用
 * [余额查询](https://github.com/nxtele/http-api-document/wiki/余额查询)
