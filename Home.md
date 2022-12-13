@@ -38,6 +38,7 @@
 * [查询审批单](https://github.com/nxtele/http-api-document/wiki/查询审批单)
 * [查询话机](https://github.com/nxtele/http-api-document/wiki/查询话机)
 * [呼叫挂断原因解释](https://github.com/nxtele/http-api-document/wiki/呼叫挂断原因解释)
+* [WebRTC SDK使用说明](https://github.com/nxtele/http-api-document/wiki/WebCall-SDK-webrtc)
 <!--* [呼叫状态回调推送接口(V1.0)](https://github.com/nxtele/http-api-document/wiki/呼叫状态回调推送接口(V1.0))-->
 
 Flash Call
