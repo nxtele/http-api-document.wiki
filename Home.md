@@ -91,6 +91,7 @@ WhatsApp
 隐私号
 * [提交AB进行绑定](https://github.com/nxtele/http-api-document/wiki/PNS-API-bind)
 * [解绑AB绑定关系](https://github.com/nxtele/http-api-document/wiki/PNS-API-unbind)
+* [根据A或B查询对手号码](https://github.com/nxtele/http-api-document/wiki/PNS-API-query)
 * [查询AXB关系列表](https://github.com/nxtele/http-api-document/wiki/PNS-API-list)
 * [错误码](https://github.com/nxtele/http-api-document/wiki/PNS-API-Error-Code)
 
