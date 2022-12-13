@@ -73,7 +73,8 @@ DID号码
 * [余额查询](https://github.com/nxtele/http-api-document/wiki/余额查询)
 
 号码检测
-* [发起号码检测并获取响应结果](https://github.com/nxtele/http-api-document/wiki/发起号码检测)
+* [提交号码检测](https://github.com/nxtele/http-api-document/wiki/Number-Check-API-submit)
+* [号码检测回执](https://github.com/nxtele/http-api-document/wiki/Number-Check-API-callback)
 
 WhatsApp
 * [发送消息](https://github.com/nxtele/http-api-document/wiki/WhatsApp-API-mt)
