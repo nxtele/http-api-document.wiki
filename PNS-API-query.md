@@ -5,7 +5,7 @@
 | 参数名    | 类型   | 必填 | 说明                                                         | 示例值        |
 | --------- | ------ | ---- | ------------------------------------------------------------ | ------------- |
 | accessKey | string | 是   | 用户的accessKey                                              | fme2na3kdi3ki |
-| action    | string | 是   | 请求方法                                                     | bindAXB       |
+| action    | string | 是   | 请求方法                                                     | queryAXB       |
 | bizType   | string | 是   | 业务类型，固定为5，代表隐私号服务                            | 5             |
 | ts        | string | 是   | 毫秒级时间戳，示例：1670479632933                            | 1655710885431 |
 | sign      | string | 是   | 签名，[签名算法](https://github.com/nxtele/http-api-document/wiki/API%E6%8E%A5%E5%8F%A3%E8%B0%83%E7%94%A8%E7%BA%A6%E5%AE%9A) |               |
