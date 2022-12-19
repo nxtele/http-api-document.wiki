@@ -21,33 +21,33 @@
 
 ## 返回参数
 
-| 参数名    | 类型   | 必填 | 说明                        |
-| --------- | ------ | ---- | --------------------------- |
-| code      | int    | 是   | 返回码，0代表成功，其他失败 |
-| msg       | string | 是   | 返回码描述                  |
-| requestId | string | 是   | 请求id                      |
-| data      | Object | 是   | 请求数据                    |
+| 参数名    | 类型   | 说明                        |
+| --------- | ------ | --------------------------- |
+| code      | int    | 返回码，0代表成功，其他失败 |
+| msg       | string | 返回码描述                  |
+| requestId | string | 请求id                      |
+| data      | Object | 请求数据                    |
 
 **data**返回参数详情：
 
-| 参数名   | 类型     | 必填 | 说明           |
-| -------- | -------- | ---- | -------------- |
-| bindList | []Object | 是   | 返回绑定列表   |
-| total    | int      | 是   | 返回绑定关系数 |
+| 参数名   | 类型     | 说明           |
+| -------- | -------- | -------------- |
+| bindList | []Object   | 返回绑定列表   |
+| total    | int      | 返回绑定关系数 |
 
 **bind_list**中返回参数详情：
 
-| 参数名         | 类型   | 必填 | 说明                                                         |
-| -------------- | ------ | ---- | ------------------------------------------------------------ |
-| customerId     | string | 是   | 客户id                                                       |
-| businessId     | string | 是   | 业务id（比如这个did集合是做打车的，做快递的等等）            |
-| bindId         | string | 是   | 绑定时候，隐私号服务返回的绑定id                             |
-| customerBindId | string | 是   | 客户自定义的绑定id（由客户决定，需要保证唯一，customerBindId和bindId二选一即可） |
-| phoneA         | string | 是   | A的号码                                                      |
-| phoneB         | string | 是   | B的号码，A、B号码的国码须保持一致                            |
-| did            | string | 是   | pns的绑定虚拟号码                                            |
-| flag           | string | 是   | 其他标识,比特组合,0:none,1:录音                              |
-| expireAt       | uint   | 是   | 过期秒数,若是为0，代表不过期                                 |
+| 参数名         | 类型    | 说明                                                         |
+| -------------- | ------ | ------------------------------------------------------------ |
+| customerId     | string | 客户id                                                       |
+| businessId     | string | 业务id（比如这个did集合是做打车的，做快递的等等）            |
+| bindId         | string | 绑定时候，隐私号服务返回的绑定id                             |
+| customerBindId | string | 客户自定义的绑定id（由客户决定，需要保证唯一，customerBindId和bindId二选一即可） |
+| phoneA         | string | A的号码                                                      |
+| phoneB         | string | B的号码，A、B号码的国码须保持一致                            |
+| did            | string | pns的绑定虚拟号码                                            |
+| flag           | int | 其他标识,比特组合,0:none,1:录音                              |
+| expireAt       | uint  | 过期秒数,若是为0，代表不过期                                 |
 
 
 
