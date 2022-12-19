@@ -17,8 +17,8 @@
 | phoneA                  | 是   | string | A的号码，A、B号码的国码须保持一致                      |
 | phoneB                  | 是   | string | B的号码，A、B号码的国码须保持一致                      |
 | customerBindId          | 否   | string | 客户自定义的绑定id（由客户决定，需要保证唯一），可为空 |
-| flag                    | 否   | string | 其他标识,比特组合,0:none,1:录音                        |
-| expireSecond            | 是   | string | 过期秒数,若是为0，代表不过期                           |
+| flag                    | 否   | int | 其他标识,比特组合,0:none,1:录音                        |
+| expireSecond            | 是   | int | 过期秒数,若是为0，代表不过期                           |
 | audioWhenCallInSuccess  | 否   | string | 呼入成功语音,格式为wav                                 |
 | audioWhenCallInFailed   | 否   | string | 呼入失败语音,格式为wav                                 |
 | audioWhenCallOutSuccess | 否   | string | 呼出成功语音,格式为wav                                 |
