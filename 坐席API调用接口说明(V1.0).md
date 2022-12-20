@@ -53,7 +53,7 @@
 |参数名|必选|类型|说明|
 |:----    |:---|:----- |-----   |
 |token|是|string|获取的token|
-|username   |是  |string | 话机用户名  |
+|username   |是  |string | 话机账号  |
 |phone    |是  |string | 被叫号码  |
 |showphone    |否  |string | 话机显示号码，默认：nxcloud  |
 |orderid  |否  |string | 订单ID 每次调用需要保证唯一，4-32位，数字和字母组合    |
@@ -88,12 +88,12 @@
 |1101|appkey or secretkey invalid. |appkey or secretkey错误  |
 |1201|This token is not available  |token不可用  |
 |1201|This token has expired  |token过期  |
-|1001|Username no exist!  |话机用户不存在  |
-|1002|Username lock,please contact the administrator!  |话机用户被锁定  |
-|1003|User is not registered! please reload  |话机用户没登陆  |
-|1004|User is not registered! please reload |话机用户没登陆  |
-|1005|User is not registered! please reload  |话机用户没登陆  |
-|1006|Username no exist |话机用户不存在  |
+|1001|Username no exist!  |话机账号不存在  |
+|1002|Username lock,please contact the administrator!  |话机账号被锁定  |
+|1003|User is not registered! please reload  |话机账号没登陆  |
+|1004|User is not registered! please reload |话机账号没登陆  |
+|1005|User is not registered! please reload  |话机账号没登陆  |
+|1006|Username no exist |话机账号不存在  |
 |1007|orderid format error |orderid格式错误（只能为数字和字母组合）  |
 |1008|orderid length is too long  |orderid长度超长  |
 |1100|Data error! |数据错误  |
