@@ -29,6 +29,7 @@
 | 2          | whatsapp业务 |
 | 3          | 短信         |
 | 4          | DID业务      |
+| 5          | 隐私号      |
 
 <a name="yFiqL"></a>
 
