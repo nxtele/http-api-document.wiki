@@ -1,7 +1,7 @@
 ## 请求方式 ##
-- 请参照各API接口文档中的说明，指定正确的Content-Type
-- 请参照各API接口文档中的说明，指定正确的Content-Type
-- 请参照各API接口文档中的说明，指定正确的Content-Type
+- 请参照各API接口文档中的说明，在请求头Header参数中指定正确的Content-Type
+- 请参照各API接口文档中的说明，在请求头Header参数中指定正确的Content-Type
+- 请参照各API接口文档中的说明，在请求头Header参数中指定正确的Content-Type
 
 <br/>
 
@@ -37,14 +37,21 @@
 
 ## 签名算法 ##
 
-为了防止API调用过程中被恶意篡改，调用API接口都需要携带请求签名。开放平台服务端会根据请求参数，对签名进行验证，签名不合法的请求将会被拒绝。<br />签名算法为：**`hex(md5(headersStr + bodyStr + accessSecretStr))`**，签名说明：
+为了防止API调用过程中被恶意篡改，调用API接口都需要携带请求签名。开放平台服务端会根据请求参数，对签名进行验证，签名不合法的请求将会被拒绝。
 
+**签名算法**：
+- 对于请求方式为`applicatin/json`的接口，签名算法为：**`hex(md5(headersStr + bodyStr + accessSecretStr))`**
+- 对于请求方式为`multipart/form-data`的接口，签名算法为：**`hex(md5(headersStr + accessSecretStr))`**
+
+**签名说明**：
+<br />
 1. **headersStr** ：取全部必传的header参数（除了`sign`以外），字段排序按ASCII码升序，按`key=val`格式，字段之间以`&`拼接。得到拼接后字符串`accessKey=YOUR_ACCESS_KEY&action=ACTION&bizType=BIZ_TYPE&ts=CURRENT_TIMESTAMP`
 2. **bodyStr**：在上一步骤得到的字符串后拼接上 `&body=body中的json字符串`。注意事项：
-   1. 如果body中的json字符串为null或者为空字符串，无需拼接，跳过该步骤
-   2. 计算签名时取的body中的json字符串一定要和实际发起请求时的body中的json串一样
+   1. 对于请求方式为multipart/form-data的接口，无需拼接bodyStr，跳过该步骤
+   2. 如果body中的json字符串为null或者为空字符串，无需拼接bodyStr，跳过该步骤
    3. 计算签名时取的body中的json字符串一定要和实际发起请求时的body中的json串一样
    4. 计算签名时取的body中的json字符串一定要和实际发起请求时的body中的json串一样
+   5. 计算签名时取的body中的json字符串一定要和实际发起请求时的body中的json串一样
 3. **accessSecretStr**：账号对应密钥，最后以`&accessSecret=YOUR_ACCESS_SECRET`结尾
 4. 使用**MD5算法**生成签名，MD5算法得到的字节流结果转换成**十六进制小写**
 
