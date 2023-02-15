@@ -13,7 +13,7 @@
 | **参数名称** | **参数类型** | **是否必填** | **示例值**                       | **参数描述**                                                 |
 | ------------ | ------------ | ------------ | -------------------------------- | ------------------------------------------------------------ |
 | accessKey    | String       | 是           | fme2na3kdi3ki                    | 用户身份标识                                                 |
-| ts           | String       | 是           | 1655710885431                    | 当前请求的时间戳（单位是毫秒），牛信服务端允许用户端请求最大时间误差为60秒 |
+| ts           | String       | 是           | 1655710885431                    | 当前请求的时间戳（单位是毫秒），牛信服务端允许用户端请求最大时间误差为60000毫秒 |
 | bizType      | String       | 是           | 1                                | [业务类型](#hGhKK)                                           |
 | action       | String       | 是           | send                             | API接口方法，参数值参照各API接口文档中的说明                 |
 | sign         | String       | 是           | 6e9506557d1f289501d333ee2c365826 | API入参参数签名，[签名算法](#yFiqL)                          |
@@ -359,26 +359,31 @@ func calcSign(headers map[string]string, body string, accessSecret string) strin
 <br/>
 
 ## 调用示例 ##
-
-1. **设置参数值**
+以请求方式为`applicatin/json`的接口为例，签名调用过程如下：
+> **1. 设置参数值**
 - Header中的公共参数：
    - `accessKey: fme2na3kdi3ki`
    - `bizType: 1`
    - `action: send`
    - `ts: 1655710885431`
 - body参数：
+   - `{"name":"牛小信","id":10001}`
 
-`{"name":"牛小信","id":10001}`
+<br/>
 
-2. **拼接Header、body、accessSecret**
+> **2. 拼接Header、body、accessSecret**
 
 `accessKey=fme2na3kdi3ki&action=send&bizType=1&ts=1655710885431&body={"name":"牛小信","id":10001}&accessSecret=abciiiko2k3`
 
-3. **生成签名**
+<br/>
+
+> **3. 生成签名**
 
 根据签名算法：`hex(md5(headersStr + bodyStr + accessSecretStr))` <br />进行MD5加密，得到的结果转为十六进制小写。sign:`87c3560d3331ae23f1021e2025722354`
 
-4. **组装HTTP请求**
+<br/>
+
+> **4. 组装HTTP请求**
 
 将签名加入到Header中，发起HTTP请求，最终请求Header、body如下：
 
@@ -390,7 +395,7 @@ func calcSign(headers map[string]string, body string, accessSecret string) strin
    - `sign: 87c3560d3331ae23f1021e2025722354`
 - body参数：
 
-`{"name":"牛小信","id":10001}`
+   - `{"name":"牛小信","id":10001}`
 
 <br/>
 
@@ -401,6 +406,6 @@ func calcSign(headers map[string]string, body string, accessSecret string) strin
 | ---------- | ------------ | ------------------------------------------------------------ |
 | 1001       | 公共参数缺失 | Header中必须携带所有必填的[公共参数](#ggcs)                  |
 | 1002       | 参数错误     | 检查Header中`bizType` 、`action` 参数是否正确；<br/>检查Body中的参数是否正确 |
-| 1003       | 无效签名     | 检查sign值签名计算是否有问题。常见的几种错误原因：<br>1、请求方式错误，需要设置正确的Content-Type（Content-Type参照各API接口文档说明）; <br>2、计算签名时取的body中的json字符串和实际发起请求时的body中的json串不一样;<br>3、签名计算错误，请参照[签名算法](#yFiqL)进行检查 |
-| 1004       | 时间戳已过期 | Header中ts参数有误，牛信服务端允许用户端请求最大时间误差为60秒 |
+| 1003       | 无效签名     | 检查sign值签名计算是否有问题。常见的几种错误原因：<br>1、请求方式错误，需要在请求头Header参数中设置正确的Content-Type（Content-Type参照各API接口文档说明）; <br>2、计算签名时取的body中的json字符串和实际发起请求时的body中的json串不一样;<br>3、签名计算错误，请参照[签名算法](#yFiqL)进行检查 |
+| 1004       | 时间戳已过期 | Header中ts参数有误，这里传的时间戳单位为毫秒，牛信服务端允许用户端请求最大时间误差为60000毫秒 |
 | 1005       | 权限不足     | accessKey错误或当前账号没有相应业务的权限                    |
