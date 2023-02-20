@@ -1,5 +1,8 @@
 ## 接口说明，根据bindId解绑A、B
 
+### 请求url
+https://number.nxcloud.com/api/pns/
+
 ### 请求头
 
 | 参数名    | 类型   | 必填 | 说明                                                         |
@@ -30,6 +33,9 @@
 
 
 ## 请求示例
+
+### 请求url
+https://number.nxcloud.com/api/pns/
 
 ### Header
 
