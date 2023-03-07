@@ -28,7 +28,9 @@
 appkey| String | 是 | | 牛信云WhatsApp应用的appkey
 **business_phone** | String | 是 | 86158xxx1795 | 商户的WhatsApp号码列表，需要带国码,如185xxx99
 messaging_product | String | 是 | whatsapp | 发送消息的通道，应用于WhatsApp消息的发送时，值必须为“whatsapp”
-category| String | 是 |OTP | 模板类型 <br>枚举值: <br>TRANSACTIONAL: 交易事务 发送帐户更新、订单更新、提醒等，分享重要信息<br> MARKETING: 市场营销 发送促销优惠、产品公告等，提高知名度和参与度 <br>OTP: 一次性密码 发送一次性密码，让顾客能够访问其帐户
+category| String | 是 |OTP | 模板类型 <br>枚举值: <br>"MARKETING" : "包括促销或优惠、信息更新或邀请客户回应/采取行动的信息。任何不符合效用或身份验证用途均为营销",
+	<br>"UTILITY" : "促成商定的某个具体请求或交易，或向客户提供与进行中的交易相关的最新信息，包括售后通知和定期账单",
+	<br>"AUTHENTICATION" ："使商家可以使用一次性密码验证用户身份，可能会在登录过程的多个步骤中出现（如帐号认证、帐号找回、诚信挑战）"
 language| String | 是 |zh_CN | 语言编码，例如zh_CN
 name| String | 是 | | 模板名称
 components| array[component object]| 是 | | 模板组件
@@ -71,7 +73,7 @@ body（application/json） 参数：
     "messaging_product": "whatsapp",
     "business_phone": "185xxx99",
     "name": "normal_text",
-    "category": "OTP",
+    "category": "MARKETING",
     "language": "zh_CN",
     "components": [
         {
@@ -90,7 +92,7 @@ body（application/json） 参数：
 	"messaging_product": "whatsapp",
 	"business_phone": "185xxx99",
 	"name": "normal_text3",
-	"category": "OTP",
+	"category": "MARKETING",
 	"language": "en_US",
 	"components": [{
 			"type": "HEADER",
@@ -140,7 +142,7 @@ body（application/json） 参数：
 	"messaging_product": "whatsapp",
 	"business_phone": "185xxx99",
 	"name": "otp_1",
-	"category": "OTP",
+	"category": "MARKETING",
 	"language": "en_US",
 	"components": [{
 			"type": "HEADER",
@@ -181,7 +183,7 @@ body（application/json） 参数：
 }
 ```
 
-- 简单OTP模板
+- 简单MARKETING模板
 body（application/json） 参数：
 ```json
 {
@@ -189,7 +191,7 @@ body（application/json） 参数：
 	"messaging_product": "whatsapp",
 	"business_phone": "185xxx99",
 	"name": "otp_test",
-	"category": "OTP",
+	"category": "MARKETING",
 	"language": "en",
 	"components": [
 		{
