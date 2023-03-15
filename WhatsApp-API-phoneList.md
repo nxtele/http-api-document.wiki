@@ -16,7 +16,7 @@
 | accessKey    | String       | 是           | fmexxx3ki                    | 用户身份标识                                                 |
 | ts           | String       | 是           | 1655710885431                    | 当前请求的时间戳（单位是毫秒），牛信服务端允许用户端请求最大时间误差为60秒 |
 | bizType      | String       | 是           | 2                                | WhatsApp业务类型，取固定值“2”                      |
-| action       | String       | 是           | getPhone                               | WhatsApp业务操作，取固定值“getPhone”                     |
+| action       | String       | 是           | phoneList                               | WhatsApp业务操作，取固定值“phoneList”                     |
 | sign         | String       | 是           | 6e95xxx826 | API入参参数签名，[签名算法](https://github.com/nxtele/http-api-document/wiki/API接口调用约定) |
 
 ### body参数：
@@ -104,3 +104,5 @@ code | message | 解决办法
 1000~100X | 鉴权问题 | 详情查看API鉴权部分
 9000 | 参数异常 | 参数遗漏，请检查必须的参数
 9001 | 系统业务错误 | 请联系技术人员排除问题
+9007| 非集成商请求 | 请确认是否集成商
+9008 | APPKEY不存在 | 请确认APPKEY是否正确
