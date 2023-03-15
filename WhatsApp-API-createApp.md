@@ -30,7 +30,6 @@ webhook | String | 是 | https://***/api/webhook/whatsApp | webhook地址
 
 ## 请求示例
 
-### 文本消息请求示例
 body（application/json） 参数：
 ```json
 {
