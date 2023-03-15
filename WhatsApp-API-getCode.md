@@ -46,21 +46,13 @@ code | Integer | 结果编码
 data | JsonObject | 请求结果
 message | String | 请求结果说明
 
-- data object参数：
-
-参数名 | 类型 | 说明
--- | -- | --
-verificationCode| String| 验证码
-
 ## 响应示例
 
 ### 成功示例
 ```json
 {
     "code": 0,
-    "data": {
-        "verificationCode": "5411"
-    },
+    "data": {},
     "message": "请求成功"
 }
 ```
