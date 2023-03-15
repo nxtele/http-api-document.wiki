@@ -29,7 +29,6 @@ phone_number| String | 是 | 185xxx99 | 号码
 
 ## 请求示例
 
-### 文本消息请求示例
 body（application/json） 参数：
 ```json
 {
