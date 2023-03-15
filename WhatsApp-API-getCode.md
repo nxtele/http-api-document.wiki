@@ -30,7 +30,6 @@ method | String | 是 | sms | 枚举值sms voice
 
 ## 请求示例
 
-### 文本消息请求示例
 body（application/json） 参数：
 ```json
 {
