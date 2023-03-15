@@ -90,6 +90,7 @@ WhatsApp
 * [编辑模板信息](https://github.com/nxtele/http-api-document/wiki/WhatsApp-API-updateTemplate)
 * [删除模板信息](https://github.com/nxtele/http-api-document/wiki/WhatsApp-API-deleteTemplate)
 * [上传模板示例文件](https://github.com/nxtele/http-api-document/wiki/WhatsApp-API-uploadTemplateFile)
+* [集成商-创建客户应用](https://github.com/nxtele/http-api-document/wiki/WhatsApp-API-createApp)
 
 隐私号
 * [提交AB进行绑定](https://github.com/nxtele/http-api-document/wiki/PNS-API-bind)
