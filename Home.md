@@ -91,6 +91,10 @@ WhatsApp
 * [上传模板示例文件](https://github.com/nxtele/http-api-document/wiki/WhatsApp-API-uploadTemplateFile)
 * [创建客户应用](https://github.com/nxtele/http-api-document/wiki/WhatsApp-API-createApp)
 * [客户应用的号码列表](https://github.com/nxtele/http-api-document/wiki/WhatsApp-API-phoneList)
+* [获取验证码](https://github.com/nxtele/http-api-document/wiki/WhatsApp-API-getCode)
+* [核验验证码](https://github.com/nxtele/http-api-document/wiki/WhatsApp-API-checkCode)
+* [创建本地客户端](https://github.com/nxtele/http-api-document/wiki/WhatsApp-API-createClient)
+* [嵌入式页面登录](https://github.com/nxtele/http-api-document/wiki/WhatsApp-API-login)
 
 隐私号
 * [提交AB进行绑定](https://github.com/nxtele/http-api-document/wiki/PNS-API-bind)
