@@ -30,7 +30,6 @@ code | String | 是 | 1541| 验证码
 
 ## 请求示例
 
-### 文本消息请求示例
 body（application/json） 参数：
 ```json
 {
