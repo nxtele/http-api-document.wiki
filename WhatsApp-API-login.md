@@ -31,13 +31,21 @@ code | Integer | 结果编码
 data | JsonObject | 请求结果
 message | String | 请求结果说明
 
+- data object参数：
+
+参数名 | 类型 | 说明
+-- | -- | --
+token| String| 嵌入式页面登录token
+
 ## 响应示例
 
 ### 成功示例
 ```json
 {
     "code": 0,
-    "data": null,
+    "data": {
+        "token": "50abe943xxxe26128e56b08"
+    },
     "message": "请求成功"
 }
 ```
