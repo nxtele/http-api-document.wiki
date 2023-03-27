@@ -2,7 +2,7 @@
 通过API发起核验验证码服务（仅供集成商使用）
 - URL：`https://api2.nxcloud.com/api/wa/integrator/embedded/register/checkCode`
 - Method：`POST`
-- Content-Type：`applicatin/json`
+- Content-Type：`application/json`
 - 需要鉴权：`是`
 
 ## 鉴权机制
