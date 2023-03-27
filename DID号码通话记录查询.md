@@ -2,7 +2,7 @@ DID号码通话记录查询
 
 - URL：`https://api2.nxcloud.com/api/did/cdr`
 - Method：`POST`
-- Content-Type：`applicatin/json`
+- Content-Type：`application/json`
 - 需要鉴权：`是`
 
 <br>
