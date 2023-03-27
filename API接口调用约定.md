@@ -40,7 +40,7 @@
 为了防止API调用过程中被恶意篡改，调用API接口都需要携带请求签名。开放平台服务端会根据请求参数，对签名进行验证，签名不合法的请求将会被拒绝。
 
 **签名算法**：
-- 对于请求方式为`applicatin/json`的接口，签名算法为：**`hex(md5(headersStr + bodyStr + accessSecretStr))`**
+- 对于请求方式为`application/json`的接口，签名算法为：**`hex(md5(headersStr + bodyStr + accessSecretStr))`**
 - 对于请求方式为`multipart/form-data`的接口，签名算法为：**`hex(md5(headersStr + accessSecretStr))`**
 
 **签名说明**：
@@ -359,7 +359,7 @@ func calcSign(headers map[string]string, body string, accessSecret string) strin
 <br/>
 
 ## 调用示例 ##
-以请求方式为`applicatin/json`的接口为例，签名调用过程如下：
+以请求方式为`application/json`的接口为例，签名调用过程如下：
 > **1. 设置参数值**
 - Header中的公共参数：
    - `accessKey: fme2na3kdi3ki`
