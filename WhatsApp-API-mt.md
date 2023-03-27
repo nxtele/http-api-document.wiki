@@ -2,7 +2,7 @@
 通过API发起WhatsApp号码消息发送服务
 - URL：`https://api2.nxcloud.com/api/wa/mt`
 - Method：`POST`
-- Content-Type：`applicatin/json`
+- Content-Type：`application/json`
 - 需要鉴权：`是`
 
 ## 鉴权机制
