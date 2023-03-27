@@ -2,7 +2,7 @@
 通过API删除已上传到WhatsApp的文件信息
 - URL：`https://api2.nxcloud.com/api/wa/deleteMedia`
 - Method：`POST`
-- Content-Type：`applicatin/json`
+- Content-Type：`application/json`
 - 需要鉴权：`是`
 
 ## 鉴权机制
