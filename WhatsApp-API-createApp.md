@@ -2,7 +2,7 @@
 通过API发起客户应用创建服务（仅供集成商使用）
 - URL：`https://api2.nxcloud.com/api/wa/integrator/embedded/register/createApp`
 - Method：`POST`
-- Content-Type：`applicatin/json`
+- Content-Type：`application/json`
 - 需要鉴权：`是`
 
 ## 鉴权机制
