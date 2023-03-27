@@ -3,7 +3,7 @@
 
 - URL：`webhook_url`
 - Method：`POST`
-- Content-Type：`applicatin/json`
+- Content-Type：`application/json`
 
 ## 状态回复
 对调用WhatsApp-API发送消息的场景，提供消息的回执情况
