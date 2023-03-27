@@ -2,7 +2,7 @@
 通过API标记WhatsApp商户号码的入站消息为已读状态
 - URL：`https://api2.nxcloud.com/api/wa/markMessageAsRead`
 - Method：`POST`
-- Content-Type：`applicatin/json`
+- Content-Type：`application/json`
 - 需要鉴权：`是`
 
 ## 鉴权机制
