@@ -41,77 +41,20 @@ traceId | String | 链路追踪ID
 
 - data array参数：
 
-
-
-   /**
-     * 显示英文名称
-     */
-    display_en_name?: string;
-    /**
-     * 显示名称
-     */
-    display_name?: string;
-    /**
-     * 字段类型
-     */
-    field_type?: number;
-    /**
-     * 字段类型定义信息
-     */
-    field_type_info?: string;
-    /**
-     * id
-     */
-    id: number;
-    /**
-     * 是否显示
-     */
-    is_display?: boolean;
-    /**
-     * 是否系统预置
-     */
-    is_preset?: boolean;
-    /**
-     * 字段名称
-     */
-    name?: string;
-    /**
-     * 备注
-     */
-    remark?: string;
-    /**
-     * 是否必填
-     */
-    required?: boolean;
-    /**
-     * 字段顺序
-     */
-    sequence?: number;
-    /**
-     * 租户id
-     */
-    tenantId: number;
-
-
-
-
-
-
 参数名 | 类型 | 说明
 -- | -- | --
+id| Integer| id
+tenantId| Integer| 租户id
+name| String | 字段名称
+display_name| String | 显示名称
 display_en_name| String | 显示英文名称
-display_en_name| String | 显示英文名称
-display_en_name| String | 显示英文名称
-display_en_name| String | 显示英文名称
-display_en_name| String | 显示英文名称
-display_en_name| String | 显示英文名称
-display_en_name| String | 显示英文名称
-display_en_name| String | 显示英文名称
-display_en_name?: string
-
-
-
-
+is_display| Boolean | 是否显示
+field_type| Integer| 字段类型
+required| Boolean | 是否必填
+sequence| String | 字段顺序
+remark| String | 备注
+field_type_info| String | 字段类型定义信息
+is_preset| Boolean | 是否系统预置
 
 
 
