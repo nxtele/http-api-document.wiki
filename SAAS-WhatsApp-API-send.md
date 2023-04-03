@@ -131,8 +131,7 @@ traceId | String | 链路追踪ID
 
 参数名 | 类型 | 说明
 -- | -- | --
-messaging_product | String | 通信通道类型
-messages | array[message JsonObject] | 消息序列
+message_id | String | 消息ID
 
 - message object参数：
 
