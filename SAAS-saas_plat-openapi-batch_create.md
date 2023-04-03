@@ -75,7 +75,7 @@ body（application/json） 参数：
                 94
             ],
             "remark": "nisi amet",
-            "time_zone": "UTC+8",
+            "time_zone": "GMT+8",
             "gender": 0,
             "customize_field": "officia in qui"
         },
@@ -95,7 +95,7 @@ body（application/json） 参数：
                 9
             ],
             "remark": "ut",
-            "time_zone": "UTC+8",
+            "time_zone": "GMT+8",
             "gender": 1,
             "customize_field": "nulla"
         }
