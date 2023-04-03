@@ -28,33 +28,18 @@
 type| integer| 是 | 1| 0:放弃旧数据，使用新数据 1:基于旧数据更新/增加数据项目 2:保留旧数据、放弃新数据
 tenant_id| integer| 是 | 123| 租户id
 customers| array| 是 | whatsapp | 批量创建,单次限制100
-   first_name | String | 否| First Name最大长度为128字符
-   last_name| String | 否| Last Name最大长度为128字符
-   sms_phone| String | 否| 手机号码最大长度为30字符
-   whats_app_phone| String | 否| WhatsApp最大长度为30字符
-   country| String | 否| 国家 最大长度为50字符
-   email| String | 否| 邮箱最大长度为50字符
-   address| String | 否| 街道最大长度为100字符
-   birthday| String | 否| 生日 yyyy-MM-dd
-   source| String | 否| 来源最大长度50个字符
-tags| array[integer]| 否| 标签ID列表
-remark| String | 否| remark 最大长度100个字符
-time_zone| String | 否| 时区   
-gender| integer| 否 | 性别,1男, 0 女
-customize_field| String | 否| 自定义字段数据
+tags| array[integer]| 否| -| 标签ID列表
+remark| String | 否|  -|remark 最大长度100个字符
+time_zone| String | 否| -| 时区   
+gender| integer| 否 | -| 性别,1男, 0 女
+customize_field| String | 否| -|自定义字段数据
 #### 消息类型
-
-模板消息参数：
-
-参数名 | 类型 | 必选 | 示例值 | 说明
--- | -- | -- | -- | --
-template | JsonObject| 否 | [参照请求示例](#模板消息请求示例)  | 模板消息内容，type=template必填
 
 - customers参数：
 
 参数名 | 类型 | 必选 | 示例值 | 说明
 -- | -- | -- | -- | --
-first_name | String | 否| First Name最大长度为128字符
+first_name | String | 否| -|First Name最大长度为128字符
    last_name| String | 否|-| Last Name最大长度为128字符
    sms_phone| String | 否| -|手机号码最大长度为30字符
    whats_app_phone| String | 否|-| WhatsApp最大长度为30字符
@@ -64,83 +49,118 @@ first_name | String | 否| First Name最大长度为128字符
    birthday| String | 否|-| 生日 yyyy-MM-dd
    source| String | 否| -|来源最大长度50个字符
 
-name | String | 是 | - | 模板名称。
-language | JsonObject | 是 | - | 模板语言设置信息。
-components | array[component JsonObject] | 否 | - | 模板内组件的变量设置信息序列。
-
-- language object参数：
-
-参数名 | 类型 | 必选 | 示例值 | 说明
--- | -- | -- | -- | --
-code | String | 是 | - | 语言代码，[参照支持的模板语言](#模板语言)。
-policy | String | 是 | - | 固定值为deterministic。
-
-- component object参数：
-
-参数名 | 类型 | 必选 | 示例值 | 说明
--- | -- | -- | -- | --
-type | String | 是 | - | 组件类型，可以是header，body <br> 1）当type=header时，设置模板头部的变量信息；<br>2）当type=body时，设置模板内容的变量信息；<br>
-parameters | array[parameter JsonObject] | 否 | - | 组件参数列表。
-
-- parameter object参数：
-
-参数名 | 类型 | 必选 | 示例值 | 说明
--- | -- | -- | -- | --
-type | String | 是 | - | 其中：<br>1）当component object的 type=header时，可以为image；<br>2）当component object的 type=body时，取值为text； <br>
-text | String | 否 | - | 仅type= text时为必须，设置对应参数的文本内容。type为其它类型时无该项
-image | JsonObject | 否 | - | 仅type= image时为必须，设置对应参数的图片内容，image object定义参照图片消息。type为其它类型时无该项
-
-- image object参数：
-
-参数名 | 类型 | 必选 | 示例值 | 说明
--- | -- | -- | -- | --
-link | String | 是 | - | 图片的URL链接。必须是 HTTP/HTTPS URLs。
-
 ## 请求示例
 
-### 模板消息请求示例
-- 模板消息（参数模板消息）
-
+### 批量发送请求示例
 body（application/json） 参数：
 ```json
 {
-    "appkey": "f543ertg",
-    "business_phone": "185xxxx8399",
-    "messaging_product": "whatsapp",
-    "recipient_type": "individual",
-    "to": "86136xxxx9759",
-    "type": "template",
-    "template": {
-		"name": "text_template",
-		"language": {
-			"code": "en_US",
-			"policy": "deterministic"
-		},
-		"components": [
-                        {
-				"type": "header",
-				"parameters": [{
-					"type": "image",
-					"image": {
-						"link": "https://imglink"
-					}
-				}]
-			}
-			{
-				"type": "body",
-				"parameters": [
-					{
-						"type": "text",
-						"text": "David"
-					},
-					{
-						"type": "text",
-						"text": "B520"
-					}
-				]
-			}
-		]
-	}
+    "type": 46,
+    "tenant_id": 28,
+    "customers": [
+        {
+            "first_name": "影传她称又",
+            "last_name": "目克快近段加整",
+            "sms_phone": "18163725558",
+            "whats_app_phone": "18667728886",
+            "country": "nisi aute ex do",
+            "email": "n.yxceiqtqc@qq.com",
+            "address": "贵州省威海市东坡区",
+            "birthday": "1976-04-12",
+            "source": "voluptate Excepteur",
+            "tags": [
+                62,
+                49,
+                84,
+                94
+            ],
+            "remark": "nisi amet",
+            "time_zone": "2000-03-14 21:53:04",
+            "gender": 65,
+            "customize_field": "officia in qui"
+        },
+        {
+            "first_name": "派样区学",
+            "last_name": "个圆处型图具保",
+            "sms_phone": "18135539411",
+            "whats_app_phone": "18178516529",
+            "country": "irure ad adipisicing sed",
+            "email": "o.kleejvdy@qq.com",
+            "address": "福建省泰安市武进区",
+            "birthday": "2015-08-19",
+            "source": "aliquip laboris dolore",
+            "tags": [
+                68,
+                10,
+                9
+            ],
+            "remark": "ut",
+            "time_zone": "1979-06-15 03:11:42",
+            "gender": 77,
+            "customize_field": "nulla"
+        },
+        {
+            "first_name": "少展干到易而",
+            "last_name": "已属立容所",
+            "sms_phone": "19823124108",
+            "whats_app_phone": "13876316130",
+            "country": "ad voluptate cupidatat nulla",
+            "email": "j.qojbep@qq.com",
+            "address": "江西省营口市其它区",
+            "birthday": "1981-03-26",
+            "source": "in cupidatat enim sunt pariatur",
+            "tags": [
+                92,
+                11,
+                68,
+                85
+            ],
+            "remark": "velit commodo Lorem",
+            "time_zone": "2007-02-04 04:30:02",
+            "gender": 59,
+            "customize_field": "dolor"
+        },
+        {
+            "first_name": "面想书教华",
+            "last_name": "导六话导选",
+            "sms_phone": "18626386809",
+            "whats_app_phone": "18692774567",
+            "country": "dolor fugiat esse",
+            "email": "k.kvmqsjh@qq.com",
+            "address": "山西省吐鲁番地区勐海县",
+            "birthday": "1975-07-27",
+            "source": "pariatur",
+            "tags": [
+                60,
+                22,
+                83,
+                96
+            ],
+            "remark": "officia anim mollit cupidatat dolor",
+            "time_zone": "2006-03-07 22:00:44",
+            "gender": 16,
+            "customize_field": "est consectetur dolor irure"
+        },
+        {
+            "first_name": "道见况包信",
+            "last_name": "本备到广",
+            "sms_phone": "18669376513",
+            "whats_app_phone": "13110670522",
+            "country": "nisi in in ea",
+            "email": "z.rzwreyrd@qq.com",
+            "address": "江苏省舟山市埇桥区",
+            "birthday": "2015-02-17",
+            "source": "consectetur velit",
+            "tags": [
+                71,
+                96
+            ],
+            "remark": "qui",
+            "time_zone": "1991-05-26 15:39:17",
+            "gender": 79,
+            "customize_field": "incididunt ut in tempor velit"
+        }
+    ]
 }
 ```
 
