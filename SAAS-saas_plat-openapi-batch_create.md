@@ -1,6 +1,6 @@
 # 批量创建客户
 批量创建客户
-- URL：`https://api.nxcloud.com/saas_plat/openapi/batch_create`
+- URL：`https://app.nxcloud.com/saas_plat/openapi/batch_create`
 - Method：`POST`
 - Content-Type：`application/json`
 - 需要鉴权：`是`
