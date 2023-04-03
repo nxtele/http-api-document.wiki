@@ -108,4 +108,4 @@ WhatsApp
 * [余额查询](https://github.com/nxtele/http-api-document/wiki/余额查询)
 
 NXLINK
-* [发送WhatsApp消息](https://github.com/nxtele/http-api-document/wiki/WhatsApp-API-mt)
+* [发送WhatsApp消息](https://github.com/nxtele/http-api-document/wiki/saas/wa/send)
