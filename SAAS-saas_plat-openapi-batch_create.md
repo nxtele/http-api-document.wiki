@@ -45,7 +45,7 @@ first_name | String | 否| -|First Name最大长度为128字符
    whats_app_phone| String | 否|-| WhatsApp最大长度为30字符
    country| String | 否| -|国家 最大长度为50字符
    email| String | 否| -|邮箱最大长度为50字符
-   address| String | 否|-|-| 街道最大长度为100字符
+   address| String | 否|-| 街道最大长度为100字符
    birthday| String | 否|-| 生日 yyyy-MM-dd
    source| String | 否| -|来源最大长度50个字符
 
