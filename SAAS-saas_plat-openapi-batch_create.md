@@ -186,107 +186,10 @@ message_id | String | 消息ID
 {
 	"code": 0,
 	"message": "",
-	"data": {
-		"message_id": "gBGGhSNXV1dfAglVQ0RRuE3YWhc"
-	},
+	"data": "",
 	"traceId": "56bf81643292cd6a89ecde64ae00db13"
 }
 ```
-
-## 响应码说明
-
-code | message | 解决办法
--- | -- | --
-0 | 请求成功 | 
--1 | 请求失败 | 请联系技术人员排除问题
-1000~100X | 鉴权问题 | 详情查看API鉴权部分
-21058 | 参数异常 | tenant_id 必填
-21059 | 参数异常 | app_key 必填
-21060 | 参数异常 | business_phone 必填
-21061 | 参数异常 | to (接受方号码) 必填
-21062 | 参数异常 | type 必填,可选值[template]
-21063 | 参数异常 | template 必填
-22020 | 业务异常 | 客户不存在
-22041 | 业务异常 | 云平台发送失败
-22042 | 业务异常 | 发送WhatsApp信息失败
-22049 | 业务异常 | business_phone={0}的商户不存在
-22089 | 业务异常 | 号码不可用(No Core App)
-22090 | 业务异常 | 非法的号码
-22091 | 业务异常 | 非WhatsApp用户
-22092 | 业务异常 | 不存在语言包: {0}
-22093 | 业务异常 | 模板不存在
-22123 | 业务异常 | 商户手机号错误
-22124 | 业务异常 | 应用不存在/不可用
-22122 | 业务异常 | 应用没有对应国家报价
-22125 | 业务异常 | 账号余额不足
-22126 | 业务异常 | 该whatsapp号码未绑定应用
-
-
-## 模板语言
-
-语言 | 代码 |   | 语言 | 代码 |   | 语言 | 代码
--- | -- | -- | -- | -- | -- | -- | --
-Afrikaans | af |   | Greek | el |   | Portuguese (BR) | pt_BR
-Albanian | sq |   | Gujarati | gu |   | Portuguese (POR) | pt_PT
-Arabic | ar |   | Hebrew | he |   | Punjabi | pa
-Azerbaijani | az |   | Hindi | hi |   | Romanian | ro
-Bengali | bn |   | Hungarian | hu |   | Russian | ru
-Bulgarian | bg |   | Indonesian | id |   | Serbian | sr
-Catalan | ca |   | Irish | ga |   | Slovak | sk
-Chinese (CHN) | zh_CN |   | Italian | it |   | Slovenian | sl
-Chinese (HKG) | zh_HK |   | Japanese | ja |   | Spanish | es
-Chinese (TAI) | zh_TW |   | Kannada | kn |   | Spanish (ARG) | es_AR
-Croatian | hr |   | Kazakh | kk |   | Spanish (SPA) | es_ES
-Czech | cs |   | Korean | ko |   | Spanish (MEX) | es_MX
-Danish | da |   | Lao | lo |   | Swahili | sw
-Dutch | nl |   | Latvian | lv |   | Swedish | sv
-English | en |   | Lithuanian | lt |   | Tamil | ta
-English (UK) | en_GB |   | Macedonian | mk |   | Telugu | te
-English (US) | en_US |   | Malay | ms |   | Thai | th
-Estonian | et |   | Marathi | mr |   | Turkish | tr
-Filipino | fil |   | Norwegian | nb |   | Ukrainian | uk
-Finnish | fi |   | Persian | fa |   | Urdu | ur
-French | fr |   | Polish | pl |   | Uzbek | uz
-German | de |   |   |   |   | Vietnamese | vi
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 
