@@ -30,7 +30,7 @@ business_phone | String | 是 | 86158xxxx1795 | 消息发送方的WhatsApp号码
 messaging_product | String | 是 | whatsapp | 发送消息的通道，应用于WhatsApp消息的发送时，值必须为“whatsapp”
 recipient_type | String | 是 | individual | 消息接收方类型，应用于WhatsApp消息的发送时，值必须为“individual”
 to | String | 是 | 86158xxxx1795 | 消息接收方的WhatsApp号码，需要带国码。如86158xxxx1795
-type | String | 是 | text | 支持以下消息类型的发送：<br> template 模板<br>
+type | String | 是 | template | 支持以下消息类型的发送：<br> template 模板<br>
 template | JsonObject | 是 | - | 仅type= template时为必须，模板消息内容<br>
 
 #### 消息类型
