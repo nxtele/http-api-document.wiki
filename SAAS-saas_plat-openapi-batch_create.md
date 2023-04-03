@@ -59,11 +59,11 @@ body（application/json） 参数：
     "tenant_id": 28,
     "customers": [
         {
-            "first_name": "影传她称又",
-            "last_name": "目克快近段加整",
+            "first_name": "张",
+            "last_name": "三",
             "sms_phone": "18163725558",
             "whats_app_phone": "18667728886",
-            "country": "nisi aute ex do",
+            "country": "中国",
             "email": "n.yxceiqtqc@qq.com",
             "address": "贵州省威海市东坡区",
             "birthday": "1976-04-12",
@@ -75,16 +75,16 @@ body（application/json） 参数：
                 94
             ],
             "remark": "nisi amet",
-            "time_zone": "2000-03-14 21:53:04",
+            "time_zone": "UTC+8",
             "gender": 0,
             "customize_field": "officia in qui"
         },
         {
-            "first_name": "派样区学",
-            "last_name": "个圆处型图具保",
+            "first_name": "李",
+            "last_name": "四",
             "sms_phone": "18135539411",
             "whats_app_phone": "18178516529",
-            "country": "irure ad adipisicing sed",
+            "country": "中国",
             "email": "o.kleejvdy@qq.com",
             "address": "福建省泰安市武进区",
             "birthday": "2015-08-19",
@@ -95,7 +95,7 @@ body（application/json） 参数：
                 9
             ],
             "remark": "ut",
-            "time_zone": "1979-06-15 03:11:42",
+            "time_zone": "UTC+8",
             "gender": 1,
             "customize_field": "nulla"
         }
