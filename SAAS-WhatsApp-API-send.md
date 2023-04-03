@@ -133,12 +133,6 @@ traceId | String | 链路追踪ID
 -- | -- | --
 message_id | String | 消息ID
 
-- message object参数：
-
-参数名 | 类型 | 说明
--- | -- | --
-id | String | 系统生成的唯一的ID
-
 ## 响应示例
 
 ### 成功示例
