@@ -125,6 +125,7 @@ body（application/json） 参数：
 code | Integer | 结果编码
 data | JsonObject | 请求结果
 message | String | 请求结果说明
+traceId | String | 链路追踪ID
 
 - data object参数：
 
