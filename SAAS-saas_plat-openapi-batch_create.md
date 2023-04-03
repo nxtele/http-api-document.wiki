@@ -30,10 +30,21 @@ tenant_id| integer| 是 | 123| 租户id
 customers| array| 是 | whatsapp | 批量创建,单次限制100
    first_name | String | 否| First Name最大长度为128字符
    last_name| String | 否| Last Name最大长度为128字符
-recipient_type | String | 是 | individual | 消息接收方类型，应用于WhatsApp消息的发送时，值必须为“individual”
-to | String | 是 | 86158xxxx1795 | 消息接收方的WhatsApp号码，需要带国码。如86158xxxx1795
-type | String | 是 | text | 支持以下消息类型的发送：<br> template 模板<br>
+   sms_phone| String | 否| 手机号码最大长度为30字符
+   whats_app_phone| String | 否| WhatsApp最大长度为30字符
+   country| String | 否| 国家 最大长度为50字符
+   email| String | 否| 邮箱最大长度为50字符
+   address| String | 否| 街道最大长度为100字符
+   birthday| String | 否| 生日 yyyy-MM-dd
+   source| String | 否| 来源最大长度50个字符
 
+
+
+tags| array[Long]| 否| 标签ID列表
+remark| String | 否| remark 最大长度100个字符
+time_zone| String | 否| 时区   
+gender| integer| 否 | 性别,1男, 0 女
+customize_field| String | 否| 自定义字段数据
 #### 消息类型
 
 模板消息参数：
