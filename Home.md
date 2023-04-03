@@ -109,4 +109,5 @@ WhatsApp
 
 NXLINK
 * [发送WhatsApp消息](https://github.com/nxtele/http-api-document/wiki/SAAS-WhatsApp-API-send)
+* [webhook](https://github.com/nxtele/http-api-document/wiki/SAAS-WhatsApp-API-webhook)
 * [批量创建客户](https://github.com/nxtele/http-api-document/wiki/SAAS-saas_plat-openapi-batch_create)
