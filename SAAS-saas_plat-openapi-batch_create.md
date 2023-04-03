@@ -50,10 +50,20 @@ customize_field| String | 否| 自定义字段数据
 -- | -- | -- | -- | --
 template | JsonObject| 否 | [参照请求示例](#模板消息请求示例)  | 模板消息内容，type=template必填
 
-- template object参数：
+- customers参数：
 
 参数名 | 类型 | 必选 | 示例值 | 说明
 -- | -- | -- | -- | --
+first_name | String | 否| First Name最大长度为128字符
+   last_name| String | 否|-| Last Name最大长度为128字符
+   sms_phone| String | 否| -|手机号码最大长度为30字符
+   whats_app_phone| String | 否|-| WhatsApp最大长度为30字符
+   country| String | 否| -|国家 最大长度为50字符
+   email| String | 否| -|邮箱最大长度为50字符
+   address| String | 否|-|-| 街道最大长度为100字符
+   birthday| String | 否|-| 生日 yyyy-MM-dd
+   source| String | 否| -|来源最大长度50个字符
+
 name | String | 是 | - | 模板名称。
 language | JsonObject | 是 | - | 模板语言设置信息。
 components | array[component JsonObject] | 否 | - | 模板内组件的变量设置信息序列。
