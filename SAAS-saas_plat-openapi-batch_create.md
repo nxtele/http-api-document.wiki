@@ -76,7 +76,7 @@ body（application/json） 参数：
             ],
             "remark": "nisi amet",
             "time_zone": "2000-03-14 21:53:04",
-            "gender": 65,
+            "gender": 0,
             "customize_field": "officia in qui"
         },
         {
@@ -96,69 +96,8 @@ body（application/json） 参数：
             ],
             "remark": "ut",
             "time_zone": "1979-06-15 03:11:42",
-            "gender": 77,
+            "gender": 1,
             "customize_field": "nulla"
-        },
-        {
-            "first_name": "少展干到易而",
-            "last_name": "已属立容所",
-            "sms_phone": "19823124108",
-            "whats_app_phone": "13876316130",
-            "country": "ad voluptate cupidatat nulla",
-            "email": "j.qojbep@qq.com",
-            "address": "江西省营口市其它区",
-            "birthday": "1981-03-26",
-            "source": "in cupidatat enim sunt pariatur",
-            "tags": [
-                92,
-                11,
-                68,
-                85
-            ],
-            "remark": "velit commodo Lorem",
-            "time_zone": "2007-02-04 04:30:02",
-            "gender": 59,
-            "customize_field": "dolor"
-        },
-        {
-            "first_name": "面想书教华",
-            "last_name": "导六话导选",
-            "sms_phone": "18626386809",
-            "whats_app_phone": "18692774567",
-            "country": "dolor fugiat esse",
-            "email": "k.kvmqsjh@qq.com",
-            "address": "山西省吐鲁番地区勐海县",
-            "birthday": "1975-07-27",
-            "source": "pariatur",
-            "tags": [
-                60,
-                22,
-                83,
-                96
-            ],
-            "remark": "officia anim mollit cupidatat dolor",
-            "time_zone": "2006-03-07 22:00:44",
-            "gender": 16,
-            "customize_field": "est consectetur dolor irure"
-        },
-        {
-            "first_name": "道见况包信",
-            "last_name": "本备到广",
-            "sms_phone": "18669376513",
-            "whats_app_phone": "13110670522",
-            "country": "nisi in in ea",
-            "email": "z.rzwreyrd@qq.com",
-            "address": "江苏省舟山市埇桥区",
-            "birthday": "2015-02-17",
-            "source": "consectetur velit",
-            "tags": [
-                71,
-                96
-            ],
-            "remark": "qui",
-            "time_zone": "1991-05-26 15:39:17",
-            "gender": 79,
-            "customize_field": "incididunt ut in tempor velit"
         }
     ]
 }
