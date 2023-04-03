@@ -173,12 +173,6 @@ data | JsonObject | 请求结果
 message | String | 请求结果说明
 traceId | String | 链路追踪ID
 
-- data object参数：
-
-参数名 | 类型 | 说明
--- | -- | --
-message_id | String | 消息ID
-
 ## 响应示例
 
 ### 成功示例
