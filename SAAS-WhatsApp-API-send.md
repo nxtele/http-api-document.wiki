@@ -74,7 +74,7 @@ image | JsonObject | 否 | - | 仅type= image时为必须，设置对应参数�
 
 参数名 | 类型 | 必选 | 示例值 | 说明
 -- | -- | -- | -- | --
-link | String | 否（与id 二选一） | - | 图片的URL链接。必须是 HTTP/HTTPS URLs。
+link | String | 是 | - | 图片的URL链接。必须是 HTTP/HTTPS URLs。
 
 ## 请求示例
 
