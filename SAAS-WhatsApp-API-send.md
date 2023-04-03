@@ -66,7 +66,7 @@ parameters | array[parameter JsonObject] | 否 | - | 组件参数列表。
 
 参数名 | 类型 | 必选 | 示例值 | 说明
 -- | -- | -- | -- | --
-type | String | 是 | - | 其中：<br>1）当component object的 type=header时，可以为text，image；<br>2）当component object的 type=body时，取值为text； <br>
+type | String | 是 | - | 其中：<br>1）当component object的 type=header时，可以为image；<br>2）当component object的 type=body时，取值为text； <br>
 text | String | 否 | - | 仅type= text时为必须，设置对应参数的文本内容。type为其它类型时无该项
 image | JsonObject | 否 | - | 仅type= image时为必须，设置对应参数的图片内容，image object定义参照图片消息。type为其它类型时无该项
 
