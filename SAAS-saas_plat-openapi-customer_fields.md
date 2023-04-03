@@ -54,7 +54,7 @@ required| Boolean | 是否必填
 sequence| String | 字段顺序
 remark| String | 备注
 field_type_info| String | 字段类型定义信息
-is_preset| Boolean | 是否系统预置
+is_preset| Boolean | 是否系统预置 true：系统预置，false：非系统预置
 
 
 
