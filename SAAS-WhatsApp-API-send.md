@@ -254,25 +254,12 @@ id | String | 系统生成的唯一的ID
 ### 成功示例
 ```json
 {
-    "code": 0,
-    "data": {
-        "messaging_product": "whatsapp",
-        "messages": [
-            {
-                "id": "gBGHhhdgYFCBnwIJ6QRYvhwQk7Nc"
-            }
-        ]
-    },
-    "message": "请求成功"
-}
-```
-
-### 失败示例
-```json
-{
-    "code": -1,
-    "message": "请求失败",
-    "data": null
+	"code": 0,
+	"message": "",
+	"data": {
+		"message_id": "gBGGhSNXV1dfAglVQ0RRuE3YWhc"
+	},
+	"traceId": "56bf81643292cd6a89ecde64ae00db13"
 }
 ```
 
@@ -283,9 +270,21 @@ code | message | 解决办法
 0 | 请求成功 | 
 -1 | 请求失败 | 请联系技术人员排除问题
 1000~100X | 鉴权问题 | 详情查看API鉴权部分
-9000 | 参数异常 | 参数遗漏，请检查必须的参数
-9001 | 系统业务错误 | 请联系技术人员排除问题
-9002 | 商户手机号错误 | 请确认商户号码是否属于whatsapp号码
+21058 | 参数异常 | tenant_id 必填
+21059 | 参数异常 | app_key 必填
+21060 | 参数异常 | business_phone 必填
+21061 | 参数异常 | to (接受方号码) 必填
+21062 | 参数异常 | type 必填,可选值[template]
+21063 | 参数异常 | template 必填
+
+22020 | 业务异常 | 客户不存在
+22049 | 业务异常 | business_phone={0}的商户不存在
+22049 | 业务异常 | business_phone={0}的商户不存在
+22049 | 业务异常 | business_phone={0}的商户不存在
+22049 | 业务异常 | business_phone={0}的商户不存在
+22049 | 业务异常 | business_phone={0}的商户不存在
+22049 | 业务异常 | business_phone={0}的商户不存在
+22049 | 业务异常 | business_phone={0}的商户不存在
 9003 | 应用不存在/不可用 | 联系业务人员处理云平台应用创建/禁用问题
 9004 | 应用没有对应国家报价 | 联系业务人员处理应用报价问题
 9005 | 账号余额不足 | 请联系业务人员充值
