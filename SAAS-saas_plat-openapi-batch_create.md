@@ -37,7 +37,7 @@ customers| array| 是 | whatsapp | 批量创建,单次限制100
    address| String | 否| 街道最大长度为100字符
    birthday| String | 否| 生日 yyyy-MM-dd
    source| String | 否| 来源最大长度50个字符
-tags| array| 否| 标签ID列表
+tags| array[integer]| 否| 标签ID列表
 remark| String | 否| remark 最大长度100个字符
 time_zone| String | 否| 时区   
 gender| integer| 否 | 性别,1男, 0 女
