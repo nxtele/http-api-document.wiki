@@ -49,7 +49,7 @@ components | array[component JsonObject] | 否 | - | 模板内组件的变量设
 
 参数名 | 类型 | 必选 | 示例值 | 说明
 -- | -- | -- | -- | --
-code | String | 是 | - | 语言代码，[参照支持的模板语言](#模板语言)。
+code | String | 是 | - | 语言代码，[参照支持的模板语言](#mbyy)。
 policy | String | 是 | - | 固定值为deterministic。
 
 - component object参数：
@@ -189,7 +189,7 @@ code | message | 解决办法
 22126 | 业务异常 | 该whatsapp号码未绑定应用
 
 
-## 模板语言
+## 模板语言(#mbyy)
 
 语言 | 代码 |   | 语言 | 代码 |   | 语言 | 代码
 -- | -- | -- | -- | -- | -- | -- | --
