@@ -75,7 +75,7 @@ link | String | 是 | - | 图片的URL链接。必须是 HTTP/HTTPS URLs。
 
 ## 请求示例
 
-### 参照请求示例(#mbqqsl)
+## 参照请求示例(#mbqqsl)
 - 模板消息（参数模板消息）
 ![图片](https://user-images.githubusercontent.com/38368633/229672634-ffae93c0-f9e0-475e-a710-9873262d0af8.png)
 
