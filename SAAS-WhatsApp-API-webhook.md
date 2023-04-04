@@ -51,8 +51,9 @@ code| Integer | 错误码
 title| String | 错误信息
 
 ### 响应示例
-#### 消息已发送
 <a name="xxyfs"></a>
+#### 消息已发送
+
 ```json
 {
   "statuses": [
@@ -72,9 +73,9 @@ title| String | 错误信息
   ]
 }
 ```
-
-#### 消息已送达
 <a name="xxysd"></a>
+#### 消息已送达
+
 ```json
 {
   "statuses": [
@@ -93,9 +94,9 @@ title| String | 错误信息
   ]
 }
 ```
-
-#### 消息已读
 <a name="xxyd"></a>
+#### 消息已读
+
 ```json
 {
   "statuses": [
@@ -108,9 +109,9 @@ title| String | 错误信息
   ]
 }
 ```
-
-#### 消息发送失败
 <a name="xxfssb"></a>
+#### 消息发送失败
+
 ```json
 {
   "statuses": [
@@ -129,9 +130,9 @@ title| String | 错误信息
   ]
 }
 ```
-
-#### 消息已删除
 <a name="xxysc"></a>
+#### 消息已删除
+
 ```json
 {
   "statuses": [
