@@ -77,6 +77,8 @@ link | String | 是 | - | 图片的URL链接。必须是 HTTP/HTTPS URLs。
 
 ### 模板消息请求示例
 - 模板消息（参数模板消息）
+![图片](https://user-images.githubusercontent.com/38368633/229672006-a7db38e6-51bd-442e-b5a5-c42037d68115.png)
+
 
 body（application/json） 参数：
 ```json
@@ -105,14 +107,18 @@ body（application/json） 参数：
 			}
 			{
 				"type": "body",
-				"parameters": [
+				"parameters": [    // 严格按照变量顺序填写参数
 					{
-						"type": "text",
-						"text": "David"
+						"type": "text",  
+						"text": "David"  // {{First Name}}
 					},
 					{
 						"type": "text",
-						"text": "B520"
+						"text": "China"   // {{国家}}
+					},
+                                        {
+						"type": "text",
+						"text": "86138XXX"   // {{手机号码}}
 					}
 				]
 			}
