@@ -15,7 +15,7 @@
 | ts           | String       | 是           | 1655710885431                    | 当前请求的时间戳（单位是毫秒），牛信服务端允许用户端请求最大时间误差为60秒 |
 | bizType      | String       | 是           | 2                                | WhatsApp业务类型，取固定值“2”                      |
 | action       | String       | 是           | mt                               | WhatsApp业务操作，取固定值“mt”                     |
-| sign         | String       | 是           | 6e9506557d1f289501d333ee2c365826 | API入参参数签名，[签名算法](https://github.com/nxtele/http-api-document/wiki/API接口调用约定) |
+| sign         | String       | 是           | 6e9506557d1f289501d333ee2c365826 | API入参参数签名，公共约定 |
 
 ### body参数：
 
@@ -74,9 +74,9 @@ image | JsonObject | 否 | - | 仅type= image时为必须，设置对应参数�
 link | String | 是 | - | 图片的URL链接。必须是 HTTP/HTTPS URLs。
 
 ## 请求示例
-
-## 参照请求示例
 <a name="mbqqsl"></a>
+## 参照请求示例
+
 - 模板消息（参数模板消息）
 ![图片](https://user-images.githubusercontent.com/38368633/229672634-ffae93c0-f9e0-475e-a710-9873262d0af8.png)
 
@@ -189,9 +189,9 @@ code | message | 解决办法
 22125 | 业务异常 | 账号余额不足
 22126 | 业务异常 | 该whatsapp号码未绑定应用
 
-
-## 模板语言
 <a name="mbyy"></a>
+## 模板语言
+
 语言 | 代码 |   | 语言 | 代码 |   | 语言 | 代码
 -- | -- | -- | -- | -- | -- | -- | --
 Afrikaans | af |   | Greek | el |   | Portuguese (BR) | pt_BR
