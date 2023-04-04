@@ -5,8 +5,9 @@
 - Method：`POST`
 - Content-Type：`application/json`
 
-## 状态回复
 <a name="zthf"></a>
+## 状态回复
+
 对调用WhatsApp-API发送消息的场景，提供消息的回执情况
 
 ### 响应参数
