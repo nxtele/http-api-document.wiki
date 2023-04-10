@@ -104,3 +104,4 @@ WhatsApp
 * [查询AXB关系列表](https://github.com/nxtele/http-api-document/wiki/PNS-API-list)
 * [Webhook](https://github.com/nxtele/http-api-document/wiki/PNS-API-webhook)
 * [错误码](https://github.com/nxtele/http-api-document/wiki/PNS-API-Error-Code)
+* [错误信息推送](https://github.com/nxtele/http-api-document/wiki/PNS-API-Error-Webhook)
