@@ -85,6 +85,7 @@ link | String | 是 | - | 图片的URL链接。必须是 HTTP/HTTPS URLs。
 body（application/json） 参数：
 ```json
 {
+    "tenant_id" : 1,
     "appkey": "f543ertg",
     "business_phone": "185xxxx8399",
     "messaging_product": "whatsapp",
