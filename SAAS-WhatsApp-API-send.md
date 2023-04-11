@@ -21,6 +21,7 @@
 
 参数名 | 类型 | 必选 | 示例值 | 说明
 -- | -- | -- | -- | --
+tenant_id | Long| 是 | 1| 租户ID
 appkey | String | 是 | pem28kje | 应用appkey
 business_phone | String | 是 | 86158xxxx1795 | 消息发送方的WhatsApp号码，需要带国码。如86158xxxx1795
 messaging_product | String | 是 | whatsapp | 发送消息的通道，应用于WhatsApp消息的发送时，值必须为“whatsapp”
