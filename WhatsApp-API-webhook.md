@@ -27,6 +27,7 @@ recipient_id | String | 收件人WhatsApp_id
 timestamp | String | 回调时间戳
 status | String | 消息的状态，[sent（已发送）](#消息已发送)，[delivered（已送达)](#消息已送达)，[read（已读）](#消息已读)，[failed（发送失败）](#消息发送失败)，[deleted（已删除）](#消息已删除)
 id | String | 消息ID
+costs | array[cost object] | 费用信息
 
 - conversation object参数：
 
@@ -49,25 +50,55 @@ type| String | 会话类型
 code| Integer | 错误码
 title| String | 错误信息
 
+- cost object参数:
+
+参数名 | 类型 | 说明
+-- | -- | --
+currency| String | 币种
+price| number | 客户售价（本币CNY）
+foreign_price | number | 客户售价（外币）
+cdr_type| Integer | 方向，1（下行），2（上行）
+message_id| String | wa消息id
+direction| Integer | cdr类型，1（消息），2（商户会话），3（用户会话）
+
+
 ### 响应示例
 #### 消息已发送
 ```json
 {
-  "statuses": [
-    {
-      "id": "wamid.HBgNODYxNzYwNjA1MDgxORUCABEYEjI4RTcyNzFGRDVGQTQwQkQ1RAA=",
-      "status": "sent",
-      "timestamp": "1660019986",
-      "recipient_id": "86176xxxx0819",
-      "conversation": {
-        "id": "72569257438b471cae074da84bed1b83",
-        "expiration_timestamp": "1660106400",
-        "origin": {
-          "type": "business_initiated"
+    "statuses":[
+        {
+            "id":"wamid.HBgNODYxNzYwNjA1MDgxORUCABEYEjI4RTcyNzFGRDVGQTQwQkQ1RAA=",
+            "status":"sent",
+            "timestamp":"1660019986",
+            "recipient_id":"86176xxxx0819",
+            "conversation":{
+                "id":"72569257438b471cae074da84bed1b83",
+                "expiration_timestamp":"1660106400",
+                "origin":{
+                    "type":"business_initiated"
+                }
+            },
+            "costs":[
+                {
+                    "currency":"USD",
+                    "price":0,
+                    "foreign_price":0,
+                    "cdr_type":1,
+                    "message_id":"wamid.HBgNNjI4MTI4MTM3NTYwNBUCABEYEkMzODdBNTEzMTAxNDhFMEI5NQA=",
+                    "direction":1
+                },
+                {
+                    "currency":"USD",
+                    "price":0.1381,
+                    "foreign_price":0.02,
+                    "cdr_type":2,
+                    "message_id":"wamid.HBgNNjI4MTI4MTM3NTYwNBUCABEYEkMzODdBNTEzMTAxNDhFMEI5NQA=",
+                    "direction":1
+                }
+            ]
         }
-      }
-    }
-  ]
+    ]
 }
 ```
 
@@ -177,6 +208,18 @@ from | String | 发件人的 WhatsApp ID
 id | String | 消息标识，此 ID 可用于将消息标记为已读
 timestamp | String | 消息接收时间戳
 type | String | 支持接收的消息类型<br>1. text 文本<br>2. image  图片<br>3. video  视频<br>4. voice  语音<br>5. audio  音频<br>6. document  文件<br>7. location 位置<br>8. sticker 贴图表情
+cost | JsonObject | 费用信息
+
+- cost object参数:
+
+参数名 | 类型 | 说明
+-- | -- | --
+currency| String | 币种
+price| number | 客户售价（本币CNY）
+foreign_price | number | 客户售价（外币）
+cdr_type | Integer | 方向，1（下行），2（上行）
+message_id | String | wa消息id
+direction | Integer | cdr类型，1（消息），2（商户会话），3（用户会话）
 
 - 消息类型
 1. 文本消息参数：
@@ -327,7 +370,15 @@ id | String | 媒体存储的id，可用于获取媒体链接
         "body": "你好"
       },
       "timestamp": "1663053831",
-      "type": "text"
+      "type": "text",
+      "cost": {
+                "currency": "USD",
+                "price": 0,
+                "foreign_price": 0,
+                "cdr_type": 1,
+                "message_id": "ABGHhhdgYFCBnwIQNkLO2ipL1_ZpZ41mwgMHEg",
+                "direction": 2
+            }
     }
   ],
   "merchant_phone": "86176xxxx0819",
@@ -356,7 +407,15 @@ id | String | 媒体存储的id，可用于获取媒体链接
         "sha256": "0ed3d9d4db83ed7751314af5f2e9bf008edc49a101bebb9054a97f824cf2136b"
       },
       "timestamp": "1663053029",
-      "type": "image"
+      "type": "image",
+      "cost": {
+                "currency": "USD",
+                "price": 0,
+                "foreign_price": 0,
+                "cdr_type": 1,
+                "message_id": "ABGHhhdgYFCBnwIQk5kC-xMSoi3XpEwoF2ZkIg",
+                "direction": 2
+            }
     }
   ],
   "merchant_phone": "86176xxxx0819",
@@ -385,7 +444,15 @@ id | String | 媒体存储的id，可用于获取媒体链接
         "id": "bfc0619d-995e-49da-9869-e911a34c43b9",
         "mime_type": "video/mp4",
         "sha256": "e0ceec95f44fec6282ab02f947ee92dbe481dacf0478618a997580a822acc88b"
-      }
+      },
+      "cost": {
+                "currency": "USD",
+                "price": 0,
+                "foreign_price": 0,
+                "cdr_type": 1,
+                "message_id": "ABGHhhdgYFCBnwIQysyxXFholwoQ-lCwUTTWfw",
+                "direction": 2
+            }
     }
   ],
   "merchant_phone": "86176xxxx0819",
@@ -414,7 +481,15 @@ id | String | 媒体存储的id，可用于获取媒体链接
         "id": "25fdf335-d846-4e6c-9aa8-35f25abc564c",
         "mime_type": "audio/ogg; codecs=opus",
         "sha256": "f321ac774459c50e376048d6f2c02fc2c14f13be85c5e52a67ec16a358b34de7"
-      }
+      },
+      "cost": {
+                "currency": "USD",
+                "price": 0,
+                "foreign_price": 0,
+                "cdr_type": 1,
+                "message_id": "ABGHhhdgYFCBnwIQyrJn0a5IBKlmHZqf_uAuFw",
+                "direction": 2
+            }
     }
   ],
   "merchant_phone": "86176xxxx0819",
@@ -443,7 +518,15 @@ id | String | 媒体存储的id，可用于获取媒体链接
       "from": "86176xxxx0819",
       "id": "ABGHhhdgYFCBnwIQdSLi6R7UCDSsCqNkjrtczg",
       "timestamp": "1663053098",
-      "type": "audio"
+      "type": "audio",
+      "cost": {
+                "currency": "USD",
+                "price": 0,
+                "foreign_price": 0,
+                "cdr_type": 1,
+                "message_id": "ABGHhhdgYFCBnwIQdSLi6R7UCDSsCqNkjrtczg",
+                "direction": 2
+            }
     }
   ],
   "merchant_phone": "86176xxxx819",
@@ -474,7 +557,15 @@ id | String | 媒体存储的id，可用于获取媒体链接
       "from": "86176xxxx0819",
       "id": "ABGHhhdgYFCBnwIQGvyQjDNptdnjvjN0dkD90Q",
       "timestamp": "1663052759",
-      "type": "document"
+      "type": "document",
+      "cost": {
+                "currency": "USD",
+                "price": 0,
+                "foreign_price": 0,
+                "cdr_type": 1,
+                "message_id": "ABGHhhdgYFCBnwIQGvyQjDNptdnjvjN0dkD90Q",
+                "direction": 2
+            }
     }
   ],
   "merchant_phone": "86176xxxx0819",
@@ -505,7 +596,15 @@ id | String | 媒体存储的id，可用于获取媒体链接
         "url": "http://www.kfc.com.cn"
       },
       "timestamp": "1663053163",
-      "type": "location"
+      "type": "location",
+      "cost": {
+                "currency": "USD",
+                "price": 0,
+                "foreign_price": 0,
+                "cdr_type": 1,
+                "message_id": "ABGHhhdgYFCBnwIQO8HTCPOtJUZLNLRo2dPufw",
+                "direction": 2
+            }
     }
   ],
   "merchant_phone": "86176xxxx0819",
@@ -542,7 +641,15 @@ id | String | 媒体存储的id，可用于获取媒体链接
         "sha256": "98267fedaeac67a4cc6b5e18a2444249fba5b6363a690115139675d53a63b0ff"
       },
       "timestamp": "1663054803",
-      "type": "sticker"
+      "type": "sticker",
+      "cost": {
+                "currency": "USD",
+                "price": 0,
+                "foreign_price": 0,
+                "cdr_type": 1,
+                "message_id": "ABGHhhdgYFCBnwIQ1kuKFSU5LfuDxSUPOjKIwA",
+                "direction": 2
+            }
     }
   ],
   "merchant_phone": "86176xxxx0819",
