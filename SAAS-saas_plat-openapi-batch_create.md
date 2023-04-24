@@ -41,6 +41,7 @@ address| String | 否|-| 街道最大长度为100字符
 birthday| String | 否|-| 生日 yyyy-MM-dd
 source| String | 否| -|来源最大长度50个字符
 tags| array[integer]| 否| -| 标签ID列表
+tagStr| String | 否| -| 标签
 remark| String | 否|  -|remark 最大长度100个字符
 time_zone| String | 否| -| 时区   
 gender| integer| 否 | -| 性别,1男, 0 女
@@ -65,12 +66,7 @@ body（application/json） 参数：
             "address": "贵州省威海市东坡区",
             "birthday": "1976-04-12",
             "source": "voluptate Excepteur",
-            "tags": [
-                62,
-                49,
-                84,
-                94
-            ],
+            "tagStr": "标签1,标签2",
             "remark": "nisi amet",
             "time_zone": "GMT+8",
             "gender": 0,
@@ -86,11 +82,7 @@ body（application/json） 参数：
             "address": "福建省泰安市武进区",
             "birthday": "2015-08-19",
             "source": "aliquip laboris dolore",
-            "tags": [
-                68,
-                10,
-                9
-            ],
+            "tagStr": "标签1,标签2",
             "remark": "ut",
             "time_zone": "GMT+8",
             "gender": 1,
