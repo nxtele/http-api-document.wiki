@@ -406,6 +406,6 @@ func calcSign(headers map[string]string, body string, accessSecret string) strin
 | ---------- | ------------ | ------------------------------------------------------------ |
 | 1001       | 公共参数缺失 | Header中必须携带所有必填的[公共参数](#ggcs)                  |
 | 1002       | 参数错误     | 检查Header中`bizType` 、`action` 参数是否正确；<br/>检查Body中的参数是否正确 |
-| 1003       | 无效签名     | 检查sign值签名计算是否有问题。常见的几种错误原因：<br>1、请求方式错误，需要在请求头Header参数中设置正确的Content-Type（Content-Type参照各API接口文档说明）; <br>2、计算签名时取的body中的json字符串和实际发起请求时的body中的json串不一样;<br>3、accessSecret错误;<br>4、签名计算错误，请参照[签名算法](#yFiqL)进行检查 |
+| 1003       | 无效签名     | 检查sign值签名计算是否有问题。常见的几种错误原因：<br>1、请求方式错误，需要在请求头Header参数中设置正确的Content-Type（Content-Type参照各API接口文档说明）；<br>2、计算签名时取的body中的json字符串和实际发起请求时的body中的json串不一样；<br>3、accessSecret错误；<br>4、签名计算错误，请参照[签名算法](#yFiqL)进行检查 |
 | 1004       | 时间戳已过期 | Header中ts参数有误，这里传的时间戳单位为毫秒，牛信服务端允许用户端请求最大时间误差为60000毫秒 |
 | 1005       | 权限不足     | accessKey错误或当前账号没有相应业务的权限                    |
