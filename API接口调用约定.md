@@ -333,26 +333,26 @@ func calcSign(headers map[string]string, body string, accessSecret string) strin
     build.WriteString(headers["bizType"]);
     build.WriteString("&ts=");
     build.WriteString(headers["ts"]);
-	fmt.Println("step1:", build.String()) // step1: accessKey=fme2na3kdi3ki&action=send&bizType=1&ts=1655710885431
-	
-	// step2: 拼接body参数
-	if len(body) > 0 {
+    fmt.Println("step1:", build.String()) // step1: accessKey=fme2na3kdi3ki&action=send&bizType=1&ts=1655710885431
+    
+    // step2: 拼接body参数
+    if len(body) > 0 {
         build.WriteString("&body=");
         build.WriteString(body);
     }
-	fmt.Println("step2:", build.String()) // step2: accessKey=fme2na3kdi3ki&action=send&bizType=1&ts=1655710885431&body={"id":10001,"name":"牛小信"}
+    fmt.Println("step2:", build.String()) // step2: accessKey=fme2na3kdi3ki&action=send&bizType=1&ts=1655710885431&body={"id":10001,"name":"牛小信"}
     
     // step3: 拼接accessSecret
-	build.WriteString("&accessSecret=")
-	build.WriteString(accessSecret)
-	raw := build.String();
-	fmt.Println("step3:", raw) // step3: accessKey=fme2na3kdi3ki&action=send&bizType=1&ts=1655710885431&body={"id":10001,"name":"牛小信"}&accessSecret=abciiiko2k3    
+    build.WriteString("&accessSecret=")
+    build.WriteString(accessSecret)
+    raw := build.String();
+    fmt.Println("step3:", raw) // step3: accessKey=fme2na3kdi3ki&action=send&bizType=1&ts=1655710885431&body={"id":10001,"name":"牛小信"}&accessSecret=abciiiko2k3    
     // step4: MD5算法加密,结果转换成十六进制小写
     md5Result := md5.Sum([]byte(raw))
-	sign := fmt.Sprintf("%x", md5Result)
-	fmt.Println("step4: sign=", sign) // step4: sign= 7750759da06333f20d0640be09355e34
+    sign := fmt.Sprintf("%x", md5Result)
+    fmt.Println("step4: sign=", sign) // step4: sign= 7750759da06333f20d0640be09355e34
 
-	return sign
+    return sign
 }
 ```
 

@@ -8,8 +8,9 @@
 
 
 **调用方式：**   
-- POST BODY，Body 以 json 形式传递输入参数
-- 接口地址： `https://api.nxcloud.com/api/voiceSms/getSipCdrByOrderid`
+- URL：`https://api.nxcloud.com/api/voiceSms/getSipCdrByOrderid`
+- Method：`POST`
+- Content-Type: `application/json`
 
 **请求参数说明：** 
 
@@ -19,13 +20,15 @@
 |appkey|是|string|任何一个坐席审批单的appkey|
 |secretkey|是|string|任何一个坐席审批单的secretkey|
 
-示例：
-```
-    {
-        "orderid":"1000001,1000002",
-        "appkey":"yourappkey",
-        "secretkey":"yoursecretkey"
-    }
+**请求示例：**
+```shell
+curl --location --request POST 'https://api.nxcloud.com/api/voiceSms/getSipCdrByOrderid' \
+--header 'Content-Type: application/json' \
+--data-raw '{
+    "orderid": 10001,
+    "appkey":"asdf",
+    "secretkey":"qwer"
+}'
 ```
 
 **返回结果示例：**

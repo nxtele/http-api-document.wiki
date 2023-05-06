@@ -5,8 +5,10 @@
 - 每个IP地址2秒钟内只限拉取一次cdr
 - 只允许，查询最近15天内的cdr；请及时查询，并自行落库
 
-**调用方式：** 
-`https://api.nxcloud.com/api/voiceSms/getSipCdr`
+**请求方式：**
+- URL：`https://api.nxcloud.com/api/voiceSms/getSipCdr`
+- Method：`POST` 参数不要传body,用form表单方式提交
+- Content-Type: `application/x-www-form-urlencoded`
 
 **请求参数说明：** 
 
@@ -23,6 +25,19 @@
 
 注意：username 如果为空，就查询当前注册用户下的所有通话记录，如果需要查询某个话机的通话记录，就填入该话机的用户名。  
 查询的起始时间和结束时间，跨度不允许超过24小时。
+
+**请求示例：**
+```shell
+curl --location --request POST 'https://api.nxcloud.com/api/voiceSms/getSipCdr' \
+--data-urlencode 'appkey=asdf' \
+--data-urlencode 'secretkey=qwer' \
+--data-urlencode 'username=asdf' \
+--data-urlencode 'start_time=2018-12-10 10:00:00' \
+--data-urlencode 'end_time=2018-12-10 10:00:01' \
+--data-urlencode 'direction=1' \
+--data-urlencode 'page_size=10' \
+--data-urlencode 'page=1'
+```
 
 **返回结果示例：**
 
