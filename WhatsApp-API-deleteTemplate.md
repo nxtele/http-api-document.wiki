@@ -1,4 +1,4 @@
-# 删除模板信息
+# 删除消息模板
 通过API删除WhatsApp的号码下指定名称的模板信息
 - URL：`https://api2.nxcloud.com/api/wa/deleteTemplate`
 - Method：`POST`

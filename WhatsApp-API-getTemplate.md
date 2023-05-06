@@ -1,4 +1,4 @@
-# 查询模板信息
+# 查询消息模板
 通过API查询WhatsApp应用下的单个号码绑定的消息模板
 - URL：`https://api2.nxcloud.com/api/wa/getTemplate`
 - Method：`POST`
