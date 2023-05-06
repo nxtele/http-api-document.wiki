@@ -22,6 +22,7 @@
 参数名 | 类型 | 必选 | 示例值 | 说明
 -- | -- | -- | -- | --
 tenant_id| integer| 是 | 123| 租户id
+app_key| string| 是 | Lfap8mE| appkey
 is_preset| boolean| 否 |-| 非必须，true：系统预置，false：非系统预置，不传展示全部
 
 
