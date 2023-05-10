@@ -40,7 +40,6 @@ country| String | 否| -|国家 最大长度为50字符
 email| String | 否| -|邮箱最大长度为50字符
 address| String | 否|-| 街道最大长度为100字符
 birthday| String | 否|-| 生日 yyyy-MM-dd
-source| String | 否| -|来源最大长度50个字符
 tagStr| String | 否| -| 标签
 remark| String | 否|  -|remark 最大长度100个字符
 time_zone| String | 否| -| 时区   
