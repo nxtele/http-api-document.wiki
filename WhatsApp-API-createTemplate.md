@@ -42,6 +42,8 @@ format    | string |必须/无| 仅type= HEADER时有此项且为必须项，typ
 text      | string | 必须/无| type= HEADER且format=text时，为必须项；type=BODY时，为必须项；<br>type=FOOTER时，为必须项；type=BUTTONS时，无此项。
 example   | object | 必须/无| 变量示例，当HEADER或者BODY内容中配置了变量时，为必须项。否则无此项。
 buttons   | array[button object]| 必须/无| 仅type=BUTTONS时，为必须项，否则无此项。
+add_security_recommendation | boolean |必须/无| 添加安全建议  身份验证模板 type = body 时可选
+code_expiration_minutes | integer |必须/无| 验证码的失效时间 身份验证模板 type = footer 时可选
 
 - example object参数:
 
@@ -60,6 +62,10 @@ text| string | 必须 | 按钮的显示文字
 url| string | 必须/无 | 行动号召按钮上配置的网址，仅type=URL时为必须项。如果是动态url，则需带上后缀变量{{1}}。
 phone_number| string | 必须/无 | 行动号召按钮上配置的电话，仅type= PHONE_NUMBER时为必须项
 example| array[string]| 必须/无 | 示例的URL, type=URL，且为动态url时为必须项，例如:https://www.baidu.com/user
+otp_type | string | 必须/无 | 验证码按钮类型  固定值  ONE_TAP 或者 COPY_CODE ；ONE_TAP的含义是一键填充  COPY_CODE的含义是复制验证码
+autofill_text | string | 必须/无 | 自动填充按钮文本，展示在按钮上的文案，仅otp_type = ONE_TAP 时为必须项
+package_name| string | 必须/无 | 安卓包名，仅otp_type = ONE_TAP 时为必须项
+signature_hash| string | 必须/无 | 应用hash，仅otp_type = ONE_TAP 时为必须项
 
 
 ## 请求示例
@@ -206,6 +212,73 @@ body（application/json） 参数：
 	]
 }
 ```
+
+- 身份验证-复制验证码
+```
+{
+    "appkey": "8exxxs",
+    "messaging_product": "whatsapp",
+    "business_phone": "185xxx99",
+    "category": "AUTHENTICATION",
+    "name": "otp_test_01",
+    "language": "zh_CN",
+    "components": [
+        {
+            "type": "BODY",
+            "add_security_recommendation": true
+        },
+        {
+            "type": "FOOTER",
+            "code_expiration_minutes": 5
+        },
+        {
+            "type": "BUTTONS",
+            "buttons": [
+                {
+                    "type": "OTP",
+                    "otp_type": "COPY_CODE",
+                    "text": "Copy Code"
+                }
+            ]
+        }
+    ]
+}
+```
+- 身份验证-一键自动填写
+```
+{
+    "appkey": "8exxxs",
+    "messaging_product": "whatsapp",
+    "business_phone": "185xxx99",
+    "category": "AUTHENTICATION",
+    "name": "otp_test_02",
+    "language": "zh_CN",
+    "components": [
+        {
+            "type": "BODY",
+            "add_security_recommendation": true
+        },
+        {
+            "type": "FOOTER",
+            "code_expiration_minutes": 5
+        },
+        {
+            "type": "BUTTONS",
+            "buttons": [
+                {
+                    "type": "OTP",
+                    "otp_type": "ONE_TAP",
+                    "text": "Copy Code2",
+                    "autofill_text": "Autofill2",
+                    "package_name": "com.example.myapplication",
+                    "signature_hash": "K8a%2FAINcGX7"
+                }
+            ]
+        }
+    ]
+}
+```
+
 
 ## 响应参数
 
