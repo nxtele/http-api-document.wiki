@@ -42,8 +42,8 @@ format    | string |必须/无| 仅type= HEADER时有此项且为必须项，typ
 text      | string | 必须/无| type= HEADER且format=text时，为必须项；type=BODY时，为必须项；<br>type=FOOTER时，为必须项；type=BUTTONS时，无此项。
 example   | object | 必须/无| 变量示例，当HEADER或者BODY内容中配置了变量时，为必须项。否则无此项。
 buttons   | array[button object]| 必须/无| 仅type=BUTTONS时，为必须项，否则无此项。
-add_security_recommendation | boolean |必须/无| 添加安全建议  身份验证模板 type = BODY 时可选
-code_expiration_minutes | integer |必须/无| 验证码的失效时间 身份验证模板 type = FOOTER 时可选
+add_security_recommendation | boolean |必须/无| 添加安全建议  身份验证模板 type = BODY 时可选  值为 true/false 
+code_expiration_minutes | integer |必须/无| 验证码的失效时间 身份验证模板 type = FOOTER 时可选 值的可填范围是 1-90
 
 - example object参数:
 
