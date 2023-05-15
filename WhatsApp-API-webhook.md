@@ -42,6 +42,13 @@ origin | JsonObject | 会话类型信息
 参数名 | 类型 | 说明
 -- | -- | --
 type| String | 会话类型
+```
+"authentication": "(2023-06-01生效)商家使用划为 AUTHENTICATION 类的消息模板发起对话", 对应direction=4营销
+"marketing": "(2023-06-01生效)商家使用划为 MARKETING 类的消息模板发起对话",对应direction=5通知
+"utility": "(2023-06-01生效)商家使用划为 UTILITY 类的消息模板发起对话",对应direction=6验证
+"service": "(2023-06-01生效)用户发起对话",对应direction=7服务
+"referral_conversion": "(2023-06-01生效) (免费) 用户通过点击 WhatsApp 直达广告或 Facebook 公共主页行动号召按钮发起对话",对应direction=8广告推广
+```
 
 - error object参数：
 
@@ -59,7 +66,7 @@ price| number | 客户售价（本币CNY）
 foreign_price | number | 客户售价（外币）
 cdr_type| Integer | 方向，1（下行），2（上行）
 message_id| String | wa消息id
-direction| Integer | cdr类型，1（消息），2（商户会话），3（用户会话）
+direction| Integer | cdr类型， 2023年6月1日起 采用 4营销 5通知 6验证 7服务 8广告推广这五个类型。1（消息），2（商户会话），3（用户会话）将被废弃使用
 
 
 ### 响应示例
