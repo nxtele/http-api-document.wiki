@@ -467,6 +467,7 @@ code | Integer | 结果编码
 data | JsonObject | 请求结果
 message | String | 请求结果说明
 
+### 发送成功
 - data object参数：
 
 参数名 | 类型 | 说明
@@ -479,6 +480,29 @@ messages | array[message JsonObject] | 消息序列
 参数名 | 类型 | 说明
 -- | -- | --
 id | String | 系统生成的唯一的ID
+
+### 发送失败，meta错误
+- data object参数：
+
+参数名 | 类型 | 说明
+-- | -- | --
+error | JsonObject | meta错误
+
+- error object参数：
+参数名 | 类型 | 说明
+-- | -- | --
+code | String | meta code
+message | String | meta错误信息
+type | String | meta错误类型
+fbtrace_id | String | meta trace
+error_data | JsonObject | meta错误体
+
+- error_data object参数：
+参数名 | 类型 | 说明
+-- | -- | --
+messaging_product | String | 通信通道类型
+details | String | meta错误详情
+
 
 ## 响应示例
 
@@ -499,6 +523,7 @@ id | String | 系统生成的唯一的ID
 ```
 
 ### 失败示例
+#### nx失败
 ```json
 {
     "code": -1,
@@ -506,7 +531,25 @@ id | String | 系统生成的唯一的ID
     "data": null
 }
 ```
-
+#### meta失败
+```json
+{
+    "code": -1,
+    "message": "请求失败",
+    "data":{
+        "error":{
+            "code":100,
+            "message":"(#100) Invalid parameter",
+            "type":"OAuthException",
+            "fbtrace_id":"AmCuD7sOjcEDetBNhlT2cJm",
+            "error_data":{
+                "messaging_product":"whatsapp",
+                "details":"Invalid parameter"
+            }
+        }
+    }
+}
+```
 ## 响应码说明
 
 code | message | 解决办法
