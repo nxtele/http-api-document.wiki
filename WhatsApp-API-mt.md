@@ -489,6 +489,7 @@ id | String | 系统生成的唯一的ID
 error | JsonObject | meta错误
 
 - error object参数：
+
 参数名 | 类型 | 说明
 -- | -- | --
 code | String | meta code
@@ -498,6 +499,7 @@ fbtrace_id | String | meta trace
 error_data | JsonObject | meta错误体
 
 - error_data object参数：
+
 参数名 | 类型 | 说明
 -- | -- | --
 messaging_product | String | 通信通道类型
@@ -523,7 +525,7 @@ details | String | meta错误详情
 ```
 
 ### 失败示例
-#### nx失败
+#### nxcloud失败
 ```json
 {
     "code": -1,
@@ -534,8 +536,8 @@ details | String | meta错误详情
 #### meta失败
 ```json
 {
-    "code": -1,
-    "message": "请求失败",
+    "code": 9099,
+    "message": "WhatsApp error",
     "data":{
         "error":{
             "code":100,
@@ -555,17 +557,17 @@ details | String | meta错误详情
 code | message | 解决办法
 -- | -- | --
 0 | 请求成功 | 
--1 | 请求失败 | 请联系技术人员排除问题
-1000~100X | 鉴权问题 | 详情查看API鉴权部分
-9000 | 参数异常 | 参数遗漏，请检查必须的参数
-9001 | 系统业务错误 | 请联系技术人员排除问题
-9002 | 商户手机号错误 | 请确认商户号码是否属于whatsapp号码
-9003 | 应用不存在/不可用 | 联系业务人员处理云平台应用创建/禁用问题
-9004 | 应用没有对应国家报价 | 联系业务人员处理应用报价问题
-9005 | 账号余额不足 | 请联系业务人员充值
-9006 | 该whatsapp号码未绑定应用 | 请联系业务人员处理应用和手机号绑定操作
-9007 | 下游通信端异常 | 请联系技术人员排除问题
-9099 | WhatsApp error | meta官方错误提示
+-1 | 请求失败 | nxcloud失败，请联系技术人员排除问题
+1000~100X | 鉴权问题 | nxcloud失败，详情查看API鉴权部分
+9000 | 参数异常 | nxcloud失败，参数遗漏，请检查必须的参数
+9001 | 系统业务错误 | nxcloud失败，请联系技术人员排除问题
+9002 | 商户手机号错误 | nxcloud失败，请确认商户号码是否属于whatsapp号码
+9003 | 应用不存在/不可用 | nxcloud失败，联系业务人员处理云平台应用创建/禁用问题
+9004 | 应用没有对应国家报价 | nxcloud失败，联系业务人员处理应用报价问题
+9005 | 账号余额不足 | nxcloud失败，请联系业务人员充值
+9006 | 该whatsapp号码未绑定应用 | nxcloud失败，请联系业务人员处理应用和手机号绑定操作
+9007 | 下游通信端异常 | nxcloud失败，请联系技术人员排除问题
+9099 | WhatsApp error | meta失败，meta官方错误提示
 
 ## 模板语言
 
