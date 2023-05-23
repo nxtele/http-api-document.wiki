@@ -64,10 +64,9 @@ title| String | 错误信息
 currency| String | 币种
 price| number | 客户售价（本币CNY）
 foreign_price | number | 客户售价（外币）
-cdr_type| Integer | 方向，1（下行），2（上行）
+cdr_type| Integer | cdr类型， 2023年6月1日起 采用 4营销 5通知 6验证 7服务 8免费会话 这五个类型。1（消息），2（商户会话），3（用户会话）将被废弃使用
 message_id| String | wa消息id
-direction| Integer | cdr类型， 2023年6月1日起 采用 4营销 5通知 6验证 7服务 8免费会话 这五个类型。1（消息），2（商户会话），3（用户会话）将被废弃使用
-
+direction| Integer | 方向，1（下行），2（上行）
 
 ### 响应示例
 #### 消息已发送
@@ -91,17 +90,17 @@ direction| Integer | cdr类型， 2023年6月1日起 采用 4营销 5通知 6验
                     "currency":"USD",
                     "price":0,
                     "foreign_price":0,
-                    "cdr_type":1,
+                    "cdr_type":4,
                     "message_id":"wamid.HBgNNjI4MTI4MTM3NTYwNBUCABEYEkMzODdBNTEzMTAxNDhFMEI5NQA=",
-                    "direction":4
+                    "direction":1
                 },
                 {
                     "currency":"USD",
                     "price":0.1381,
                     "foreign_price":0.02,
-                    "cdr_type":2,
+                    "cdr_type":4,
                     "message_id":"wamid.HBgNNjI4MTI4MTM3NTYwNBUCABEYEkMzODdBNTEzMTAxNDhFMEI5NQA=",
-                    "direction":4
+                    "direction":1
                 }
             ]
         }
@@ -382,9 +381,9 @@ id | String | 媒体存储的id，可用于获取媒体链接
                 "currency": "USD",
                 "price": 0,
                 "foreign_price": 0,
-                "cdr_type": 1,
+                "cdr_type": 4,
                 "message_id": "ABGHhhdgYFCBnwIQNkLO2ipL1_ZpZ41mwgMHEg",
-                "direction": 4
+                "direction": 1
             }
     }
   ],
@@ -419,9 +418,9 @@ id | String | 媒体存储的id，可用于获取媒体链接
                 "currency": "USD",
                 "price": 0,
                 "foreign_price": 0,
-                "cdr_type": 1,
+                "cdr_type": 4,
                 "message_id": "ABGHhhdgYFCBnwIQk5kC-xMSoi3XpEwoF2ZkIg",
-                "direction": 4
+                "direction": 1
             }
     }
   ],
@@ -456,9 +455,9 @@ id | String | 媒体存储的id，可用于获取媒体链接
                 "currency": "USD",
                 "price": 0,
                 "foreign_price": 0,
-                "cdr_type": 1,
+                "cdr_type": 4,
                 "message_id": "ABGHhhdgYFCBnwIQysyxXFholwoQ-lCwUTTWfw",
-                "direction": 4
+                "direction": 1
             }
     }
   ],
@@ -493,9 +492,9 @@ id | String | 媒体存储的id，可用于获取媒体链接
                 "currency": "USD",
                 "price": 0,
                 "foreign_price": 0,
-                "cdr_type": 1,
+                "cdr_type": 4,
                 "message_id": "ABGHhhdgYFCBnwIQyrJn0a5IBKlmHZqf_uAuFw",
-                "direction": 4
+                "direction": 1
             }
     }
   ],
@@ -530,9 +529,9 @@ id | String | 媒体存储的id，可用于获取媒体链接
                 "currency": "USD",
                 "price": 0,
                 "foreign_price": 0,
-                "cdr_type": 1,
+                "cdr_type": 4,
                 "message_id": "ABGHhhdgYFCBnwIQdSLi6R7UCDSsCqNkjrtczg",
-                "direction": 4
+                "direction": 1
             }
     }
   ],
@@ -569,9 +568,9 @@ id | String | 媒体存储的id，可用于获取媒体链接
                 "currency": "USD",
                 "price": 0,
                 "foreign_price": 0,
-                "cdr_type": 1,
+                "cdr_type": 4,
                 "message_id": "ABGHhhdgYFCBnwIQGvyQjDNptdnjvjN0dkD90Q",
-                "direction": 4
+                "direction": 1
             }
     }
   ],
@@ -608,9 +607,9 @@ id | String | 媒体存储的id，可用于获取媒体链接
                 "currency": "USD",
                 "price": 0,
                 "foreign_price": 0,
-                "cdr_type": 1,
+                "cdr_type": 4,
                 "message_id": "ABGHhhdgYFCBnwIQO8HTCPOtJUZLNLRo2dPufw",
-                "direction": 4
+                "direction": 1
             }
     }
   ],
@@ -653,9 +652,9 @@ id | String | 媒体存储的id，可用于获取媒体链接
                 "currency": "USD",
                 "price": 0,
                 "foreign_price": 0,
-                "cdr_type": 1,
+                "cdr_type": 4,
                 "message_id": "ABGHhhdgYFCBnwIQ1kuKFSU5LfuDxSUPOjKIwA",
-                "direction": 4
+                "direction": 1
             }
     }
   ],
