@@ -339,62 +339,7 @@ body（application/json） 参数：
 	}
 }
 ```
-
-- 模板消息（行动号召消息）
-
-body（application/json） 参数：
-```json
-{
-    "appkey": "f543ertg",
-    "business_phone": "185xxxx8399",
-    "messaging_product": "whatsapp",
-    "recipient_type": "individual",
-    "to": "86136xxxx9759",
-    "type": "template",
-    "template": {
-		"name": "tempalte_media_button_1",
-		"language": {
-			"code": "en_US",
-			"policy": "deterministic"
-		},
-		"components": [
-			{
-				"type": "body",
-				"parameters": [
-					{
-						"type": "text",
-						"text": "David"
-					}
-				]
-			},
-			{
-				"type": "header",
-				"parameters": [
-					{
-						"type": "image",
-						"image":{
-							"link": "http://www.yjz8.cn/xx/1.png"
-						}
-					}
-				]
-			},
-			{
-				"type": "button",
-				"sub_type": "url",
-				"index": "0",
-				"parameters": [
-					{
-						"type": "text",
-						"text": "a"
-					}
-				]
-			}
-		]
-	}
-}
-```
-
-- 模板消息（快速回复消息）
+- 模板消息（复制验证码消息）
 
 body（application/json） 参数：
 ```json
@@ -406,56 +351,34 @@ body（application/json） 参数：
     "to": "86136xxxx9759",
     "type": "template",
     "template": {
-		"name": "xy_button_tempalte",
-		"language": {
-			"code": "en_US",
-			"policy": "deterministic"
-		},
-		"components": [
-			{
-				"type": "header",
-				"parameters": [
-					{
-						"type": "text",
-						"text": "header"
-					}
-				]
-			},
-			{
-				"type": "button",
-				"sub_type": "quick_reply",
-				"index": "0",
-				"parameters": [
-					{
-						"type": "payload",
-						"payload": "text1"
-					}
-				]
-			},
-			{
-				"type": "button",
-				"sub_type": "quick_reply",
-				"index": "1",
-				"parameters": [
-					{
-						"type": "payload",
-						"payload": "text2"
-					}
-				]
-			},
-			{
-				"type": "button",
-				"sub_type": "quick_reply",
-				"index": "2",
-				"parameters": [
-					{
-						"type": "payload",
-						"payload": "text3"
-					}
-				]
-			}
-		]
-	}
+        "name": "otp_test_02",
+        "language": {
+            "policy": "deterministic",
+            "code": "zh_CN"
+        },
+        "components": [
+            {
+                "type": "body",
+                "parameters": [
+                    {
+                        "type": "text",
+                        "text": "123456"
+                    }
+                ]
+            },
+            {
+                "type": "button",
+                "sub_type": "url",
+                "index": "0",
+                "parameters": [
+                    {
+                        "type": "text",
+                        "text": "123456"
+                    }
+                ]
+            }
+        ]
+    }
 }
 ```
 
