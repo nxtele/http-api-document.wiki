@@ -223,9 +223,9 @@ cost | JsonObject | 费用信息
 currency| String | 币种
 price| number | 客户售价（本币CNY）
 foreign_price | number | 客户售价（外币）
-cdr_type | Integer | 方向，1（下行），2（上行）
+cdr_type | Integer | cdr类型，4营销 5通知 6验证 7服务 8广告推广这五个类型
 message_id | String | wa消息id
-direction | Integer | cdr类型，4营销 5通知 6验证 7服务 8广告推广这五个类型
+direction | Integer | 方向，1（下行），2（上行）
 
 - 消息类型
 1. 文本消息参数：
