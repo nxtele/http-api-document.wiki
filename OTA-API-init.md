@@ -48,7 +48,7 @@ code | Integer | 结果编码
 data | JsonObject | 请求结果
 msg | String | 请求结果说明
 
-### 发送成功
+### 请求成功
 - data 参数：
 
 参数名 | 类型 | 说明
