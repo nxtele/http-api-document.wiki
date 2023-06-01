@@ -48,6 +48,14 @@ code | Integer | 结果编码
 data | JsonObject | 请求结果
 msg | String | 请求结果说明
 
+### 发送成功
+- data 参数：
+
+参数名 | 类型 | 说明
+-- | -- | --
+requestId | String | 请求ID
+url | String | 身份验证链接
+
 ## 响应示例
 
 ### 成功示例
@@ -55,7 +63,10 @@ msg | String | 请求结果说明
 {
     "code": 0,
     "msg": "请求成功",
-    "data": {}
+    "data": {
+        "requestId": "989d535f78338411f7de07c028ddee4b",
+        "url": "https://api.xxxxx.com/auth?response_type=code&client_id=xxx"
+    }
 }
 ```
 
