@@ -46,6 +46,14 @@ code | Integer | 结果编码
 data | JsonObject | 请求结果
 msg | String | 请求结果说明
 
+### 请求成功
+- data 参数：
+
+参数名 | 类型 | 说明
+-- | -- | --
+requestId | String | 请求ID
+status| String | 身份验证结果（SUCCESS:成功，PENDING:等待，MISMATCH:不匹配，FAILURE：失败，UNKNOWN:未知）
+
 ## 响应示例
 
 ### 成功示例
@@ -53,7 +61,10 @@ msg | String | 请求结果说明
 {
     "code": 0,
     "msg": "请求成功",
-    "data": {}
+    "data": {
+        "requestId": "989d535f78338411f7de07c028ddee4b",
+        "status": "SUCCESS"
+    }
 }
 ```
 
