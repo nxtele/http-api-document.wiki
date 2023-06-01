@@ -1,5 +1,5 @@
-# 集成商获取验证码
-通过API发起获取验证码服务（仅供集成商使用）
+# 一键登录
+通过API获取授权登录的URL服务
 - URL：`https://api2.nxcloud.com/api/ota/init`
 - Method：`POST`
 - Content-Type：`application/json`
