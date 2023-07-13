@@ -96,6 +96,9 @@ WhatsApp
 * [核验验证码](https://github.com/nxtele/http-api-document/wiki/WhatsApp-API-checkCode)
 * [创建本地客户端](https://github.com/nxtele/http-api-document/wiki/WhatsApp-API-createClient)
 
+Viber
+* [发送消息](https://github.com/nxtele/http-api-document/wiki/Viber-API-mt)
+
 隐私号
 * [提交AB进行绑定](https://github.com/nxtele/http-api-document/wiki/PNS-API-bind)
 * [解绑AB绑定关系](https://github.com/nxtele/http-api-document/wiki/PNS-API-unbind)
