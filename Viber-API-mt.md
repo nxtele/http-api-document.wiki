@@ -38,7 +38,7 @@ messageData | JsonObject | 是 | - | Viber消息体参数
 
 参数名 | 类型 | 必选 | 示例值 | 说明
 -- | -- | -- | -- | --
-rateType | String| 是 | Transactional | 消息发送的计费类型（`Transactional`/`Session`）
+rateType | String| 是 | Transactional | 可用的计费类型（`Transactional`/`Session`）
 text | String| 是 | Your code is 989724. | 文本消息内容
 
 ***
@@ -49,8 +49,8 @@ text | String| 是 | Your code is 989724. | 文本消息内容
 
 参数名 | 类型 | 必选 | 示例值 | 说明
 -- | -- | -- | -- | --
-rateType | String| 是 | Promotional | 消息发送的计费类型（`Promotional`/`Session`）
-image | String| 是 | https://***.jpeg | 图片url
+rateType | String| 是 | Promotional | 可用的计费类型（`Promotional`/`Session`）
+image | String| 是 | https://***.jpeg | 图片链接
 
 ***
 
@@ -60,9 +60,9 @@ image | String| 是 | https://***.jpeg | 图片url
 
 参数名 | 类型 | 必选 | 示例值 | 说明
 -- | -- | -- | -- | --
-rateType | String| 是 | Promotional | 消息发送的计费类型（`Promotional`）
+rateType | String| 是 | Promotional | 可用的计费类型（`Promotional`）
 text | String| 是 | Your code is 989724. | 文本消息内容
-image | String| 是 | https://***.jpeg | 图片url
+image | String| 是 | https://***.jpeg | 图片链接
 
 ***
 
@@ -72,14 +72,39 @@ image | String| 是 | https://***.jpeg | 图片url
 
 参数名 | 类型 | 必选 | 示例值 | 说明
 -- | -- | -- | -- | --
-rateType | String| 是 | Promotional | 消息发送的计费类型（`Promotional`）
+rateType | String| 是 | Promotional | 可用的计费类型（`Promotional`）
 text | String| 是 | Your code is 989724. | 文本消息内容
-image | String| 是 | https://***.jpeg | 图片url
+image | String| 是 | https://***.jpeg | 图片链接
 buttonText | String| 是 | Click me | 按钮标题
 buttonLink | String| 是 | `http://www.viber.com` | 按钮链接
 
 ***
 
+5. text_button：
+
+- messageData 参数：
+
+参数名 | 类型 | 必选 | 示例值 | 说明
+-- | -- | -- | -- | --
+rateType | String| 是 | Promotional | 可用的计费类型（`Promotional`）
+text | String| 是 | Your code is 989724. | 文本消息内容
+buttonText | String| 是 | Click me | 按钮标题
+buttonLink | String| 是 | `http://www.viber.com` | 按钮链接
+
+***
+
+6. file：
+
+- messageData 参数：
+
+参数名 | 类型 | 必选 | 示例值 | 说明
+-- | -- | -- | -- | --
+rateType | String| 是 | Transactional | 可用的计费类型（`Transactional`/`Session`）
+fileName | String| 是 | Your code is 989724. | 文件名
+fileLink | String| 是 | Click me | 文件链接
+fileType | String| 是 | pdf | 文件类型
+
+***
 
 
 
