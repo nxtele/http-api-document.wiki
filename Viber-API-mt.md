@@ -28,12 +28,12 @@
 appkey | String | 是 | pem28kje | 应用appkey
 phone | String | 是 | 86158xxxx1795 | 消息接收方的Viber号码，需要带国码。如86158xxxx1795
 functionType | String | 是 | text | Viber消息功能类型，消息支持以下功能类型的发送：<br> 1. `text` 文本<br> 2. `image` 图片<br> 3. `text_image` 文本+图片<br> 4. `text_image_button` 文本+图片+按钮<br> 5. `text_button` 文本+按钮<br> 6. `file` 文件 <br> 7. `video` 视频 <br> 8. `video_text` 视频+文本<br>9. `video_text_button` 视频+文本+按钮<br>
-messageData | JsonObject | 是 | - | Viber消息体参数
+messageData | JsonObject | 是 | [参照请求示例](#请求示例) | Viber消息体参数
 
 #### 消息功能类型
 
 1. text：
-
+- [参照text请求示例](#text请求示例)
 - messageData 参数：
 
 参数名 | 类型 | 必选 | 示例值 | 说明
@@ -150,3 +150,18 @@ text | String| 是 | Your code is 989724. | 文本消息内容
 buttonText | String| 是 | Click me | 按钮标题
 
 ***
+
+## 请求示例
+### text请求示例
+body（application/json） 参数：
+```json
+{
+    "appkey": "TexxxP6",
+    "phone": "791xxxxx730",
+    "functionType": "text",
+    "messageData": {
+        "rateType": "Transactional",
+        "text": "Your code is 989724."
+    }
+}
+```
