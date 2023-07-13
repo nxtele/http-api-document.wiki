@@ -55,7 +55,7 @@ image | String| 是 | https://***.jpeg | 图片链接
 ***
 
 3. text_image：
-
+- [参照text_image请求示例](#text_image请求示例)
 - messageData 参数：
 
 参数名 | 类型 | 必选 | 示例值 | 说明
@@ -178,6 +178,22 @@ body（application/json） 参数：
     "functionType": "text",
     "messageData": {
         "rateType": "Transactional",
+        "image": "https://***.jpeg"
+    }
+}
+```
+
+### text_image请求示例
+
+body（application/json） 参数：
+```json
+{
+    "appkey": "TexxxP6",
+    "phone": "791xxxxx730",
+    "functionType": "text_image",
+    "messageData": {
+        "rateType": "Promotional",
+        "text": "Your code is 989724.",
         "image": "https://***.jpeg"
     }
 }
