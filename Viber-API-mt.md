@@ -1,0 +1,29 @@
+# 发送消息
+通过API发起Viber号码消息发送服务
+- URL：`https://api2.nxcloud.com/api/viber/mt`
+- Method：`POST`
+- Content-Type：`application/json`
+- 需要鉴权：`是`
+
+## 鉴权机制
+
+鉴权规则请参考地址：[API接口调用约定](https://github.com/nxtele/http-api-document/wiki/API%E6%8E%A5%E5%8F%A3%E8%B0%83%E7%94%A8%E7%BA%A6%E5%AE%9A)
+
+## 请求参数
+### header参数：
+
+| **参数名** | **类型** | **必选** | **示例值**               | **说明**                                                 |
+| ------------ | ------------ | ------------ | -------------------------------- | ------------------------------------------------------------ |
+| accessKey    | String       | 是           | fme2na3kdi3ki                    | 用户身份标识                                                 |
+| ts           | String       | 是           | 1655710885431                    | 当前请求的时间戳（单位是毫秒），牛信服务端允许用户端请求最大时间误差为60秒 |
+| bizType      | String       | 是           | 7                                | Viber业务类型，取固定值“7”                      |
+| action       | String       | 是           | mt                               | Viber业务操作，取固定值“mt”                     |
+| sign         | String       | 是           | 6e9506557d1f289501d333ee2c365826 | API入参参数签名，[签名算法](https://github.com/nxtele/http-api-document/wiki/API接口调用约定) |
+
+### body参数：
+
+参数名 | 类型 | 必选 | 示例值 | 说明
+-- | -- | -- | -- | --
+appkey | String | 是 | pem28kje | 应用appkey
+phone | String | 是 | 86158xxxx1795 | 消息接收方的Viber号码，需要带国码。如86158xxxx1795
+functionType | String | 是 | text | Viber消息功能类型，消息支持以下功能类型的发送：<br> 1. text 文本<br> 2. image 图片<br> 3. text_image 文本+图片<br> 4. text_image_button 文本+图片+按钮<br> 5. text_button 文本+按钮<br> 6. file 文件 <br> 7. video 视频 <br> 8. video_text 视频+文本<br>9. video_text_button 视频+文本+按钮<br>
