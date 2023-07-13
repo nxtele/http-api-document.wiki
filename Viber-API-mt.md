@@ -120,5 +120,33 @@ duration | Number| 是 | 10 | 视频时间（单位：秒，不能超过600s）
 
 ***
 
+8. video_text：
 
+- messageData 参数：
 
+参数名 | 类型 | 必选 | 示例值 | 说明
+-- | -- | -- | -- | --
+rateType | String| 是 | Promotional | 可用的计费类型（`Promotional`）
+thumbnail | String| 是 | https://***.jpeg | 视频缩略图
+videoLink | String| 是 | https://***.mp4 | 视频链接
+videoSize | Number| 是 | 1024 | 视频文件大小（单位：字节，不能超过200MB）
+duration | Number| 是 | 10 | 视频时间（单位：秒，不能超过600s）
+text | String| 是 | Your code is 989724. | 文本消息内容
+
+***
+
+9. video_text_button：
+
+- messageData 参数：
+
+参数名 | 类型 | 必选 | 示例值 | 说明
+-- | -- | -- | -- | --
+rateType | String| 是 | Promotional | 可用的计费类型（`Promotional`）
+thumbnail | String| 是 | https://***.jpeg | 视频缩略图
+videoLink | String| 是 | https://***.mp4 | 视频链接
+videoSize | Number| 是 | 1024 | 视频文件大小（单位：字节，不能超过200MB）
+duration | Number| 是 | 10 | 视频时间（单位：秒，不能超过600s）
+text | String| 是 | Your code is 989724. | 文本消息内容
+buttonText | String| 是 | Click me | 按钮标题
+
+***
