@@ -44,7 +44,7 @@ text | String| 是 | Your code is 989724. | 文本消息内容
 ***
 
 2. image：
-
+- [参照image请求示例](#image请求示例)
 - messageData 参数：
 
 参数名 | 类型 | 必选 | 示例值 | 说明
@@ -152,7 +152,9 @@ buttonText | String| 是 | Click me | 按钮标题
 ***
 
 ## 请求示例
+
 ### text请求示例
+
 body（application/json） 参数：
 ```json
 {
@@ -162,6 +164,21 @@ body（application/json） 参数：
     "messageData": {
         "rateType": "Transactional",
         "text": "Your code is 989724."
+    }
+}
+```
+
+### image请求示例
+
+body（application/json） 参数：
+```json
+{
+    "appkey": "TexxxP6",
+    "phone": "791xxxxx730",
+    "functionType": "text",
+    "messageData": {
+        "rateType": "Transactional",
+        "image": "https://***.jpeg"
     }
 }
 ```
