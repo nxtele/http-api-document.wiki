@@ -100,9 +100,23 @@ buttonLink | String| 是 | `http://www.viber.com` | 按钮链接
 参数名 | 类型 | 必选 | 示例值 | 说明
 -- | -- | -- | -- | --
 rateType | String| 是 | Transactional | 可用的计费类型（`Transactional`/`Session`）
-fileName | String| 是 | Your code is 989724. | 文件名
-fileLink | String| 是 | Click me | 文件链接
+fileName | String| 是 | fileName.pdf | 文件名
+fileLink | String| 是 | https://***.pdf | 文件链接
 fileType | String| 是 | pdf | 文件类型
+
+***
+
+7. video：
+
+- messageData 参数：
+
+参数名 | 类型 | 必选 | 示例值 | 说明
+-- | -- | -- | -- | --
+rateType | String| 是 | Promotional | 可用的计费类型（`Promotional`）
+thumbnail | String| 是 | https://***.jpeg | 视频缩略图
+videoLink | String| 是 | Click me | 视频链接
+videoSize | Number| 是 | 1024 | 视频文件大小（单位：字节，不能超过200MB）
+duration | Number| 是 | 10 | 视频时间（不能超过600s）
 
 ***
 
