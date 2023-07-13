@@ -102,7 +102,7 @@ buttonLink | String| 是 | `http://www.viber.com` | 按钮链接
 rateType | String| 是 | Transactional | 可用的计费类型（`Transactional`/`Session`）
 fileName | String| 是 | fileName.pdf | 文件名
 fileLink | String| 是 | https://***.pdf | 文件链接
-fileType | String| 是 | pdf | 文件类型
+fileType | String| 是 | pdf | 文件类型（[参照支持文件类型列表](#文件类型列表)）
 
 ***
 
@@ -346,5 +346,11 @@ code | message | 解决办法
 9005 | Missing customer APP routes | 应用路由缺失，请联系技术人员排查路由
 9999 | Unknown error | 请联系技术人员排除问题
 
-
+# 附录
+## 文件类型列表
+File Type | File Formats | Max File Size
+-- | -- | --
+Documents | .doc, .docx, .rtf, .dot, .dotx, .odt ,odf, .fodt, .txt, .info | 200MB
+PDF | .pdf, .xps, .pdax, .eps  | 200MB
+Spreadsheet | .xls, .xlsx, .ods, .fods, .csv, .xlsm, .xltx | 200MB
 
