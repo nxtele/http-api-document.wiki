@@ -81,7 +81,7 @@ buttonLink | String| 是 | `http://www.viber.com` | 按钮链接
 ***
 
 5. text_button：
-
+- [参照text_button请求示例](#text_button请求示例)
 - messageData 参数：
 
 参数名 | 类型 | 必选 | 示例值 | 说明
@@ -94,7 +94,7 @@ buttonLink | String| 是 | `http://www.viber.com` | 按钮链接
 ***
 
 6. file：
-
+- [参照file请求示例](#file请求示例)
 - messageData 参数：
 
 参数名 | 类型 | 必选 | 示例值 | 说明
@@ -107,7 +107,7 @@ fileType | String| 是 | pdf | 文件类型
 ***
 
 7. video：
-
+- [参照video请求示例](#video请求示例)
 - messageData 参数：
 
 参数名 | 类型 | 必选 | 示例值 | 说明
@@ -121,7 +121,7 @@ duration | Number| 是 | 10 | 视频时间（单位：秒，不能超过600s）
 ***
 
 8. video_text：
-
+- [参照video_text请求示例](#video_text请求示例)
 - messageData 参数：
 
 参数名 | 类型 | 必选 | 示例值 | 说明
@@ -136,7 +136,7 @@ text | String| 是 | Your code is 989724. | 文本消息内容
 ***
 
 9. video_text_button：
-
+- [参照video_text_button请求示例](#video_text_button请求示例)
 - messageData 参数：
 
 参数名 | 类型 | 必选 | 示例值 | 说明
@@ -213,6 +213,97 @@ body（application/json） 参数：
         "image": "https://***.jpeg",
         "buttonText": "Click me",
         "buttonLink": "http://www.viber.com"
+    }
+}
+```
+
+### text_button请求示例
+
+body（application/json） 参数：
+```json
+{
+    "appkey": "TexxxP6",
+    "phone": "791xxxxx730",
+    "functionType": "text_button",
+    "messageData": {
+        "rateType": "Promotional",
+        "text": "Your code is 989724.",
+        "buttonText": "Click me",
+        "buttonLink": "http://www.viber.com"
+    }
+}
+```
+
+### file请求示例
+
+body（application/json） 参数：
+```json
+{
+    "appkey": "TexxxP6",
+    "phone": "791xxxxx730",
+    "functionType": "file",
+    "messageData": {
+        "rateType": "Transactional",
+        "fileType": "pdf",
+        "fileName": "fileName.pdf",
+        "fileLink": "https://***.pdf"
+    }
+}
+```
+
+### video请求示例
+
+body（application/json） 参数：
+```json
+{
+    "appkey": "TexxxP6",
+    "phone": "791xxxxx730",
+    "functionType": "video",
+    "messageData": {
+        "rateType": "Promotional",
+        "thumbnail": "https://***.jpeg",
+        "videoSize": 882472,
+        "duration": 15,
+        "videoLink": "https://***.mp4"
+    }
+}
+```
+
+### video_text请求示例
+
+body（application/json） 参数：
+```json
+{
+    "appkey": "TexxxP6",
+    "phone": "791xxxxx730",
+    "functionType": "video_text",
+    "messageData": {
+        "rateType": "Promotional",
+        "thumbnail": "https://***.jpeg",
+        "videoSize": 882472,
+        "duration": 15,
+        "videoLink": "https://***.mp4",
+        "text": "Your code is 989724."
+    }
+}
+```
+
+### video_text_button请求示例
+
+body（application/json） 参数：
+```json
+{
+    "appkey": "TexxxP6",
+    "phone": "791xxxxx730",
+    "functionType": "video_text_button",
+    "messageData": {
+        "rateType": "Promotional",
+        "thumbnail": "https://***.jpeg",
+        "videoSize": 882472,
+        "duration": 15,
+        "videoLink": "https://***.mp4",
+        "text": "Your code is 989724.",
+        "buttonText": "button text"
     }
 }
 ```
