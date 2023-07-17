@@ -98,6 +98,7 @@ WhatsApp
 
 Viber
 * [发送消息](https://github.com/nxtele/http-api-document/wiki/Viber-API-mt)
+* [webhook](https://github.com/nxtele/http-api-document/wiki/Viber-webhook)
 
 隐私号
 * [提交AB进行绑定](https://github.com/nxtele/http-api-document/wiki/PNS-API-bind)
