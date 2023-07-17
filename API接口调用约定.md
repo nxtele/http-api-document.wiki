@@ -29,8 +29,9 @@
 | 2          | whatsapp业务 |
 | 3          | 短信         |
 | 4          | DID业务      |
-| 5          | 隐私号      |
-| 6          | OTA      |
+| 5          | 隐私号       |
+| 6          | OTA         |
+| 7          | Viber       |
 
 <a name="yFiqL"></a>
 
