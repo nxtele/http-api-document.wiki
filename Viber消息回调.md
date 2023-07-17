@@ -8,13 +8,13 @@
 - Content-Type：`application/json`
 
 ### 回执参数
-body参数：
+- body 参数：
 
 参数名 | 类型 | 说明
 -- | -- | --
 status | String | 回执状态（[failed](#failed)，[delivered](#delivered)，[seen](#seen)，[expired](#expired)）
 requestId | String | 消息发送请求标识
-code | Number | 状态码（[状态码列表](#状态码列表)）
+code | Number | 状态码（[状态码说明](#状态码说明)）
 message | String | 状态码信息
 sendTime | String | 发送时间
 
@@ -71,15 +71,53 @@ sendTime | String | 发送时间
 - Content-Type：`application/json`
 
 ### 回复参数
-body参数：
+- body 参数：
 
 参数名 | 类型 | 说明
 -- | -- | --
-statuses | array[status JsonObject] | 结果编码
-business_phone | String | 商户电话
-messaging_product | String | 消息类型，固定值”whatsapp“
+phone | String | viber用户号码，带国码
+appkey | String | 客户应用appkey
+traceRequestId | String | 消息回复，对应客户的消息请求标识
+message | JsonObject | 消息体内容
+sendTime | String | 发送时间
 
+- message 参数:
 
+参数名 | 类型 | 说明
+-- | -- | --
+text | String | 文本消息
+media | String | 媒体消息内容
+fileName | String | 媒体名称
+
+### 消息回复示例
+
+#### 文本消息
+
+```json
+{
+    "phone":"791xxxxx30",
+    "appkey":"TexxxP6",
+    "traceRequestId":"ae2c8ff7a4ee408398cf220e3fc1c199",
+    "message":{
+        "text":"text test"
+    },
+    "sendTime":"2023-07-17 14:40:50"
+}
+```
+
+#### 媒体消息
+```json
+{
+    "phone":"791xxxxx30",
+    "appkey":"TexxxP6",
+    "traceRequestId":"ae2c8ff7a4ee408398cf220e3fc1c199",
+    "message":{
+        "media":"https:media-link",
+        "fileName":"xxxx.jpeg"
+    },
+    "sendTime":"2023-07-17 14:44:09"
+}
+```
 
 ## 状态码说明
 
