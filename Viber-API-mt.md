@@ -175,9 +175,9 @@ body（application/json） 参数：
 {
     "appkey": "TexxxP6",
     "phone": "791xxxxx730",
-    "functionType": "text",
+    "functionType": "image",
     "messageData": {
-        "rateType": "Transactional",
+        "rateType": "Promotional",
         "image": "https://***.jpeg"
     }
 }
