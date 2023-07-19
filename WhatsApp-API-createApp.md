@@ -34,7 +34,7 @@ body（application/json） 参数：
 ```json
 {
     "app_name": "Whatsapp",
-    "webhook ": "https://***/api/webhook/whatsApp"
+    "webhook": "https://***/api/webhook/whatsApp"
 }
 ```
 
