@@ -44,16 +44,23 @@ content | 是 | string | 发送的短信内容
 |code |string   |错误码 |
 |messageId|string|消息id|
 
-### 返回示例
+### 返回成功示例
 ```json
 {
-   "code":"0",
+   "code":0,
    "message":"Success",
    "data":{
       "messageId":"fdgrthtyjujukiulkil646kli6465ilul"
    }
 }
+```
 
+### 返回失败示例
+```json
+{
+   "code":-1,
+   "message":"Failure"
+}
 ```
  **备注** 
 
@@ -61,14 +68,20 @@ content | 是 | string | 发送的短信内容
 
 |code|说明|
 |:----- |-----|
-|0 |请求成功  | 
-|1 |用户名或者密码不可用   |
-|2 |参数错误或为空   |
-|3 |余额不足   |
-|4 |内容为空或包含非法关键词   |
-|5 |内容过长   |
-|6 |号码有误   |
-|7 |DID号码不属于您的账号   |
-|18 |DID号码为不为可用状态   |
-|88 |请求失败   |
-|99 |系统错误   |
+|0 |Success  | 
+|-1|Failure  |
+|1001|Authentication failed (missing public parameters)|
+|1002|Authentication failed (parameter error)|
+|1003|Authentication failed (invalid signature)|
+|1004|Authentication failed (timestamp expired)|
+|1005|Authentication failed (insufficient authority)|
+|9006 |Phone number parsing error   |
+|9007 |Unable to find country configuration   |
+|1100 |Customer does not exist / Status is unavailable |
+|1102 |Insufficient balance|
+|12001 |Message content length beyond the limit 1000 |
+|12002 |The number does not belong to you   |
+|12004 |Could not find the quote for the DID down SMS with the number not found|
+|12005 |Could not find the quote for the DID down SMS with the vendor not found|
+|12007 |Not find the phone number in the customer number   |
+|12008 |Did customer number status exception   |
