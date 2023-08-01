@@ -47,7 +47,7 @@ curl --location --request POST 'http://119.91.210.214:8000/api/didsms/mtsend' \
 --data-raw '{
     "sender": "8615088888888",
     "phone": "8618637616887",
-    "content": "nisi laborum sit cupidatat"
+    "content": "这是一条测试短信"
 }'
 ```
 
