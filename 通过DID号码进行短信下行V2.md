@@ -36,22 +36,21 @@ phone | 是 | string | 短信被叫号码(国码+手机号，比如：8615088888
 content | 是 | string | 发送的短信内容
 
 ### 请求示例
-```json
+```
 curl --location --request POST 'http://119.91.210.214:8000/api/didsms/mtsend' \
 --header 'accesskey: kGp5uFHN' \
---header 'action: send' \
+--header 'action: mtsend' \
 --header 'biztype: 4' \
---header 'ts;' \
---header 'sign;' \
---header 'accessSecret: fs9eAABV' \
---header 'User-Agent: Apifox/1.0.0 (https://www.apifox.cn)' \
+--header 'ts: 1655710885431' \
+--header 'sign: 6e9506557d1f289501d333ee2c365826' \
 --header 'Content-Type: application/json' \
 --data-raw '{
-    "sender": "aliqua dolore ipsum elit veniam",
-    "phone": "18637616887",
+    "sender": "8615088888888",
+    "phone": "8618637616887",
     "content": "nisi laborum sit cupidatat"
 }'
 ```
+
 
 ## 返回参数说明
 
@@ -82,7 +81,7 @@ curl --location --request POST 'http://119.91.210.214:8000/api/didsms/mtsend' \
 ```
  **备注** 
 
--HTTP 错误代码
+业务错误代码
 
 |code|说明|
 |:----- |-----|
