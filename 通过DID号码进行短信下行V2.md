@@ -35,6 +35,24 @@ sender | 是 | string| DID号码(国码+手机号，比如：8615088888888)
 phone | 是 | string | 短信被叫号码(国码+手机号，比如：8615088888888)目前仅支持单个手机号码下行
 content | 是 | string | 发送的短信内容
 
+### 请求示例
+```json
+curl --location --request POST 'http://119.91.210.214:8000/api/didsms/mtsend' \
+--header 'accesskey: kGp5uFHN' \
+--header 'action: send' \
+--header 'biztype: 4' \
+--header 'ts;' \
+--header 'sign;' \
+--header 'accessSecret: fs9eAABV' \
+--header 'User-Agent: Apifox/1.0.0 (https://www.apifox.cn)' \
+--header 'Content-Type: application/json' \
+--data-raw '{
+    "sender": "aliqua dolore ipsum elit veniam",
+    "phone": "18637616887",
+    "content": "nisi laborum sit cupidatat"
+}'
+```
+
 ## 返回参数说明
 
 |参数名|类型|说明|
