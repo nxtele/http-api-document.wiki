@@ -35,17 +35,38 @@
 
 ```json
 {
-    "messageId": "24c265f69b11425f9b13dac7e6fbbaf8"
+    "messageId": "311950bba96d49b29eb89c9c3cdcd2c1-267371"
 }
 ```
 
  **成功返回**
+字段含义 请参照回执接口  ** https://github.com/nxtele/http-api-document/wiki/Number-Check-API-callback **
 ```json
 {
-    "msg": "success",
+    "messageId": "311950bba96d49b29eb89c9c3cdcd2c1-267371",
     "code": 0,
+    "msg": "success",
+    "batchNo": "801811903570",
+    "phone": "84522291021",
     "data": {
-        "messageId": "301ef45b8de54d8aad95c5264c3756be"
+        "basic": {
+            "preCheck": "YES",
+            "regionCode": "VN",
+            "countryCode": "84",
+            "nationalNumber": "522291021",
+            "standNumber": "84522291021",
+            "numberType": 2,
+            "carrier": "Vietnamobile"
+        },
+        "live": {
+            "validity": "UNKNOWN",
+            "reachable": "UNKNOWN",
+            "roaming": "UNKNOWN"
+        }
+    },
+    "cost": {
+        "price": 0.0100,
+        "currency": "USD"
     }
 }
 ```
