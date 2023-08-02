@@ -40,7 +40,8 @@
 ```
 
  **成功返回**
-字段含义 请参照回执接口  ** https://github.com/nxtele/http-api-document/wiki/Number-Check-API-callback **
+字段含义 
+请参照回执接口  ** https://github.com/nxtele/http-api-document/wiki/Number-Check-API-callback **
 ```json
 {
     "messageId": "311950bba96d49b29eb89c9c3cdcd2c1-267371",
@@ -77,8 +78,7 @@
 ```json
 {
     "msg": "messageId不合法",
-    "code": 319,
-    "data": {}
+    "code": 319
 }
 ```
 
