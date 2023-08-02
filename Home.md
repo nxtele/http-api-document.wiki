@@ -75,6 +75,7 @@ DID号码
 
 号码检测
 * [提交号码检测](https://github.com/nxtele/http-api-document/wiki/Number-Check-API-submit)
+* [号码检测查询](https://github.com/nxtele/http-api-document/wiki/Number-Check-API-query)
 * [号码检测回执](https://github.com/nxtele/http-api-document/wiki/Number-Check-API-callback)
 
 WhatsApp
