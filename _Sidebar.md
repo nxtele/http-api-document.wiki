@@ -70,7 +70,7 @@ DID号码
 * [DID号码短信记录查询](https://github.com/nxtele/http-api-document/wiki/DID号码短信记录查询)
 * [DID号码通话记录查询](https://github.com/nxtele/http-api-document/wiki/DID号码通话记录查询)
 * [通过DID号码进行短信下行V2](https://github.com/nxtele/http-api-document/wiki/通过DID号码进行短信下行V2)
-* [DID短信发送结果回调V2](https://github.com/nxtele/http-api-document/wiki/短信发送结果回调V2)
+* [DID短信发送结果回调V2](https://github.com/nxtele/http-api-document/wiki/DID短信发送结果回调V2)
 
 通用
 * [余额查询](https://github.com/nxtele/http-api-document/wiki/余额查询)
