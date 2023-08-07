@@ -108,11 +108,11 @@ Viber
 * [解绑AB绑定关系](https://github.com/nxtele/http-api-document/wiki/PNS-API-unbind)
 * [根据A或B查询对手号码](https://github.com/nxtele/http-api-document/wiki/PNS-API-query)
 * [查询AXB关系列表](https://github.com/nxtele/http-api-document/wiki/PNS-API-list)
-* [新增号码组(G)]https://github.com/nxtele/http-api-document/wiki/PNS-API-create-G
-* [提交绑定关系(AXG)]https://github.com/nxtele/http-api-document/wiki/PNS-API-bind-AG
-* [查询号码组(G)]https://github.com/nxtele/http-api-document/wiki/PNS-API-list-G
-* [更新号码组(G)]https://github.com/nxtele/http-api-document/wiki/PNS-API-update-G
-* [删除号码组(G)]https://github.com/nxtele/http-api-document/wiki/PNS-API-delete-G
+* [新增号码组G](https://github.com/nxtele/http-api-document/wiki/PNS-API-create-G)
+* [提交绑定关系AXG](https://github.com/nxtele/http-api-document/wiki/PNS-API-bind-AXG)
+* [查询号码组G](https://github.com/nxtele/http-api-document/wiki/PNS-API-list-G)
+* [更新号码组G](https://github.com/nxtele/http-api-document/wiki/PNS-API-update-G)
+* [删除号码组G](https://github.com/nxtele/http-api-document/wiki/PNS-API-delete-G)
 * [Webhook](https://github.com/nxtele/http-api-document/wiki/PNS-API-webhook)
 * [错误码](https://github.com/nxtele/http-api-document/wiki/PNS-API-Error-Code)
 
