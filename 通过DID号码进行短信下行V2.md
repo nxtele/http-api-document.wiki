@@ -3,7 +3,7 @@
 - 通过DID号码进行短信下行(V2版本)
 
 **请求方式：**
-- URL：`http://did.nxcloud.com/didsms/mtsend`
+- URL：`https://api2.nxcloud.com/didsms/mtsend`
 - Method：`POST`
 - Content-Type：`application/json`
 - 需要鉴权：`是`
@@ -37,7 +37,7 @@ content | 是 | string | 发送的短信内容
 
 ### 请求示例
 ```
-curl --location --request POST 'http://119.91.210.214:8000/api/didsms/mtsend' \
+curl --location --request POST 'https://api2.nxcloud.com/didsms/mtsend' \
 --header 'accesskey: kGp5uFHN' \
 --header 'action: mtsend' \
 --header 'biztype: 4' \
