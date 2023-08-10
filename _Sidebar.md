@@ -22,6 +22,7 @@
 * [语音记录查询](https://github.com/nxtele/http-api-document/wiki/语音记录查询)
 
 呼叫中心
+* [呼叫中心SDK](https://github.com/nxtele/nxcc)
 * [通话记录查询](https://github.com/nxtele/http-api-document/wiki/NXCC-API-CDR-Query)
 * [Webhook](https://github.com/nxtele/http-api-document/wiki/NXCC-API-Webhook)
 * [创建AI外呼任务](https://github.com/nxtele/http-api-document/wiki/NXCC-API-CreateCallTask)
