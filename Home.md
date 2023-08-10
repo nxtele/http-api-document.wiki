@@ -24,7 +24,12 @@
 * [语音回执回调](https://github.com/nxtele/http-api-document/wiki/语音回执回调)
 * [语音记录查询](https://github.com/nxtele/http-api-document/wiki/语音记录查询)
 
-坐席
+呼叫中心
+* [通话记录查询] (https://github.com/nxtele/http-api-document/wiki/NXCC-API-CDR-Query)
+* [Webhook] (https://github.com/nxtele/http-api-document/wiki/NXCC-API-Webhook)
+* [创建AI外呼任务] (https://github.com/nxtele/http-api-document/wiki/NXCC-API-CreateCallTask)
+
+坐席(旧版)
 * [NXphone PC 使用说明](https://github.com/nxtele/http-api-document/wiki/NXPhone话机使用说明)
 * [NXphone android 使用说明](https://github.com/nxtele/http-api-document/wiki/安卓版NXCall)
 * [NXphone-SDK功能说明文档](https://github.com/nxtele/http-api-document/wiki/NXphone-SDK功能说明文档)
@@ -38,7 +43,6 @@
 * [查询审批单](https://github.com/nxtele/http-api-document/wiki/查询审批单)
 * [查询话机](https://github.com/nxtele/http-api-document/wiki/查询话机)
 * [呼叫挂断原因解释](https://github.com/nxtele/http-api-document/wiki/呼叫挂断原因解释)
-* [WebRTC SDK使用说明](https://github.com/nxtele/http-api-document/wiki/WebCall-SDK-webrtc)
 <!--* [呼叫状态回调推送接口(V1.0)](https://github.com/nxtele/http-api-document/wiki/呼叫状态回调推送接口(V1.0))-->
 
 Flash Call
