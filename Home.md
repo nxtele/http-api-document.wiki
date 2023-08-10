@@ -25,9 +25,9 @@
 * [语音记录查询](https://github.com/nxtele/http-api-document/wiki/语音记录查询)
 
 呼叫中心
-* [通话记录查询] (https://github.com/nxtele/http-api-document/wiki/NXCC-API-CDR-Query)
-* [Webhook] (https://github.com/nxtele/http-api-document/wiki/NXCC-API-Webhook)
-* [创建AI外呼任务] (https://github.com/nxtele/http-api-document/wiki/NXCC-API-CreateCallTask)
+* [通话记录查询](https://github.com/nxtele/http-api-document/wiki/NXCC-API-CDR-Query)
+* [Webhook](https://github.com/nxtele/http-api-document/wiki/NXCC-API-Webhook)
+* [创建AI外呼任务](https://github.com/nxtele/http-api-document/wiki/NXCC-API-CreateCallTask)
 
 坐席(旧版)
 * [NXphone PC 使用说明](https://github.com/nxtele/http-api-document/wiki/NXPhone话机使用说明)
