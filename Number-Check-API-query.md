@@ -1,6 +1,6 @@
 ## 概要
 
-- 号码检测查询接口
+- 号码检测查询接口[分页查询]
 
 ### 请求URL
 `http://api2.nxcloud.com/api/number/query`
@@ -29,45 +29,127 @@
 
 | 参数名     | 必选 | 类型    | 说明                                                         |
 | :--------- | :--- | :------ | ------------------------------------------------------------ |
-| messageId  | 是   | string  | 查询检测结果的messageId，业务id, 客户回执中推送                 |
-
+| page      | 是| integer  | 当前页号                                              |
+| pageSize| 是   | integer    | 当前页数 ，每页最多100条                                        |
+| date| 是   | string  | 日期 yyyy-MM-dd      ，最多查询14天内的检测记录                                     |
+| messageId  | 否   | string  | 查询检测结果的messageId，业务id, 客户回执中推送 [精确查找]       |
+| batchNo    | 否   | string  | 批次号，批次号batchNo和messageId不能同时为空 [批量查找]                                     |
+| phone      | 否   | string  | 手机号                                          |
+| appkey| 否| string| 应用appkey                                             |
+#### 批次号batchNo和messageId不能同时为空
 #### 请求示例
 
 ```json
 {
-    "messageId": "311950bba96d49b29eb89c9c3cdcd2c1-267371"
+    "batchNo": "101713775788",
+    "page": 1,
+    "date": "2023-08-12",
+    "pageSize": 100
 }
 ```
 
- **成功返回**
-字段含义 
-请参照回执接口  ** https://github.com/nxtele/http-api-document/wiki/Number-Check-API-callback **
+ **返回参数说明** 
+
+| 参数名    | 类型    | 说明                                       |
+| :-------- | :------ | ------------------------------------------ |
+| data      | object  | 请求结果      说明如下                             |
+| msg   | string  | 请求结果说明                               |
+| code      | integer | 结果编码                                   |
+
+**data**
+
+| 参数名         | 类型    | 说明                                                         |
+| :------------- | :------ | ------------------------------------------------------------ |
+| page| integer | 当前页号                          |
+| pageSize| integer | 当前页数                          |
+| totalPage| integer | 总页数                         |
+| totalSize| integer | 总条数                          |
+| result| array[object]  | 检测结果 说明如下                       |
+
+**result**
+| messageId      | string  | 消息id 最大长度为64位                                        |
+| batchNo        | string  | 批次号                                                       |
+| phone          | string  | 手机号                                                       |
+| preCheck       | string  | 格式检查是否通过。 YES:通过;  NO:未通过                          |
+| regionCode     | string  | 区号 iso                                                     |
+| countryCode    | string  | 国码                                                         |
+| nationalNumber | string  | 本地格式                                                     |
+| standNumber    | string  | 标准格式                                                     |
+| numberType     | integer | 号码类型。<br>0: 其它类型<br>1: 固定电话<br>2: 移动号码<br>3: 免费电话<br>4: VOIP号码<br>5: 机构/企业电话<br>6: 特殊私人号码<br>7: 语音信箱<br>8: 特殊限制号码|
+| carrier        | string  | 运营商                                                       |
+--HLR版信息--
+| validity       | string  | 号码是否有效。 "YES": 是; "NO": 否; "UNKNOWN": 未知            |
+| reachable      | string  | 设备是否在线。 "YES": 是; "NO": 否; "UNKNOWN": 未知            |
+| roaming        | string  | 是否漫游中。   "YES": 是; "NO": 否; "UNKNOWN": 未知              |
+--呼叫版版信息--
+| early          | string  | 是否响铃 "YES": 是; "NO": 否; "UNKNOWN": 未知                |
+| answered       | string  | 是否接听 "YES": 是; "NO": 否; "UNKNOWN": 未知                |
+| response       | string  | 响应状态。<br>bell: 响铃<br>music: 彩铃<br>busy: 用户忙<br>no_response: 用户无应答<br>invalid_number: 空号<br>not_available: 号码不可用<br>number_paused: 暂停使用<br>power_off: 关机<br>power_off_or_out_of_service: 关机或不在服务区<br>voicemail: 语音信箱<br>others: 暂时无法接通 |
+--费用信息--
+| price          | number  | 费用。精确到四位小数                                            |
+| currency       | string  | 币种                                                         |
+ 
+ **成功返回1**
+```json 
+{
+    "msg": "请求成功",
+    "code": 0,
+    "data": {
+        "result": [
+            {
+                "standNumber": "84981258042",
+                "preCheck": "YES",
+                "batchNo": "101713775788",
+                "numberType": 2,
+                "roaming": "",
+                "messageId": "33f7c158a4194abe9ccdf3eac34a8422-2",
+                "reachable": "",
+                "regionCode": "VN",
+                "carrier": "Viettel",
+                "phone": "84981258042",
+                "nationalNumber": "981258042",
+                "countryCode": "84",
+                "price": 0,
+                "currency": "VND",
+                "validity": ""
+            },
+            {
+                "standNumber": "84981258042",
+                "preCheck": "YES",
+                "batchNo": "101713775788",
+                "numberType": 2,
+                "roaming": "",
+                "messageId": "33f7c158a4194abe9ccdf3eac34a8422-2",
+                "reachable": "",
+                "regionCode": "VN",
+                "carrier": "Viettel",
+                "phone": "84981258042",
+                "nationalNumber": "981258042",
+                "countryCode": "84",
+                "price": 0,
+                "currency": "VND",
+                "validity": ""
+            }
+        ],
+        "totalSize": 2,
+        "totalPage": 1,
+        "pageSize": 100,
+        "page": 1
+    }
+}
+```
+
+**成功返回2**
 ```json
 {
-    "messageId": "311950bba96d49b29eb89c9c3cdcd2c1-267371",
+    "msg": "请求成功",
     "code": 0,
-    "msg": "success",
-    "batchNo": "801811903570",
-    "phone": "84522291021",
     "data": {
-        "basic": {
-            "preCheck": "YES",
-            "regionCode": "VN",
-            "countryCode": "84",
-            "nationalNumber": "522291021",
-            "standNumber": "84522291021",
-            "numberType": 2,
-            "carrier": "Vietnamobile"
-        },
-        "live": {
-            "validity": "UNKNOWN",
-            "reachable": "UNKNOWN",
-            "roaming": "UNKNOWN"
-        }
-    },
-    "cost": {
-        "price": 0.0100,
-        "currency": "USD"
+        "totalSize": 0,
+        "result": [],
+        "totalPage": 0,
+        "pageSize": 100,
+        "page": 1
     }
 }
 ```
