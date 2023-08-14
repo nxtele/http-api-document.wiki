@@ -77,15 +77,12 @@
 | standNumber    | string  | 标准格式                                                     |
 | numberType     | integer | 号码类型。<br>0: 其它类型<br>1: 固定电话<br>2: 移动号码<br>3: 免费电话<br>4: VOIP号码<br>5: 机构/企业电话<br>6: 特殊私人号码<br>7: 语音信箱<br>8: 特殊限制号码|
 | carrier        | string  | 运营商                                                       |
---HLR版信息--
 | validity       | string  | 号码是否有效。 "YES": 是; "NO": 否; "UNKNOWN": 未知            |
 | reachable      | string  | 设备是否在线。 "YES": 是; "NO": 否; "UNKNOWN": 未知            |
 | roaming        | string  | 是否漫游中。   "YES": 是; "NO": 否; "UNKNOWN": 未知              |
---呼叫版版信息--
 | early          | string  | 是否响铃 "YES": 是; "NO": 否; "UNKNOWN": 未知                |
 | answered       | string  | 是否接听 "YES": 是; "NO": 否; "UNKNOWN": 未知                |
 | response       | string  | 响应状态。<br>bell: 响铃<br>music: 彩铃<br>busy: 用户忙<br>no_response: 用户无应答<br>invalid_number: 空号<br>not_available: 号码不可用<br>number_paused: 暂停使用<br>power_off: 关机<br>power_off_or_out_of_service: 关机或不在服务区<br>voicemail: 语音信箱<br>others: 暂时无法接通 |
---费用信息--
 | price          | number  | 费用。精确到四位小数                                            |
 | currency       | string  | 币种                                                         |
  
@@ -97,7 +94,7 @@
     "data": {
         "result": [
             {
-                "standNumber": "84981258042",
+                "standNumber": "84****",
                 "preCheck": "YES",
                 "batchNo": "101713775788",
                 "numberType": 2,
@@ -106,15 +103,15 @@
                 "reachable": "",
                 "regionCode": "VN",
                 "carrier": "Viettel",
-                "phone": "84981258042",
-                "nationalNumber": "981258042",
+                "phone": "8498****",
+                "nationalNumber": "98****",
                 "countryCode": "84",
                 "price": 0,
                 "currency": "VND",
                 "validity": ""
             },
             {
-                "standNumber": "84981258042",
+                "standNumber": "8498****",
                 "preCheck": "YES",
                 "batchNo": "101713775788",
                 "numberType": 2,
@@ -123,8 +120,8 @@
                 "reachable": "",
                 "regionCode": "VN",
                 "carrier": "Viettel",
-                "phone": "84981258042",
-                "nationalNumber": "981258042",
+                "phone": "849****",
+                "nationalNumber": "98****",
                 "countryCode": "84",
                 "price": 0,
                 "currency": "VND",
@@ -159,8 +156,9 @@
 
 ```json
 {
-    "msg": "messageId不合法",
-    "code": 319
+    "msg": "日期格式不正确[yyyy-MM-dd]",
+    "code": 88,
+    "data": {}
 }
 ```
 
@@ -169,7 +167,7 @@
 | code | msg|
 | :--- | -------------------------------------------------- |
 | 0    | 成功                                               |
-| 88   | 请求失败                                            |
-| 319  | messageId不合法                                     |
-| 320  | messageId不属于当前客户                             |
+| 88   | 请求失败 并返回具体的失败原因                        |
+| 202| 应用不可用或appkey错误                                     |
+| 210| 鉴权机制对应的客户信息与appkey对应的客户信息不一致                             |
 
