@@ -21,7 +21,7 @@
     "messageId": "83ac9512-3c47-495d-a3c4-6d77a9f1149c",
     "code": 0,
     "msg": "success",
-    "batchNo": "8ec7304b42784c6c98638fca164cd132",
+    "batchNo": "700337042751",
     "phone": "234800001xxxxx",
     "data": {
         "basic": {
@@ -47,7 +47,7 @@
     "messageId": "83ac9512-3c47-495d-a3c4-6d77a9f1149c",
     "code": 0,
     "msg": "success",
-    "batchNo": "8ec7304b42784c6c98638fca164cd132",
+    "batchNo": "700337042751",
     "phone":"234800001xxxxx",
     "data": {
         "basic": {
@@ -79,7 +79,7 @@
     "messageId": "83ac9512-3c47-495d-a3c4-6d77a9f1149c",
     "code": 0,
     "msg": "success",
-    "batchNo": "8ec7304b42784c6c98638fca164cd132",
+    "batchNo": "700337042751",
     "phone": "234800001xxxxx",
     "data": {
         "basic": {
@@ -110,8 +110,8 @@
     "messageId": "cc5ef7d6-62be-42c9-abdf-b6ea9d6ed5e6",
     "code": 114,
     "msg": "号码格式有误",
-    "batchNo": "78f71df450b94a2caf49b753cc7714c2",
-    "phone":"8617"
+    "batchNo": "700337042751",
+    "phone":"18617"
 }
 ```
 
