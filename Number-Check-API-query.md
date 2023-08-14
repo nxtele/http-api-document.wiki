@@ -73,6 +73,7 @@
 | messageId      | string  | 消息id 最大长度为64位                                        |
 | batchNo        | string  | 批次号                                                       |
 | phone          | string  | 手机号                                                       |
+| checkLevel| integer| 检测类型 1: 基础版; 4: 呼叫版 ; 5:HLR版                                                       |
 | preCheck       | string  | 格式检查是否通过。 YES:通过;  NO:未通过                          |
 | regionCode     | string  | 区号 iso                                                     |
 | countryCode    | string  | 国码                                                         |
@@ -109,6 +110,7 @@
                 "standNumber": "84****",
                 "preCheck": "YES",
                 "batchNo": "101713775788",
+                "checkLevel": 2,
                 "numberType": 2,
                 "roaming": "",
                 "messageId": "33f7c158a4194abe9ccdf3eac34a8422-2",
@@ -126,6 +128,7 @@
                 "standNumber": "8498****",
                 "preCheck": "YES",
                 "batchNo": "101713775788",
+                "checkLevel": 2,
                 "numberType": 2,
                 "roaming": "",
                 "messageId": "33f7c158a4194abe9ccdf3eac34a8422-2",
