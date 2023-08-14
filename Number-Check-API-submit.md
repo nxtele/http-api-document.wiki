@@ -69,10 +69,10 @@
 | msg   | string  | 请求结果说明                               |
 | code      | integer | 结果编码                                   |
 
-message = uuid[32位] 或者 message = uuid[32位] +6位随机码
-请求返回的messageId 和回执接口返回的messageId说明
-如果一个批次中只有一个号码  则请求返回的messageId 和回执接口返回的messageId  相同
-如果一个批次中有多个号码  则请求返回的messageId  = uuid，回执接口返回的 messageId  = uuid-6位随机码 [通过-拼接]
+message = uuid[32位] 或者 message = uuid[32位] +6位随机码<br>
+请求返回的messageId 和回执接口返回的messageId说明<br>
+如果一个批次中只有一个号码  则请求返回的messageId 和回执接口返回的messageId  相同<br>
+如果一个批次中有多个号码  则请求返回的messageId  = uuid，回执接口返回的 messageId  = uuid-6位随机码 [通过-拼接]<br>
 
 
  **失败返回** 
