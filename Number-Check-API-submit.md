@@ -30,7 +30,7 @@
 | 参数名     | 必选 | 类型    | 说明                                                         |
 | :--------- | :--- | :------ | ------------------------------------------------------------ |
 | phone      | 是   | string  | 请求检测的号码，**需要带国码**，例如: 852xxxxxxxxx,8527xxxxxxx [多个号码通过,分隔;并且同一批次中所有号码需要属于同一国家]                |
-| batchNo    | 否   | string  | 批次号 标识同一批检测中的不同号码 如果没有则自动生成6位随机数 |
+| batchNo    | 否   | string  | 批次号 标识同一批检测中的不同号码 如果没有则自动生成12位随机码，长度不可超过64位 |
 | checkLevel | 否   | integer | 检测类型  不填默认为基础版;  1: 基础版; 4: 呼叫版 ; 5:HLR版 |
 | drUrl      | 否   | string  | 检测结果回调地址 不填默认使用appkey对应的应用配置的回调地址，若应用也未配置回调地址，则不回调检测结果 |
 | appkey     | 是   | string  | 应用appkey                                                   |
@@ -53,7 +53,8 @@
     "msg": "success",
     "code": 0,
     "data": {
-        "messageId": "301ef45b8de54d8aad95c5264c3756be"
+        "messageId": "301ef45b8de54d8aad95c5264c3756be",
+        "batchNo":"20220901"
     }
 }
 ```
@@ -64,6 +65,7 @@
 | :-------- | :------ | ------------------------------------------ |
 | data      | json    | 请求结果                                   |
 | messageId | string  | 业务id 唯一标识该条检测任务 长度不超过64位  |
+| batchNo   | string  | 批次号 用户主动输入或者系统自动生成        |
 | msg   | string  | 请求结果说明                               |
 | code      | integer | 结果编码                                   |
 
@@ -80,7 +82,8 @@ message = uuid[32位] 或者 message = uuid[32位] +6位随机码
     "msg": "应用不可用或appkey错误",
     "code": 202,
     "data": {
-        "messageId": ""
+        "messageId": "",
+        "batchNo": ""
     }
 }
 ```
