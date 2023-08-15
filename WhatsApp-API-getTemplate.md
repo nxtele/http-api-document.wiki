@@ -90,6 +90,7 @@ buttons   | array[button object]| 仅type=BUTTONS时有此项，描述模板按�
 参数名 | 类型 | 说明
 -- | -- | --
 header_handle| string | 头部媒体资源链接
+custom_header_handle_url| string | 自定义头部媒体资源链接，当创建/编辑时选择custom_header_handle_url 有值
 header_text| array[string]| 头部文本变量示例，数组中仅有1个值
 body_text| array[string]| 内容文本变量示例，根据模板BODY的内容配置，数组中可能有1个或多个值
 
