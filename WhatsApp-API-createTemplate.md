@@ -50,7 +50,7 @@ code_expiration_minutes | integer |必须/无| 验证码的失效时间 身份�
 参数名 | 类型 |是否必须| 说明
 -- | -- | -- | --
 header_handle| string |必须/无 | 当HEADER中 format=DOCUMENT或format=IMAGE或format=VIDEO时，与custom_header_handle_url二选一，否则无此项
-custom_header_handle_url| string |必须/无 | 当HEADER中 format=DOCUMENT或format=IMAGE或format=VIDEO时，与header_handle二选一，否则无此项
+custom_header_handle_url| string |必须/无 | 当HEADER中 format=DOCUMENT或format=IMAGE或format=VIDEO时，与header_handle二选一，否则无此项,示例媒体url建议小于1M，否则会超时
 header_text| array[string]| 必须/无 |当HEADER中 format=TEXT时为必须项，否则无此项
 body_text| array[string]| 必须/无 |当BODY内容文本中配置了变量时为必须项，根据变量配置，数组中可能有1个或多个值。当BODY内容文本中未配置变量则无此项。
 
