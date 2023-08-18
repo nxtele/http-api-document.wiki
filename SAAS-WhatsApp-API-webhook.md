@@ -160,12 +160,12 @@ body参数：
 
 参数名 | 类型 | 说明
 -- | -- | --
-contacts| array[contacts JsonObject] | 联系人信息
-messages| array[messages JsonObject] | 回调信息
+contacts| array[contact JsonObject] | 联系人信息
+messages| array[message JsonObject] | 回调信息
 business_phone | String | 商户电话
 messaging_product | String | 消息类型，固定值”whatsapp“
 
-- contacts object参数：
+- contact object参数：
 
 参数名 | 类型 | 说明
 -- | -- | --
@@ -178,7 +178,7 @@ wa_id| String | wa id
 -- | -- | --
 name| String | 姓名
 
-- messages object参数：
+- message object参数：
 
 参数名 | 类型 | 说明
 -- | -- | --
