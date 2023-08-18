@@ -150,3 +150,40 @@ title| String | 错误信息
   ]
 }
 ```
+
+## 模板按钮回调
+
+对调用WhatsApp-API发送消息的场景，提供消息的回执情况
+
+### 响应参数
+body参数：
+
+参数名 | 类型 | 说明
+-- | -- | --
+contacts| array[status JsonObject] | 联系人信息
+messages| array[status JsonObject] | 回调信息
+business_phone | String | 商户电话
+messaging_product | String | 消息类型，固定值”whatsapp“
+
+- contacts object参数：
+
+参数名 | 类型 | 说明
+-- | -- | --
+profile| object| 联系人信息
+wa_id| String | wa id
+
+- profile object参数：
+参数名 | 类型 | 说明
+-- | -- | --
+name| String | 姓名
+
+- messages object参数：
+
+参数名 | 类型 | 说明
+-- | -- | --
+button| object| 按钮信息
+from| String| 收件人WhatsApp号码
+id | String | 消息id
+timestamp| String | 会话过期时间戳
+type| String | 类型
+wa_ext| String| 发送模板消息时请求参数、模板名称、模板id
