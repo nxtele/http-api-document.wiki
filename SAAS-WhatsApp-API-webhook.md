@@ -173,6 +173,7 @@ profile| object| 联系人信息
 wa_id| String | wa id
 
 - profile object参数：
+
 参数名 | 类型 | 说明
 -- | -- | --
 name| String | 姓名
