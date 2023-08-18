@@ -187,7 +187,7 @@ from| String| 收件人WhatsApp号码
 id | String | 消息id
 timestamp| String | 回调时间戳
 type| String | 类型
-wa_ext| String| 发送模板消息时请求参数、模板名称、模板id
+wa_ext| String| 发送模板消息时参数、模板名称、模板id等信息
 
 
 - button object参数：
