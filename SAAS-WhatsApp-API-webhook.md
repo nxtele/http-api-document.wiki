@@ -153,7 +153,7 @@ title| String | 错误信息
 <a name="mbandj"></a>
 ## 模板按钮点击回调
 
-对调用WhatsApp-API发送消息的场景，提供消息的回执情况
+对调用WhatsApp-API发送模板消息的场景，提供点击模板消息中快速回复按钮消息的回执情况
 
 ### 响应参数
 body参数：
