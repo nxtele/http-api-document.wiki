@@ -189,6 +189,7 @@ timestamp| String | 会话过期时间戳
 type| String | 类型
 wa_ext| String| 发送模板消息时请求参数、模板名称、模板id
 
+
 - button object参数：
 
 参数名 | 类型 | 说明
@@ -196,18 +197,19 @@ wa_ext| String| 发送模板消息时请求参数、模板名称、模板id
 payload| String | 按钮id
 text| String | 按钮名称
 
+
 ### 响应示例
 <a name="mbanxysl"></a>
 
 ```json
 {
-    "business_phone":"1xxxxxxxxxxx",
+    "business_phone":"1xxxxxxxxxx",
     "contacts":[
         {
             "profile":{
                 "name":"姓名"
             },
-            "wa_id":"861xxxxxxxx59"
+            "wa_id":"861xxxxxxxxxx"
         }
     ],
     "messages":[
