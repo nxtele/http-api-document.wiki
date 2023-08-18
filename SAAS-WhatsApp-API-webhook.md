@@ -151,7 +151,7 @@ title| String | 错误信息
 }
 ```
 <a name="mbandj"></a>
-## 模板按钮回调
+## 模板按钮点击回调
 
 对调用WhatsApp-API发送消息的场景，提供消息的回执情况
 
