@@ -188,7 +188,7 @@ id | String | 消息id
 timestamp| String | 回调时间戳
 type| String | 类型
 wa_ext| String| 发送模板消息时参数、模板名称、模板id等信息
-
+context| object| 仅当有人回复您的一条消息时，才会包含此对象。包含有关原始消息内容的信息，例如发送者的 ID 和消息的 ID
 
 - button object参数：
 
@@ -196,6 +196,13 @@ wa_ext| String| 发送模板消息时参数、模板名称、模板id等信息
 -- | -- | --
 payload| String | 按钮id
 text| String | 按钮名称
+
+- context object参数：
+
+参数名 | 类型 | 说明
+-- | -- | --
+from| String | 收件人号码
+id| String | 仅当有人回复您的一条消息时包含有关原始消息的发送者的ID或者消息的ID
 
 
 ### 响应示例
