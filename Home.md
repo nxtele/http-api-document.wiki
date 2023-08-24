@@ -78,6 +78,7 @@ DID号码
 * [短信下行回执回调](https://github.com/nxtele/http-api-document/wiki/短信下行回执回调)
 * [DID号码短信记录查询](https://github.com/nxtele/http-api-document/wiki/DID号码短信记录查询)
 * [DID短信发送结果回调V2](https://github.com/nxtele/http-api-document/wiki/DID短信发送结果回调V2)
+* [DID呼出并转接到Amazon坐席](https://github.com/nxtele/http-api-document/wiki/DID-API-Dialout-With-Amazon-Connect)
 
 号码检测
 * [提交号码检测](https://github.com/nxtele/http-api-document/wiki/Number-Check-API-submit)
