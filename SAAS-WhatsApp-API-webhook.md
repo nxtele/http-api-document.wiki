@@ -189,6 +189,7 @@ timestamp| String | 回调时间戳
 type| String | 类型
 wa_ext| String| 发送模板消息时参数、模板名称、模板id等信息
 context| object| 仅当有人回复您的一条消息时，才会包含此对象。包含有关原始消息内容的信息，例如发送者的 ID 和消息的 ID
+tag_name| String| 意向标签名称
 
 - button object参数：
 
