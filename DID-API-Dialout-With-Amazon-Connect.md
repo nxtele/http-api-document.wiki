@@ -1,6 +1,6 @@
-## 使用DID呼出，并转接到Amazone Connect坐席
+## 使用DID呼出，并转接到Amazon Connect坐席
 
--   URL：`https://api2.nxcloud.com/did/openapi/amazone/dialout`
+-   URL：`https://api2.nxcloud.com/did/openapi/amazon/dialout`
 -   Method：`POST`
 -   Content-Type：`application/json`
 -   需要鉴权：`是`
