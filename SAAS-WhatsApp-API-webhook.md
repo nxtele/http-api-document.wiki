@@ -230,6 +230,7 @@ id| String | 仅当有人回复您的一条消息时包含有关原始消息的�
             "id":"wamid.HBgNODYxMzYwMzAxOTc1ORUCABIYFjNFQjA0NUJBNDczOTIzQUZBOUQ0OUEA",
             "timestamp":"1692266760",
             "type":"button",
+            "tag_name":"意向标签名称",
             "wa_ext":"{\"templateId\":233,\"templateName\":\"模板名称\",\"components\":[{\"type\":\"body\",\"parameters\":[{\"type\":\"text\",\"text\":\"xxxx\"},{\"type\":\"text\",\"text\":\"xxxx\"},{\"type\":\"text\",\"text\":\"xxxxx\"}]}]}"
         }
     ],
