@@ -226,6 +226,10 @@ id| String | 仅当有人回复您的一条消息时包含有关原始消息的�
                 "payload":"按钮id",
                 "text":"模板按钮名称"
             },
+           "context":{
+                        "from":"185xxxxxx99",
+                        "id":"wamid.9ce86df19d7941c3965cac2a131a0b0e"
+            },
             "from":"861xxxxxxxx59",
             "id":"wamid.HBgNODYxMzYwMzAxOTc1ORUCABIYFjNFQjA0NUJBNDczOTIzQUZBOUQ0OUEA",
             "timestamp":"1692266760",
