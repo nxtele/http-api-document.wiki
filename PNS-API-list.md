@@ -50,6 +50,7 @@ https://number.nxcloud.com/api/pns/
 | did            | string | pns的绑定虚拟号码                                            |
 | flag           | int | 其他标识,比特组合,0:none,1:录音                              |
 | expireAt       | uint  | 过期秒数,若是为0，代表不过期                                 |
+| extension      | string  | 仅用于分机号功能，                                 |
 
 
 
@@ -95,7 +96,8 @@ https://number.nxcloud.com/api/pns/
         "phoneB": "85222222222",
         "did": "85235753352",
         "flag": 0,
-        "expireAt": 1670845212
+        "expireAt": 1670845212,
+        "extension": "101"
       }
     ],
     "total": 1

@@ -39,7 +39,9 @@ data的数据结构如下：
 | callId            | string | 通话ID                                                       |
 | flag              | uint   | 其他标识,比特组合,0:none,1:录音                              |
 | audioWhenCallFail | string | 若是ret_code!=0且audio_when_call_fail非空，则播放此音频文件，其格式是wav格式 |
-
+| bindType | uint | 用于分机号功能使用，当返回4时代表为分机号绑定|
+| audioWhenDtmfNeed | string | 若需要输入分机时提示用户，则播放此音频文件，其格式是wav格式 |
+| audioWhenDtmfErr | string | 若分机号输入错误时提示用户，则播放此音频文件，其格式是wav格式 |
 
 
 ## 请求示例
@@ -77,7 +79,10 @@ https://number.nxcloud.com/api/pns/
         "callee": "85211111114",
         "callId": "1602233475636793344",
         "flag": 0,
-        "audioWhenCallFail": ""
+        "audioWhenCallFail": "",
+        "bindType": 4,
+        "audioWhenDtmfErr": "",
+        "audioWhenDtmfNeed": ""
     }
 }
 ```
