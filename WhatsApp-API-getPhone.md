@@ -24,7 +24,7 @@
 参数名 | 类型 | 必选 | 示例值 | 说明
 -- | -- | -- | -- | --
 appkey| String | 是 | | 牛信云WhatsApp应用的appkey
-**business_phones** | String | 否| 86158xxx1795 | 商户的WhatsApp号码列表，需要带国码，多个号码以“, ”分隔。如185xxx99,861xxx24
+**business_phones** | String | 否| 86158xxx1795 | 商户的WhatsApp号码列表，需要带国码，多个号码以“, ”分隔。如185xxx99,861xxx24。如参数为空，则返回应用下所有号码信息。
 messaging_product | String | 是 | whatsapp | 发送消息的通道，应用于WhatsApp消息的发送时，值必须为“whatsapp”
 
 
