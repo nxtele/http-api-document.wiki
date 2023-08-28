@@ -121,6 +121,7 @@ Viber
 * [查询号码组G](https://github.com/nxtele/http-api-document/wiki/PNS-API-list-G)
 * [更新号码组G](https://github.com/nxtele/http-api-document/wiki/PNS-API-update-G)
 * [删除号码组G](https://github.com/nxtele/http-api-document/wiki/PNS-API-delete-G)
+* [绑定分机号](https://github.com/nxtele/http-api-document/wiki/PNS-API-bind-extension)
 * [Webhook](https://github.com/nxtele/http-api-document/wiki/PNS-API-webhook)
 * [错误码](https://github.com/nxtele/http-api-document/wiki/PNS-API-Error-Code)
 * [错误信息推送](https://github.com/nxtele/http-api-document/wiki/PNS-API-Error-Webhook)
