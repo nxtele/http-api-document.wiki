@@ -70,11 +70,10 @@ Flash Call
 * [邮件验证码记录查询](https://github.com/nxtele/http-api-document/wiki/邮件验证码记录查询)
 
 DID号码
-* [通过DID号码进行短信上行](https://github.com/nxtele/http-api-document/wiki/通过DID号码进行短信上行)
-* [短信下行回执回调](https://github.com/nxtele/http-api-document/wiki/短信下行回执回调)
-* [DID号码通话记录查询](https://github.com/nxtele/http-api-document/wiki/DID号码通话记录查询)
 * [通过DID号码进行短信下行V2](https://github.com/nxtele/http-api-document/wiki/通过DID号码进行短信下行V2)
-* [DID短信发送结果回调V2](https://github.com/nxtele/http-api-document/wiki/DID短信发送结果回调V2)
+* [DID短信结果回调(加签)](https://github.com/nxtele/http-api-document/wiki/DID短信结果回调(加签))
+* [DID短信结果回调(无加签)](https://github.com/nxtele/http-api-document/wiki/DID短信结果回调(无加签))
+* [DID号码通话记录查询](https://github.com/nxtele/http-api-document/wiki/DID号码通话记录查询)
 * [DID呼出并转接到Amazon坐席](https://github.com/nxtele/http-api-document/wiki/DID-API-Dialout-With-Amazon-Connect)
 
 通用
