@@ -54,6 +54,8 @@ register_status      | integer| 连接状态 <br>1 创建失败(本地客户端)
 status               | string | 号码状态枚举 <br>枚举值: <br>PENDING, DELETED, <br>MIGRATED, BANNED, <br>RESTRICTED, RATE_LIMITED, <br>FLAGGED, CONNECTED,<br>DISCONNECTED,UNKNOWN, <br>UNVERIFIED
 current_limit        | string | 商户发起会话24小时限制等级枚举 <br>枚举值: <br>TIER_1K: 1 千位客户/24 小时 <br>TIER_10K: 1 万位客户/24 小时 <br>TIER_100K: 10万位客户/24 小时<br>TIER_50: 50 位客户/24 小时<br> TIER_250: 250 位客户/24 小时<br> TIER_UNLIMITED: 不适用
 code_verification_status | string | 号码验证状态枚举<br> 枚举值:<br> NOT_VERIFIED: 未验证 VERIFIED: 已验证
+waba_id| string | 账号唯一ID
+waba_name| string | WABA名称
 
 ## 响应示例
 ### 成功示例
@@ -69,7 +71,9 @@ code_verification_status | string | 号码验证状态枚举<br> 枚举值:<br> 
       "code_verification_status": "VERIFIED",
       "current_limit": "",
       "register_status": 1,
-      "status": "CONNECTED"
+      "status": "CONNECTED",
+      "waba_id": "11696xxxxx86404",
+      "waba_name": "GLORY TEST"
     },
     {
       "display_phone_number": "+1 xxx99",
@@ -79,7 +83,9 @@ code_verification_status | string | 号码验证状态枚举<br> 枚举值:<br> 
       "code_verification_status": "NOT_VERIFIED",
       "current_limit": "",
       "register_status": 1,
-      "status": "CONNECTED"
+      "status": "CONNECTED",
+      "waba_id": "11696xxxxx86404",
+      "waba_name": "GLORY TEST"
     }
   ],
   "message": "请求成功"
