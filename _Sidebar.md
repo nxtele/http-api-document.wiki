@@ -70,7 +70,7 @@ Flash Call
 * [邮件验证码记录查询](https://github.com/nxtele/http-api-document/wiki/邮件验证码记录查询)
 
 DID号码
-* [通过DID号码进行短信下行V2](https://github.com/nxtele/http-api-document/wiki/通过DID号码进行短信下行V2)
+* [DID号码进行短信下行V2](https://github.com/nxtele/http-api-document/wiki/DID号码进行短信下行V2)
 * [DID短信结果回调(加签)](https://github.com/nxtele/http-api-document/wiki/DID短信结果回调(加签))
 * [DID短信结果回调(无加签)](https://github.com/nxtele/http-api-document/wiki/DID短信结果回调(无加签))
 * [DID号码通话记录查询](https://github.com/nxtele/http-api-document/wiki/DID号码通话记录查询)
