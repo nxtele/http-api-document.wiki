@@ -136,3 +136,4 @@ code | message | 解决办法
 11001 | Viber message has delivered | 消息已送达
 11002 | Viber message has seen | 消息已读
 11003 | Viber message has expired | 消息过期
+11004 | Viber engine api timeout | Viber发送超时
