@@ -81,12 +81,12 @@ status| String | 身份验证结果（SUCCESS:成功，PENDING:等待，MISMATCH
 
 code | message | 解决办法
 -- | -- | --
-0 | 请求成功 | 
-88 | 请求失败 | 请联系技术人员排除问题
-99 | 系统错误 | 请联系技术人员排除问题
+0 | Request successful | 
+88 | Request failed | 请联系技术人员排除问题
+99 | System error | 请联系技术人员排除问题
 1000~100X | 鉴权问题 | 详情查看API鉴权部分
-9901| 参数错误或为空 | 参数遗漏，请检查必须的参数
-9906| 应用不存在/不可用 | 核查下应用是否创建/禁用问题
-9907| 应用没有对应报价 | 联系业务人员处理报价问题
-2205| 消息记录不存在 | 核查消息是否存在
-2206| 请求过于频繁 | 请求过于频繁，请稍后再试
+9901| Parameter error or empty | 参数遗漏，请检查必须的参数
+9906| App does not exist or is unavailable | 核查下应用是否创建/禁用问题
+9907| App does not have corresponding country pricing | 联系业务人员处理报价问题
+2205| Message record does not exist | 核查消息是否存在
+2206| Exceeded rate limit | 请求过于频繁，请稍后再试
