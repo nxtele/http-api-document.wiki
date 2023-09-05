@@ -82,7 +82,6 @@ status| String | 身份验证结果（SUCCESS:成功，PENDING:等待，MISMATCH
 code | message | 解决办法
 -- | -- | --
 0 | Request successful | 
-88 | Request failed | 请联系技术人员排除问题
 99 | System error | 请联系技术人员排除问题
 1000~100X | 鉴权问题 | 详情查看API鉴权部分
 9901| Parameter error or empty | 参数遗漏，请检查必须的参数
