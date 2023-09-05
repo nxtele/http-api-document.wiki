@@ -88,5 +88,5 @@ code | message | 解决办法
 9901| Parameter error or empty | 参数遗漏，请检查必须的参数
 9906| App does not exist or is unavailable | 核查下应用是否创建/禁用问题
 9907| App does not have corresponding country pricing | 联系业务人员处理报价问题
-2205| Message record does not exist | 核查消息是否存在
+2204| Request failed | 请联系技术人员排除问题
 2206| Exceeded rate limit | 请求过于频繁，请稍后再试
