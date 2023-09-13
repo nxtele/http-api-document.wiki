@@ -38,7 +38,7 @@ messageData | JsonObject | 是 | [参照请求示例](#请求示例) | Viber消�
 
 参数名 | 类型 | 必选 | 示例值 | 说明
 -- | -- | -- | -- | --
-rateType | String| 是 | Transactional | 可用的计费类型（`Transactional`/`Session`）
+rateType | String| 是 | Transactional | 可用的计费类型（`Transactional`(验证码类型)/`Session`(会话类型)）
 text | String| 是 | Your code is 989724. | 文本消息内容
 
 ***
@@ -49,7 +49,7 @@ text | String| 是 | Your code is 989724. | 文本消息内容
 
 参数名 | 类型 | 必选 | 示例值 | 说明
 -- | -- | -- | -- | --
-rateType | String| 是 | Promotional | 可用的计费类型（`Promotional`/`Session`）
+rateType | String| 是 | Promotional | 可用的计费类型（`Promotional`(营销类型)/`Session`(会话类型)）
 image | String| 是 | https://***.jpeg | 图片链接
 
 ***
@@ -60,7 +60,7 @@ image | String| 是 | https://***.jpeg | 图片链接
 
 参数名 | 类型 | 必选 | 示例值 | 说明
 -- | -- | -- | -- | --
-rateType | String| 是 | Promotional | 可用的计费类型（`Promotional`）
+rateType | String| 是 | Promotional | 可用的计费类型（`Promotional`(营销类型)）
 text | String| 是 | Your code is 989724. | 文本消息内容
 image | String| 是 | https://***.jpeg | 图片链接
 
@@ -72,7 +72,7 @@ image | String| 是 | https://***.jpeg | 图片链接
 
 参数名 | 类型 | 必选 | 示例值 | 说明
 -- | -- | -- | -- | --
-rateType | String| 是 | Promotional | 可用的计费类型（`Promotional`）
+rateType | String| 是 | Promotional | 可用的计费类型（`Promotional`(营销类型)）
 text | String| 是 | Your code is 989724. | 文本消息内容
 image | String| 是 | https://***.jpeg | 图片链接
 buttonText | String| 是 | Click me | 按钮标题
@@ -86,7 +86,7 @@ buttonLink | String| 是 | `http://www.viber.com` | 按钮链接
 
 参数名 | 类型 | 必选 | 示例值 | 说明
 -- | -- | -- | -- | --
-rateType | String| 是 | Promotional | 可用的计费类型（`Promotional`）
+rateType | String| 是 | Promotional | 可用的计费类型（`Promotional`(营销类型)）
 text | String| 是 | Your code is 989724. | 文本消息内容
 buttonText | String| 是 | Click me | 按钮标题
 buttonLink | String| 是 | `http://www.viber.com` | 按钮链接
@@ -99,7 +99,7 @@ buttonLink | String| 是 | `http://www.viber.com` | 按钮链接
 
 参数名 | 类型 | 必选 | 示例值 | 说明
 -- | -- | -- | -- | --
-rateType | String| 是 | Transactional | 可用的计费类型（`Transactional`/`Session`）
+rateType | String| 是 | Transactional | 可用的计费类型（`Transactional`(验证码类型)/`Session`(会话类型)）
 fileName | String| 是 | fileName.pdf | 文件名
 fileLink | String| 是 | https://***.pdf | 文件链接
 fileType | String| 是 | pdf | 文件类型（[参照支持文件类型列表](#文件类型列表)）
@@ -112,7 +112,7 @@ fileType | String| 是 | pdf | 文件类型（[参照支持文件类型列表](#
 
 参数名 | 类型 | 必选 | 示例值 | 说明
 -- | -- | -- | -- | --
-rateType | String| 是 | Promotional | 可用的计费类型（`Promotional`）
+rateType | String| 是 | Promotional | 可用的计费类型（`Promotional`(营销类型)）
 thumbnail | String| 是 | https://***.jpeg | 视频缩略图
 videoLink | String| 是 | https://***.mp4 | 视频链接
 videoSize | Number| 是 | 1024 | 视频文件大小（单位：字节，不能超过200MB）
@@ -126,7 +126,7 @@ duration | Number| 是 | 10 | 视频时间（单位：秒，不能超过600s）
 
 参数名 | 类型 | 必选 | 示例值 | 说明
 -- | -- | -- | -- | --
-rateType | String| 是 | Promotional | 可用的计费类型（`Promotional`）
+rateType | String| 是 | Promotional | 可用的计费类型（`Promotional`(营销类型)）
 thumbnail | String| 是 | https://***.jpeg | 视频缩略图
 videoLink | String| 是 | https://***.mp4 | 视频链接
 videoSize | Number| 是 | 1024 | 视频文件大小（单位：字节，不能超过200MB）
@@ -141,7 +141,7 @@ text | String| 是 | Your code is 989724. | 文本消息内容
 
 参数名 | 类型 | 必选 | 示例值 | 说明
 -- | -- | -- | -- | --
-rateType | String| 是 | Promotional | 可用的计费类型（`Promotional`）
+rateType | String| 是 | Promotional | 可用的计费类型（`Promotional`(营销类型)）
 thumbnail | String| 是 | https://***.jpeg | 视频缩略图
 videoLink | String| 是 | https://***.mp4 | 视频链接
 videoSize | Number| 是 | 1024 | 视频文件大小（单位：字节，不能超过200MB）
@@ -347,6 +347,7 @@ code | message | 解决办法
 9999 | Unknown error | 请联系技术人员排除问题
 
 # 附录
+
 ## 文件类型列表
 File Type | File Formats | Max File Size
 -- | -- | --
@@ -360,7 +361,7 @@ Spreadsheet | .xls, .xlsx, .ods, .fods, .csv, .xlsm, .xltx | 200MB
 
 ## 会话说明
 1. 会话开启
-当终端用户主动发起对话，此时您发送会话类型的消息，将触发一个24小时的会话窗口
+- 当终端用户主动发起对话，此时您发送会话类型的消息，将触发一个24小时的会话窗口
 2. 会话限制
 - 在终端用户没有回应的情况下，最多连续发送5条会话类型消息。
 - 单个会话限于向用户发送60条信息。
