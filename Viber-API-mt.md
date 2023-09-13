@@ -317,7 +317,8 @@ body（application/json） 参数：
     "message": "Success",
     "data": {
         "requestId": "b81e8e9fcbbb422a813863e903de94bd"
-    }
+    },
+    "traceId": "77f8709b545f4fee93fd7f098be9df04"
 }
 ```
 
@@ -325,7 +326,8 @@ body（application/json） 参数：
 ```json
 {
     "code": -1,
-    "message": "Failure"
+    "message": "Failure",
+    "traceId": "77f8709b545f4fee93fd7f098be9df04"
 }
 ```
 
