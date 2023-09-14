@@ -55,8 +55,7 @@
     "data": {
         "requestId": "a9753faf524f4a52ba7eb4baf0a189de",
         "batchNo": "700265316182"
-    },
-    "traceId": "e8dd9c1a7c6e4d51a941566b832ef532"
+    }
 }
 ```
 
