@@ -29,7 +29,7 @@
 
 | 参数名     | 必选 | 类型    | 说明                                                         |
 | :--------- | :--- | :------ | ------------------------------------------------------------ |
-| phone      | 是   | string  | 请求检测的号码，**需要带国码**，例如: 852xxxxxxxxx,8527xxxxxxx [多个号码通过,分隔;并且同一批次中所有号码需要属于同一国家]                |
+| phone      | 是   | string  | 请求检测的号码，**需要带国码**，例如: 852xxxxxxxxx,8527xxxxxxx [多个号码通过,分隔;并且同一批次中可检测不同国家的号码]                |
 | batchNo    | 否   | string  | 批次号 标识同一批检测中的不同号码 如果没有则自动生成12位随机码，长度不可超过64位 |
 | checkLevel | 否   | integer | 检测类型  不填默认为基础版;  1: 基础版; 4: 呼叫版 ; 5:HLR版 |
 | drUrl      | 否   | string  | 检测结果回调地址 不填默认使用appkey对应的应用配置的回调地址，若应用也未配置回调地址，则不回调检测结果 |
@@ -40,7 +40,7 @@
 ```json
 {
     "phone": "234800001xxxxx",
-    "batchNo": "20220901",
+    "batchNo": "700265316182",
     "checkLevel": 1,
     "drUrl": "http://my.callback.url/test",
     "appkey": "a1b2c3d4"
@@ -50,12 +50,14 @@
  **成功返回**
 ```json
 {
-    "msg": "success",
     "code": 0,
+    "message": "Success",
     "data": {
-        "messageId": "301ef45b8de54d8aad95c5264c3756be",
-        "batchNo":"20220901"
-    }
+        "requestId": "a9753faf524f4a52ba7eb4baf0a189de",
+        "batchNo": "700265316182",
+        "failNumber": []
+    },
+    "traceId": "e8dd9c1a7c6e4d51a941566b832ef532"
 }
 ```
 
@@ -63,48 +65,56 @@
 
 | 参数名    | 类型    | 说明                                       |
 | :-------- | :------ | ------------------------------------------ |
-| data      | json    | 请求结果                                   |
-| messageId | string  | 业务id 唯一标识该条检测任务 长度不超过64位  |
-| batchNo   | string  | 批次号 用户主动输入或者系统自动生成        |
-| msg   | string  | 请求结果说明                               |
+| data      | object| 请求结果                                   |
+| message| string  | 请求结果说明                               |
 | code      | integer | 结果编码                                   |
 
-message = uuid[32位] 或者 message = uuid[32位] +6位随机码<br>
-请求返回的messageId 和回执接口返回的messageId说明<br>
-如果一个批次中只有一个号码  则请求返回的messageId 和回执接口返回的messageId  相同<br>
-如果一个批次中有多个号码  则请求返回的messageId  = uuid，回执接口返回的 messageId  = uuid-6位随机码 [通过-拼接]<br>
+** data**
+| 参数名    | 类型    | 说明                                       |
+| :-------- | :------ | ------------------------------------------ |
+| requestId | string  | 业务id 唯一标识该条检测任务 长度不超过64位  |
+| batchNo   | string  | 批次号 用户主动输入或者系统自动生成        |
+| failNumber| array| 错误号码及其错误原因code       |
+
+** failNumber**
+| 参数名    | 类型    | 说明                                       |
+| :-------- | :------ | ------------------------------------------ |
+| number| string  | 错误的手机号码  |
+| code| integer| 错误原因码   和下方错误码一致   |
+
+
+requestId= uuid 或者 requestId= uuid-6位递增码<br>
+请求返回的requestId和回执接口返回的requestId说明<br>
+如果一个批次中只有一个号码  则请求返回的requestId和回执接口返回的requestId相同<br>
+如果一个批次中有多个号码  则请求返回的requestId= uuid，回执接口返回的 requestId= uuid-6位递增码 [通过-拼接]<br>
 
 
  **失败返回** 
 
 ```json
 {
-    "msg": "应用不可用或appkey错误",
-    "code": 202,
-    "data": {
-        "messageId": "",
-        "batchNo": ""
-    }
+    "code": 203,
+    "message": "Appkey not available or incorrect"
 }
 ```
 
 #### 错误代码
 
-| code | msg|
+| code | message|
 | :--- | -------------------------------------------------- |
-| 0    | 成功                                            |
-| 201  | 参数错误或为空                                     |
-| 202  | 应用不可用或appkey错误                             |
-| 203  | 该号码未识别出国家运营商信息                       |
-| 204  | 客户扣费接口异常                                   |
-| 205  | 未查询到应用报价                                   |
-| 206  | 请求检测业务接口异常                               |
-| 207  | 检测类型不合法                                     |
-| 210  | 鉴权机制对应的客户信息与appkey对应的客户信息不一致 |
-| 211  | 客户余额不足                                       |
-| 212  | 批次号长度不能超过64位                              |
-| 288  | 请求失败                                           |
-| 299  | 系统错误                                           |
+| 0    | Success|
+| 201  | Appkey missed                                     |
+| 202  | Phone missed                          |
+| 203  | Appkey not available or incorrect                      |
+| 204  | CheckLevel illegal                                   |
+| 205  | DrUrl length beyond the limit 255                                  |
+| 206  | BatchNo length beyond the limit 64                              |
+| 207  | Phone count beyond the limit 5000                                    |
+| 208| Customer app does not have quotation |
+| 209| Phone number is invalid                                       |
+| 210| Phone number repeat                              |
+| -1   | Failure                                           |
+
 
 ### 回调（Webhook）
 请求成功之后，NXCLOUD会排队进行检测，检测结果通过异步推送的方式推到回调地址，回调地址可以通过提交API指定，或者在平台统一配置。
