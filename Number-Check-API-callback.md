@@ -48,8 +48,8 @@
         "operator": "china union",
         "mcc": "310",
         "mnc": "10",
-        "ported": "yes",
-        "active": "yes",
+        "ported": "YES",
+        "active": "YES",
         "country": "CN"
     },
     "cost": {
@@ -71,8 +71,8 @@
         "numberType": "mobile",
         "country": "CN",
         "operator": "china union",
-        "ring": "yes",
-        "answer": "no",
+        "ring": "YES",
+        "answer": "NO",
         "responseStatus": "voicemail"
     },
     "cost": {
@@ -87,7 +87,7 @@
 {
     "requestId": "cc5ef7d6-62be-42c9-abdf-b6ea9d6ed5e6",
     "code": 266,
-    "message": "numbercheck biz subBalance failed",
+    "message": "subBalance failed",
     "batchNo": "700337042751",
     "phone": "8613320xxxx",
     "data": {},
@@ -128,8 +128,8 @@
 | operator| string  | 运营商                                                       |
 | mcc| string  | mcc                                                   |
 | mnc| string| mnc|
-| ported| string  | 是否携号转网  yes  no                                                        |
-| active| string  | 是否活跃  yes  no                                                        |
+| ported| string  | 是否携号转网  "YES": 是; "NO": 否; "UNKNOWN": 未知                                                       |
+| active| string  | 是否活跃  "YES": 是; "NO": 否; "UNKNOWN": 未知                                                       |
 
 **呼叫检测返回的data内容**
 
@@ -138,8 +138,8 @@
 | country| string  | 区号 iso                                                     |
 | numberType     | string| 号码类型。mobile , others,invalid|
 | operator| string  | 运营商                                                       |
-| ring| string  | 是否响铃  yes  no                                                        |
-| answer| string  | 是否接听  yes  no                                                        |
+| ring| string  | 是否响铃  "YES": 是; "NO": 否; "UNKNOWN": 未知                                                       |
+| answer| string  | 是否接听  "YES": 是; "NO": 否; "UNKNOWN": 未知                                                       |
 | response       | string  | 响应状态。<br>bell: 响铃<br>music: 彩铃<br>busy: 用户忙<br>no_response: 用户无应答<br>invalid_number: 空号<br>not_available: 号码不可用<br>number_paused: 暂停使用<br>power_off: 关机<br>power_off_or_out_of_service: 关机或不在服务区<br>voicemail: 语音信箱<br>others: 暂时无法接通 |
 
 **cost**
