@@ -54,8 +54,7 @@
     "message": "Success",
     "data": {
         "requestId": "a9753faf524f4a52ba7eb4baf0a189de",
-        "batchNo": "700265316182",
-        "failNumber": []
+        "batchNo": "700265316182"
     },
     "traceId": "e8dd9c1a7c6e4d51a941566b832ef532"
 }
@@ -70,17 +69,11 @@
 | code      | integer | 结果编码                                   |
 
 ** data**
+
 | 参数名    | 类型    | 说明                                       |
 | :-------- | :------ | ------------------------------------------ |
 | requestId | string  | 业务id 唯一标识该条检测任务 长度不超过64位  |
 | batchNo   | string  | 批次号 用户主动输入或者系统自动生成        |
-| failNumber| array| 错误号码及其错误原因code       |
-
-** failNumber**
-| 参数名    | 类型    | 说明                                       |
-| :-------- | :------ | ------------------------------------------ |
-| number| string  | 错误的手机号码  |
-| code| integer| 错误原因码   和下方错误码一致   |
 
 
 requestId= uuid 或者 requestId= uuid-6位递增码<br>
