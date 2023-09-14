@@ -18,25 +18,19 @@
  **基础版**
 ```json
 {
-    "messageId": "83ac9512-3c47-495d-a3c4-6d77a9f1149c",
+    "message": "请求成功",
     "code": 0,
-    "msg": "success",
-    "batchNo": "700337042751",
-    "phone": "234800001xxxxx",
+    "batchNo": "901946960376",
+    "requestId": "9ddd1a8664124511bf28d3d280994961-250142",
+    "phone": "8613320xxxx",
     "data": {
-        "basic": {
-            "preCheck": "YES",
-            "regionCode": "CN",
-            "countryCode": "86",
-            "nationalNumber": "800001xxxxx",
-            "standNumber": "234800001xxxxx",
-            "numberType": 2,
-            "carrier": "China Telecom"
-        }
+        "numberType": "mobile",
+        "operator": "china union",
+        "country": "CN"
     },
     "cost": {
-        "price": 0.1912,
-        "currency": "USD"
+        "price": 0.002,
+        "currency": "CNY"
     }
 }
 ```
@@ -44,62 +38,46 @@
  **HLR检测**
 ```json
 {
-    "messageId": "83ac9512-3c47-495d-a3c4-6d77a9f1149c",
+    "message": "请求成功",
     "code": 0,
-    "msg": "success",
-    "batchNo": "700337042751",
-    "phone":"234800001xxxxx",
+    "batchNo": "901946960376",
+    "requestId": "9ddd1a8664124511bf28d3d280994961-250142",
+    "phone": "8613320xxxx",
     "data": {
-        "basic": {
-            "preCheck": "YES",
-            "regionCode": "CN",
-            "countryCode": "86",
-            "nationalNumber": "800001xxxxx",
-            "standNumber": "234800001xxxxx",
-            "numberType": 2,
-            "carrier": "China Telecom"
-        },
-        "live": {
-            "validity": "YES",
-            "reachable": "UNKNOWN",
-            "roaming": "UNKNOWN"
-        }
+        "numberType": "mobile",
+        "operator": "china union",
+        "mcc": "310",
+        "mnc": "10",
+        "ported": "yes",
+        "active": "yes",
+        "country": "CN"
     },
     "cost": {
-        "price": 0.9230,
-        "currency": "USD"
+        "price": 0.002,
+        "currency": "CNY"
     }
 }
-
 ```
 
  **呼叫版**
 ```json
 {
-    "messageId": "83ac9512-3c47-495d-a3c4-6d77a9f1149c",
+    "message": "请求成功",
     "code": 0,
-    "msg": "success",
-    "batchNo": "700337042751",
-    "phone": "234800001xxxxx",
+    "batchNo": "901946960376",
+    "requestId": "9ddd1a8664124511bf28d3d280994961-250142",
+    "phone": "8613320xxxx",
     "data": {
-        "basic": {
-            "preCheck": "YES",
-            "regionCode": "CN",
-            "countryCode": "86",
-            "nationalNumber": "800001xxxxx",
-            "standNumber": "234800001xxxxx",
-            "numberType": 2,
-            "carrier": "China Telecom"
-        },
-        "dial": {
-            "early": "NO",
-            "answered": "NO",
-            "response": "invalid_number"
-        }
+        "numberType": "mobile",
+        "country": "CN",
+        "operator": "china union",
+        "ring": "yes",
+        "answer": "no",
+        "responseStatus": "voicemail"
     },
     "cost": {
-        "price": 1.0231,
-        "currency": "USD"
+        "price": 0.002,
+        "currency": "CNY"
     }
 }
 ```
@@ -107,11 +85,11 @@
 **检测失败**
 ```json
 {
-    "messageId": "cc5ef7d6-62be-42c9-abdf-b6ea9d6ed5e6",
-    "code": 114,
-    "msg": "号码格式有误",
+    "requestId": "cc5ef7d6-62be-42c9-abdf-b6ea9d6ed5e6",
+    "code": 266,
+    "message": "numbercheck biz subBalance failed",
     "batchNo": "700337042751",
-    "phone":"18617"
+    "phone":"8613320xxxx"
 }
 ```
 
@@ -119,43 +97,44 @@
 
 | 参数名         | 类型    | 说明                                                         |
 | :------------- | :------ | ------------------------------------------------------------ |
-| messageId      | string  | 消息id 最大长度为64位                                        |
+| requestId  | string  | 消息id 最大长度为64位                                        |
 | code           | integer | code=0表示成功                                               |
-| msg        | string  | 返回结果说明                                                 |
+| message | string  | 返回结果说明                                                 |
 | batchNo        | string  | 批次号                                                       |
 | phone          | string  | 手机号                                                       |
-| basic          | object  | 基础版信息，结构见下方说明                                      |
-| live           | object  | 高级版信息，结构见下方说明                                      |
-| dial           | object  | 呼叫版信息，结构见下方说明                                      |
-| cost           | object  | 费用信息，结构见下方说明                                        |
+| data| object  | 检测信息，结构见下方说明                                      |
+| cost| object  | 费用信息，结构见下方说明                                      |
 
 
-**basic**
+**基础检测返回的data内容**
 
 | 参数名         | 类型    | 说明                                                         |
 | :------------- | :------ | ------------------------------------------------------------ |
-| preCheck       | string  | 格式检查是否通过。 YES:通过;  NO:未通过                          |
-| regionCode     | string  | 区号 iso                                                     |
-| countryCode    | string  | 国码                                                         |
-| nationalNumber | string  | 本地格式                                                     |
-| standNumber    | string  | 标准格式                                                     |
-| numberType     | integer | 号码类型。<br>0: 其它类型<br>1: 固定电话<br>2: 移动号码<br>3: 免费电话<br>4: VOIP号码<br>5: 机构/企业电话<br>6: 特殊私人号码<br>7: 语音信箱<br>8: 特殊限制号码|
-| carrier        | string  | 运营商                                                       |
+| country| string  | 区号 iso                                                     |
+| numberType     | string| 号码类型。mobile , others,invalid|
+| operator| string  | 运营商                                                       |
 
-**live**
+**hlr检测返回的data内容**
 
 | 参数名         | 类型    | 说明                                                         |
 | :------------- | :------ | ------------------------------------------------------------ |
-| validity       | string  | 号码是否有效。 "YES": 是; "NO": 否; "UNKNOWN": 未知            |
-| reachable      | string  | 设备是否在线。 "YES": 是; "NO": 否; "UNKNOWN": 未知            |
-| roaming        | string  | 是否漫游中。   "YES": 是; "NO": 否; "UNKNOWN": 未知              |
+| country| string  | 区号 iso                                                     |
+| numberType     | string| 号码类型。mobile , others,invalid|
+| operator| string  | 运营商                                                       |
+| mcc| string  | mcc                                                   |
+| mnc| string| mnc|
+| ported| string  | 是否携号转网  yes  no                                                        |
+| active| string  | 是否活跃  yes  no                                                        |
 
-**dial**
+**呼叫检测返回的data内容**
 
 | 参数名         | 类型    | 说明                                                         |
 | :------------- | :------ | ------------------------------------------------------------ |
-| early          | string  | 是否响铃 "YES": 是; "NO": 否; "UNKNOWN": 未知                |
-| answered       | string  | 是否接听 "YES": 是; "NO": 否; "UNKNOWN": 未知                |
+| country| string  | 区号 iso                                                     |
+| numberType     | string| 号码类型。mobile , others,invalid|
+| operator| string  | 运营商                                                       |
+| ring| string  | 是否响铃  yes  no                                                        |
+| answer| string  | 是否接听  yes  no                                                        |
 | response       | string  | 响应状态。<br>bell: 响铃<br>music: 彩铃<br>busy: 用户忙<br>no_response: 用户无应答<br>invalid_number: 空号<br>not_available: 号码不可用<br>number_paused: 暂停使用<br>power_off: 关机<br>power_off_or_out_of_service: 关机或不在服务区<br>voicemail: 语音信箱<br>others: 暂时无法接通 |
 
 **cost**
@@ -167,13 +146,15 @@
 
 **回执错误代码**
 
-| code | msg              |
+| code | message|
 | :--- | -------------------- |
-| 0    | 成功              |
-| 103  | 内部服务器错误       |
-| 108  | 请求的值不合法       |
-| 112  | 后端服务调用失败     |
-| 114  | 号码格式有误         |
-| 120  | 不支持非移动号码检测 |
-| 121  | 未知错误             |
-| 122  | 无法检测到信息       |
+| 0    | Success|
+| -1    | Failure|
+| 261| vendorRouter obtain fail       |
+| 262| vendorAppInfo obtain fail       |
+| 263| vendor api_class missed     |
+| 264| vendor quotation missed         |
+| 265| vendor new_code missed |
+| 266| subBalance failed             |
+| 267|dr data failed       |
+| 268| bizApiDetect failed      |
