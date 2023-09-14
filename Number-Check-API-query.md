@@ -71,7 +71,7 @@
 | 参数名         | 类型    | 说明                                                         |
 | :------------- | :------ | ------------------------------------------------------------ |
 | country| string  | 区号 iso                                                     |
-| numberType     | string| 号码类型。mobile , others,invalid|
+| numberType     | string| 号码类型。mobile:移动号码 , others：其他号码,invalid：无效号码|
 | operator| string  | 运营商                                                       |
 | requestId| string  | requestId                                                    |
 | batchNo| string  | 批次号                                                     |
