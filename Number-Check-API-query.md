@@ -85,8 +85,8 @@
 | :------------- | :------ | ------------------------------------------------------------ |
 | mcc| string  | mcc                                                   |
 | mnc| string| mnc|
-| ported| string  | 是否携号转网  yes  no                                                        |
-| active| string  | 是否活跃  yes  no                                                        |
+| ported| string  | 是否携号转网  "YES": 是; "NO": 否; "UNKNOWN": 未知                                              |
+| active| string  | 是否活跃  "YES": 是; "NO": 否; "UNKNOWN": 未知                                           |
 
 #### 呼叫版检测额外字段返回
 | 参数名         | 类型    | 说明                                                         |
