@@ -89,7 +89,12 @@
     "code": 266,
     "message": "numbercheck biz subBalance failed",
     "batchNo": "700337042751",
-    "phone":"8613320xxxx"
+    "phone": "8613320xxxx",
+    "data":{},
+    "cost": {
+        "price": 0.002,
+        "currency": "CNY"
+    }
 }
 ```
 
