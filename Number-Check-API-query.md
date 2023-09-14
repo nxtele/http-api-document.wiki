@@ -32,19 +32,19 @@
 | page      | 是| integer  | 当前页号                                              |
 | pageSize| 是   | integer    | 当前页数 ，每页最多100条                                        |
 | date| 是   | string  | 日期 yyyy-MM-dd      ，最多查询14天内的检测记录                                     |
-| messageId  | 否   | string  | 查询检测结果的messageId，业务id, 客户回执中推送 [精确查找]       |
-| batchNo    | 否   | string  | 批次号，批次号batchNo和messageId不能同时为空 [批量查找]                                     |
+| requestId| 否   | string  | 查询检测结果的requestId，业务id, 客户回执中推送 [精确查找]       |
+| batchNo    | 否   | string  | 批次号，批次号batchNo和requestId不能同时为空 [批量查找]                                     |
 | phone      | 否   | string  | 手机号                                          |
 | appkey| 否| string| 应用appkey                                             |
-#### 批次号batchNo和messageId不能同时为空
+#### 批次号batchNo和requestId不能同时为空
 #### 请求示例
 
 ```json
 {
-    "batchNo": "101713775788",
-    "page": 1,
-    "date": "2023-08-12",
-    "pageSize": 100
+    "requestId": "fa019f186b4c4419ba3b264dd5f1b3b2",
+    "date": "2023-09-14",
+    "pageSize": 10,
+    "page": 1
 }
 ```
 
@@ -102,50 +102,29 @@
  **成功返回1**
 ```json 
 {
-    "msg": "请求成功",
     "code": 0,
+    "message": "Success",
     "data": {
         "result": [
             {
-                "standNumber": "84****",
-                "preCheck": "YES",
-                "batchNo": "101713775788",
-                "checkLevel": 2,
-                "numberType": 2,
-                "roaming": "",
-                "messageId": "33f7c158a4194abe9ccdf3eac34a8422-2",
-                "reachable": "",
-                "regionCode": "VN",
-                "carrier": "Viettel",
-                "phone": "8498****",
-                "nationalNumber": "98****",
-                "countryCode": "84",
-                "price": 0,
-                "currency": "VND",
-                "validity": ""
-            },
-            {
-                "standNumber": "8498****",
-                "preCheck": "YES",
-                "batchNo": "101713775788",
-                "checkLevel": 2,
-                "numberType": 2,
-                "roaming": "",
-                "messageId": "33f7c158a4194abe9ccdf3eac34a8422-2",
-                "reachable": "",
-                "regionCode": "VN",
-                "carrier": "Viettel",
-                "phone": "849****",
-                "nationalNumber": "98****",
-                "countryCode": "84",
-                "price": 0,
-                "currency": "VND",
-                "validity": ""
+                "country": "IN",
+                "batchNo": "101601624663",
+                "numberType": "mobile",
+                "mnc": "98",
+                "active": "YES",
+                "mcc": "404",
+                "operator": "Bharti Airtel - Gujarat (98)",
+                "ported": "NO",
+                "checkLevel": 5,
+                "phone": "886968****",
+                "requestId": "fa019f186b4c4419ba3b264dd5f1b3b2",
+                "price": 0.2740,
+                "currency": "USD"
             }
         ],
-        "totalSize": 2,
+        "totalSize": 1,
         "totalPage": 1,
-        "pageSize": 100,
+        "pageSize": 10,
         "page": 1
     }
 }
@@ -154,13 +133,13 @@
 **成功返回2**
 ```json
 {
-    "msg": "请求成功",
     "code": 0,
+    "message": "Success",
     "data": {
-        "totalSize": 0,
         "result": [],
+        "totalSize": 0,
         "totalPage": 0,
-        "pageSize": 100,
+        "pageSize": 10,
         "page": 1
     }
 }
@@ -171,9 +150,8 @@
 
 ```json
 {
-    "msg": "日期格式不正确[yyyy-MM-dd]",
-    "code": 88,
-    "data": {}
+    "code": 9000,
+    "message": "date format incorrect [yyyy-MM-dd]"
 }
 ```
 
@@ -181,8 +159,8 @@
 
 | code | msg|
 | :--- | -------------------------------------------------- |
-| 0    | 成功                                               |
-| 88   | 请求失败 并返回具体的失败原因                        |
-| 202| 应用不可用或appkey错误                                     |
-| 210| 鉴权机制对应的客户信息与appkey对应的客户信息不一致                             |
+| 0    | Success|
+| -1| Failure                      |
+| 9000| date format incorrect [yyyy-MM-dd]                                     |
+| 203| Appkey not available or incorrect                             |
 
