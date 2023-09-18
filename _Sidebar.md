@@ -84,6 +84,9 @@ DID号码
 * [号码检测查询](https://github.com/nxtele/http-api-document/wiki/Number-Check-API-query)
 * [号码检测回执](https://github.com/nxtele/http-api-document/wiki/Number-Check-API-callback)
 
+* [提交号码检测-旧版本已废弃](https://github.com/nxtele/http-api-document/wiki/Number-Check-API-submit-old)
+* [号码检测回执-旧版本已废弃](https://github.com/nxtele/http-api-document/wiki/Number-Check-API-callback-old)
+
 WhatsApp
 * [发送消息](https://github.com/nxtele/http-api-document/wiki/WhatsApp-API-mt)
 * [标记入站消息已读](https://github.com/nxtele/http-api-document/wiki/WhatsApp-API-markMessageAsRead)
