@@ -90,7 +90,7 @@ direction| Integer | 方向，1（下行），2（上行）
                     "currency":"USD",
                     "price":0,
                     "foreign_price":0,
-                    "cdr_type":4,
+                    "cdr_type":1,
                     "message_id":"wamid.HBgNNjI4MTI4MTM3NTYwNBUCABEYEkMzODdBNTEzMTAxNDhFMEI5NQA=",
                     "direction":1
                 },
