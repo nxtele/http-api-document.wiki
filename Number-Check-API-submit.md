@@ -49,7 +49,7 @@
 
  **成功返回 不存在错误号码**
 
-```
+```json
 {
     "code": 0,
     "message": "Success",
