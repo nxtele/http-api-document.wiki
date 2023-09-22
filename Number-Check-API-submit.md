@@ -46,7 +46,9 @@
     "appkey": "a1b2c3d4"
 }
 ```
+
  **成功返回 不存在错误号码**
+
 {
     "code": 0,
     "message": "Success",
@@ -57,7 +59,9 @@
     },
     "traceId": "e8e81d8209164cde9ca509a5c3f241f1"
 }
+
  **成功返回 存在错误号码**
+
 ```json
 {
     "code": 0,
