@@ -46,16 +46,33 @@
     "appkey": "a1b2c3d4"
 }
 ```
-
- **成功返回**
+ **成功返回 不存在错误号码**
+{
+    "code": 0,
+    "message": "Success",
+    "data": {
+        "requestId": "309b8fb7ce694391a17aa35f5b512209",
+        "batchNo": "101813108534",
+        "failNumber": []
+    },
+    "traceId": "e8e81d8209164cde9ca509a5c3f241f1"
+}
+ **成功返回 存在错误号码**
 ```json
 {
     "code": 0,
     "message": "Success",
     "data": {
-        "requestId": "a9753faf524f4a52ba7eb4baf0a189de",
-        "batchNo": "700265316182"
-    }
+        "requestId": "dc99712066bd483b84b3641c787dab33",
+        "batchNo": "100999527241",
+        "failNumber": [
+            {
+                "number": "999***6789",
+                "code": 209
+            }
+        ]
+    },
+    "traceId": "186c82b63eb449bb9d07866c042e88dd"
 }
 ```
 
@@ -73,7 +90,13 @@
 | :-------- | :------ | ------------------------------------------ |
 | requestId | string  | 业务id 唯一标识该条检测任务 长度不超过64位  |
 | batchNo   | string  | 批次号 用户主动输入或者系统自动生成        |
+| failNumber| array| 错误号码及其错误对应的code        |
 
+** failNumber **
+| 参数名    | 类型    | 说明                                       |
+| :-------- | :------ | ------------------------------------------ |
+| number| string  |错误号码  |
+| code| integer| 错误号码对应的错误原因code        |
 
 requestId= uuid 或者 requestId= uuid-6位递增码<br>
 请求返回的requestId和回执接口返回的requestId说明<br>
