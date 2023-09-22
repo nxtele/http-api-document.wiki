@@ -357,6 +357,8 @@ Documents | .doc, .docx, .rtf, .dot, .dotx, .odt ,odf, .fodt, .txt, .info | 200M
 PDF | .pdf, .xps, .pdax, .eps  | 200MB
 Spreadsheet | .xls, .xlsx, .ods, .fods, .csv, .xlsm, .xltx | 200MB
 
+说明：`例如.doc格式，fileType填写doc；.xls格式，fileType填写xls`
+
 ## 模板说明
 1. 强制模板发送国家：俄罗斯(`RU`)，乌克兰(`UK`)，白俄罗斯(`BY`)
 2. 计费规则：对于`text`类型消息，必须匹配Viber注册审核成功的模板，匹配成功，`Transactional`计费；匹配失败，`Promotional`计费。
