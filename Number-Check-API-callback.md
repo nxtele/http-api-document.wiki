@@ -73,7 +73,7 @@
         "operator": "china union",
         "ring": "YES",
         "answer": "NO",
-        "responseStatus": "voicemail"
+        "response": "voicemail"
     },
     "cost": {
         "price": 0.002,
