@@ -90,7 +90,7 @@
     "message": "subBalance failed",
     "batchNo": "700337042751",
     "phone": "8613320xxxx",
-    "data": {},
+    "data": null,
     "cost": {
         "price": 0.002,
         "currency": "CNY"
