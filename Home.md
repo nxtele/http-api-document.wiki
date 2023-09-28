@@ -121,7 +121,8 @@ Viber
 * [错误码](https://github.com/nxtele/http-api-document/wiki/PNS-API-Error-Code)
 
 通用
-* [余额查询](https://github.com/nxtele/http-api-document/wiki/余额查询)
+* [余额查询](https://github.com/nxtele/http-api-document/wiki/Common-getbalance)
+* [余额查询-旧版本](https://github.com/nxtele/http-api-document/wiki/余额查询)
 
 NXLINK
 * [发送WhatsApp消息](https://github.com/nxtele/http-api-document/wiki/SAAS-WhatsApp-API-send)
