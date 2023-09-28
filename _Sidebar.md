@@ -78,7 +78,8 @@ DID号码
 * [DID呼出前与Connect号码绑定](https://github.com/nxtele/http-api-document/wiki/DID-API-Bind-With-Amazon-Connect)
 
 通用
-* [余额查询](https://github.com/nxtele/http-api-document/wiki/余额查询)
+* [余额查询](https://github.com/nxtele/http-api-document/wiki/Common-getbalance)
+* [余额查询-旧版本](https://github.com/nxtele/http-api-document/wiki/余额查询)
 
 号码检测
 * [提交号码检测](https://github.com/nxtele/http-api-document/wiki/Number-Check-API-submit)
