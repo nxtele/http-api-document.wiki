@@ -28,12 +28,12 @@ DID号码通话记录查询
 
 | 参数名            | 类型   | 必选 | 示例值        | 说明                                                         |
 | ----------------- | ------ | ---- | ------------- | ------------------------------------------------------------ |
-| date       | string | 是 |  2022-10-01  | 日期(yyyy-MM-dd) |
+| startDate  | string | 是 |  2022-10-01 00:00:00   | 日期(yyyy-MM-dd HH:mm:ss) |
+| endDate  | string | 是 |  2022-10-02 00:00:00  | 日期(yyyy-MM-dd HH:mm:ss) 时间范围不能超过5天 |
 | pageSize   | integer | 是 |  10  | 每页数量(小于1000条)              |
 | page       | integer | 是 |   1 | 起始页                |
 | didNumber  | string | 否 |   123456789 | DID号码, 为空时将不限制DID号码 |
-| callNumber | string | 否 |   123456789 | 对方号码，为空时将不限制对方号码 |
-| type       | integer| 否 |  0  | 通话类型：0呼入，1呼出。为空时将不限制通话类型 |
+| type       | integer| 否 |  0  | 短信类型：0上行，1下行 |
 
 <br>
 
@@ -42,7 +42,8 @@ DID号码通话记录查询
 ```json
 {
     "type": 0,
-    "date": "2022-08-23",
+    "startDate": "2022-08-23 00:00:00 ",
+    "endDate": "2022-08-23 23:59:59",
     "pageSize": 10,
     "page": 1
 }
@@ -73,22 +74,16 @@ DID号码通话记录查询
 
 | 参数名            | 类型                      | 说明         |
 | ----------------- | ------------------------- | ------------ |
-| number | string     | DID号码          |
-| callNumber | string     | 对方号码              |
-| callType | int        | 通话类型：0呼入，1呼出            |
 | countryName | string     | 国家方向                |
-| callDuration | long     | 通话时长（秒）          |
-| feeType | int     | 计费方式：0:60+60 1:1+1          |
-| feeDurationMinute | bigDecimal | 计费时长（分） |
-| callPriceUnit | bigDecimal     | 通话单价(元)              |
-| callPrice | bigDecimal        | 通话费（元）              |
-| endDirection | int | 挂断方：0主叫， 1被叫, other：其他                 |
-| endReason | string     | 终止原因编码              |
-| endReasonName | string     | 终止原因                |
-| callerIp | string     | 主叫IP              |
-| calleeIp | string     | 被叫IP              |
-| startTime | string     | 通话接通时间              |
-| endTime | string     | 通话挂断时间              |
+| didNumber| string     | DID号码          |
+| phone | string     | 对方号码              |
+| type | int        | 短信类型：0上行，1下行    |
+| content| string| 内容          |
+| customerMessageId | string  | 客户messageid          |
+| status | int | 状态：0提交失败，1提交成功，2DELIVRD，3UNDELIVR |
+| size| int      | 计费条数           |
+| totalPrice| bigDecimal        | 总价            |
+| sendTime| int | 发送时间    |
 
 <br>
 
@@ -106,26 +101,20 @@ DID号码通话记录查询
         "pageSize": 10,
         "list": [
             {
-                "callDuration": 64,
-                "endReason": "-7",
-                "feeDurationMinute": 2,
-                "feeType": 0,
-                "callType": 0,
-                "callerIp": "127.0.0.1",
-                "endReasonName": "主叫挂断",
-                "callNumber": "123456789",
-                "calleeIp": "127.0.0.1",
-                "callPrice": 0.11,
-                "endDirection": 0,
-                "startTime": "2022-10-01 11:04:57",
-                "id": 1,
-                "countryName": "泰国",
-                "endTime": "2022-10-01 11:06:01",
-                "callPriceUnit": 0.055
+                "countryName": "美国",
+                "didNumber": "+18506008399",
+                "phone": "+15304412724",
+                "type": 0,
+                "content": "test",
+                "customerMessageId": "0c2f0f8aa90b48f3ad82d6a8dea6725b",
+                "status": 2,
+                "size": 1,
+                "totalPrice": 0.1000,
+                "sendTime": "2022-05-31 15:28:07"
             }
         ]
     },
-    "message": "请求成功"
+    "message": "Success"
 }
 ```
 
@@ -134,7 +123,7 @@ DID号码通话记录查询
 ```json
 {
     "code": 9000,
-    "message": "Date cannot be empty"
+    "message": "startDate cannot be empty"
 }
 ```
 
