@@ -1,4 +1,4 @@
-DID号码通话记录查询
+DID号码短信记录查询
 
 - URL：`https://api2.nxcloud.com/api/didsms/cdr`
 - Method：`POST`
