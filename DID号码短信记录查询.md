@@ -28,12 +28,12 @@ DID号码短信记录查询
 
 | 参数名            | 类型   | 必选 | 示例值        | 说明                                                         |
 | ----------------- | ------ | ---- | ------------- | ------------------------------------------------------------ |
-| startDate  | string | 是 |  2022-10-01 00:00:00   | 日期(yyyy-MM-dd HH:mm:ss) 开始时间与结束时间范围不能超过5天|
-| endDate  | string | 是 |  2022-10-02 00:00:00  | 日期(yyyy-MM-dd HH:mm:ss) 开始时间与结束时间范围不能超过5天 |
-| pageSize   | integer | 是 |  10  | 每页数量(小于1000条)              |
-| page       | integer | 是 |   1 | 起始页                |
-| didNumber  | string | 否 |   123456789 | DID号码, 为空时将不限制DID号码 |
-| type       | integer| 否 |  0  | 短信类型：0上行，1下行 |
+| startDate  | String | 是 |  2022-10-01 00:00:00   | 日期(yyyy-MM-dd HH:mm:ss) 开始时间与结束时间范围不能超过5天|
+| endDate  | String | 是 |  2022-10-02 00:00:00  | 日期(yyyy-MM-dd HH:mm:ss) 开始时间与结束时间范围不能超过5天 |
+| pageSize   | Integer | 是 |  10  | 每页数量(小于1000条)              |
+| page       | Integer | 是 |   1 | 起始页                |
+| didNumber  | String | 否 |   123456789 | DID号码, 为空时将不限制DID号码 |
+| type       | Integer| 否 |  0  | 短信类型：0上行，1下行 |
 
 <br>
 
