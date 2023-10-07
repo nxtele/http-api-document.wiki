@@ -1,4 +1,4 @@
-DID号码短信记录查询
+DID号码短信记录查询,只支持查询最近31天的短信记录，请及时查询。如需要全量短信记录维护，也可以使用回执回调功能，自动接收数据并保存。
 
 - URL：`https://api2.nxcloud.com/api/didsms/cdr`
 - Method：`POST`
