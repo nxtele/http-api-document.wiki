@@ -35,7 +35,6 @@
 | requestId| 否   | string  | 查询检测结果的requestId，业务id, 客户回执中推送 [精确查找]       |
 | batchNo    | 否   | string  | 批次号，批次号batchNo和requestId不能同时为空 [批量查找]                                     |
 | phone      | 否   | string  | 手机号                                          |
-| appkey| 否| string| 应用appkey                                             |
 #### 批次号batchNo和requestId不能同时为空
 #### 请求示例
 
@@ -159,5 +158,4 @@
 | 0    | Success|
 | -1| Failure                      |
 | 9000| date format incorrect [yyyy-MM-dd]                                     |
-| 203| Appkey not available or incorrect                             |
 
