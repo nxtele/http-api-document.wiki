@@ -42,9 +42,9 @@ message| Object| 是 | | 消息对象
 参数名 | 类型 | 必选 | 示例值 | 说明
 -- | -- | -- | -- | --
 [textMessage](#textMessage参数)| Object| 否 | [参照Text请求示例](#Text请求示例) | 文本消息，包含文本内容
-[mediaMessage](#mediaMessage参数)| Object| 否 | [参照Media请求示例](#Media请求示例) | 媒体消息
+[mediaMessage](#mediaMessage参数)| Object| 否 | [参照Media请求示例-发送图片](#Media请求示例-发送图片) <br>[参照Media请求示例-发送视频](#Media请求示例-发送视频) <br>[参照Media请求示例-发送文件](#Media请求示例-发送文件) <br>| 媒体消息
 [choiceMessage](#choiceMessage参数)| Object| 否 | [参照Choice请求示例](#Choice请求示例) | 按钮选择消息
-[cardMessage](#cardMessage参数)| Object| 否 | [参照Card请求示例](#Card请求示例) | 卡片消息
+[cardMessage](#cardMessage参数)| Object| 否 | [参照Card请求示例-标题.图片.按钮](#Card请求示例-标题.图片.按钮)<br> [参照Card请求示例-标题.图片](#Card请求示例-标题.图片)<br>[参照Card请求示例-标题.按钮](#Card请求示例-标题.按钮)<br> | 卡片消息
 
 - #### textMessage参数：
 
@@ -126,10 +126,10 @@ title| String | 是 | - | 卡片标题
 body（application/json） 参数：
 ```json
 {
-    "appkey": "bFzEKGAx",
+    "appkey": "bFzEXXAx",
     "phones": [
-        "85298327630",
-        "8618650810196"
+        "8529XXX7630",
+        "8529XXX7631"
     ],
     "message": {
         "textMessage": {
@@ -139,144 +139,198 @@ body（application/json） 参数：
 }
 ```
 
-### image请求示例
+### Media请求示例-发送图片
 
 body（application/json） 参数：
 ```json
 {
-    "appkey": "TexxxP6",
-    "phone": "791xxxxx730",
-    "functionType": "image",
-    "messageData": {
-        "rateType": "Promotional",
-        "image": "https://***.jpeg"
+    "appkey": "SUhYXXR1",
+    "phones": [
+        "7916XXXX730"
+    ],
+    "message": {
+        "mediaMessage": {
+            "image": {
+                "url": "https://***.jpeg"
+            }
+        }
     }
 }
 ```
 
-### text_image请求示例
+### Media请求示例-发送视频
 
 body（application/json） 参数：
 ```json
 {
-    "appkey": "TexxxP6",
-    "phone": "791xxxxx730",
-    "functionType": "text_image",
-    "messageData": {
-        "rateType": "Promotional",
-        "text": "Your code is 989724.",
-        "image": "https://***.jpeg"
+    "appkey": "SUXXX9R1",
+    "phones": [
+        "79162xxx730"
+    ],
+    "message": {
+        "mediaMessage": {
+            "video": {
+                "url": "https://xxxx.com/Happy%20Cow.mp4",
+                "thumbnailUrl": "https://xxxx.jpg",
+                "videoSize": "10",
+                "duration": "10"
+            }
+        }
     }
 }
 ```
 
-### text_image_button请求示例
+### Media请求示例-发送文件
 
 body（application/json） 参数：
 ```json
 {
-    "appkey": "TexxxP6",
-    "phone": "791xxxxx730",
-    "functionType": "text_image_button",
-    "messageData": {
-        "rateType": "Promotional",
-        "text": "Your code is 989724.",
-        "image": "https://***.jpeg",
-        "buttonText": "Click me",
-        "buttonLink": "http://www.viber.com"
-    }
+    "appkey": "SUXXX9R1",
+    "phones": [
+        "7916xxx9730"
+    ],
+    "message": {
+        "mediaMessage": {
+            "file": {
+                "fileName": "文件名称",
+                "url": "https://xxxx.pdf",
+                "fileType": "pdf"
+            }
+        }
+    },
+    "priority": [
+        "VIBER",
+        "SMS"
+    ]
+}
+
+```
+
+### Choice请求示例
+
+body（application/json） 参数：
+```json
+{
+    "appkey": "SUXXX9R1",
+    "phones": [
+        "791XXX9730"
+    ],
+    "message": {
+        "choiceMessage": {
+            "textMessage": {
+                "text": "下面是一个按钮"
+            },
+            "choices": [
+                {
+                    "textMessage": {
+                        "text": "我是按钮，点我"
+                    },
+                    "urlMessage": {
+                        "url": "www.baidu.com"
+                    }
+                }
+            ]
+        }
+    },
+    "priority": [
+        "VIBER",
+        "SMS"
+    ]
 }
 ```
 
-### text_button请求示例
+### Card请求示例-标题.图片.按钮
 
 body（application/json） 参数：
 ```json
 {
-    "appkey": "TexxxP6",
-    "phone": "791xxxxx730",
-    "functionType": "text_button",
-    "messageData": {
-        "rateType": "Promotional",
-        "text": "Your code is 989724.",
-        "buttonText": "Click me",
-        "buttonLink": "http://www.viber.com"
-    }
+    "appkey": "SUXXX9R1",
+    "phones": [
+        "7916XXX9730"
+    ],
+    "message": {
+        "cardMessage": {
+            "title": "下面是卡片",
+            "mediaMessage": {
+                "image": {
+                    "url": "https://XXXX.jpg"
+                }
+            },
+            "choices": [
+                {
+                    "textMessage": {
+                        "text": "我是按钮，点我"
+                    },
+                    "urlMessage": {
+                        "url": "www.baidu.com"
+                    }
+                }
+            ]
+        }
+    },
+    "priority": [
+        "VIBER",
+        "SMS"
+    ]
 }
 ```
 
-### file请求示例
+### Card请求示例-标题.图片
 
 body（application/json） 参数：
 ```json
 {
-    "appkey": "TexxxP6",
-    "phone": "791xxxxx730",
-    "functionType": "file",
-    "messageData": {
-        "rateType": "Transactional",
-        "fileType": "pdf",
-        "fileName": "fileName.pdf",
-        "fileLink": "https://***.pdf"
-    }
+    "appkey": "SUhXXXR1",
+    "phones": [
+        "7916XXX9730"
+    ],
+    "message": {
+        "cardMessage": {
+            "title": "下面是卡片",
+            "mediaMessage": {
+                "image": {
+                    "url": "https://XXXX.jpg"
+                }
+            }
+        }
+    },
+    "priority": [
+        "VIBER",
+        "SMS"
+    ]
 }
 ```
 
-### video请求示例
+### Card请求示例-标题.按钮
 
 body（application/json） 参数：
 ```json
 {
-    "appkey": "TexxxP6",
-    "phone": "791xxxxx730",
-    "functionType": "video",
-    "messageData": {
-        "rateType": "Promotional",
-        "thumbnail": "https://***.jpeg",
-        "videoSize": 882472,
-        "duration": 15,
-        "videoLink": "https://***.mp4"
-    }
+    "appkey": "SUhXXX9R1",
+    "phones": [
+        "79162XXX730"
+    ],
+    "message": {
+        "cardMessage": {
+            "title": "下面是一个卡片",
+            "choices": [
+                {
+                    "textMessage": {
+                        "text": "我是按钮，来点我呀"
+                    },
+                    "urlMessage": {
+                        "url": "https://xxxx.jpg"
+                    }
+                }
+            ]
+        }
+    },
+    "priority": [
+        "VIBER",
+        "SMS"
+    ]
 }
-```
 
-### video_text请求示例
-
-body（application/json） 参数：
-```json
-{
-    "appkey": "TexxxP6",
-    "phone": "791xxxxx730",
-    "functionType": "video_text",
-    "messageData": {
-        "rateType": "Promotional",
-        "thumbnail": "https://***.jpeg",
-        "videoSize": 882472,
-        "duration": 15,
-        "videoLink": "https://***.mp4",
-        "text": "Your code is 989724."
-    }
-}
-```
-
-### video_text_button请求示例
-
-body（application/json） 参数：
-```json
-{
-    "appkey": "TexxxP6",
-    "phone": "791xxxxx730",
-    "functionType": "video_text_button",
-    "messageData": {
-        "rateType": "Promotional",
-        "thumbnail": "https://***.jpeg",
-        "videoSize": 882472,
-        "duration": 15,
-        "videoLink": "https://***.mp4",
-        "text": "Your code is 989724.",
-        "buttonText": "button text"
-    }
-}
 ```
 
 ## 响应示例
@@ -287,9 +341,14 @@ body（application/json） 参数：
     "code": 0,
     "message": "Success",
     "data": {
-        "requestId": "b81e8e9fcbbb422a813863e903de94bd"
-    },
-    "traceId": "77f8709b545f4fee93fd7f098be9df04"
+        "requestId": "ec6fceb05c1843bd9e4c3bc81e69ed74",
+        "channelStatus": {
+            "sms": {
+                "code": 0,
+                "message": "Success"
+            }
+        }
+    }
 }
 ```
 
@@ -297,8 +356,7 @@ body（application/json） 参数：
 ```json
 {
     "code": -1,
-    "message": "Failure",
-    "traceId": "77f8709b545f4fee93fd7f098be9df04"
+    "message": "Failure"
 }
 ```
 
@@ -317,30 +375,14 @@ code | message | 解决办法
 9003 | Customer APP does not exist / Status is unavailable | 应用状态异常，联系业务人员处理云平台应用创建/禁用问题
 9004 | Customer APP does not have quotation | 应用报价缺失，联系业务人员处理应用报价问题
 9005 | Missing customer APP routes | 应用路由缺失，请联系技术人员排查路由
+9010 | Rate limit exceeded | 每秒超过请求限制
+9999 | Unknown error | 请联系技术人员排除问题
+14001| channel is not opened | 渠道未开通
+14002| Message is not supported | 消息类型不支持
+14003| Send error | 发送失败
+9010 | Rate limit exceeded | 每秒超过请求限制
 9999 | Unknown error | 请联系技术人员排除问题
 
-# 附录
+SMS渠道的Code参考：[SMS响应码](https://github.com/nxtele/http-api-document/wiki/%E7%9F%AD%E4%BF%A1%E4%B8%8B%E8%A1%8C%E5%8F%91%E9%80%81_v3#xymsm) <br>
+VIBER渠道的Code参考：[VIBER响应码](https://github.com/nxtele/http-api-document/wiki/Viber-API-mt#xymsm)
 
-## 文件类型列表
-File Type | File Formats | Max File Size
--- | -- | --
-Documents | .doc, .docx, .rtf, .dot, .dotx, .odt ,odf, .fodt, .txt, .info | 200MB
-PDF | .pdf, .xps, .pdax, .eps  | 200MB
-Spreadsheet | .xls, .xlsx, .ods, .fods, .csv, .xlsm, .xltx | 200MB
-
-说明：`例如.doc格式，fileType填写doc；.xls格式，fileType填写xls`
-
-## 模板说明
-1. 强制模板发送国家：俄罗斯(`RU`)，乌克兰(`UK`)，白俄罗斯(`BY`)
-2. 计费规则：对于`text`类型消息，必须匹配Viber注册审核成功的模板，匹配成功，`Transactional`计费；匹配失败，`Promotional`计费。
-
-## 会话说明
-1. 会话开启
-- 当终端用户主动发起对话，此时您发送会话类型的消息，将触发一个24小时的会话窗口
-2. 会话限制
-- 在终端用户没有回应的情况下，最多连续发送5条会话类型消息。
-- 单个会话限于向用户发送60条信息。
-- 在达到60条信息的限制后，会话结束；如果用户回应，此时再发会话消息，一个新的会话将开始。
-3. 会话计费
-- 开启会话，第一条会话消息按`Session`计费，后续会话期内`Session`消息不计费。
-- 没有开启会话的情况下，发会话消息统一都按`Promotional`计费。
