@@ -21,6 +21,9 @@
 * [语音回执回调](https://github.com/nxtele/http-api-document/wiki/语音回执回调)
 * [语音记录查询](https://github.com/nxtele/http-api-document/wiki/语音记录查询)
 * [上传语音录音文件-旧版本已废弃](https://github.com/nxtele/http-api-document/wiki/上传语音文件‐旧版本已废弃)
+* [发送语音群呼‐旧版已废弃](https://github.com/nxtele/http-api-document/wiki/发送语音群呼‐旧版已废弃)
+* [发送语音通知‐旧版已废弃](https://github.com/nxtele/http-api-document/wiki/发送语音通知‐旧版已废弃)
+* [发送语音验证码‐旧版已废弃](https://github.com/nxtele/http-api-document/wiki/发送语音验证码‐旧版已废弃)
 
 
 呼叫中心
