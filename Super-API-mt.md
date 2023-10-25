@@ -35,16 +35,16 @@ priority| Array| 否 | ['SMS','VIBER'] | 渠道优先级，没有指定的话，
 
 参数名 | 类型 | 必选 | 示例值 | 说明
 -- | -- | -- | -- | --
-message| Object| 是 | | 消息对象,包含Text,Media,Choice,Card类型，必须选择其中一个
+message| JsonObject | 是 | | 消息对象,包含Text,Media,Choice,Card类型，必须选择其中一个
 
 - message object参数：
 
 参数名 | 类型 | 必选 | 示例值 | 说明
 -- | -- | -- | -- | --
-[textMessage](#textMessage参数)| Object| 否 | [参照Text请求示例](#Text请求示例) | 文本消息，包含文本内容
-[mediaMessage](#mediaMessage参数)| Object| 否 | [参照Media请求示例-发送图片](#Media请求示例-发送图片) <br>[参照Media请求示例-发送视频](#Media请求示例-发送视频) <br>[参照Media请求示例-发送文件](#Media请求示例-发送文件) <br>| 媒体消息
-[choiceMessage](#choiceMessage参数)| Object| 否 | [参照Choice请求示例](#Choice请求示例) | 按钮选择消息
-[cardMessage](#cardMessage参数)| Object| 否 | [参照Card请求示例-标题.图片.按钮](#Card请求示例-标题.图片.按钮)<br> [参照Card请求示例-标题.图片](#Card请求示例-标题.图片)<br>[参照Card请求示例-标题.按钮](#Card请求示例-标题.按钮)<br> | 卡片消息
+[textMessage](#textMessage参数)| JsonObject| 否 | [参照Text请求示例](#Text请求示例) | 文本消息，包含文本内容
+[mediaMessage](#mediaMessage参数)| JsonObject| 否 | [参照Media请求示例-发送图片](#Media请求示例-发送图片) <br>[参照Media请求示例-发送视频](#Media请求示例-发送视频) <br>[参照Media请求示例-发送文件](#Media请求示例-发送文件) <br>| 媒体消息
+[choiceMessage](#choiceMessage参数)| JsonObject| 否 | [参照Choice请求示例](#Choice请求示例) | 按钮选择消息
+[cardMessage](#cardMessage参数)| JsonObject| 否 | [参照Card请求示例-标题.图片.按钮](#Card请求示例-标题.图片.按钮)<br> [参照Card请求示例-标题.图片](#Card请求示例-标题.图片)<br>[参照Card请求示例-标题.按钮](#Card请求示例-标题.按钮)<br> | 卡片消息
 
 - #### textMessage参数：
 
@@ -57,9 +57,9 @@ text| String| 是 | Greetings from Super API. | 文本消息内容
 
 参数名 | 类型 | 必选 | 示例值 | 说明
 -- | -- | -- | -- | --
-[image](#image参数)| Object| 否 | - | 图片对象
-[video ](#video参数)| Object| 否 | - | 视频对象
-[file](#file参数)| Object| 否 | - | 文件对象
+[image](#image参数)| JsonObject| 否 | - | 图片对象
+[video ](#video参数)| JsonObject| 否 | - | 视频对象
+[file](#file参数)| JsonObject| 否 | - | 文件对象
 
 - #### image参数：
 
@@ -90,15 +90,15 @@ fileType| String| 是 | - | 文件类型
 
 参数名 | 类型 | 必选 | 示例值 | 说明
 -- | -- | -- | -- | --
-[textMessage](#textMessage参数)| Object| 是 | - | 文本对象，标题名称
-[choices](#choices参数)| Object| 是 | - | Choice对象，包含按钮名称和按钮链接
+[textMessage](#textMessage参数)| JsonObject | 是 | - | 文本对象，标题名称
+[choices](#choices参数)| JsonObject | 是 | - | Choice对象，包含按钮名称和按钮链接
 
 - #### choices参数：
 
 参数名 | 类型 | 必选 | 示例值 | 说明
 -- | -- | -- | -- | --
-[textMessage](#textMessage参数)| Object| 是 | - | 按钮文本对象
-[urlMessage ](#urlMessage参数)| Object| 是 | - | 按钮链接对象
+[textMessage](#textMessage参数)| JsonObject| 是 | - | 按钮文本对象
+[urlMessage ](#urlMessage参数)| JsonObject| 是 | - | 按钮链接对象
 
 - #### urlMessage参数：
 
@@ -113,8 +113,8 @@ url| String| 是 | - | 按钮链接
 参数名 | 类型 | 必选 | 示例值 | 说明
 -- | -- | -- | -- | --
 title| String | 是 | - | 卡片标题
-[mediaMessage ](#mediaMessage参数)| Object| 否 | - | 图片对象
-[choices](#choices参数)| Object| 否 | - | Choice对象，包含按钮名称和按钮链接
+[mediaMessage ](#mediaMessage参数)| JsonObject| 否 | - | 图片对象
+[choices](#choices参数)| JsonObject| 否 | - | Choice对象，包含按钮名称和按钮链接
 
 ***
 
