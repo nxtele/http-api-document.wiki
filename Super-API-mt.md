@@ -73,8 +73,8 @@ url| String| 是 | - | 图片链接
 -- | -- | -- | -- | --
 url| String| 是 | - | 视频链接
 thumbnailUrl| String| 是 | - | 缩略图链接
-videoSize| String| 是 | - | 视频大小
-duration| String| 是 | - | 视频时长
+videoSize| String| 是 | - | 视频文件大小（单位：字节，不能超过200MB）
+duration| String| 是 | - | 视频时间（单位：秒，不能超过600s）
 
 - #### file参数：
 
