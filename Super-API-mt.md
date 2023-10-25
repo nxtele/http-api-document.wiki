@@ -218,15 +218,15 @@ body（application/json） 参数：
     "message": {
         "choiceMessage": {
             "textMessage": {
-                "text": "下面是一个按钮"
+                "text": "按钮Title"
             },
             "choices": [
                 {
                     "textMessage": {
-                        "text": "我是按钮，点我"
+                        "text": "按钮名称"
                     },
                     "urlMessage": {
-                        "url": "www.baidu.com"
+                        "url": "http://xxxx.com"
                     }
                 }
             ]
@@ -250,7 +250,7 @@ body（application/json） 参数：
     ],
     "message": {
         "cardMessage": {
-            "title": "下面是卡片",
+            "title": "卡片",
             "mediaMessage": {
                 "image": {
                     "url": "https://XXXX.jpg"
@@ -259,10 +259,10 @@ body（application/json） 参数：
             "choices": [
                 {
                     "textMessage": {
-                        "text": "我是按钮，点我"
+                        "text": "按钮"
                     },
                     "urlMessage": {
-                        "url": "www.baidu.com"
+                        "url": "https://xxxx.com"
                     }
                 }
             ]
@@ -286,7 +286,7 @@ body（application/json） 参数：
     ],
     "message": {
         "cardMessage": {
-            "title": "下面是卡片",
+            "title": "卡片",
             "mediaMessage": {
                 "image": {
                     "url": "https://XXXX.jpg"
@@ -312,11 +312,11 @@ body（application/json） 参数：
     ],
     "message": {
         "cardMessage": {
-            "title": "下面是一个卡片",
+            "title": "卡片",
             "choices": [
                 {
                     "textMessage": {
-                        "text": "我是按钮，来点我呀"
+                        "text": "按钮"
                     },
                     "urlMessage": {
                         "url": "https://xxxx.jpg"
