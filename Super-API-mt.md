@@ -437,5 +437,5 @@ Spreadsheet | .xls, .xlsx, .ods, .fods, .csv, .xlsm, .xltx | 200MB
 
 渠道 | Text | Media | Choice| Card |
 -- | -- | --| --| --
-SMS| 支持| 
-Viber| 支持| 支持|支持|支持|
+SMS| √ | 
+Viber| √ |  √ |  √ |  √ |
