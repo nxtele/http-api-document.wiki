@@ -104,7 +104,6 @@ fileType| String| 是 | - | 文件类型
 
 参数名 | 类型 | 必选 | 示例值 | 说明
 -- | -- | -- | -- | --
-title | String| 否 | - | 按钮title
 url| String| 是 | - | 按钮链接
 
 ***
