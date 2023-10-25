@@ -17,7 +17,7 @@
 | ------------ | ------------ | ------------ | -------------------------------- | ------------------------------------------------------------ |
 | accessKey    | String       | 是           | fme2na3kdi3ki                    | 用户身份标识                                                 |
 | ts           | String       | 是           | 1655710885431                    | 当前请求的时间戳（单位是毫秒），牛信服务端允许用户端请求最大时间误差为60秒 |
-| bizType      | String       | 是           | 7                                | Super API业务类型，取固定值“7”                      |
+| bizType      | String       | 是           | 8                                | Super API业务类型，取固定值“8”                      |
 | action       | String       | 是           | mt                               | Super API业务操作，取固定值“mt”                     |
 | sign         | String       | 是           | 6e9506557d1f289501d333ee2c365826 | API入参参数签名，[签名算法](https://github.com/nxtele/http-api-document/wiki/API接口调用约定) |
 
@@ -26,10 +26,10 @@
 参数名 | 类型 | 必选 | 示例值 | 说明
 -- | -- | -- | -- | --
 appkey | String | 是 | pem28kje | 应用appkey
-phones | Array| 是 | 86158xxxx1795 | 消息接收方的号码，需要带国码。如86158xxxx1795(目前最多支持批量发送2000个手机号)
+phones | Array| 是 | ['86158xxxx1795','86158xxxx1796'] | 消息接收方的号码，需要带国码。如86158xxxx1795(目前最多支持批量发送2000个手机号)
 message| JsonObject | 是 | [参照请求示例](#请求示例)| 消息类型，目前支持以下类型发送：<br> 1. `Text` 文本消息<br> 2. `Media` 媒体消息<br> 3. `Choice` 按钮选择消息<br> 4. `Card` 卡片消息<br> 5. `Carousel` 轮播消息<br> 6. `Location` 定位消息<br> 7. `List` 列表选择消息 <br> 
 webhook| String| 否 | https://xxxx| 客户回调地址
-priority| Array| 否 | SMS,VIBER,WHATSAPP | 渠道优先级，没有指定的话，默认推送所有开通的渠道。如果指定的话，按照指定的渠道逐个发送，直至发送成功。
+priority| Array| 否 | ['SMS','VIBER','WHATSAPP'] | 渠道优先级，没有指定的话，默认推送所有开通的渠道。如果指定的话，按照指定的渠道逐个发送，直至发送成功。
 
 #### 消息类型
 
