@@ -28,7 +28,7 @@
 appkey | String | 是 | pem28kje | 应用appkey
 phones | Array| 是 | ['86158xxxx1795','86158xxxx1796'] | 消息接收方的号码，需要带国码。如86158xxxx1795(目前最多支持批量发送2000个手机号)
 message| JsonObject | 是 | [参照请求示例](#请求示例)| 消息类型，目前支持以下类型发送：<br> 1. `Text` 文本消息<br> 2. `Media` 媒体消息<br> 3. `Choice` 按钮选择消息<br> 4. `Card` 卡片消息<br> 5. `Carousel` 轮播消息<br> 6. `Location` 定位消息<br> 7. `List` 列表选择消息 <br> 
-webhook| String| 否 | https://xxxx| 客户回调地址
+webhook| String| 否 | https://xxxx.com | 客户回调地址
 priority| Array| 否 | ['SMS','VIBER','WHATSAPP'] | 渠道优先级，没有指定的话，默认推送所有开通的渠道。如果指定的话，按照指定的渠道逐个发送，直至发送成功。
 
 #### 消息类型
