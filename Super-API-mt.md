@@ -332,6 +332,42 @@ body（application/json） 参数：
 }
 
 ```
+## 响应参数
+
+参数名 | 类型 | 说明
+-- | -- | --
+code | Integer | 结果编码
+data | JsonObject | 请求结果
+message | String | 请求结果说明
+traceId | String | 链路追踪ID
+
+- data object参数：
+
+参数名 | 类型 | 说明
+-- | -- | --
+requestId| String | 消息ID
+channelStatus| Object | 渠道状态
+
+- channelStatus object参数：
+
+参数名 | 类型 | 说明
+-- | -- | --
+sms| Object| 短信对象
+viber| Object | Viber对象
+
+- sms object参数：
+
+参数名 | 类型 | 说明
+-- | -- | --
+code | Integer | 短信结果编码
+message| String| 短信结果信息
+
+- viber object参数：
+
+参数名 | 类型 | 说明
+-- | -- | --
+code | Integer | Viber结果编码
+message| String| Viber结果信息
 
 ## 响应示例
 
@@ -344,6 +380,10 @@ body（application/json） 参数：
         "requestId": "ec6fceb05c1843bd9e4c3bc81e69ed74",
         "channelStatus": {
             "sms": {
+                "code": 0,
+                "message": "Success"
+            },
+            "viber": {
                 "code": 0,
                 "message": "Success"
             }
