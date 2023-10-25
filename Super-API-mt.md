@@ -359,15 +359,15 @@ viber| Object | Viber对象
 
 参数名 | 类型 | 说明
 -- | -- | --
-code | Integer | 短信结果编码
-message| String| 短信结果信息
+code | Integer | [SMS响应码](https://github.com/nxtele/http-api-document/wiki/%E7%9F%AD%E4%BF%A1%E4%B8%8B%E8%A1%8C%E5%8F%91%E9%80%81_v3#xymsm)
+message| String| SMS响应信息
 
 - viber object参数：
 
 参数名 | 类型 | 说明
 -- | -- | --
-code | Integer | Viber结果编码
-message| String| Viber结果信息
+code | Integer | [VIBER响应码](https://github.com/nxtele/http-api-document/wiki/Viber-API-mt#xymsm)
+message| String| VIBER响应信息
 
 ## 响应示例
 
@@ -422,7 +422,4 @@ code | message | 解决办法
 14003| Send error | 发送失败
 9010 | Rate limit exceeded | 每秒超过请求限制
 9999 | Unknown error | 请联系技术人员排除问题
-
-SMS渠道的Code参考：[SMS响应码](https://github.com/nxtele/http-api-document/wiki/%E7%9F%AD%E4%BF%A1%E4%B8%8B%E8%A1%8C%E5%8F%91%E9%80%81_v3#xymsm) <br>
-VIBER渠道的Code参考：[VIBER响应码](https://github.com/nxtele/http-api-document/wiki/Viber-API-mt#xymsm)
 
