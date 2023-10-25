@@ -44,7 +44,7 @@ message| JsonObject | 是 | | 消息对象,包含Text,Media,Choice,Card类型，
 [textMessage](#textMessage参数)| JsonObject| 否 | [参照Text请求示例](#Text请求示例) | 文本消息，包含文本内容
 [mediaMessage](#mediaMessage参数)| JsonObject| 否 | [参照Media请求示例-发送图片](#Media请求示例-发送图片) <br>[参照Media请求示例-发送视频](#Media请求示例-发送视频) <br>[参照Media请求示例-发送文件](#Media请求示例-发送文件) <br>| 媒体消息
 [choiceMessage](#choiceMessage参数)| JsonObject| 否 | [参照Choice请求示例](#Choice请求示例) | 按钮选择消息
-[cardMessage](#cardMessage参数)| JsonObject| 否 | [参照Card请求示例-标题.图片.按钮](#Card请求示例-标题_图片_按钮)<br> [参照Card请求示例-标题_图片](#Card请求示例-标题_图片)<br>[参照Card请求示例-标题_按钮](#Card请求示例-标题_按钮)<br> | 卡片消息
+[cardMessage](#cardMessage参数)| JsonObject| 否 | [参照Card请求示例-标题.图片.按钮](#Card请求示例-标题_图片_按钮)<br> [参照Card请求示例-标题.图片](#Card请求示例-标题_图片)<br>[参照Card请求示例-标题.按钮](#Card请求示例-标题_按钮)<br> | 卡片消息
 
 - #### textMessage参数：
 
