@@ -345,14 +345,14 @@ traceId | String | 链路追踪ID
 参数名 | 类型 | 说明
 -- | -- | --
 requestId| String | 消息ID
-channelStatus| Object | 渠道状态
+channelStatus| JsonObject | 渠道状态
 
 - channelStatus object参数：
 
 参数名 | 类型 | 说明
 -- | -- | --
-sms| Object| 短信对象
-viber| Object | Viber对象
+sms| JsonObject | 短信对象
+viber| JsonObject | Viber对象
 
 - sms object参数：
 
