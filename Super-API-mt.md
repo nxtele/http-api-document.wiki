@@ -82,7 +82,7 @@ duration| String| 是 | - | 视频时长
 -- | -- | -- | -- | --
 fileName| String| 是 | - | 文件名称
 url| String| 是 | - | 文件链接
-fileType| String| 是 | - | 文件类型
+fileType| String| 是 | - | [文件类型](#文件类型列表)
 
 ***
 
@@ -422,3 +422,20 @@ code | message | 解决办法
 14002| Message is not supported | 消息类型不支持
 14003| Send error | 发送失败
 
+# 附录
+
+## 文件类型列表
+File Type | File Formats | Max File Size
+-- | -- | --
+Documents | .doc, .docx, .rtf, .dot, .dotx, .odt ,odf, .fodt, .txt, .info | 200MB
+PDF | .pdf, .xps, .pdax, .eps  | 200MB
+Spreadsheet | .xls, .xlsx, .ods, .fods, .csv, .xlsm, .xltx | 200MB
+
+说明：`例如.doc格式，fileType填写doc；.xls格式，fileType填写xls`
+
+## 渠道支持的消息类型
+
+渠道 | Text | Media | Choice| Card |
+-- | -- | --| --| --
+SMS| 支持| 
+Viber| 支持| 支持|支持|支持|
