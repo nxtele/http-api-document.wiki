@@ -335,7 +335,7 @@ body（application/json） 参数：
 
 参数名 | 类型 | 说明
 -- | -- | --
-code | Integer | 结果编码
+code | Integer | [结果编码](#响应码说明)
 data | JsonObject | 请求结果
 message | String | 请求结果说明
 traceId | String | 链路追踪ID
