@@ -35,7 +35,7 @@ priority| Array| 否 | ['SMS','VIBER'] | 渠道优先级，没有指定的话，
 
 参数名 | 类型 | 必选 | 示例值 | 说明
 -- | -- | -- | -- | --
-message| Object| 是 | | 消息对象
+message| Object| 是 | | 消息对象,包含Text,Media,Choice,Card类型，必须选择其中一个
 
 - message object参数：
 
