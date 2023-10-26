@@ -1,6 +1,6 @@
 # 发送消息
 通过API发起多渠道的消息发送服务（[目前支持渠道：SMS,VIBER](#渠道支持的消息类型)）
-- URL：`https://api2.nxcloud.com/message/mt`
+- URL：`https://api.nxcloud.com/v1/message/mt`
 - Method：`POST`
 - Content-Type：`application/json`
 - 需要鉴权：`是`
