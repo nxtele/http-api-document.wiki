@@ -416,7 +416,6 @@ code | message | 解决办法
 9005 | Missing customer APP routes | 应用路由缺失，请联系技术人员排查路由
 9010 | Rate limit exceeded | 每秒超过请求限制
 9999 | Unknown error | 请联系技术人员排除问题
-9999 | Unknown error | 请联系技术人员排除问题
 14001| channel is not opened | 渠道未开通
 14002| Message is not supported | 消息类型不支持
 14003| Send error | 发送失败
