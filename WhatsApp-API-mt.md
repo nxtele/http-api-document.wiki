@@ -304,47 +304,47 @@ body（application/json） 参数：
 }
 ```
 ### 模板消息请求示例
-- 模板消息（参数模板消息）
+- UTILITY 模板消息（通知类型）
 
 body（application/json） 参数：
 ```json
 {
-    "appkey": "f543ertg",
-    "business_phone": "185xxxx8399",
+    "appkey": "xxxx",
+    "business_phone": "1202xxxx388",
     "messaging_product": "whatsapp",
     "recipient_type": "individual",
-    "to": "86136xxxx9759",
+    "to": "86188xxxxx977",
     "type": "template",
     "template": {
-		"name": "text_template",
-		"language": {
-			"code": "en_US",
-			"policy": "deterministic"
-		},
-		"components": [
-			{
-				"type": "body",
-				"parameters": [
-					{
-						"type": "text",
-						"text": "David"
-					},
-					{
-						"type": "text",
-						"text": "B520"
-					}
-				]
-			}
-		]
-	}
+        "name": "wiz_id",
+        "language": {
+            "code": "id",
+            "policy": "deterministic"
+        },
+        "components": [
+            {
+                "type": "body",
+                "parameters": [
+                    {
+                        "type": "text",
+                        "text": "David"
+                    },
+                    {
+                        "type": "text",
+                        "text": "hello world"
+                    }
+                ]
+            }
+        ]
+    }
 }
 ```
-- 模板消息（复制验证码消息）
+- AUTHENTICATION 模板消息（复制验证码消息）
 
 body（application/json） 参数：
 ```json
 {
-    "appkey": "f543ertg",
+    "appkey": "f54xxxtg",
     "business_phone": "185xxxx8399",
     "messaging_product": "whatsapp",
     "recipient_type": "individual",
@@ -382,6 +382,65 @@ body（application/json） 参数：
 }
 ```
 
+- MARKETING 模板消息（营销消息快速回复）
+
+body（application/json） 参数：
+```json
+
+{
+	"appkey": "aq4xxxfj",
+	"business_phone": "120xxxx388",
+	"messaging_product": "whatsapp",
+	"recipient_type": "individual",
+	"to": "86188xxxxx977",
+	"type": "template",
+	"template": {
+		"name": "xy1029a",
+		"language": {
+			"code": "kk",
+			"policy": "deterministic"
+		},
+		"components": [
+			{
+				"type": "body",
+				"parameters": [
+					{
+						"type": "text",
+						"text": "8:00"
+					},
+					{
+						"type": "text",
+						"text": "2023-01-01"
+					}
+				]
+			},
+			{
+				"type": "button",
+				"sub_type": "quick_reply",
+				"index": "0",
+				"parameters": [
+					{
+						"type": "payload",
+						"payload": "text1"
+					}
+				]
+			},
+			{
+				"type": "button",
+				"sub_type": "quick_reply",
+				"index": "1",
+				"parameters": [
+					{
+						"type": "payload",
+						"payload": "text2"
+					}
+				]
+			}
+		]
+	}
+}
+```
+
 ## 响应参数
 
 参数名 | 类型 | 说明
@@ -404,30 +463,6 @@ messages | array[message JsonObject] | 消息序列
 -- | -- | --
 id | String | 系统生成的唯一的ID
 
-### 发送失败，meta错误
-- data object参数：
-
-参数名 | 类型 | 说明
--- | -- | --
-error | JsonObject | meta错误
-
-- error object参数：
-
-参数名 | 类型 | 说明
--- | -- | --
-code | String | meta code
-message | String | meta错误信息
-type | String | meta错误类型
-fbtrace_id | String | meta trace
-error_data | JsonObject | meta错误体
-
-- error_data object参数：
-
-参数名 | 类型 | 说明
--- | -- | --
-messaging_product | String | 通信通道类型
-details | String | meta错误详情
-
 
 ## 响应示例
 
@@ -435,62 +470,44 @@ details | String | meta错误详情
 ```json
 {
     "code": 0,
+    "message": "Success",
     "data": {
         "messaging_product": "whatsapp",
         "messages": [
             {
-                "id": "gBGHhhdgYFCBnwIJ6QRYvhwQk7Nc"
+                "id": "wamid.18857e85eff8438caea378a54f1e9220"
             }
         ]
     },
-    "message": "请求成功"
+    "traceId": "409038383a8a4812a82ccd7e3a6f33b5"
 }
 ```
 
 ### 失败示例
-#### nxcloud失败
+
 ```json
 {
-    "code": -1,
-    "message": "请求失败",
-    "data": null
+    "code": 9003,
+    "message": "Customer APP does not exist / Status is unavailable",
+    "traceId": "5598e59e500d4a77b0c298be3ad81644"
 }
 ```
-#### meta失败
-```json
-{
-    "code": 9099,
-    "message": "WhatsApp error",
-    "data":{
-        "error":{
-            "code":100,
-            "message":"(#100) Invalid parameter",
-            "type":"OAuthException",
-            "fbtrace_id":"AmCuD7sOjcEDetBNhlT2cJm",
-            "error_data":{
-                "messaging_product":"whatsapp",
-                "details":"Invalid parameter"
-            }
-        }
-    }
-}
-```
+
 ## 响应码说明
 
 code | message | 解决办法
 -- | -- | --
-0 | 请求成功 | 
--1 | 请求失败 | nxcloud失败，请联系技术人员排除问题
-1000~100X | 鉴权问题 | nxcloud失败，详情查看API鉴权部分
-9000 | 参数异常 | nxcloud失败，参数遗漏，请检查必须的参数
-9001 | 系统业务错误 | nxcloud失败，请联系技术人员排除问题
-9002 | 商户手机号错误 | nxcloud失败，请确认商户号码是否属于whatsapp号码
-9003 | 应用不存在/不可用 | nxcloud失败，联系业务人员处理云平台应用创建/禁用问题
-9004 | 应用没有对应国家报价 | nxcloud失败，联系业务人员处理应用报价问题
-9005 | 账号余额不足 | nxcloud失败，请联系业务人员充值
-9006 | 该whatsapp号码未绑定应用 | nxcloud失败，请联系业务人员处理应用和手机号绑定操作
-9007 | 下游通信端异常 | nxcloud失败，请联系技术人员排除问题
-9099 | WhatsApp error | meta失败，meta官方错误提示
+0 | Success | 
+-1 | Failure | 请联系技术人员排除问题
+1000~100X | Authentication failed | 详情查看API鉴权部分
+1100 | Customer does not exist / Status is unavailable | 账号状态异常，联系业务人员处理账号问题
+1102 | Insufficient balance | 账号余额不足，请联系业务人员充值
+9000 | Request parameter error | 参数缺失，请检查必须的参数
+9001 | System business error | 系统业务错误，请联系技术人员排除问题
+9002 | Phone number error | 非法号码，请检查号码正确性
+9003 | Customer APP does not exist / Status is unavailable | 应用状态异常（不存在/禁用），联系业务人员处理云平台应用创建/禁用问题
+9004 | Customer APP does not have quotation | 应用没有对应国家报价，联系业务人员处理应用报价问题
+10003 | WhatsApp business phone is not bind app | 该whatsapp号码未绑定应用，请联系业务人员处理应用和手机号绑定操作
 
 ## 模板语言
 
