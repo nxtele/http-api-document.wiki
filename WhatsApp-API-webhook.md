@@ -54,7 +54,8 @@ type| String | 会话类型
 
 参数名 | 类型 | 说明
 -- | -- | --
-code| Integer | 错误码
+code| Integer | 平台错误码（[错误码说明](#错误码说明)）
+meta_code| Integer | meta错误码
 title| String | 错误信息
 
 - cost object参数:
@@ -143,16 +144,26 @@ direction| Integer | 方向，1（下行），2（上行）
 ```
 
 #### 消息发送失败
+##### 错误码说明
+
+code | message | 解决办法
+-- | -- | --
+9001 | System business error | 平台错误，请联系相关人员排查
+10000 | Meta Error | whatsapp官方发送错误，详情参见meta_code、title
+10001 | Wa Engine Error | WhatsApp-Engine上游错误
+10002 | Wa Engine Send Message Timeout | WhatsApp-Engine发送超时
+
 ```json
 {
   "statuses": [
     {
       "errors": [
-        {
-          "code": 470,
-          "title": "Failed to send message because you are outside the support window for freeform messages to this user. Please use a valid HSM notification or reconsider."
-        }
-      ],
+                {
+                    "code": 10000,
+                    "meta_code": 132001,
+                    "title": "Meta Error((#132001) Template name does not exist in the translation)"
+                }
+            ],
       "id": "ID",
       "recipient_id": "WHATSAPP_ID",
       "status": "failed",
