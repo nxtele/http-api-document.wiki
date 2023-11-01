@@ -1,4 +1,4 @@
-## 将通话中的终端号码转移至第三方号码
+## 通过DID呼叫第三方号码，将通话中的终端号码转移至第三方号码
 
 -   URL：`https://api2.nxcloud.com/did/openapi/amazon/transfer`
 -   Method：`POST`
