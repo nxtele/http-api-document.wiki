@@ -1,4 +1,4 @@
-## 将第三方号码拉入当前通话，形成会议
+## 通过DID呼叫第三方，将其拉入当前通话，形成会议
 
 -   URL：`https://api2.nxcloud.com/did/openapi/amazon/conference`
 -   Method：`POST`
