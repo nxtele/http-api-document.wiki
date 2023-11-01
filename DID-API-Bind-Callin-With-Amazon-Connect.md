@@ -1,4 +1,4 @@
-## 绑定呼入场景的connectDID号码与牛信DID
+## 绑定呼入场景的connectDID号码与牛信DID，呼入牛信DID转接至Connect号码
 
 -   URL：`https://api2.nxcloud.com/did/openapi/amazon/bind/callin`
 -   Method：`POST`
