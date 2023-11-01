@@ -29,6 +29,7 @@
 | callee        | String          | 是       | "62xxxxxxx"         | 终端被叫号码                                   |
 | connectNumber        | String          | 是       |  "65xxxxxxxxx"         | Amazon Connect 号码                 |
 | ringOrder    | String          | 否       | 0          | 振铃顺序，0: 先呼通坐席再呼叫终端用户，1:先呼通终端用户再呼通坐席 |
+| delayTime | int | 否 | 5000 | 延迟时间（单位为毫秒）；默认为0即立即呼叫 |
 
 
 ## 请求示例
@@ -40,7 +41,8 @@ body（application/json） 参数：
     "did": "628934**3242",
     "callee": "622678**0001",
     "connectNumber": "6590**39431",
-    "ringOrder": 0
+    "ringOrder": 0,
+    "delayTime":5000
 }
 ```
 
