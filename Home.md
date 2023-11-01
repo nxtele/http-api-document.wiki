@@ -75,8 +75,12 @@ DID号码
 * [DID号码进行短信下行v2](https://github.com/nxtele/http-api-document/wiki/DID号码进行短信下行v2)
 * [DID短信结果回调(加签)](https://github.com/nxtele/http-api-document/wiki/DID短信结果回调(加签))
 * [DID短信结果回调(无加签)](https://github.com/nxtele/http-api-document/wiki/DID短信结果回调(无加签))
-* [DID呼出并转接到Amazon坐席](https://github.com/nxtele/http-api-document/wiki/DID-API-Dialout-With-Amazon-Connect)
-* [DID呼出前与Connect号码绑定](https://github.com/nxtele/http-api-document/wiki/DID-API-Bind-With-Amazon-Connect)
+* [DID呼入场景绑定Connect号码](https://github.com/nxtele/http-api-document/wiki/DID-API-Bind-Callin-With-Amazon-Connect)
+* [DID呼入场景解绑Connect号码](https://github.com/nxtele/http-api-document/wiki/DID-API-Unbind-Callin-With-Amazon-Connect)
+* [DID直拨呼出v1](https://github.com/nxtele/http-api-document/wiki/DID-API-Dialout-With-Amazon-Connect)
+* [DID呼出前绑定v2](https://github.com/nxtele/http-api-document/wiki/DID-API-Bind-With-Amazon-Connect)
+* [DID Connect通话中转接到用户](https://github.com/nxtele/http-api-document/wiki/DID-API-Call-Transfer-With-Amazon-Connect)
+* [DID Connect通话中组建三方会议](https://github.com/nxtele/http-api-document/wiki/DID-API-Call-Conference-With-Amazon-Connect)
 
 号码检测
 * [提交号码检测](https://github.com/nxtele/http-api-document/wiki/Number-Check-API-submit)
