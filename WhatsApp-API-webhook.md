@@ -41,14 +41,8 @@ origin | JsonObject | 会话类型信息
 
 参数名 | 类型 | 说明
 -- | -- | --
-type| String | 会话类型
-```
-"marketing": "(2023-06-01生效)商家使用划为 MARKETING 类的消息模板发起对话",对应direction=4营销
-"utility": "(2023-06-01生效)商家使用划为 UTILITY 类的消息模板发起对话",对应direction=5通知
-"authentication": "(2023-06-01生效)商家使用划为 AUTHENTICATION 类的消息模板发起对话", 对应direction=6验证
-"service": "(2023-06-01生效)用户发起对话",对应direction=7服务
-"referral_conversion": "(2023-06-01生效) (免费) 用户通过点击 WhatsApp 直达广告或 Facebook 公共主页行动号召按钮发起对话",对应direction=8免费会话
-```
+type| String | 会话类型，marketing（营销会话），utility（通知会话），authentication（验证会话），service（服务会话），referral_conversion（免费会话）
+
 
 - error object参数：
 
@@ -65,7 +59,7 @@ title| String | 错误信息
 currency| String | 币种
 price| number | 客户售价（本币CNY）
 foreign_price | number | 客户售价（外币）
-cdr_type| Integer | cdr类型， 2023年6月1日起 采用 4营销 5通知 6验证 7服务 8免费会话 这五个类型。1（消息），2（商户会话），3（用户会话）将被废弃使用
+cdr_type| Integer | cdr类型， 1（消息），4（营销会话），5（通知会话），6（验证会话），7（服务会话），8（免费会话）
 message_id| String | wa消息id
 direction| Integer | 方向，1（下行），2（上行）
 
@@ -149,9 +143,9 @@ direction| Integer | 方向，1（下行），2（上行）
 code | message | 解决办法
 -- | -- | --
 9001 | System business error | 平台错误，请联系相关人员排查
-10000 | Meta Error | whatsapp官方发送错误，详情参见meta_code、title
-10001 | Wa Engine Error | WhatsApp-Engine上游错误
-10002 | Wa Engine Send Message Timeout | WhatsApp-Engine发送超时
+10000 | Meta Error | WhatsApp官方发送错误，详情参见meta_code、title
+10001 | Wa Engine Error | WhatsApp-Engine上游错误，请联系相关人员排查
+10002 | Wa Engine Send Message Timeout | WhatsApp-Engine发送超时，请联系相关人员排查
 
 ```json
 {
