@@ -25,7 +25,7 @@
 
 | **参数名**      | **类型**        | **必选** | **示例值**         | **说明**                                   |
 | --------------- | --------------- | -------- | ------------------ | ------------------------------------------ |
-| connectDid | String          | 是       | "62xxxxxxx"         | DID，解除绑定Amazon Connect 号码；如为默认号码，输入"default" |
+| calleeDid| String          | 是       | "62xxxxxxx"         | 牛信的DID，解除与Amazon Connect 号码的绑定关系；如为默认号码，输入"default" |
 
 
 ## 请求示例
@@ -34,7 +34,7 @@ body（application/json） 参数：
 
 ```json
 {
-    "connectDid": "6569651801"
+    "calleeDid": "6569651801"
 }
 ```
 
