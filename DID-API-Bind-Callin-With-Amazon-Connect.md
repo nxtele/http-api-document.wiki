@@ -25,8 +25,8 @@
 
 | **参数名**      | **类型**        | **必选** | **示例值**         | **说明**                                   |
 | --------------- | --------------- | -------- | ------------------ | ------------------------------------------ |
-| connectDid | String          | 是       | "62xxxxxxx"         | DID，绑定Amazon Connect 号码；如绑定的是默认号码，输入"default" |
-| calleeDid | String          | 是       | "62xxxxxxxxx" | 牛信的DID  |
+| connectDid | String          | 是       | "62xxxxxxx"         | DID，绑定Amazon Connect 号码 |
+| calleeDid | String          | 是       | "62xxxxxxxxx" | 牛信的DID；如绑定的是默认号码，输入"default"  |
 
 
 ## 请求示例
