@@ -17,6 +17,7 @@
 | bizType      | String       | 是           | 1                                | [业务类型](#hGhKK)                                           |
 | action       | String       | 是           | send                             | API接口方法，参数值参照各API接口文档中的说明                 |
 | sign         | String       | 是           | 6e9506557d1f289501d333ee2c365826 | API入参参数签名，[签名算法](#yFiqL)                          |
+| algorithm    | String       | 否           |md5 | 签名哈希算法，可用md5，sha256（默认md5）                          |
 
 <br/>
 <a name="hGhKK"></a>
@@ -55,7 +56,7 @@
    4. 计算签名时取的body中的json字符串一定要和实际发起请求时的body中的json串一样
    5. 计算签名时取的body中的json字符串一定要和实际发起请求时的body中的json串一样
 3. **accessSecretStr**：账号对应密钥，最后以`&accessSecret=YOUR_ACCESS_SECRET`结尾
-4. 使用**MD5算法**生成签名，MD5算法得到的字节流结果转换成**十六进制小写**
+4. 使用**algorithm**指定的哈希算法（默认情况下md5）生成签名，得到的字节流结果转换成**十六进制小写**
 
 <br/>
 
