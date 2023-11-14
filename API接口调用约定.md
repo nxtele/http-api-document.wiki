@@ -33,6 +33,7 @@
 | 5          | 隐私号       |
 | 6          | OTA         |
 | 7          | Viber       |
+| 8          |voice语音业务       |
 
 <a name="yFiqL"></a>
 
