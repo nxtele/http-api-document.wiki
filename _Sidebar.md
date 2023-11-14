@@ -81,6 +81,7 @@ DID号码
 * [DID号码进行短信下行V2](https://github.com/nxtele/http-api-document/wiki/DID号码进行短信下行V2)
 * [DID短信结果回调(加签)](https://github.com/nxtele/http-api-document/wiki/DID短信结果回调(加签))
 * [DID短信结果回调(无加签)](https://github.com/nxtele/http-api-document/wiki/DID短信结果回调(无加签))
+* [DID号码短信记录查询](https://github.com/nxtele/http-api-document/wiki/DID号码短信记录查询)(新接口，未启用)
 * [DID号码通话记录查询](https://github.com/nxtele/http-api-document/wiki/DID号码通话记录查询)
 * [DID呼出并转接到Amazon坐席](https://github.com/nxtele/http-api-document/wiki/DID-API-Dialout-With-Amazon-Connect)
 * [DID呼出前与Connect号码绑定](https://github.com/nxtele/http-api-document/wiki/DID-API-Bind-With-Amazon-Connect)
