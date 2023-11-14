@@ -121,6 +121,10 @@ Viber
 * [发送消息](https://github.com/nxtele/http-api-document/wiki/Viber-API-mt)
 * [webhook](https://github.com/nxtele/http-api-document/wiki/Viber-webhook)
 
+Super Message API
+* [发送消息](https://github.com/nxtele/http-api-document/wiki/Super-API-mt) (新接口，未启用)
+* [webhook](https://github.com/nxtele/http-api-document/wiki/Super-API-webhook) (新接口，未启用)
+
 隐私号
 * [提交AB进行绑定](https://github.com/nxtele/http-api-document/wiki/PNS-API-bind)
 * [解绑AB绑定关系](https://github.com/nxtele/http-api-document/wiki/PNS-API-unbind)
