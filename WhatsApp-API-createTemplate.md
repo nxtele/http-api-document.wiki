@@ -93,49 +93,53 @@ body（application/json） 参数：
 body（application/json） 参数：
 ```json
 {
-	"appkey": "8exxxos",
-	"messaging_product": "whatsapp",
-	"business_phone": "185xxx99",
-	"name": "normal_text3",
-	"category": "MARKETING",
-	"language": "en_US",
-	"components": [{
-			"type": "HEADER",
-			"format": "TEXT",
-			"text": "ni{{1}}hao",
-			"example": {
-				"header_text": ["AA"]
-			}
-		},
-		{
-			"type": "BODY",
-			"text": "hello{{1}}world{{2}}hahah",
-			"example": {
-				"body_text": [
-					[
+    "appkey": "8exxxos",
+    "messaging_product": "whatsapp",
+    "business_phone": "185xxx99",
+    "name": "normal_text3",
+    "category": "MARKETING",
+    "language": "en_US",
+    "components": [
+        {
+            "type": "HEADER",
+            "format": "TEXT",
+            "text": "ni{{1}}hao",
+            "example": {
+                "header_text": [
+                    "AA"
+                ]
+            }
+        },
+        {
+            "type": "BODY",
+            "text": "hello{{1}}world{{2}}hahah",
+            "example": {
+                "body_text": [
+                    [
                         "BB",
                         "CC"
                     ]
-				]
-			}
-		},
-		{
-			"type": "FOOTER",
-			"text": "I am footer"
-		},
-		{
-			"type": "BUTTONS",
-			"buttons": [{
-					"type": "QUICK_REPLY",
-					"text": "I am QR1"
-				},
-				{
-					"type": "QUICK_REPLY",
-					"text": "I am QR2"
-				}
-			]
-		}
-	]
+                ]
+            }
+        },
+        {
+            "type": "FOOTER",
+            "text": "I am footer"
+        },
+        {
+            "type": "BUTTONS",
+            "buttons": [
+                {
+                    "type": "QUICK_REPLY",
+                    "text": "I am QR1"
+                },
+                {
+                    "type": "QUICK_REPLY",
+                    "text": "I am QR2"
+                }
+            ]
+        }
+    ]
 }
 ```
 
