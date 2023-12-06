@@ -52,7 +52,7 @@ code_expiration_minutes | integer |必须/无| 验证码的失效时间 身份�
 header_handle| string |必须/无 | 当HEADER中 format=DOCUMENT或format=IMAGE或format=VIDEO时，与custom_header_handle_url二选一，否则无此项，如果与custom_header_handle_url同时存在时，以custom_header_handle_url为准
 custom_header_handle_url| string |必须/无 | 当HEADER中 format=DOCUMENT或format=IMAGE或format=VIDEO时，与header_handle二选一，否则无此项,示例媒体url建议小于1M，否则会超时。如果与header_handle同时存在时，以custom_header_handle_url为准
 header_text| array[string]| 必须/无 |当HEADER中 format=TEXT时为必须项，否则无此项
-body_text| array[string]| 必须/无 |当BODY内容文本中配置了变量时为必须项，根据变量配置，数组中可能有1个或多个值。当BODY内容文本中未配置变量则无此项。
+body_text| array[ array[string] ]| 必须/无 |当BODY内容文本中配置了变量时为必须项，根据变量配置，数组中可能有1个或多个值。当BODY内容文本中未配置变量则无此项。
 
 - button object参数: 
 
@@ -104,7 +104,7 @@ body（application/json） 参数：
 			"format": "TEXT",
 			"text": "ni{{1}}hao",
 			"example": {
-				"header_text": "AA"
+				"header_text": ["AA"]
 			}
 		},
 		{
@@ -354,5 +354,3 @@ Filipino | fil |   | Norwegian | nb |   | Ukrainian | uk
 Finnish | fi |   | Persian | fa |   | Urdu | ur
 French | fr |   | Polish | pl |   | Uzbek | uz
 German | de |   |   |   |   | Vietnamese | vi
-
-
