@@ -26,9 +26,10 @@ errors | array[error JsonObject] | 错误信息
 recipient_id | String | 收件人WhatsApp_id
 timestamp | String | 回调时间戳
 status | String | 消息的状态，[sent（已发送）](#消息已发送)，[delivered（已送达)](#消息已送达)，[read（已读）](#消息已读)，[failed（发送失败）](#消息发送失败)
-id | String | 消息ID
-meta_message_id | String | meta消息ID (非必须，引用该消息时优先使用meta_message_id的值，若为空则使用id)
+id | String | 消息ID（发送消息时返回的ID）
 costs | array[cost object] | 费用信息
+meta_message_id | String | meta原始消息ID, 该字段不一定存在；<br> 发送引用消息时可能用到该字段值，id与meta_message_id <br>并存时使用meta_message_id作为被引用的消息id，否则使用id
+
 
 - conversation object参数：
 
@@ -1107,4 +1108,3 @@ ctwa_clid | String | 由Meta为点击至WhatsApp的广告生成的点击ID
 }
 
 ```
-
