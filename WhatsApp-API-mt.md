@@ -30,7 +30,7 @@ business_phone | String | 是 | 86158xxxx1795 | 消息发送方的WhatsApp号码
 messaging_product | String | 是 | whatsapp | 发送消息的通道，应用于WhatsApp消息的发送时，值必须为“whatsapp”
 recipient_type | String | 是 | individual | 消息接收方类型，应用于WhatsApp消息的发送时，值必须为“individual”
 to | String | 是 | 86158xxxx1795 | 消息接收方的WhatsApp号码，需要带国码。如86158xxxx1795
-type | String | 是 | text | 支持以下消息类型的发送：<br> 1. text 文本<br> 2. image 图片<br> 3. video 视频<br> 4. audio 音频<br> 5. document 文档<br> 6. location 位置<br> 7. sticker 贴图表情<br> 8. template 模板<br>
+type | String | 是 | text | 支持以下消息类型的发送：<br> 1. text 文本<br> 2. image 图片<br> 3. video 视频<br> 4. audio 音频<br> 5. document 文档<br> 6. location 位置<br> 7. sticker 贴图表情<br> 8. template 模板<br> 9. interactive 互动消息<br>
 
 #### 消息类型
 
@@ -182,6 +182,74 @@ payload | String | 否 | - | 仅type= payload时为必须，设置对应参数�
 image | JsonObject | 否 | - | 仅type= image时为必须，设置对应参数的图片内容，image object定义参照图片消息。type为其它类型时无该项
 video | JsonObject | 否 | - | 仅type= video时为必须，设置对应参数的视频内容，video object定义参照视频消息。type为其它类型时无该项
 document | JsonObject | 否 | - | 仅type= document时为必须，设置对应参数的文档内容，document object定义参照文档消息。type为其它类型时无该项
+
+9. 互动消息参数：
+
+参数名 | 类型 | 必选 | 示例值 | 说明
+-- | -- | -- | -- | --
+interactive | JsonObject| 否 | [参照请求示例](#互动消息请求示例)  | 模板消息内容，type=interactive必填
+
+
+- interactive object参数：
+
+参数名 | 类型 | 必选 | 示例值 | 说明
+-- | -- | -- | -- | --
+type | String | 是 | - | 互动消息类型，可以是</br>button（快速回复）</br>list（列表）</br>catalog_message（目录）</br>product（商品）</br>product_list（商品列表）
+header | JsonObject | 否 | - | 头部；type=product_list必填
+body | JsonObject | 否 | - | 主体
+footer | JsonObject | 否 | - | 尾部
+action | JsonObject | 是 | - | 行为
+
+- header object参数：
+
+| 参数名    | 类型   | 必选 | 示例值 | 说明                                                 |
+|---------|------|----|------|----------------------------------------------------|
+| type     | string | 是  | -    | 您希望使用的标题类型。支持的值：<br>text：用于列表消息、回复按钮和多商品消息。<br>video：用于回复按钮。<br>image：用于回复按钮。<br>document：用于回复按钮。 |
+| text     | string | 条件 | -    | 标题的文本。格式允许使用表情符号，<br>最大长度：60个字符。如果type设置为text，则此字段为必填。 |
+| document | JsonObject | 条件 | -    | 包含此文档的媒体对象。如果type设置为document，则此字段为必填。                  |
+| image    | JsonObject | 条件 | -    | 包含此图片的媒体对象。如果type设置为image，则此字段为必填。                     |
+| video    | JsonObject | 条件 | -    | 包含此视频的媒体对象。如果type设置为video，则此字段为必填。                     |
+
+
+- body object参数：
+
+参数名 | 类型 | 必选 | 示例值 | 说明
+-- | -- | -- | -- | --
+text | String | 是 | - | 文本
+
+- footer object参数：
+
+参数名 | 类型 | 必选 | 示例值 | 说明
+-- | -- | -- | -- | --
+text | String | 是 | - | 文本
+
+
+- action object参数：
+
+
+| 名称                 | 类型              | 必须     | 描述                                                  |
+|---------------------|------------------|--------|------------------------------------------------------|
+| button              | string           | 是      | 用于列表消息。按钮内容。不能是空字符串，<br>并且必须在消息中唯一。支持表情符号。<br>最大长度：20个字符。 |
+| buttons             | array of JsonObjects | 是      | 用于回复按钮。一个按钮对象可以包含以下参数：<br>type（唯一支持的类型是reply，用于回复按钮），<br>title（按钮标题。不能是空字符串，必须在消息中唯一。支持表情符号。最大长度：20个字符。）<br>id（按钮的唯一标识符。用户点击按钮时，此ID会在webhook中返回。最大长度：256个字符。） |
+| catalog_id          | string           | 是      | 用于单个产品消息和多产品消息。<br>链接到您的WhatsApp Business账户的<br>Facebook目录的唯一标识符。<br>此ID可以通过Meta商务管理器检索。 |
+| product_retailer_id | string           | 是      | 用于单个产品消息和多产品消息。<br>目录中产品的唯一标识符。                 |
+| sections            | array of JsonObjects | 是      | 用于列表消息和多产品消息。section对象的数组。<br>最少1个，最多10个。          |
+| mode                | string           | 可选     | 流程消息的可选项。流程的当前模式，<br>draft或published。默认：published。 |
+| flow_message_version| string           | 是      | 流程消息所需。必须是3。                                 |
+| flow_token          | string           | 是      | 由业务生成的标识符，用作标识。                          |
+| flow_id             | string           | 是      | WhatsApp提供的流程的唯一标识符。                      |
+| flow_cta            | string           | 是      | CTA按钮上的文本，例如“Signup”。<br>最大长度：20个字符（不含表情符号）。        |
+| flow_action         | string           | 可选     | 流程消息的可选项。使用navigate预定义<br>消息的第一个屏幕。对于第一个屏幕由<br>您的端点提供的高级用例，使用data_exchange。<br>默认：navigate。|
+| flow_action_payload | JsonObject           | 可选     | 仅当flow_action是navigate时需要。<br>对象可以包含以下参数：<br>screen（必须。流程的第一个屏幕的id。），<br>data_object（可选。第一个屏幕的输入数据。必须是一个非空对象。） |
+
+- section object参数：
+
+| 名称          | 类型          | 必须 | 示例值 | 描述                                                  |
+|--------------|--------------|----|------|------------------------------------------------------|
+| product_items | array of JsonObjects | 是  | -    | 用于多产品消息。对象数组，每个节最少1个产品，<br>整体最多30个产品。每个product对象包含以下字段：<br>product_retailer_id（字符串类型，必须，唯一标识目录中的产品。<br>要获取此ID，请转到[Meta Commerce Manager](https://developers.facebook.com/docs/whatsapp/cloud-api/reference/messages#interactive-object:~:text=go%20to%20the-,Meta%20Commerce%20Manager,-%2C%20select%20your%20account)，<br>选择您的账户和您想使用的商店，然后点击Catalog > Items，<br>找到您要提及的项目。项目ID显示在项目名称下方。） |
+| rows         | array of JsonObjects | 是  | -    | 用于列表消息。包含多行的对象列表。<br>您可以在您的节中总共有10行。<br>每行必须有一个标题（最大长度：24个字符）<br>和一个ID（最大长度：200个字符）。<br>您可以添加描述（最大长度：72个字符），但这是可选的。 |
+| title        | string        | 条件 | -    | 选项的标题。<br>如果消息有多个选项，则必须<br>最大长度：24个字符。                                   |
+
 
 ## 请求示例
 
@@ -441,6 +509,405 @@ body（application/json） 参数：
 }
 ```
 
+- MARKETING 模板消息（目录）
+
+body（application/json） 参数：
+```json
+
+{
+	"appkey": "aq4xxxfj",
+	"business_phone": "120xxxx388",
+	"messaging_product": "whatsapp",
+	"recipient_type": "individual",
+	"to": "86188xxxxx977",
+	"type": "template",
+        "template": {
+        "name": "xy_test_catalog01",
+        "language": {
+            "policy": "deterministic",
+            "code": "zh_CN"
+        },
+         "components": [
+            {
+                "type": "button",
+                "sub_type": "CATALOG",
+                "index": 0,
+                "parameters": [
+                    {
+                        "type": "action",
+                        "action": {
+                            "thumbnail_product_retailer_id": "jydq8qlspt"
+                        }
+                    }
+                ]
+            }
+        ]
+    }
+}
+```
+
+- MARKETING 模板消息（商品）
+
+body（application/json） 参数：
+```json
+{
+    "appkey": "aq4xxxfj",
+    "business_phone": "120xxxx388",
+    "messaging_product": "whatsapp",
+    "recipient_type": "individual",
+    "to": "86188xxxxx977",
+    "type": "template",
+    "template": {
+        "name": "mkt_test_glory",
+        "language": {
+            "policy": "deterministic",
+            "code": "zh_CN"
+        },
+        "components": [
+            {
+                "type": "button",
+                "sub_type": "mpm",
+                "index": 0,
+                "parameters": [
+                    {
+                        "type": "action",
+                        "action": {
+                            "thumbnail_product_retailer_id": "3qfw7ouze4",
+                            "sections": [
+                                {
+                                    "title": "Premium Packages",
+                                    "product_items": [
+                                        {
+                                            "product_retailer_id": "3qfw7ouze4"
+                                        }
+                                    ]
+                                }
+                            ]
+                        }
+                    }
+                ]
+            }
+        ]
+    }
+}
+
+```
+
+- MARKETING 模板消息（flow）
+
+body（application/json） 参数：
+```json
+
+{
+	"appkey": "aq4xxxfj",
+	"business_phone": "120xxxx388",
+	"messaging_product": "whatsapp",
+	"recipient_type": "individual",
+	"to": "86188xxxxx977",
+	"type": "template",
+        "template": {
+        "name": "test_flow_start",
+        "language": {
+            "policy": "deterministic",
+            "code": "zh_CN"
+        },
+        "components": [
+            {
+                "type": "header",
+                "parameters": [
+                    {
+                        "type": "image",
+                        "image": {
+                            "id": "1398367154050711"
+                        }
+                    }
+                ]
+            },
+            {
+                "type": "button",
+                "sub_type": "FLOW",
+                "index": "0",
+                "parameters": [
+                    {
+                        "type": "action",
+                        "action": {
+                            "flow_token": "FLOW_TOKEN"
+                        }
+                    }
+                ]
+            }
+        ]
+    }
+}
+```
+
+
+### 互动消息请求示例
+
+- 互动消息（列表）
+```json
+{
+    "appkey": "f54xxxtg",
+    "business_phone": "185xxxx8399",
+    "messaging_product": "whatsapp",
+    "recipient_type": "individual",
+    "to": "86136xxxx9759",
+    "type": "interactive",
+    "interactive": {
+        "type": "list",
+        "header": {
+            "type": "text",
+            "text": "今天吃什么"
+        },
+        "body": {
+            "text": "选一个你最喜欢的食物"
+        },
+        "footer": {
+            "text": "nxcloud"
+        },
+        "action": {
+            "button": "以下几种方便面你最喜欢哪种",
+            "sections": [
+                {
+                    "title": "海鲜",
+                    "rows": [
+                        {
+                            "id": "1",
+                            "title": "海鲜面",
+                            "description": "鲜虾鱼板面"
+                        }
+                    ]
+                },
+                {
+                    "title": "牛肉",
+                    "rows": [
+                        {
+                            "id": "2",
+                            "title": "牛肉面",
+                            "description": "红烧牛肉面"
+                        }
+                    ]
+                },
+                {
+                    "title": "香菇",
+                    "rows": [
+                        {
+                            "id": "3",
+                            "title": "鸡",
+                            "description": "香菇炖鸡面"
+                        }
+                    ]
+                },
+                {
+                    "title": "扣肉",
+                    "rows": [
+                        {
+                            "id": "4",
+                            "title": "酸菜面",
+                            "description": "梅菜扣肉面"
+                        }
+                    ]
+                },
+                {
+                    "title": "红色清汤",
+                    "rows": [
+                        {
+                            "id": "5",
+                            "title": "番茄鸡蛋",
+                            "description": "番茄牛肉面"
+                        }
+                    ]
+                }
+            ]
+        }
+    }
+}
+
+```
+
+- 互动消息（快速回复）
+
+```json
+{
+    "appkey": "f54xxxtg",
+    "business_phone": "185xxxx8399",
+    "messaging_product": "whatsapp",
+    "recipient_type": "individual",
+    "to": "86136xxxx9759",
+    "type": "interactive",
+    "interactive": {
+        "type": "button",
+        "body": {
+            "text": "如果让你重来人生你会愿意吗？"
+        },
+        "action": {
+            "buttons": [
+                {
+                    "type": "reply",
+                    "reply": {
+                        "id": "1",
+                        "title": "愿意"
+                    }
+                },
+                {
+                    "type": "reply",
+                    "reply": {
+                        "id": "2",
+                        "title": "不愿意"
+                    }
+                }
+            ]
+        }
+    }
+}
+
+```
+
+- 互动消息（目录）
+
+```json
+{
+    "appkey": "f54xxxtg",
+    "business_phone": "185xxxx8399",
+    "messaging_product": "whatsapp",
+    "recipient_type": "individual",
+    "to": "86136xxxx9759",
+    "type": "interactive",
+    "interactive": {
+        "type": "catalog_message",
+        "body": {
+            "text": "Thanks for your order! Tell us what address you’d like this order delivered to."
+        },
+        "action": {
+            "name": "catalog_message",
+            "parameters": {
+                "thumbnail_product_retailer_id": "3qfw7ouze4"
+            }
+        }
+    }
+}
+
+```
+
+- 互动消息（单商品）
+
+```json
+{
+    "appkey": "f54xxxtg",
+    "business_phone": "185xxxx8399",
+    "messaging_product": "whatsapp",
+    "recipient_type": "individual",
+    "to": "86136xxxx9759",
+    "type": "interactive",
+     "interactive": {
+     "type": "product",
+     "body": {
+       "text": "optional body text"
+     },
+     "footer": {
+       "text": "optional footer text"
+     },
+     "action": {
+       "catalog_id": "129002493482066",
+       "product_retailer_id": "3qfw7ouze4"
+     }
+   }
+}
+
+```
+
+- 互动消息（多商品）
+
+```json
+{
+    "appkey": "f54xxxtg",
+    "business_phone": "185xxxx8399",
+    "messaging_product": "whatsapp",
+    "recipient_type": "individual",
+    "to": "86136xxxx9759",
+    "type": "interactive",
+    "interactive": {
+    "type": "product_list",
+    "header": {
+      "type": "text",
+      "text": "header-content"
+    },
+    "body": {
+      "text": "optional body text"
+    },
+    "footer": {
+      "text": "optional footer text"
+    },
+    "action": {
+      "catalog_id": "129002493482066",
+      "product_retailer_id": "3qfw7ouze4",
+      "sections": [
+        {
+          "title": "section-title",
+          "product_items": [
+            {
+              "product_retailer_id": "3qfw7ouze4"
+            },
+            {
+              "product_retailer_id": "cm2i4b15t7"
+            }
+          ]
+        },
+        {
+          "title": "section-title",
+          "product_items": [
+            {
+              "product_retailer_id": "3qfw7ouze4"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}
+
+```
+
+
+- 互动消息（flow）
+
+```json
+{
+    "appkey": "f54xxxtg",
+    "business_phone": "185xxxx8399",
+    "messaging_product": "whatsapp",
+    "recipient_type": "individual",
+    "to": "86136xxxx9759",
+    "type": "interactive",
+     "interactive": {
+     "type": "product",
+     "body": {
+       "text": "optional body text"
+     },
+     "footer": {
+       "text": "optional footer text"
+     },
+     "action": {
+      "name": "flow",
+      "parameters": {
+        "flow_message_version": "3",
+        "flow_token": "AQAAAAACS5FpgQ_cAAAAAD0QI3s",
+        "flow_id": "7524375840909375",
+        "flow_cta": "提交!",
+        "flow_action": "navigate",
+        "flow_action_payload": {
+          "screen": "QUESTION_ONE",
+          "data": {
+            "demo": "5"
+          }
+        }
+      }
+    }
+   }
+}
+
+```
+
 ## 响应参数
 
 参数名 | 类型 | 说明
@@ -535,346 +1002,3 @@ Filipino | fil |   | Norwegian | nb |   | Ukrainian | uk
 Finnish | fi |   | Persian | fa |   | Urdu | ur
 French | fr |   | Polish | pl |   | Uzbek | uz
 German | de |   |   |   |   | Vietnamese | vi
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
