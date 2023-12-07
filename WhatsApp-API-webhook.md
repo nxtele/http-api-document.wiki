@@ -360,9 +360,10 @@ interactive | JsonObject | [参照响应示例1](#互动消息（快速回复）
 
 参数名 | 类型 | 说明
 -- | -- | --
-type | String | button_reply (按钮回复)<br> list_reply（列表回复）
+type | String | button_reply (按钮回复)<br> list_reply（列表回复）<br> nfm_reply（表单提交）
 button_reply | JsonObject | 当客户点击按钮时发送，具有该属性的对象。
 list_reply | JsonObject | 当客户从列表中选择一个项目时发送，具有该属性的对象。
+nfm_reply | JsonObject | 
 
 - button_reply 或者 list_reply object参数：
 
@@ -371,6 +372,15 @@ list_reply | JsonObject | 当客户从列表中选择一个项目时发送，具
 id | String | 按钮id
 title | String | 标题
 description | String | 选项描述，list_reply才有
+
+
+- nfm_reply object参数：
+
+参数名 | 类型 | 说明
+-- | -- | --
+name | String | 固定为 flow
+body | String | 消息提交后的文案
+response_json | String | flow的json数据. The structure is either defined in flow JSON ([see Complete action](#https://developers.facebook.com/micro_site/url/?click_from_context_menu=true&country=CN&destination=https%3A%2F%2Fdevelopers.facebook.com%2Fdocs%2Fwhatsapp%2Fflows%2Freference%2Fflowjson%23complete-Action&event_type=click&last_nav_impression_id=0Sl2ZXP81bq5UuN4n&max_percent_page_viewed=100&max_viewport_height_px=866&max_viewport_width_px=1710&orig_http_referrer=https%3A%2F%2Fdevelopers.facebook.com%2Fdocs%2Fwhatsapp%2Fflows%2Freference%2Fresponsemsgwebhook&orig_request_uri=https%3A%2F%2Fdevelopers.facebook.com%2Fajax%2Fdocs%2Fnav%2F%3Fpath1%3Dwhatsapp%26path2%3Dflows%26path3%3Dreference%26path4%3Dresponsemsgwebhook&region=apac&scrolled=true&session_id=1sgjDqpSlEsseY0dC&site=developers)) or, if flow is using an endpoint, controlled by endpoint (see Final Response Payload in [Data Exchange Request](#https://developers.facebook.com/micro_site/url/?click_from_context_menu=true&country=CN&destination=https%3A%2F%2Fdevelopers.facebook.com%2Fdocs%2Fwhatsapp%2Fflows%2Fguides%2Fimplementingyourflowendpoint%23data_exchange_request&event_type=click&last_nav_impression_id=0Sl2ZXP81bq5UuN4n&max_percent_page_viewed=100&max_viewport_height_px=866&max_viewport_width_px=1710&orig_http_referrer=https%3A%2F%2Fdevelopers.facebook.com%2Fdocs%2Fwhatsapp%2Fflows%2Freference%2Fresponsemsgwebhook&orig_request_uri=https%3A%2F%2Fdevelopers.facebook.com%2Fajax%2Fdocs%2Fnav%2F%3Fpath1%3Dwhatsapp%26path2%3Dflows%26path3%3Dreference%26path4%3Dresponsemsgwebhook&region=apac&scrolled=true&session_id=1sgjDqpSlEsseY0dC&site=developers))
 
 ***
 
