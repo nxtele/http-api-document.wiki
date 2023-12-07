@@ -28,7 +28,7 @@
 appkey| String | 是 | | 牛信云WhatsApp应用的appkey
 **business_phone** | String | 是 | 86158xxx1795 | 商户的WhatsApp号码列表，需要带国码,如185xxx99
 messaging_product | String | 是 | whatsapp | 发送消息的通道，应用于WhatsApp消息的发送时，值必须为“whatsapp”
-category| String | 是 |MARKETING| 模板类型 <br>枚举值: <br>"MARKETING" : "包括促销或优惠、信息更新或邀请客户回应/采取行动的信息。任何不符合效用或身份验证用途均为营销",<br>"UTILITY" : "促成商定的某个具体请求或交易，或向客户提供与进行中的交易相关的最新信息，包括售后通知和定期账单",<br>"AUTHENTICATION" ："使商家可以使用一次性密码验证用户身份，可能会在登录过程的多个步骤中出现（如帐号认证、帐号找回、诚信挑战）"
+category| String | 否 |MARKETING| 模板类型，模板被拒时可修改类型 <br>枚举值: <br>"MARKETING" : "包括促销或优惠、信息更新或邀请客户回应/采取行动的信息。任何不符合效用或身份验证用途均为营销",<br>"UTILITY" : "促成商定的某个具体请求或交易，或向客户提供与进行中的交易相关的最新信息，包括售后通知和定期账单",<br>"AUTHENTICATION" ："使商家可以使用一次性密码验证用户身份，可能会在登录过程的多个步骤中出现（如帐号认证、帐号找回、诚信挑战）"
 template_id| String | 是 | | 模板id
 components| array[component object]| 是 | | 模板组件
 
@@ -51,7 +51,7 @@ code_expiration_minutes | integer |必须/无| 验证码的失效时间 身份�
 header_handle| string |必须/无 | 当HEADER中 format=DOCUMENT或format=IMAGE或format=VIDEO时，与custom_header_handle_url二选一，否则无此项，如果与custom_header_handle_url同时存在时，以custom_header_handle_url为准
 custom_header_handle_url| string |必须/无 | 当HEADER中 format=DOCUMENT或format=IMAGE或format=VIDEO时，与header_handle二选一，否则无此项,示例媒体url建议小于1M，否则会超时。如果与header_handle同时存在时，以custom_header_handle_url为准
 header_text| array[string]| 必须/无 |当HEADER中 format=TEXT时为必须项，否则无此项
-body_text| array[string]| 必须/无 |当BODY内容文本中配置了变量时为必须项，根据变量配置，数组中可能有1个或多个值。当BODY内容文本中未配置变量则无此项。
+body_text| array[array[string]]| 必须/无 |当BODY内容文本中配置了变量时为必须项，根据变量配置，数组中可能有1个或多个值。当BODY内容文本中未配置变量则无此项。
 
 - button object参数: 
 
@@ -76,10 +76,11 @@ body（application/json） 参数：
 	"messaging_product": "whatsapp",
 	"business_phone": "185xxx99",
 	"template_id": "15125xxxx5168",
+    "category": "MARKETING",
 	"components": [
 		{
 			"type": "BODY",
-			"text": "Your code is {{1}},  please do not share with others update.",
+			"text": "Your code is {{1}}.",
 			"example": {
 				"body_text": [
 					[
@@ -104,7 +105,7 @@ message | String | 请求结果说明
 
 参数名 | 类型 | 说明
 -- | -- | --
-id| String| 模板id
+success| Boolean| 修改结果
 
 ## 响应示例
 ### 成功示例
@@ -112,7 +113,7 @@ id| String| 模板id
 {
     "code": 0,
     "data": {
-        "id": "900xxx0755"
+        "success": true
     },
     "message": "请求成功"
 }
@@ -138,4 +139,3 @@ code | message | 解决办法
 9001 | 系统业务错误 | 请联系技术人员排除问题
 9002 | 商户手机号错误 | 请确认商户号码是否属于whatsapp号码
 9006 | 该whatsapp号码未绑定应用 | 请联系业务人员处理应用和手机号绑定操作
-
