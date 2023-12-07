@@ -72,24 +72,24 @@ signature_hash| string | 必须/无 | 应用hash，仅otp_type = ONE_TAP 时为�
 body（application/json） 参数：
 ```json
 {
-	"appkey": "8exxxs",
-	"messaging_product": "whatsapp",
-	"business_phone": "185xxx99",
-	"template_id": "15125xxxx5168",
+    "appkey": "8exxxs",
+    "messaging_product": "whatsapp",
+    "business_phone": "185xxx99",
+    "template_id": "15125xxxx5168",
     "category": "MARKETING",
-	"components": [
-		{
-			"type": "BODY",
-			"text": "Your code is {{1}}.",
-			"example": {
-				"body_text": [
-					[
+    "components": [
+        {
+            "type": "BODY",
+            "text": "Your code is {{1}}.",
+            "example": {
+                "body_text": [
+                    [
                         "10086"
                     ]
-				]
-			}
-		}
-	]
+                ]
+            }
+        }
+    ]
 }
 ```
 
