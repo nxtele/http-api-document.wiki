@@ -219,7 +219,7 @@ body（application/json） 参数：
 ```
 
 - 身份验证-复制验证码
-```
+```json
 {
     "appkey": "8exxxs",
     "messaging_product": "whatsapp",
@@ -250,7 +250,7 @@ body（application/json） 参数：
 }
 ```
 - 身份验证-一键自动填写
-```
+```json
 {
     "appkey": "8exxxs",
     "messaging_product": "whatsapp",
@@ -298,6 +298,9 @@ message | String | 请求结果说明
 参数名 | 类型 | 说明
 -- | -- | --
 id| String| 模板id
+status  | String | 一般为APPROVED，REJECTED，PENDING<br>审核状态枚举枚举值: <br>APPROVED: 使用中 IN_APPEAL: 已提出上诉 <br>PENDING: 待处理 REJECTED: 已拒绝 <br>PENDING_DELETION: 待删除 DELETED: 已删除 <br>DISABLED: 不可用 PAUSED: 暂时停用 LIMIT_EXCEEDED: 超出限制
+category|String| 枚举值：MARKETING,UTILITY,AUTHENTICATION
+
 
 ## 响应示例
 ### 成功示例
@@ -305,7 +308,9 @@ id| String| 模板id
 {
     "code": 0,
     "data": {
-        "id": "900xxx0755"
+        "id": "3160xxxxxxx3536",
+        "category": "MARKETING",
+        "status": "APPROVED"
     },
     "message": "请求成功"
 }
