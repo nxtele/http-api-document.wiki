@@ -354,7 +354,7 @@ id | String | 媒体存储的id，可用于获取媒体链接
 
 参数名 | 类型 | 说明
 -- | -- | --
-interactive | JsonObject | [参照响应示例1](#互动消息（快速回复）响应示例) <br>[参照响应示例2](#互动消息（列表）响应示例)<br>type=interactive时有值
+interactive | JsonObject | [参照响应示例1](#互动消息快速回复响应示例) <br>[参照响应示例2](#互动消息列表响应示例)<br>type=interactive时有值
 
 - interactive object参数：
 
@@ -764,7 +764,7 @@ ctwa_clid | String | 由Meta为点击至WhatsApp的广告生成的点击ID
 }
 ```
 
-#### 互动消息（快速回复）响应示例
+#### 互动消息快速回复响应示例
 ```json
 {
   "contacts": [
@@ -807,7 +807,7 @@ ctwa_clid | String | 由Meta为点击至WhatsApp的广告生成的点击ID
 }
 
 ```
-#### 互动消息（列表）响应示例
+#### 互动消息列表响应示例
 ```json
 {
   "contacts": [
@@ -1080,7 +1080,7 @@ ctwa_clid | String | 由Meta为点击至WhatsApp的广告生成的点击ID
 
 ```
 
-#### WhatsApp Business API 账号不支持的消息响应示例
+#### WhatsAppBusinessAPI账号不支持的消息响应示例
 ```json
 {
   "contacts": [
