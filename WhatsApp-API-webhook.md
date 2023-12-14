@@ -9,7 +9,7 @@
 对调用WhatsApp-API发送消息的场景，提供消息的回执情况
 
 ### 验签说明
-对于应用配置了`回执加签算法`，所有的回执请求都会进行加签处理，验签算法请参照[签名算法](https://github.com/nxtele/http-api-document/wiki/API接口调用约定)
+对于客户应用配置了`回执加签算法`，所有的回执请求服务端都会进行加签处理，客户端可自行对回执请求进行验签处理，验签算法请参照[签名算法](https://github.com/nxtele/http-api-document/wiki/API接口调用约定#yFiqL)
 
 ### 响应参数
 body参数：
