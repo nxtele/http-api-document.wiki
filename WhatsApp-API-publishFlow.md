@@ -1,5 +1,5 @@
-# 根据whatsapp号码查询流列表
-根据流ID查询流信息
+# 发布流
+根据流ID发布流，流状态将有DRAFT转换为PUBLISHED
 - URL：`https://api2.nxcloud.com/api/wa/publishFlow`
 - Method：`POST`
 - Content-Type：`application/json`
