@@ -25,7 +25,7 @@
 参数名 | 类型 | 必选 | 示例值 | 说明
 -- | -- | -- | -- | --
 appkey| String | 是 | | 牛信云WhatsApp应用的appkey
-**business_phone** | String | 是 | 86158xxx1795 | 商户的WhatsApp号码列表，需要带国码,如185xxx99
+**flow_id** | String | 是 | 3603023670018850 | 流ID
 messaging_product | String | 是 | whatsapp | 发送消息的通道，应用于WhatsApp消息的发送时，值必须为“whatsapp”
 
 
@@ -33,7 +33,7 @@ messaging_product | String | 是 | whatsapp | 发送消息的通道，应用于W
 body（application/json） 参数：
 ```json
 {
-    "business_phone": "185xxx99",
+    "flow_id": "3603023670018850",
     "appkey": "jh42xxxd434",
     "messaging_product": "whatsapp"
 }
