@@ -1,7 +1,7 @@
 # 根据流ID查询流信息
 根据流ID查询流信息
 - URL：`https://api2.nxcloud.com/api/wa/queryFlowById`
-- Method：`POST`
+- Method：`GET`
 - Content-Type：`application/json`
 - 需要鉴权：`是`
 
