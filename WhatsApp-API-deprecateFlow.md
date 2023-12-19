@@ -81,16 +81,20 @@ success  | boolean | 操作状态，操作成功返回true
 ```json
 {
   "code": 400,
-  "message": "deleteFlowDraft error",
+  "message": "deprecateFlow error",
   "data": {
     "error": {
-      "message": "Unsupported delete request. Object with ID '887845235983137' does not exist, cannot be loaded due to missing permissions, or does not support this operation. Please read the Graph API documentation at https://developers.facebook.com/docs/graph-api",
-      "type": "GraphMethodException",
-      "code": 100.0,
-      "error_subcode": 33.0,
-      "fbtrace_id": "AOp8PMw91pR6NErEoxVhuKH"
+      "message": "Deprecating attempt failed",
+      "type": "OAuthException",
+      "code": 139003.0,
+      "error_subcode": 4016007.0,
+      "is_transient": false,
+      "error_user_title": "Can't deprecate flow",
+      "error_user_msg": "Flow was never published, it cannot be deprecated",
+      "fbtrace_id": "A0-AIrqILhNGdCAwv5H46TD"
     }
-  }
+  },
+  "traceId": "7def087810954771a2ba07b331f346d7"
 }
 ```
 
