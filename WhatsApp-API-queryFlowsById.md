@@ -77,8 +77,8 @@ application| applicationInfo object | Facebook开发者应用程序最初用于�
 
 
 - previewInfo object参数:
-参数名 | 类型 | 说明
 
+参数名 | 类型 | 说明
 -- | -- | --
 preview_url| string | 预览视图的URL
 expires_at| string | URL过期时间
