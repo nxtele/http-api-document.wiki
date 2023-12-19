@@ -61,7 +61,6 @@ paging| object                     | 分页信息
 - flowInfo object参数：
 
 参数名 | 类型 | 说明
-
 -- | -- | --
 id      | string | 流的唯一ID
 name    | string | 用户定义的流名称，用户不可见
