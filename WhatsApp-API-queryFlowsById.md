@@ -69,7 +69,6 @@ data_api_version| String | 开发人员在上传的 Flow JSON 资产中指定的
 data_channel_uri| String | [API v19.0 中已弃用] 请改用 endpoint_uri 字段,开发人员通过 API 或在 Builder UI 中指定的 WA Flow Endpoint 的 URL
 endpoint_uri| String | 开发人员通过API或在Builder UI中指定的WA Flow Endpoint的URL
 preview| previewInfo object | 用于可视化流及其到期时间的Web预览页面的URL
-whatsapp_business_account| String | 拥有 Flow 的 WhatsApp Business 帐户
 application| applicationInfo object | Facebook开发者应用程序最初用于创建Flow
 
 
@@ -79,6 +78,7 @@ application| applicationInfo object | Facebook开发者应用程序最初用于�
 -- | -- | --
 preview_url| string | 预览视图的URL
 expires_at| string | URL过期时间
+
 
 
 - applicationInfo object参数:
