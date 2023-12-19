@@ -41,6 +41,7 @@ body（application/json） 参数：
 }
 ```
 
+
 ## 响应参数
 
 参数名 | 类型 | 说明
@@ -57,26 +58,34 @@ data  | array[templateInfo object] | 模板信息数组
 paging| object                     | 分页信息
 
 
-- templateInfo object参数：
+- flowInfo object参数：
 
 参数名 | 类型 | 说明
+
 -- | -- | --
-id      | string | 模板ID
-category| string | 模板类型
-language| string | 模板语言
-name    | string | 模板名称
-status  | string | 审核状态枚举 <br>枚举值: <br>APPROVED: 使用中 IN_APPEAL: 已提出上诉 <br>PENDING: 待处理 REJECTED: 已拒绝 <br>PENDING_DELETION: 待删除 DELETED: 已删除 <br>DISABLED: 不可用 PAUSED: 暂时停用 LIMIT_EXCEEDED: 超出限制
-rejected_reason| string | 拒绝原因
-quality_score| object| 模板质量
-components| array[component object] | 模板组件
+id      | string | 流的唯一ID
+name    | string | 用户定义的流名称，用户不可见
+status  | string | DRAFT：这是初始状态，Flow仍在开发中，该流程只能通过"mode":"draft"发送以进行测试。PUBLISHED：该流程已被标记为由开发人员发布，因此现在可以将其发送给客户，该流程此后无法删除或更新。DEPRECATED：开发者已将流程标记为已弃用（因为发布后无法删除），这可以防止发送和打开流程，从而允许开发人员停用其端点，已弃用的流无法删除或取消弃用。BLOCKED：监控检测到端点不健康，将状态设置为“已阻止”，该状态下无法发送或打开Flow；开发人员需要修复端点以使其恢复到已发布状态。THROTTLED：监控检测到端点运行状况不佳，并将状态设置为 Throttled，处于节流状态的流可以打开，但每小时只能发送 10 条流消息，开发人员需要修复端点以使其恢复到PUBLISHED 状态。
+categories| Array[String] | 流类别列表
+validation_errors| Array[String] | 流程中的错误列表，在发布流程之前必须修复所有错误
+json_version| String | 开发者在上传的 Flow JSON 资产中指定的版本
+data_api_version| String | 开发人员在上传的 Flow JSON 资产中指定的数据API版本,仅适用于具有端点的流
+data_channel_uri| String | [API v19.0 中已弃用] 请改用 endpoint_uri 字段,开发人员通过 API 或在 Builder UI 中指定的 WA Flow Endpoint 的 URL
+endpoint_uri| String | 开发人员通过API或在Builder UI中指定的WA Flow Endpoint的URL
+preview| previewInfo object | 用于可视化流及其到期时间的Web预览页面的URL
+whatsapp_business_account| String | 拥有 Flow 的 WhatsApp Business 帐户
+application| applicationInfo object | Facebook开发者应用程序最初用于创建Flow
 
-- quality_score object参数:
 
+- previewInfo object参数:
 参数名 | 类型 | 说明
--- | -- | --
-score| string | 模板质量枚举 <br>枚举值: <br>GREEN: 高 YELLOW: 中 <br>RED: 低 UNKNOWN: 质量待定
 
-- component object参数:
+-- | -- | --
+preview_url| string | 预览视图的URL
+expires_at| string | URL过期时间
+
+
+- applicationInfo object参数:
 
 参数名 | 类型 | 说明
 -- | -- | --
