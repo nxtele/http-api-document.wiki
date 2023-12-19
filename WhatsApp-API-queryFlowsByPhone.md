@@ -1,6 +1,6 @@
-# 根据流ID查询流信息
+# 根据whatsapp号码查询流列表
 根据流ID查询流信息
-- URL：`https://api2.nxcloud.com/api/wa/queryFlowById`
+- URL：`https://api2.nxcloud.com/api/wa/queryFlowsByPhone`
 - Method：`POST`
 - Content-Type：`application/json`
 - 需要鉴权：`是`
@@ -17,7 +17,7 @@
 | accessKey    | String       | 是           | fmexxx3ki                    | 用户身份标识                                                 |
 | ts           | String       | 是           | 1655710885431                    | 当前请求的时间戳（单位是毫秒），牛信服务端允许用户端请求最大时间误差为60秒 |
 | bizType      | String       | 是           | 2                                | WhatsApp业务类型，取固定值“2”                      |
-| action       | String       | 是           | getTemplate                      | WhatsApp业务操作，取固定值“getTemplate”                     |
+| action       | String       | 是           | queryFlowsByPhone                | WhatsApp业务操作，取固定值“queryFlowsByPhone”                     |
 | sign         | String       | 是           | 6e95xxx826 | API入参参数签名，[签名算法](https://github.com/nxtele/http-api-document/wiki/API接口调用约定) |
 
 
@@ -30,6 +30,7 @@ messaging_product | String | 是 | whatsapp | 发送消息的通道，应用于W
 after| String | 否 | | 向后分页游标值
 before| String | 否 | | 向前分页游标值
 limit| integer| 否 | | 每页模板数量 (为空 limit则默认值为20)
+
 
 ## 请求示例
 body（application/json） 参数：
@@ -54,7 +55,7 @@ message | String | 请求结果说明
 
 参数名 | 类型 | 说明
 -- | -- | --
-data  | array[templateInfo object] | 模板信息数组
+data  | array[flowInfo object] | 模板信息数组
 paging| object                     | 分页信息
 
 
@@ -67,13 +68,7 @@ name    | string | 用户定义的流名称，用户不可见
 status  | string | DRAFT：这是初始状态，Flow仍在开发中，该流程只能通过"mode":"draft"发送以进行测试。PUBLISHED：该流程已被标记为由开发人员发布，因此现在可以将其发送给客户，该流程此后无法删除或更新。DEPRECATED：开发者已将流程标记为已弃用（因为发布后无法删除），这可以防止发送和打开流程，从而允许开发人员停用其端点，已弃用的流无法删除或取消弃用。BLOCKED：监控检测到端点不健康，将状态设置为“已阻止”，该状态下无法发送或打开Flow；开发人员需要修复端点以使其恢复到已发布状态。THROTTLED：监控检测到端点运行状况不佳，并将状态设置为 Throttled，处于节流状态的流可以打开，但每小时只能发送 10 条流消息，开发人员需要修复端点以使其恢复到PUBLISHED 状态。
 categories| Array[String] | 流类别列表
 validation_errors| Array[String] | 流程中的错误列表，在发布流程之前必须修复所有错误
-json_version| String | 开发者在上传的 Flow JSON 资产中指定的版本
-data_api_version| String | 开发人员在上传的 Flow JSON 资产中指定的数据API版本,仅适用于具有端点的流
-data_channel_uri| String | [API v19.0 中已弃用] 请改用 endpoint_uri 字段,开发人员通过 API 或在 Builder UI 中指定的 WA Flow Endpoint 的 URL
-endpoint_uri| String | 开发人员通过API或在Builder UI中指定的WA Flow Endpoint的URL
-preview| previewInfo object | 用于可视化流及其到期时间的Web预览页面的URL
-whatsapp_business_account| String | 拥有 Flow 的 WhatsApp Business 帐户
-application| applicationInfo object | Facebook开发者应用程序最初用于创建Flow
+
 
 
 - previewInfo object参数:
@@ -109,6 +104,7 @@ previous| string| previous不为空可向前翻页
 before| string| 游标值(上一页)
 after| string| 游标值(下一页)
 
+
 ## 响应示例
 ### 成功示例
 ```json
@@ -116,23 +112,32 @@ after| string| 游标值(下一页)
   "code": 0,
   "message": "Success",
   "data": {
-    "id": "3603023670018851",
-    "name": "flows_hqq_008",
-    "categories": [
-      "OTHER"
+    "data": [
+      {
+        "name": "Message templates_test_flow_demo_MARKETING_692f7",
+        "status": "PUBLISHED",
+        "categories": [
+          "OTHER"
+        ],
+        "validation_errors": [],
+        "id": "776102294276134"
+      },
+      {
+        "name": "Message templates_test_flow_start_MARKETING_b26dd",
+        "status": "PUBLISHED",
+        "categories": [
+          "SURVEY"
+        ],
+        "validation_errors": [],
+        "id": "7524375840909375"
+      }
     ],
-    "preview": {
-      "preview_url": "https://business.facebook.com/wa/manage/flows/3603023670018850/preview/?token=44639eab-3848-4b7c-86d6-10a8f23d022d",
-      "expires_at": "2024-01-13T10:03:53+0000"
-    },
-    "status": "PUBLISHED",
-    "validation_errors": [],
-    "json_version": "3.0",
-    "application": {
-      "category": "实用类",
-      "link": "https://testnxlink.nxcloud.com/admin/#/login",
-      "name": "NXLink",
-      "id": "1407008009801816"
+    "paging": {
+      "cursors": {
+        "before": "QVFIUjRUamJQT3hSb1Q2WFhLTXdVbGJrd0ZAwalpqekFHR011aUJUcXVPM0pWcVduNGl0TEtEdk9ES1BsdzhMRVB5MXg2MGRPek9RYW5CN1ZAFWWhNU1JSWWtn",
+        "after": "QVFIUjBHeGFzVHJCeW9MZA3l6NTUycjZAaRlFMelpNbHVyME1BNm9abEJjWkpfTVRwdlgtc0otQjZAPUWpWWW1GcWxrbGZA6NzJjTzVUc0lHaks2VDZAuRXRIcTJB"
+      },
+      "next": "https://graph.facebook.com/v18.0/109038475250925/flows?limit=25&after=QVFIUjBHeGFzVHJCeW9MZA3l6NTUycjZAaRlFMelpNbHVyME1BNm9abEJjWkpfTVRwdlgtc0otQjZAPUWpWWW1GcWxrbGZA6NzJjTzVUc0lHaks2VDZAuRXRIcTJB"
     }
   }
 }
@@ -141,9 +146,9 @@ after| string| 游标值(下一页)
 ### 失败示例
 ```json
 {
-    "code": -1,
-    "message": "请求失败",
-    "data": null
+  "code": 400,
+  "message": "185060083991请先配置WhatsApp账号",
+  "data": {}
 }
 ```
 
@@ -152,9 +157,5 @@ after| string| 游标值(下一页)
 code | message | 解决办法
 -- | -- | --
 0 | 请求成功 | 
--1 | 请求失败 | 请联系技术人员排除问题
-1000~100X | 鉴权问题 | 详情查看API鉴权部分
-9000 | 参数异常 | 参数遗漏，请检查必须的参数
-9001 | 系统业务错误 | 请联系技术人员排除问题
-9002 | 商户手机号错误 | 请确认商户号码是否属于whatsapp号码
-9006 | 该whatsapp号码未绑定应用 | 请联系业务人员处理应用和手机号绑定操作
+400 | 请求失败 | 请联系技术人员排除问题
+
