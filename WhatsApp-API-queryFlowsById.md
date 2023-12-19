@@ -88,30 +88,11 @@ expires_at| string | URL过期时间
 
 参数名 | 类型 | 说明
 -- | -- | --
-type      | string | 组件类型,取值包括：HEADER, BODY, FOOTER, BUTTONS
-format    | string | 仅type= HEADER时有此项，描述HEADER里内容的类型，类型包括TEXT，DOCUMENT，IMAGE， VIDEO
-text      | string | type= HEADER且format=text时，为HEADER文本内容；<br>type=BODY时，为BODY的文本内容；<br>type=FOOTER时，为FOOTER的文本内容。
-example   | object | 变量示例，当HEADER或者BODY内容中配置了变量及示例值时，有此项
-buttons   | array[button object]| 仅type=BUTTONS时有此项，描述模板按钮的配置信息
+category| string | 应用程序的分类
+link    | string | 应用程序的链接URL
+name    | string | 应用程序的名称
+id      | string | 应用程序的唯一标识符
 
-- example object参数:
-
-参数名 | 类型 | 说明
--- | -- | --
-header_handle| string | 头部媒体资源链接
-custom_header_handle_url| string | 自定义头部媒体资源链接，当创建/编辑时选择custom_header_handle_url 有值
-header_text| array[string]| 头部文本变量示例，数组中仅有1个值
-body_text| array[string]| 内容文本变量示例，根据模板BODY的内容配置，数组中可能有1个或多个值
-
-- button object参数: 
-
-参数名 | 类型 | 说明
--- | -- | --
-type| string | 按钮类型，包括QUICK_REPLY, URL , PHONE_NUMBER,<br>QUICK_REPLY即快速回复按钮；URL即行动号召url按钮;<br>PHONE_NUMBER即行动号召phone_number按钮
-text| string | 按钮上的显示文字
-url| string | 行动号召按钮上配置的网址，仅type=URL时有此项
-phone_number| string | 行动号召按钮上配置的电话，仅type= PHONE_NUMBER时有此项
-example| array[string]| 示例的URL,例如:https://www.baidu.com/user
 
 - paging object参数:
 
@@ -132,71 +113,28 @@ after| string| 游标值(下一页)
 ### 成功示例
 ```json
 {
-    "code": 0,
-    "data": {
-        "data": [
-            {
-                "components": [
-                    {
-                        "format": "TEXT",
-                        "text": "ni{{1}}hao",
-                        "type": "HEADER",
-                        "example": {
-                            "header_text": [
-                                "AA"
-                            ]
-                        }
-                    },
-                    {
-                        "text": "hello{{1}}world{{2}}hahah",
-                        "type": "BODY",
-                        "example": {
-                            "body_text": [
-                                [
-                                    "BB",
-                                    "CC"
-                                ]
-                            ]
-                        }
-                    },
-                    {
-                        "text": "I am footer",
-                        "type": "FOOTER"
-                    },
-                    {
-                        "buttons": [
-                            {
-                                "text": "I am QR1",
-                                "type": "QUICK_REPLY"
-                            },
-                            {
-                                "text": "I am QR2",
-                                "type": "QUICK_REPLY"
-                            }
-                        ],
-                        "type": "BUTTONS"
-                    }
-                ],
-                "rejected_reason": "INVALID_FORMAT",
-                "quality_score": {
-                    "score": "UNKNOWN"
-                },
-                "name": "normal_text3",
-                "language": "en_US",
-                "id": "15xxxx67",
-                "category": "OTP",
-                "status": "REJECTED"
-            }
-        ],
-        "paging": {
-            "next": "https://graph.facebook.com/v15.0/10xxx925/message_templates?fields=id%2Ccategory%2Clanguage%2Cname%2Cstatus%2Ccomponents%2Crejected_reason%2Cquality_score&limit=20&after=MTkZD",
-            "cursors": {
-                "before": "MAZDZD",
-                "after": "MTkZD"
-            }
-        }
+  "code": 0,
+  "message": "Success",
+  "data": {
+    "id": "3603023670018851",
+    "name": "flows_hqq_008",
+    "categories": [
+      "OTHER"
+    ],
+    "preview": {
+      "preview_url": "https://business.facebook.com/wa/manage/flows/3603023670018850/preview/?token=44639eab-3848-4b7c-86d6-10a8f23d022d",
+      "expires_at": "2024-01-13T10:03:53+0000"
     },
-    "message": "请求成功"
+    "status": "PUBLISHED",
+    "validation_errors": [],
+    "json_version": "3.0",
+    "application": {
+      "category": "实用类",
+      "link": "https://testnxlink.nxcloud.com/admin/#/login",
+      "name": "NXLink",
+      "id": "1407008009801816"
+    }
+  }
 }
 ```
 
