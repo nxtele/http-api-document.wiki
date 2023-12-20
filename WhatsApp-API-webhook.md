@@ -399,16 +399,16 @@ order | JsonObject | [参照响应示例](#下单消息响应示例) <br>type=or
 参数名 | 类型 | 说明
 -- | -- | --
 catalog_id | String | 目录id
-text | JsonObject | 当客户点击按钮时发送，具有该属性的对象。
-product_items | JsonObject | 当客户从列表中选择一个项目时发送，具有该属性的对象。
+text | String | 当客户点击按钮时发送，具有该属性的对象。
+product_items | Array[JsonObject] | 当客户从列表中选择一个项目时发送，具有该属性的对象。
 
 - product_items object参数：
 
 参数名 | 类型 | 说明
 -- | -- | --
 product_retailer_id | String | 目录中产品的唯一标识符
-quantity | String | 物品数量
-item_price | String | 每个物品的价格
+quantity | Number | 物品数量
+item_price | Number | 每个物品的价格
 currency | String | 货币类型
 
 ***
