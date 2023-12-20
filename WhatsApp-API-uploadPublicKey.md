@@ -25,7 +25,7 @@
 -- | -- | -- | -- | --
 flow_id| String | 是 | 387345730623799| 流ID
 messaging_product | String | 是 | whatsapp | 发送消息的通道，应用于WhatsApp消息的发送时，值必须为“whatsapp”
-public_key| String  | 是 | -----BEGIN PUBLIC KEY-----\r\n您的公钥\r\n-----END PUBLIC KEY----- | 公钥
+business_public_key| String  | 是 | -----BEGIN PUBLIC KEY-----\r\n您的公钥\r\n-----END PUBLIC KEY----- | 公钥
 
 
 ## 请求示例
