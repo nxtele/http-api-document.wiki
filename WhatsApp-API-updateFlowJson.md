@@ -50,7 +50,7 @@ message | String | 请求结果说明
 参数名 | 类型 | 说明
 -- | -- | --
 success| boolean| 更新操作成功或失败
-validation_errors| array[string]| 流程中的错误列表，在发布流程之前必须修复所有错误
+validation_errors| array[object]| 流程中的错误列表，在发布流程之前必须修复所有错误
 
 
 
