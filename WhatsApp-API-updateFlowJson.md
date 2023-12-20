@@ -1,5 +1,5 @@
-# 上传媒体文件
-通过API上传本地媒体文件到WhatsApp
+# 更新流JSON
+要更新指定流的流 JSON，请注意，该文件必须作为表单数据附加。
 - URL：`https://api2.nxcloud.com/api/wa/updateFlowJson`
 - Method：`POST`
 - Content-Type：`multipart/form-data`
