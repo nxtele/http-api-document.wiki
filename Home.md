@@ -107,6 +107,19 @@ WhatsApp
 * [获取验证码](https://github.com/nxtele/http-api-document/wiki/WhatsApp-API-getCode)
 * [核验验证码](https://github.com/nxtele/http-api-document/wiki/WhatsApp-API-checkCode)
 * [创建本地客户端](https://github.com/nxtele/http-api-document/wiki/WhatsApp-API-createClient)
+* [flows-创建流](https://github.com/nxtele/http-api-document/wiki/WhatsApp-API-createFlow)
+* [flows-更新流](https://github.com/nxtele/http-api-document/wiki/WhatsApp-API-updateFlow)
+* [flows-根据流ID查询流信息](https://github.com/nxtele/http-api-document/wiki/WhatsApp-API-queryFlowsById)
+* [flows-根据whatsapp号码查询流列表](https://github.com/nxtele/http-api-document/wiki/WhatsApp-API-queryFlowsByPhone)
+* [flows-根据流ID查询流预览地址](https://github.com/nxtele/http-api-document/wiki/WhatsApp-API-getPreviewByFlowId)
+* [flows-查询流JSON](https://github.com/nxtele/http-api-document/wiki/WhatsApp-API-getFlowJson)
+* [flows-发布流](https://github.com/nxtele/http-api-document/wiki/WhatsApp-API-publishFlow)
+* [flows-删除流草稿](https://github.com/nxtele/http-api-document/wiki/WhatsApp-API-deleteFlowDraft)
+* [flows-废弃已发布的流](https://github.com/nxtele/http-api-document/wiki/WhatsApp-API-deprecateFlow)
+* [flows-更新流JSON](https://github.com/nxtele/http-api-document/wiki/WhatsApp-API-updateFlowJson)
+* [flows-上传业务公钥](https://github.com/nxtele/http-api-document/wiki/WhatsApp-API-uploadPublicKey)
+* [flows-查询业务公钥](https://github.com/nxtele/http-api-document/wiki/WhatsApp-API-getBusinessPublicKey)
+
 
 Viber
 * [发送消息](https://github.com/nxtele/http-api-document/wiki/Viber-API-mt)
