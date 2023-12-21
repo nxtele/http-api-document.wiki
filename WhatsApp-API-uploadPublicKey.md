@@ -49,7 +49,6 @@ message | String | 请求结果说明
 参数名 | 类型 | 说明
 -- | -- | --
 success| boolean| 更新操作成功或失败
-validation_errors| array[object]| 流程中的错误列表，在发布流程之前必须修复所有错误
 
 
 
@@ -60,8 +59,7 @@ validation_errors| array[object]| 流程中的错误列表，在发布流程之�
   "code": 0,
   "message": "Success",
   "data": {
-    "success": true,
-    "validation_errors": []
+    "success": true
   }
 }
 ```
@@ -70,20 +68,19 @@ validation_errors| array[object]| 流程中的错误列表，在发布流程之�
 ```json
 {
   "code": 400,
-  "message": "updateFlowJsonByFlowId error",
+  "message": "uploadPublicKey error",
   "data": {
     "error": {
-      "message": "Updating attempt failed",
+      "message": "(#100) Invalid parameter",
       "type": "OAuthException",
-      "code": 139001.0,
-      "error_subcode": 4016010.0,
-      "is_transient": false,
-      "error_user_title": "Flow can't be updated",
-      "error_user_msg": "Flow can only be modified in Draft status",
-      "fbtrace_id": "A361amdy-RWNN3LqcsqzTyi"
+      "code": 100.0,
+      "error_data": {
+        "messaging_product": "whatsapp",
+        "details": "Business public key is invalid"
+      },
+      "fbtrace_id": "AyOk0mgCumlU3ihozS2Q00x"
     }
-  },
-  "traceId": "dd5bef3482a042f5b8338a76df789b31"
+  }
 }
 ```
 
