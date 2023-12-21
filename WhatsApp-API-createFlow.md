@@ -75,9 +75,16 @@ message | String | 请求结果说明
 ### 失败示例
 ```json
 {
-    "code": -1,
-    "message": "请求失败",
-    "data": null
+  "code": 400,
+  "message": "CreateFlow error",
+  "data": {
+    "error": {
+      "message": "(#100) The parameter categories is required.",
+      "type": "OAuthException",
+      "code": 100.0,
+      "fbtrace_id": "AvGNk1HJnGvsdnG7WpZsICE"
+    }
+  }
 }
 ```
 
@@ -87,10 +94,5 @@ message | String | 请求结果说明
 code | message | 解决办法
 -- | -- | --
 0 | 请求成功 | 
--1 | 请求失败 | 请联系技术人员排除问题
-1000~100X | 鉴权问题 | 详情查看API鉴权部分
-9000 | 参数异常 | 参数遗漏，请检查必须的参数
-9001 | 系统业务错误 | 请联系技术人员排除问题
-9002 | 商户手机号错误 | 请确认商户号码是否属于whatsapp号码
-9006 | 该whatsapp号码未绑定应用 | 请联系业务人员处理应用和手机号绑定操作
+400 | 请求失败 | 请联系技术人员排除问题
 
