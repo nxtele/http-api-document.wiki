@@ -116,6 +116,7 @@ WhatsApp
 * [获取验证码](https://github.com/nxtele/http-api-document/wiki/WhatsApp-API-getCode)
 * [核验验证码](https://github.com/nxtele/http-api-document/wiki/WhatsApp-API-checkCode)
 * [flows-创建流](https://github.com/nxtele/http-api-document/wiki/WhatsApp-API-createFlow)
+* [flows-更新流](https://github.com/nxtele/http-api-document/wiki/WhatsApp-API-updateFlow)
 * [flows-根据流ID查询流信息](https://github.com/nxtele/http-api-document/wiki/WhatsApp-API-queryFlowsById)
 * [flows-根据whatsapp号码查询流列表](https://github.com/nxtele/http-api-document/wiki/WhatsApp-API-queryFlowsByPhone)
 * [flows-根据流ID查询流预览地址](https://github.com/nxtele/http-api-document/wiki/WhatsApp-API-getPreviewByFlowId)
