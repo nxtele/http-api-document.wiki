@@ -1,6 +1,6 @@
 # 删除流草稿
 根据流ID删除流草稿
-- URL：`https://api2.nxcloud.com/api/wa/deleteFlowDraft`
+- URL：`https://api.nxcloud.com/v1/wa/m/deleteFlowDraft`
 - Method：`POST`
 - Content-Type：`application/json`
 - 需要鉴权：`是`
