@@ -1,7 +1,7 @@
 # 创建流
 创建新流，新流以DRAFT状态存在，此时您可以通过上传更新的JSON文件来更改流。
 
-- URL：`https://api2.nxcloud.com/api/wa/m/createFlow`
+- URL：`https://api.nxcloud.com/v1/wa/m/createFlow`
 - Method：`POST`
 - Content-Type：`application/json`
 - 需要鉴权：`是`
