@@ -1,6 +1,6 @@
 # 发布流
 根据流ID发布流，流状态将有DRAFT转换为PUBLISHED
-- URL：`https://api2.nxcloud.com/api/wa/publishFlow`
+- URL：`https://api.nxcloud.com/v1/wa/m/publishFlow`
 - Method：`POST`
 - Content-Type：`application/json`
 - 需要鉴权：`是`
