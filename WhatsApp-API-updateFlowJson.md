@@ -1,6 +1,6 @@
 # 更新流JSON
 要更新指定流的流 JSON，请注意，该文件必须作为表单数据附加。
-- URL：`https://api2.nxcloud.com/api/wa/updateFlowJson`
+- URL：`https://api.nxcloud.com/v1/wa/m/updateFlowJson`
 - Method：`POST`
 - Content-Type：`multipart/form-data`
 - 需要鉴权：`是`（备注：此接口的签名算法为`hex(md5(headersStr + accessSecretStr))`，计算签名时无需拼接body参数）
