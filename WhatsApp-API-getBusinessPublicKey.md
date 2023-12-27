@@ -1,6 +1,6 @@
 # 查询业务公钥
 查询业务公钥。
-- URL：`https://api2.nxcloud.com/api/wa/getBusinessPublicKey`
+- URL：`https://api.nxcloud.com/v1/wa/m/getBusinessPublicKey`
 - Method：`POST`
 - Content-Type：`application/json`
 - 需要鉴权：`是`
