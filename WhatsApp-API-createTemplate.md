@@ -52,7 +52,7 @@ code_expiration_minutes | integer |必须/无| 验证码的失效时间 身份�
 header_handle| string |必须/无 | 当HEADER中 format=DOCUMENT或format=IMAGE或format=VIDEO时，与custom_header_handle_url二选一，否则无此项，如果与custom_header_handle_url同时存在时，以custom_header_handle_url为准
 custom_header_handle_url| string |必须/无 | 当HEADER中 format=DOCUMENT或format=IMAGE或format=VIDEO时，与header_handle二选一，否则无此项,示例媒体url建议小于1M，否则会超时。如果与header_handle同时存在时，以custom_header_handle_url为准
 header_text| array[string]| 必须/无 |当HEADER中 format=TEXT时为必须项，否则无此项
-body_text| array[string]| 必须/无 |当BODY内容文本中配置了变量时为必须项，根据变量配置，数组中可能有1个或多个值。当BODY内容文本中未配置变量则无此项。
+body_text| array[array[string]]| 必须/无 |当BODY内容文本中配置了变量时为必须项，根据变量配置，数组中可能有1个或多个值。当BODY内容文本中未配置变量则无此项。
 
 - button object参数: 
 
@@ -93,49 +93,53 @@ body（application/json） 参数：
 body（application/json） 参数：
 ```json
 {
-	"appkey": "8exxxos",
-	"messaging_product": "whatsapp",
-	"business_phone": "185xxx99",
-	"name": "normal_text3",
-	"category": "MARKETING",
-	"language": "en_US",
-	"components": [{
-			"type": "HEADER",
-			"format": "TEXT",
-			"text": "ni{{1}}hao",
-			"example": {
-				"header_text": "AA"
-			}
-		},
-		{
-			"type": "BODY",
-			"text": "hello{{1}}world{{2}}hahah",
-			"example": {
-				"body_text": [
-					[
+    "appkey": "8exxxos",
+    "messaging_product": "whatsapp",
+    "business_phone": "185xxx99",
+    "name": "normal_text3",
+    "category": "MARKETING",
+    "language": "en_US",
+    "components": [
+        {
+            "type": "HEADER",
+            "format": "TEXT",
+            "text": "ni{{1}}hao",
+            "example": {
+                "header_text": [
+                    "AA"
+                ]
+            }
+        },
+        {
+            "type": "BODY",
+            "text": "hello{{1}}world{{2}}hahah",
+            "example": {
+                "body_text": [
+                    [
                         "BB",
                         "CC"
                     ]
-				]
-			}
-		},
-		{
-			"type": "FOOTER",
-			"text": "I am footer"
-		},
-		{
-			"type": "BUTTONS",
-			"buttons": [{
-					"type": "QUICK_REPLY",
-					"text": "I am QR1"
-				},
-				{
-					"type": "QUICK_REPLY",
-					"text": "I am QR2"
-				}
-			]
-		}
-	]
+                ]
+            }
+        },
+        {
+            "type": "FOOTER",
+            "text": "I am footer"
+        },
+        {
+            "type": "BUTTONS",
+            "buttons": [
+                {
+                    "type": "QUICK_REPLY",
+                    "text": "I am QR1"
+                },
+                {
+                    "type": "QUICK_REPLY",
+                    "text": "I am QR2"
+                }
+            ]
+        }
+    ]
 }
 ```
 
@@ -215,7 +219,7 @@ body（application/json） 参数：
 ```
 
 - 身份验证-复制验证码
-```
+```json
 {
     "appkey": "8exxxs",
     "messaging_product": "whatsapp",
@@ -246,7 +250,7 @@ body（application/json） 参数：
 }
 ```
 - 身份验证-一键自动填写
-```
+```json
 {
     "appkey": "8exxxs",
     "messaging_product": "whatsapp",
@@ -294,6 +298,9 @@ message | String | 请求结果说明
 参数名 | 类型 | 说明
 -- | -- | --
 id| String| 模板id
+status  | String | 一般为APPROVED，REJECTED，PENDING<br>审核状态枚举枚举值: <br>APPROVED: 使用中 IN_APPEAL: 已提出上诉 <br>PENDING: 待处理 REJECTED: 已拒绝 <br>PENDING_DELETION: 待删除 DELETED: 已删除 <br>DISABLED: 不可用 PAUSED: 暂时停用 LIMIT_EXCEEDED: 超出限制
+category|String| 枚举值：MARKETING,UTILITY,AUTHENTICATION
+
 
 ## 响应示例
 ### 成功示例
@@ -301,7 +308,9 @@ id| String| 模板id
 {
     "code": 0,
     "data": {
-        "id": "900xxx0755"
+        "id": "3160xxxxxxx3536",
+        "category": "MARKETING",
+        "status": "APPROVED"
     },
     "message": "请求成功"
 }
@@ -354,5 +363,3 @@ Filipino | fil |   | Norwegian | nb |   | Ukrainian | uk
 Finnish | fi |   | Persian | fa |   | Urdu | ur
 French | fr |   | Polish | pl |   | Uzbek | uz
 German | de |   |   |   |   | Vietnamese | vi
-
-

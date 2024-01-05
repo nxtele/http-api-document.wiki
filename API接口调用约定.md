@@ -276,7 +276,7 @@ def calc_sign(headers, body, accessSecret):
 headers = {'accessKey':'fme2na3kdi3ki','ts':'1655710885431','bizType':'1','action':'send'}
 
 params = {'id':10001,'name':'牛小信'}
-body = json.dumps(params, ensure_ascii=False)
+body = json.dumps(params, ensure_ascii=False, separators=(",", ":"))
 print("body=", body) # body= {"id": 10001, "name": "牛小信"}
 
 accessSecret = 'abciiiko2k3'

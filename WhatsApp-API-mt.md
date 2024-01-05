@@ -31,6 +31,8 @@ messaging_product | String | 是 | whatsapp | 发送消息的通道，应用于W
 recipient_type | String | 是 | individual | 消息接收方类型，应用于WhatsApp消息的发送时，值必须为“individual”
 to | String | 是 | 86158xxxx1795 | 消息接收方的WhatsApp号码，需要带国码。如86158xxxx1795
 type | String | 是 | text | 支持以下消息类型的发送：<br> 1. text 文本<br> 2. image 图片<br> 3. video 视频<br> 4. audio 音频<br> 5. document 文档<br> 6. location 位置<br> 7. sticker 贴图表情<br> 8. template 模板<br> 9. interactive 互动消息<br>
+cus_message_id | String | 否 | wamid.HBgLODUyNTUzMTE3MDUVAgARGBI | 自定义消息id，将会在提交消息成功<br>和消息状态回调里作为消息id返回，请保持全局唯一
+dr_webhook | String | 否 | https://test.com/webhook| 消息状态回调会优先推送到该地址，<br>不填则推送到应用webhook上，webhook接口返回的http状态码必须为200
 
 #### 消息类型
 
@@ -168,7 +170,7 @@ policy | String | 是 | - | 固定值为deterministic。
 参数名 | 类型 | 必选 | 示例值 | 说明
 -- | -- | -- | -- | --
 type | String | 是 | - | 组件类型，可以是header，body，button <br> 1）当type=header时，设置模板头部的变量信息；<br>2）当type=body时，设置模板内容的变量信息；<br>3）当type=button时，设置模板按钮的变量信息
-sub_type | String | 否 | - | 所创建的按钮类型，仅type=button时为必须，可以是url, quick_reply。type为其它类型时无该项。
+sub_type | String | 否 | - | 所创建的按钮类型，type=button时必须，<br>可以是url, quick_reply, flow。<br> type为其它类型时无该项。
 index | String | 否 | - | 按钮的位置索引，仅type=button时为必须，仅type=button时为必须，按钮的序号，值域是0-2。
 parameters | array[parameter JsonObject] | 否 | - | 组件参数列表。
 

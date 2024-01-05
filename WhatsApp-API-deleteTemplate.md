@@ -26,7 +26,8 @@
 appkey| String | 是 | | 牛信云WhatsApp应用的appkey
 **business_phone** | String | 是 | 86158xxx1795 | 商户的WhatsApp号码列表，需要带国码，如185xxx99
 messaging_product | String | 是 | whatsapp | 发送消息的通道，应用于WhatsApp消息的发送时，值必须为“whatsapp”
-name| String | 是 | String| 模板名称(同名多语言模板一并删除)
+name| String | 是 | test_name| 模板名称(同名多语言模板一并删除)
+id| String | 否 | 34358xxxxxx5268| 模板id（携带了id则只删除单个模板）
 
 ## 请求示例
 body（application/json） 参数：

@@ -8,12 +8,15 @@
 ## 状态回复
 对调用WhatsApp-API发送消息的场景，提供消息的回执情况
 
+### 验签说明
+对于客户应用配置了`回执加签算法`，所有的回执请求服务端都会进行加签处理，客户端可自行对回执请求进行验签处理，验签算法请参照[签名算法](https://github.com/nxtele/http-api-document/wiki/API接口调用约定#yFiqL)
+
 ### 响应参数
 body参数：
 
 参数名 | 类型 | 说明
 -- | -- | --
-statuses | array[status JsonObject] | 结果编码
+statuses | array[status JsonObject] | 状态对象
 business_phone | String | 商户电话
 messaging_product | String | 消息类型，固定值”whatsapp“
 
@@ -25,9 +28,11 @@ conversation | JsonObject | 会话信息
 errors | array[error JsonObject] | 错误信息
 recipient_id | String | 收件人WhatsApp_id
 timestamp | String | 回调时间戳
-status | String | 消息的状态，[sent（已发送）](#消息已发送)，[delivered（已送达)](#消息已送达)，[read（已读）](#消息已读)，[failed（发送失败）](#消息发送失败)，[deleted（已删除）](#消息已删除)
-id | String | 消息ID
+status | String | 消息的状态，[sent（已发送）](#消息已发送)，[delivered（已送达)](#消息已送达)，[read（已读）](#消息已读)，[failed（发送失败）](#消息发送失败)
+id | String | 消息ID（发送消息时返回的ID）
 costs | array[cost object] | 费用信息
+meta_message_id | String | meta原始消息ID, 该字段不一定存在；<br> 发送引用消息时可能用到该字段值，id与meta_message_id <br>并存时使用meta_message_id作为被引用的消息id，否则使用id
+
 
 - conversation object参数：
 
@@ -70,6 +75,7 @@ direction| Integer | 方向，1（下行），2（上行）
     "statuses":[
         {
             "id":"wamid.HBgNODYxNzYwNjA1MDgxORUCABEYEjI4RTcyNzFGRDVGQTQwQkQ1RAA=",
+            "meta_message_id": "wamid.HBgNNjI4MTI4MTM3NTYwNBUCABEYEkMzODdBNTEzMTAxNDhFMEI5NQA=",
             "status":"sent",
             "timestamp":"1660019986",
             "recipient_id":"86176xxxx0819",
@@ -109,6 +115,7 @@ direction| Integer | 方向，1（下行），2（上行）
   "statuses": [
     {
       "id": "wamid.HBgNODYxNzYwNjA1MDgxORUCABEYEjI4RTcyNzFGRDVGQTQwQkQ1RAA=",
+      "meta_message_id": "wamid.HBgNNjI4MTI4MTM3NTYwNBUCABEYEkMzODdBNTEzMTAxNDhFMEI5NQA=",
       "status": "delivered",
       "timestamp": "1660019987",
       "recipient_id": "86176xxxx0819",
@@ -129,6 +136,7 @@ direction| Integer | 方向，1（下行），2（上行）
   "statuses": [
     {
       "id": "wamid.HBgNODYxNzYwNjA1MDgxORUCABEYEjI4RTcyNzFGRDVGQTQwQkQ1RAA=",
+      "meta_message_id": "wamid.HBgNNjI4MTI4MTM3NTYwNBUCABEYEkMzODdBNTEzMTAxNDhFMEI5NQA=",
       "status": "read",
       "timestamp": "1660019990",
       "recipient_id": "86176xxxx0819"
@@ -167,24 +175,6 @@ code | message | 解决办法
 }
 ```
 
-#### 消息已删除
-```json
-{
-  "statuses": [
-    {
-      "id": "ID",
-      "recipient_id": "WHATSAPP_ID",
-      "status": "deleted",
-      "timestamp": "TIMESTAMP",
-      "type": "message",
-      "message": {
-        "recipient_id": "WHATSAPP_ID"
-      }
-    }
-  ]
-}
-```
-
 ## 消息回复
 对WhatsApp用户发送消息到商户号码的场景，提供入站消息的推送情况
 
@@ -218,7 +208,8 @@ name | String | 发件人的配置文件名称
 from | String | 发件人的 WhatsApp ID
 id | String | 消息标识，此 ID 可用于将消息标记为已读
 timestamp | String | 消息接收时间戳
-type | String | 支持接收的消息类型<br>1. text 文本<br>2. image  图片<br>3. video  视频<br>4. voice  语音<br>5. audio  音频<br>6. document  文件<br>7. location 位置<br>8. sticker 贴图表情
+type | String | 支持接收的消息类型<br>1. text 文本<br>2. image  图片<br>3. video  视频<br>4. voice  语音<br>5. audio  音频<br>6. document  文件<br>7. location 位置<br>8. sticker 贴图表情<br> 9. interactive 互动消息<br> 10. order 下单消息<br>11. referral 被广告引流来的客户消息
+context | JsonObject | 仅在用户回复或与您的消息之一互动时存在
 cost | JsonObject | 费用信息
 
 - cost object参数:
@@ -361,6 +352,114 @@ id | String | 媒体存储的id，可用于获取媒体链接
 
 ***
 
+
+9. 互动消息参数：
+
+参数名 | 类型 | 说明
+-- | -- | --
+interactive | JsonObject | [参照响应示例1](#互动消息快速回复响应示例) <br>[参照响应示例2](#互动消息列表响应示例)<br>type=interactive时有值
+
+- interactive object参数：
+
+参数名 | 类型 | 说明
+-- | -- | --
+type | String | button_reply (按钮回复)<br> list_reply（列表回复）<br> nfm_reply（表单提交）
+button_reply | JsonObject | 当客户点击按钮时发送，具有该属性的对象。
+list_reply | JsonObject | 当客户从列表中选择一个项目时发送，具有该属性的对象。
+nfm_reply | JsonObject | 
+
+- button_reply 或者 list_reply object参数：
+
+参数名 | 类型 | 说明
+-- | -- | --
+id | String | 按钮id
+title | String | 标题
+description | String | 选项描述，list_reply才有
+
+
+- nfm_reply object参数：
+
+参数名 | 类型 | 说明
+-- | -- | --
+name | String | 固定为 flow
+body | String | 消息提交后的文案
+response_json | String | flow的json数据. The structure is either defined in flow JSON ([see Complete action](https://developers.facebook.com/micro_site/url/?click_from_context_menu=true&country=CN&destination=https%3A%2F%2Fdevelopers.facebook.com%2Fdocs%2Fwhatsapp%2Fflows%2Freference%2Fflowjson%23complete-Action&event_type=click&last_nav_impression_id=0Sl2ZXP81bq5UuN4n&max_percent_page_viewed=100&max_viewport_height_px=866&max_viewport_width_px=1710&orig_http_referrer=https%3A%2F%2Fdevelopers.facebook.com%2Fdocs%2Fwhatsapp%2Fflows%2Freference%2Fresponsemsgwebhook&orig_request_uri=https%3A%2F%2Fdevelopers.facebook.com%2Fajax%2Fdocs%2Fnav%2F%3Fpath1%3Dwhatsapp%26path2%3Dflows%26path3%3Dreference%26path4%3Dresponsemsgwebhook&region=apac&scrolled=true&session_id=1sgjDqpSlEsseY0dC&site=developers)) or, if flow is using an endpoint, controlled by endpoint (see Final Response Payload in [Data Exchange Request](https://developers.facebook.com/micro_site/url/?click_from_context_menu=true&country=CN&destination=https%3A%2F%2Fdevelopers.facebook.com%2Fdocs%2Fwhatsapp%2Fflows%2Fguides%2Fimplementingyourflowendpoint%23data_exchange_request&event_type=click&last_nav_impression_id=0Sl2ZXP81bq5UuN4n&max_percent_page_viewed=100&max_viewport_height_px=866&max_viewport_width_px=1710&orig_http_referrer=https%3A%2F%2Fdevelopers.facebook.com%2Fdocs%2Fwhatsapp%2Fflows%2Freference%2Fresponsemsgwebhook&orig_request_uri=https%3A%2F%2Fdevelopers.facebook.com%2Fajax%2Fdocs%2Fnav%2F%3Fpath1%3Dwhatsapp%26path2%3Dflows%26path3%3Dreference%26path4%3Dresponsemsgwebhook&region=apac&scrolled=true&session_id=1sgjDqpSlEsseY0dC&site=developers))
+
+***
+
+
+10. 下单消息参数：
+
+参数名 | 类型 | 说明
+-- | -- | --
+order | JsonObject | [参照响应示例](#下单消息响应示例) <br>type=order时有值
+
+- order object参数：
+
+参数名 | 类型 | 说明
+-- | -- | --
+catalog_id | String | 目录id
+text | String | 当客户点击按钮时发送，具有该属性的对象。
+product_items | Array[JsonObject] | 当客户从列表中选择一个项目时发送，具有该属性的对象。
+
+- product_items object参数：
+
+参数名 | 类型 | 说明
+-- | -- | --
+product_retailer_id | String | 目录中产品的唯一标识符
+quantity | Number | 物品数量
+item_price | Number | 每个物品的价格
+currency | String | 货币类型
+
+***
+
+11. 引用消息参数：
+
+参数名 | 类型 | 说明
+-- | -- | --
+context | JsonObject | [商品消息响应示例](#商品消息响应示例) <br> [引用消息响应示例](#引用消息响应示例) <br>仅在用户回复或与您的消息之一互动时存在
+
+- context object参数：
+
+参数名 | 类型 | 说明
+-- | -- | --
+from | String | 被引用消息来源号码
+id | String | 消息id
+meta_message_id | String | meta消息id(不一定存在)
+forwarded | Boolean | 如果商家收到的该消息已被转发，则设置为true
+frequently_forwarded | Boolean | 如果商家收到的该消息已被转发超过5次，则设置为true。
+referred_product | JsonObject | 引用回复商品消息时含有该对象
+
+- referred_product object参数：
+
+参数名 | 类型 | 说明
+-- | -- | --
+catalog_id | String | 目录id
+product_retailer_id | String | 目录中产品的唯一标识符
+
+***
+
+12. 广告引入客户的消息参数：
+
+参数名 | 类型 | 说明
+-- | -- | --
+referral | JsonObject | [消息响应示例](#广告引入客户的消息响应示例) <br> 当客户点击一个广告且该广告将他们重定向到WhatsApp时，<br> 此对象会包含在消息对象中
+- referral object参数：
+
+参数名 | 类型 | 说明
+-- | -- | --
+source_url | String | 指向客户点击的广告或帖子的Meta URL。<br> 打开这个URL将会看到客户视角的广告
+source_type | String | 广告或帖子的Meta ID
+headline | String | 广告或帖子中使用的标题
+body | String | 广告或帖子的正文
+media_type | String | 广告或帖子中存在的媒体类型；图片或视频
+image_url | String | 当媒体类型为图片时的图片URL
+video_url | String | 当媒体类型为视频时的视频URL
+thumbnail_url | String | 当媒体类型为视频时的缩略图URL
+ctwa_clid | String | 由Meta为点击至WhatsApp的广告生成的点击ID
+
+***
+
 ### 响应示例
 #### 文本消息响应示例
 ```json
@@ -370,12 +469,12 @@ id | String | 媒体存储的id，可用于获取媒体链接
       "profile": {
         "name": "Jay"
       },
-      "wa_id": "86176xxxx0819"
+      "wa_id": "852xxxx705"
     }
   ],
   "messages": [
     {
-      "from": "86176xxxx0819",
+      "from": "852xxxx705",
       "id": "ABGHhhdgYFCBnwIQNkLO2ipL1_ZpZ41mwgMHEg",
       "text": {
         "body": "你好"
@@ -405,12 +504,12 @@ id | String | 媒体存储的id，可用于获取媒体链接
       "profile": {
         "name": "Jay"
       },
-      "wa_id": "86176xxxx0819"
+      "wa_id": "852xxxx705"
     }
   ],
   "messages": [
     {
-      "from": "86176xxxx0819",
+      "from": "852xxxx705",
       "id": "ABGHhhdgYFCBnwIQk5kC-xMSoi3XpEwoF2ZkIg",
       "image": {
         "id": "2bc7102f-5491-40b1-a92f-338303eab9d3",
@@ -442,12 +541,12 @@ id | String | 媒体存储的id，可用于获取媒体链接
       "profile": {
         "name": "Jay"
       },
-      "wa_id": "86176xxxx0819"
+      "wa_id": "852xxxx705"
     }
   ],
   "messages": [
     {
-      "from": "86176xxxx0819",
+      "from": "852xxxx705",
       "id": "ABGHhhdgYFCBnwIQysyxXFholwoQ-lCwUTTWfw",
       "timestamp": "1663054466",
       "type": "video",
@@ -479,12 +578,12 @@ id | String | 媒体存储的id，可用于获取媒体链接
       "profile": {
         "name": "Jay"
       },
-      "wa_id": "86176xxxx0819"
+      "wa_id": "852xxxx705"
     }
   ],
   "messages": [
     {
-      "from": "86176xxxx0819",
+      "from": "852xxxx705",
       "id": "ABGHhhdgYFCBnwIQyrJn0a5IBKlmHZqf_uAuFw",
       "timestamp": "1663055136",
       "type": "voice",
@@ -516,7 +615,7 @@ id | String | 媒体存储的id，可用于获取媒体链接
       "profile": {
         "name": "Jay"
       },
-      "wa_id": "86176xxxx0819"
+      "wa_id": "852xxxx705"
     }
   ],
   "messages": [
@@ -526,7 +625,7 @@ id | String | 媒体存储的id，可用于获取媒体链接
         "mime_type": "audio/mpeg",
         "sha256": "9a73ab6362694fba48a5027c8443ceb34838009601ce480d85f08c600cf520f1"
       },
-      "from": "86176xxxx0819",
+      "from": "852xxxx705",
       "id": "ABGHhhdgYFCBnwIQdSLi6R7UCDSsCqNkjrtczg",
       "timestamp": "1663053098",
       "type": "audio",
@@ -553,7 +652,7 @@ id | String | 媒体存储的id，可用于获取媒体链接
       "profile": {
         "name": "Jay"
       },
-      "wa_id": "86176xxxx0819"
+      "wa_id": "852xxxx705"
     }
   ],
   "messages": [
@@ -565,7 +664,7 @@ id | String | 媒体存储的id，可用于获取媒体链接
         "mime_type": "text/plain",
         "sha256": "90c7bd7c509aa1d68c09a67b9ba2d17022a6861681fbd75c8845ee48193e8646"
       },
-      "from": "86176xxxx0819",
+      "from": "852xxxx705",
       "id": "ABGHhhdgYFCBnwIQGvyQjDNptdnjvjN0dkD90Q",
       "timestamp": "1663052759",
       "type": "document",
@@ -592,12 +691,12 @@ id | String | 媒体存储的id，可用于获取媒体链接
       "profile": {
         "name": "Jay"
       },
-      "wa_id": "86176xxxx0819"
+      "wa_id": "852xxxx705"
     }
   ],
   "messages": [
     {
-      "from": "86176xxxx0819",
+      "from": "852xxxx705",
       "id": "ABGHhhdgYFCBnwIQO8HTCPOtJUZLNLRo2dPufw",
       "location": {
         "address": "深圳市, 广东",
@@ -631,12 +730,12 @@ id | String | 媒体存储的id，可用于获取媒体链接
       "profile": {
         "name": "Jay"
       },
-      "wa_id": "86176xxxx0819"
+      "wa_id": "852xxxx705"
     }
   ],
   "messages": [
     {
-      "from": "86176xxxx0819",
+      "from": "852xxxx705",
       "id": "ABGHhhdgYFCBnwIQ1kuKFSU5LfuDxSUPOjKIwA",
       "sticker": {
         "id": "1b0a4c77-c5e7-44fa-b2a3-b69941ed3c64",
@@ -666,4 +765,359 @@ id | String | 媒体存储的id，可用于获取媒体链接
   "merchant_phone": "86176xxxx0819",
   "messaging_product": "whatsapp"
 }
+```
+
+#### 互动消息快速回复响应示例
+```json
+{
+  "contacts": [
+    {
+      "profile": {
+        "name": "Jay"
+      },
+      "wa_id": "852xxxx705"
+    }
+  ],
+    "messages": [
+        {
+            "context": {
+                "from": "86176xxxx0819",
+                "id": "wamid.HBgLODUyNTUzMTE3MDUVAgARGBJDNDI1ODA3QzE0NkEwMUY1NjQA"
+            },
+            "from": "852xxxx705",
+            "id": "wamid.HBgLODUyNTUzMTE3MDUVAgASGBQzQTc1OEVGOEFBQ0U4QkIwNzFCOQA=",
+            "timestamp": "1701849537",
+            "type": "interactive",
+            "interactive": {
+                "type": "button_reply",
+                "button_reply": {
+                    "id": "2",
+                    "title": "不愿意"
+                }
+            },
+            "cost": {
+                "currency": "CNY",
+                "price": 0,
+                "foreign_price": 0,
+                "cdr_type": 1,
+                "message_id": "wamid.HBgLODUyNTUzMTE3MDUVAgASGBQzQTc1OEVGOEFBQ0U4QkIwNzFCOQA=",
+                "direction": 2
+            }
+        }
+    ],
+  "merchant_phone": "86176xxxx0819",
+  "messaging_product": "whatsapp"
+}
+
+```
+#### 互动消息列表响应示例
+```json
+{
+  "contacts": [
+    {
+      "profile": {
+        "name": "Jay"
+      },
+      "wa_id": "852xxxx705"
+    }
+  ],
+   "messages": [
+        {
+            "context": {
+                "from": "86176xxxx0819",
+                "id": "wamid.HBgLODUyNTUzMTE3MDUVAgARGBI2NDFBRDA4NzcyOUU3NUJDODIA"
+            },
+            "from": "852xxxx705",
+            "id": "wamid.HBgLODUyNTUzMTE3MDUVAgASGBQzQUVGMzA0MDM0QUZGRUJGOTRCMgA=",
+            "timestamp": "1701850329",
+            "type": "interactive",
+            "interactive": {
+                "type": "list_reply",
+                "list_reply": {
+                    "id": "2",
+                    "title": "牛肉面",
+                    "description": "红烧牛肉面"
+                }
+            },
+            "cost": {
+                "currency": "CNY",
+                "price": 0,
+                "foreign_price": 0,
+                "cdr_type": 1,
+                "message_id": "wamid.HBgLODUyNTUzMTE3MDUVAgASGBQzQUVGMzA0MDM0QUZGRUJGOTRCMgA=",
+                "direction": 2
+            }
+        }
+    ]
+,
+  "merchant_phone": "86176xxxx0819",
+  "messaging_product": "whatsapp"
+}
+
+```
+
+
+#### 商品消息响应示例
+```json
+{
+  "contacts": [
+    {
+      "profile": {
+        "name": "Jay"
+      },
+      "wa_id": "852xxxx705"
+    }
+  ],
+    "messages": [
+        {
+            "context": {
+                "from": "86176xxxx0819",
+                "id": "wamid.HBgLODUyNTUzMTE3MDUVAgARGA9wcm9kdWN0X2lucXVpcnkA",
+                "referred_product": {
+                    "catalog_id": "310639698193384",
+                    "product_retailer_id": "qnp7xflxk9"
+                }
+            },
+            "from": "852xxxx705",
+            "id": "wamid.HBgLODUyNTUzMTE3MDUVAgASGBQzQTQ0MEI2Rjc4MURCM0VFOTQwMwA=",
+            "timestamp": "1701846846",
+            "type": "text",
+            "text": {
+                "body": "我想要"
+            },
+            "cost": {
+                "currency": "CNY",
+                "price": 0,
+                "foreign_price": 0,
+                "cdr_type": 1,
+                "message_id": "wamid.HBgLODUyNTUzMTE3MDUVAgASGBQzQTQ0MEI2Rjc4MURCM0VFOTQwMwA=",
+                "direction": 2
+            }
+        }
+    ],
+  "merchant_phone": "86176xxxx0819",
+  "messaging_product": "whatsapp"
+}
+
+```
+
+
+#### 下单消息响应示例
+```json
+{
+  "contacts": [
+    {
+      "profile": {
+        "name": "Jay"
+      },
+      "wa_id": "852xxxx705"
+    }
+  ],
+    "messages": [
+        {
+            "from": "852xxxx705",
+            "id": "wamid.HBgLODUyNTUzMTE3MDUVAgASGBQzQTJEQ0M5MEM0OURFNjZDQjY0MQA=",
+            "timestamp": "1701847162",
+            "type": "order",
+            "order": {
+                "catalog_id": "310639698193384",
+                "text": "",
+                "product_items": [
+                    {
+                        "product_retailer_id": "h0v6snwgg6",
+                        "quantity": 1.0,
+                        "item_price": 124.0,
+                        "currency": "CNY"
+                    },
+                    {
+                        "product_retailer_id": "qnp7xflxk9",
+                        "quantity": 1.0,
+                        "item_price": 1000.0,
+                        "currency": "CNY"
+                    }
+                ]
+            },
+            "cost": {
+                "currency": "CNY",
+                "price": 0,
+                "foreign_price": 0,
+                "cdr_type": 1,
+                "message_id": "wamid.HBgLODUyNTUzMTE3MDUVAgASGBQzQTJEQ0M5MEM0OURFNjZDQjY0MQA=",
+                "direction": 2
+            }
+        }
+    ],
+  "merchant_phone": "86176xxxx0819",
+  "messaging_product": "whatsapp"
+}
+
+```
+
+
+#### flow表单提交消息响应示例
+```json
+{
+  "contacts": [
+    {
+      "profile": {
+        "name": "Jay"
+      },
+      "wa_id": "852xxxx705"
+    }
+  ],
+    "messages": [
+        {
+            "context": {
+                "from": "86176xxxx0819",
+                "id": "wamid.HBgLODUyNTUzMTE3MDUVAgARGBJFRjIzOTZGNDhBOTRCQTIzNjcA"
+            },
+            "from": "852xxxx705",
+            "id": "wamid.HBgLODUyNTUzMTE3MDUVAgASGBQzQTkxRUFCRTc2QjJBRTZBQ0ZEMwA=",
+            "timestamp": "1701847428",
+            "type": "interactive",
+            "interactive": {
+                "type": "nfm_reply",
+                "nfm_reply": {
+                    "response_json": "{\"screen_0_RadioButtonsGroup_0\":\"0_10分\",\"flow_token\":\"AQAAAAACS5FpgQ_cAAAAAD0QI3s\",\"screen_0_TextInput_1\":\"好评，满意\"}",
+                    "body": "已发送",
+                    "name": "flow"
+                }
+            },
+            "cost": {
+                "currency": "CNY",
+                "price": 0,
+                "foreign_price": 0,
+                "cdr_type": 1,
+                "message_id": "wamid.HBgLODUyNTUzMTE3MDUVAgASGBQzQTkxRUFCRTc2QjJBRTZBQ0ZEMwA=",
+                "direction": 2
+            }
+        }
+    ],
+  "merchant_phone": "86176xxxx0819",
+  "messaging_product": "whatsapp"
+}
+
+```
+
+#### 广告引入客户的消息响应示例
+```json
+{
+  "contacts": [
+    {
+      "profile": {
+        "name": "Jay"
+      },
+      "wa_id": "852xxxx705"
+    }
+  ],
+  "messages": [
+    {
+      "from": "852xxxx705",
+      "id": "wamid.HBgNODYxMzE2MzczMTQ2NxUCABIYIDM3REYzQUZEMzQ5MDY1RkYxQjg4NEY0NURBMjg3QUIxAA==",
+      "timestamp": "1700222189",
+      "type": "text",
+      "text": {
+        "body": "您好，我想多了解一些信息。"
+      },
+      "referral": {
+        "headline": "与我们聊天",
+        "source_type": "ad",
+        "source_id": "120200744305620497",
+        "source_url": "https://fb.me/6cf1tN8rT"
+      },
+      "cost": {
+        "currency": "USD",
+        "price": 0,
+        "foreign_price": 0,
+        "cdr_type": 1,
+        "message_id": "wamid.HBgNODYxMzE2MzczMTQ2NxUCABIYIDM3REYzQUZEMzQ5MDY1RkYxQjg4NEY0NURBMjg3QUIxAA==",
+        "direction": 2
+      }
+    }
+  ],
+  "merchant_phone": "86176xxxx0819",
+  "messaging_product": "whatsapp"
+}
+
+```
+
+
+#### 引用消息响应示例
+```json
+{
+  "contacts": [
+    {
+      "profile": {
+        "name": "Jay"
+      },
+      "wa_id": "852xxxx705"
+    }
+  ],
+    "messages": [
+        {
+            "context": {
+                "from": "86176xxxx0819",
+                "id": "wamid.d148508dce0149c9aca912ea6fb6035d",
+                "meta_message_id": "wamid.HBgLODUyNTUzMTE3MDUVAgARGBI3NEZGOTg5NDc5RkExRjg2RjUA"
+            },
+            "from": "85255311705",
+            "id": "wamid.HBgLODUyNTUzMTE3MDUVAgASGBQzQTkwNDhEMDQ0MEY2QzA1NDE4OAA=",
+            "timestamp": "1701856516",
+            "type": "text",
+            "text": {
+                "body": "OK you"
+            },
+            "cost": {
+                "currency": "CNY",
+                "price": 0,
+                "foreign_price": 0,
+                "cdr_type": 1,
+                "message_id": "wamid.HBgLODUyNTUzMTE3MDUVAgASGBQzQTkwNDhEMDQ0MEY2QzA1NDE4OAA=",
+                "direction": 2
+            }
+        }
+    ],
+  "merchant_phone": "86176xxxx0819",
+  "messaging_product": "whatsapp"
+}
+
+```
+
+#### WhatsAppBusinessAPI账号不支持的消息响应示例
+```json
+{
+  "contacts": [
+    {
+      "profile": {
+        "name": "Jay"
+      },
+      "wa_id": "852xxxx705"
+    }
+  ],
+    "messages": [
+        {
+            "from": "852xxxx705",
+            "id": "wamid.HBgLODUyNTUzMTE3MDUVAgASGBQzQUY3OTA5Mzg5MDU2NDU5RDg4NgA=",
+            "timestamp": "1701861490",
+            "type": "unsupported",
+            "errors": [
+                {
+                    "code": 131051,
+                    "title": "Message type is currently not supported."
+                }
+            ],
+            "cost": {
+                "currency": "CNY",
+                "price": 0,
+                "foreign_price": 0,
+                "cdr_type": 1,
+                "message_id": "wamid.HBgLODUyNTUzMTE3MDUVAgASGBQzQUY3OTA5Mzg5MDU2NDU5RDg4NgA=",
+                "direction": 2
+            }
+        }
+    ],
+  "merchant_phone": "86176xxxx0819",
+  "messaging_product": "whatsapp"
+}
+
 ```

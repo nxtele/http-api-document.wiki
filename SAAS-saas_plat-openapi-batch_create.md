@@ -45,6 +45,7 @@ remark| String | 否|  -|remark 最大长度100个字符
 time_zone| String | 否| -| 时区   
 gender| integer| 否 | -| 性别,1男, 0 女
 customize_field| String | 否| -|自定义字段数据
+belong_seat_user | String | 否| -|归属坐席最大长度为128字符
 
 ## 请求示例
 

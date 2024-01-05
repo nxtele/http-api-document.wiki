@@ -27,6 +27,7 @@
 -- | -- | -- | -- | --
 app_name| String | 是 | Whatsapp | 应用名称
 webhook | String | 是 | https://***/api/webhook/whatsApp | webhook地址
+dr_sign_algo | String | 否 | sha256 | 回执加签算法（md5，sha256）
 
 ## 请求示例
 
