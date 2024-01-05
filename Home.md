@@ -127,6 +127,7 @@ Viber
 
 隐私号
 * [提交AB进行绑定](https://github.com/nxtele/http-api-document/wiki/PNS-API-bind)
+* [提交AB绑定（带分机号）](https://github.com/nxtele/http-api-document/wiki/PNS-API-bind-extension)
 * [解绑AB绑定关系](https://github.com/nxtele/http-api-document/wiki/PNS-API-unbind)
 * [根据A或B查询对手号码](https://github.com/nxtele/http-api-document/wiki/PNS-API-query)
 * [查询AXB关系列表](https://github.com/nxtele/http-api-document/wiki/PNS-API-list)
@@ -137,6 +138,7 @@ Viber
 * [删除号码组G](https://github.com/nxtele/http-api-document/wiki/PNS-API-delete-G)
 * [Webhook](https://github.com/nxtele/http-api-document/wiki/PNS-API-webhook)
 * [错误码](https://github.com/nxtele/http-api-document/wiki/PNS-API-Error-Code)
+* [错误信息推送](https://github.com/nxtele/http-api-document/wiki/PNS-API-Error-Webhook)
 
 通用
 * [余额查询](https://github.com/nxtele/http-api-document/wiki/Common-getbalance)
