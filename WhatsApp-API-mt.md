@@ -922,7 +922,9 @@ body（application/json） 参数：
 }
 
 ```
-#心情消息请求示例
+ 
+### 心情消息请求示例
+body（application/json） 参数：
 ```json
 {
     "appkey": "f54xxxtg",
