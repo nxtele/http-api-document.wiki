@@ -252,6 +252,19 @@ text | String | 是 | - | 文本
 | rows         | array of JsonObjects | 是  | -    | 用于列表消息。包含多行的对象列表。<br>您可以在您的节中总共有10行。<br>每行必须有一个标题（最大长度：24个字符）<br>和一个ID（最大长度：200个字符）。<br>您可以添加描述（最大长度：72个字符），但这是可选的。 |
 | title        | string        | 条件 | -    | 选项的标题。<br>如果消息有多个选项，则必须<br>最大长度：24个字符。                                   |
 
+10. reaction消息参数：
+
+参数名 | 类型 | 必选 | 示例值 | 说明
+-- | -- | -- | -- | --
+reaction| JsonObject| 否 | [参照请求示例](#心情消息请求示例) | 心情消息内容，type=reaction必填
+
+- reaction object参数：
+
+参数名 | 类型 | 必选 | 示例值 | 说明
+-- | -- | -- | -- | --
+message_id| String | 是 | - | 消息回复id,例如:wamid.HBgNODYxMzE2MzczMTQ2NxUCABIYEkVCQkE4NjdGRUE5RDgyQzg0RAA=
+emoji| String | 是 | - | 表情 例如:"❤️"
+
 
 ## 请求示例
 
@@ -909,6 +922,23 @@ body（application/json） 参数：
 }
 
 ```
+#心情消息请求示例
+```json
+{
+    "appkey": "f54xxxtg",
+    "business_phone": "185xxxx8399",
+    "messaging_product": "whatsapp",
+    "recipient_type": "individual",
+    "to": "86136xxxx9759",
+    "type": "reaction",
+     "reaction": {
+     "message_id": "wamid.HBgNODYxMzE2MzczMTQ2NxUCABIYEkVCQkE4NjdGRUE5RDgyQzg0RAA=",
+     "emoji": "❤️"
+   }
+}
+
+```
+
 
 ## 响应参数
 
