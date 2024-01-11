@@ -25,27 +25,27 @@
 * [语音回执回调](https://github.com/nxtele/http-api-document/wiki/语音回执回调)
 * [语音记录查询](https://github.com/nxtele/http-api-document/wiki/语音记录查询)
 
-呼叫中心
+云呼叫中心（坐席部分）
 * [呼叫中心SDK](https://github.com/nxtele/nxcc)
 * [通话记录查询](https://github.com/nxtele/http-api-document/wiki/NXCC-API-CDR-Query)
-* [Webhook](https://github.com/nxtele/http-api-document/wiki/NXCC-API-Webhook)
-* [创建AI外呼任务](https://github.com/nxtele/http-api-document/wiki/NXCC-API-CreateCallTask)
+* [手动拨号记录回调](https://github.com/nxtele/http-api-document/wiki/NXCC-API-Webhook)
+<!-- * [创建AI外呼任务](https://github.com/nxtele/http-api-document/wiki/NXCC-API-CreateCallTask) -->
 
-坐席(旧版)
-* [NXphone PC 使用说明](https://github.com/nxtele/http-api-document/wiki/NXPhone话机使用说明)
-* [NXphone android 使用说明](https://github.com/nxtele/http-api-document/wiki/安卓版NXCall)
-* [NXphone-SDK功能说明文档](https://github.com/nxtele/http-api-document/wiki/NXphone-SDK功能说明文档)
-* [坐席系统sip链接调用方式(推荐)](https://github.com/nxtele/http-api-document/wiki/坐席系统sip链接调用方式(推荐))
-* [坐席系统API调用接口说明(V1.0)](https://github.com/nxtele/http-api-document/wiki/坐席API调用接口说明(V1.0))
-* [坐席系统号码脱敏处理](https://github.com/nxtele/http-api-document/wiki/号码脱敏处理)
-* [修改话机密码接口](https://github.com/nxtele/http-api-document/wiki/修改话机密码接口)
-* [话单CDR查询接口](https://github.com/nxtele/http-api-document/wiki/话单CDR查询接口)
-* [话单CDR回调接口说明(V1.0)](https://github.com/nxtele/http-api-document/wiki/话单CDR回调接口说明(V1.0))
-* [根据orderid查询话单CDR接口](https://github.com/nxtele/http-api-document/wiki/根据orderid查询话单CDR接口)
-* [查询审批单](https://github.com/nxtele/http-api-document/wiki/查询审批单)
-* [查询话机](https://github.com/nxtele/http-api-document/wiki/查询话机)
-* [呼叫挂断原因解释](https://github.com/nxtele/http-api-document/wiki/呼叫挂断原因解释)
-<!--* [呼叫状态回调推送接口(V1.0)](https://github.com/nxtele/http-api-document/wiki/呼叫状态回调推送接口(V1.0))-->
+云呼叫中心（自动外呼部分）
+* [Callbot API概述](https://github.com/nxtele/http-api-document/wiki/Callbot-API-summary)
+* [Callbot API鉴权](https://github.com/nxtele/http-api-document/wiki/Callbot-API-authorization)
+* [创建自动拨号任务](https://github.com/nxtele/http-api-document/wiki/Callbot-API-createTask)
+* [批量添加拨打名单](https://github.com/nxtele/http-api-document/wiki/Callbot-API-addBatchOrder)
+* [创建自动拨号任务并添加拨打名单](https://github.com/nxtele/http-api-document/wiki/Callbot-API-createTaskAndCall)
+* [任务控制(启动/暂停)](https://github.com/nxtele/http-api-document/wiki/Callbot-API-mgrTaskStatus)
+* [更新任务](https://github.com/nxtele/http-api-document/wiki/Callbot-API-updateTask)
+* [获取任务列表](https://github.com/nxtele/http-api-document/wiki/Callbot-API-taskList)
+* [获取拨打订单列表](https://github.com/nxtele/http-api-document/wiki/Callbot-API-orderList)
+* [停止订单拨打](https://github.com/nxtele/http-api-document/wiki/Callbot-API-stopOrder)
+* [查询订单维度拨打详情](https://github.com/nxtele/http-api-document/wiki/Callbot-API-orderDetailList)
+* [通话维度回调](https://github.com/nxtele/http-api-document/wiki/Callbot-API-callCallback)
+* [订单维度拨打回调](https://github.com/nxtele/http-api-document/wiki/Callbot-API-orderCallback)
+* [任务状态回调](https://github.com/nxtele/http-api-document/wiki/Callbot-API-taskCallback)
 
 Flash Call
 * [发送FlashCall验证请求](https://github.com/nxtele/http-api-document/wiki/发送FlashCall验证请求)
@@ -150,3 +150,19 @@ NXLINK
 * [批量创建客户](https://github.com/nxtele/http-api-document/wiki/SAAS-saas_plat-openapi-batch_create)
 * [批量创建客户sea](https://github.com/nxtele/http-api-document/wiki/SAAS-saas_sea_plat-openapi-batch_create)
 * [查询客户字段接口](https://github.com/nxtele/http-api-document/wiki/SAAS-saas_plat-openapi-customer_fields)
+
+坐席(旧版)
+* [NXphone PC 使用说明](https://github.com/nxtele/http-api-document/wiki/NXPhone话机使用说明)
+* [NXphone android 使用说明](https://github.com/nxtele/http-api-document/wiki/安卓版NXCall)
+* [NXphone-SDK功能说明文档](https://github.com/nxtele/http-api-document/wiki/NXphone-SDK功能说明文档)
+* [坐席系统sip链接调用方式(推荐)](https://github.com/nxtele/http-api-document/wiki/坐席系统sip链接调用方式(推荐))
+* [坐席系统API调用接口说明(V1.0)](https://github.com/nxtele/http-api-document/wiki/坐席API调用接口说明(V1.0))
+* [坐席系统号码脱敏处理](https://github.com/nxtele/http-api-document/wiki/号码脱敏处理)
+* [修改话机密码接口](https://github.com/nxtele/http-api-document/wiki/修改话机密码接口)
+* [话单CDR查询接口](https://github.com/nxtele/http-api-document/wiki/话单CDR查询接口)
+* [话单CDR回调接口说明(V1.0)](https://github.com/nxtele/http-api-document/wiki/话单CDR回调接口说明(V1.0))
+* [根据orderid查询话单CDR接口](https://github.com/nxtele/http-api-document/wiki/根据orderid查询话单CDR接口)
+* [查询审批单](https://github.com/nxtele/http-api-document/wiki/查询审批单)
+* [查询话机](https://github.com/nxtele/http-api-document/wiki/查询话机)
+* [呼叫挂断原因解释](https://github.com/nxtele/http-api-document/wiki/呼叫挂断原因解释)
+<!--* [呼叫状态回调推送接口(V1.0)](https://github.com/nxtele/http-api-document/wiki/呼叫状态回调推送接口(V1.0))-->
