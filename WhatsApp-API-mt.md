@@ -30,7 +30,7 @@ business_phone | String | 是 | 86158xxxx1795 | 消息发送方的WhatsApp号码
 messaging_product | String | 是 | whatsapp | 发送消息的通道，应用于WhatsApp消息的发送时，值必须为“whatsapp”
 recipient_type | String | 是 | individual | 消息接收方类型，应用于WhatsApp消息的发送时，值必须为“individual”
 to | String | 是 | 86158xxxx1795 | 消息接收方的WhatsApp号码，需要带国码。如86158xxxx1795
-type | String | 是 | text | 支持以下消息类型的发送：<br> 1. text 文本<br> 2. image 图片<br> 3. video 视频<br> 4. audio 音频<br> 5. document 文档<br> 6. location 位置<br> 7. sticker 贴图表情<br> 8. template 模板<br> 9. interactive 互动消息<br>
+type | String | 是 | text | 支持以下消息类型的发送：<br> 1. text 文本<br> 2. image 图片<br> 3. video 视频<br> 4. audio 音频<br> 5. document 文档<br> 6. location 位置<br> 7. sticker 贴图表情<br> 8. template 模板<br> 9. interactive 互动消息<br> 10. reacticon心情消息<br>
 cus_message_id | String | 否 | wamid.HBgLODUyNTUzMTE3MDUVAgARGBI | 自定义消息id，将会在提交消息成功<br>和消息状态回调里作为消息id返回，请保持全局唯一
 dr_webhook | String | 否 | https://test.com/webhook| 消息状态回调会优先推送到该地址，<br>不填则推送到应用webhook上，webhook接口返回的http状态码必须为200
 
@@ -251,6 +251,19 @@ text | String | 是 | - | 文本
 | product_items | array of JsonObjects | 是  | -    | 用于多产品消息。对象数组，每个节最少1个产品，<br>整体最多30个产品。每个product对象包含以下字段：<br>product_retailer_id（字符串类型，必须，唯一标识目录中的产品。<br>要获取此ID，请转到[Meta Commerce Manager](https://developers.facebook.com/docs/whatsapp/cloud-api/reference/messages#interactive-object:~:text=go%20to%20the-,Meta%20Commerce%20Manager,-%2C%20select%20your%20account)，<br>选择您的账户和您想使用的商店，然后点击Catalog > Items，<br>找到您要提及的项目。项目ID显示在项目名称下方。） |
 | rows         | array of JsonObjects | 是  | -    | 用于列表消息。包含多行的对象列表。<br>您可以在您的节中总共有10行。<br>每行必须有一个标题（最大长度：24个字符）<br>和一个ID（最大长度：200个字符）。<br>您可以添加描述（最大长度：72个字符），但这是可选的。 |
 | title        | string        | 条件 | -    | 选项的标题。<br>如果消息有多个选项，则必须<br>最大长度：24个字符。                                   |
+
+10. reaction消息参数：
+
+参数名 | 类型 | 必选 | 示例值 | 说明
+-- | -- | -- | -- | --
+reaction| JsonObject| 否 | [参照请求示例](#心情消息请求示例) | 心情消息内容，type=reaction必填
+
+- reaction object参数：
+
+参数名 | 类型 | 必选 | 示例值 | 说明
+-- | -- | -- | -- | --
+message_id| String | 是 | - | 消息回复id,例如:wamid.HBgNODYxMzE2MzczMTQ2NxUCABIYEkVCQkE4NjdGRUE5RDgyQzg0RAA=
+emoji| String | 是 | - | 表情 例如:"❤️"
 
 
 ## 请求示例
@@ -909,6 +922,25 @@ body（application/json） 参数：
 }
 
 ```
+ 
+### 心情消息请求示例
+body（application/json） 参数：
+```json
+{
+    "appkey": "f54xxxtg",
+    "business_phone": "185xxxx8399",
+    "messaging_product": "whatsapp",
+    "recipient_type": "individual",
+    "to": "86136xxxx9759",
+    "type": "reaction",
+     "reaction": {
+     "message_id": "wamid.HBgNODYxMzE2MzczMTQ2NxUCABIYEkVCQkE4NjdGRUE5RDgyQzg0RAA=",
+     "emoji": "❤️"
+   }
+}
+
+```
+
 
 ## 响应参数
 
