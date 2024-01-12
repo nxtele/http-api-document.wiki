@@ -1,5 +1,3 @@
-# 通话记录查询
-
 -   URL：`https://api2.nxcloud.com/saas/cc/openapi/cdr/page`
 -   Method：`POST`
 -   Content-Type：`application/json`
@@ -33,6 +31,7 @@
 | caller     | String   | 否       | "4444"                | 主叫号码                      |
 | callee     | String   | 否       | "4444"                | 被叫号码                      |
 | callId | String | 否 | "032f4f81cc7a4e5a902e41f511fbf0e9" | callId |
+| orderId | String | fou | "033f4f81cc7a4e5a902e41f511fbf010" | orderId |
 | size       | Integer  | 是       | 100                   | 每页大小（最大 100）          |
 | page       | Integer  | 是       | 1                     | 页数（从 1 开始）             |
 
@@ -51,6 +50,7 @@ body（application/json） 参数：
   "name": "NX0001",
   "caller": "4444",
   "callee": "4444",
+  "orderId": "1222222",
   "size": 100,
   "page": 1
 }
@@ -68,36 +68,37 @@ body（application/json） 参数：
 
 - data 参数：
 
-| 参数名             | 类型    | 说明                                                         |
-| ------------------ | ------- | ------------------------------------------------------------ |
-| agentName          | String  | 客服账号，可能为空                                           |
-| agentNickName      | String  | 客服昵称，可能为空                                           |
-| answered           | Boolean | 是否接听                                                     |
-| answerTime         | Long    | 呼叫接通时间（时间戳 毫秒）                                  |
-| callDuration       | Integer | 通话时长                                                     |
-| callee             | String  | 被叫号码                                                     |
-| caller             | String  | 主叫号码                                                     |
-| callId             | String  | 通话 id                                                      |
-| direction          | Integer | 呼叫方向，0:呼入,1:呼出,2:AICC                               |
-| dtmfKeys           | String  | dtmf 按键，多个时候使用英文逗号分割                          |
-| endTime            | Long    | 呼叫结束时间（时间戳 毫秒）                                  |
-| hangupBy           | Integer | 挂断方，挂断方,0:客服挂断,1:用户挂断,2:未知                  |
-| hangupCode         | Integer | 挂断原因码                    |
-| callStatus         | String  | 通话状态                                                     |
-| hangupReason       | String  | 挂断原因说明                                   |
-| inQueueTime        | Long    | 入队时间戳（时间戳 毫秒）                                |
-| leaveMsgUrl        | String  | 留言 url                                   |
-| orderId            | String  | 订单 id        |
-| other              | String  | 透传信息                                 |
-| intent             | String  | 意图名称                                                     |
-| outQueueTime       | Long    | 出队时间戳（时间戳 毫秒）                             |
-| queueDuration      | Integer | 排队时长（单位 秒）                        |
-| recordUrl          | String  | 录音 url |
-| ringDuration       | Integer | 响铃时长（单位 秒）                                  |
-| ringTime           | Long    | 呼叫响铃时间（时间戳 毫秒）                              |
-| startTime          | Long    | 呼叫开始时间（时间戳 毫秒）                             |
-| taskId             | String  | 任务 ID，direction=2时展示的AICC任务信息                         |
-| totalCustomerPrice | Double  | 费用                                     |
+| 参数名             | 类型    | 说明                                        |
+| ------------------ | ------- | ------------------------------------------- |
+| agentName          | String  | 客服账号，可能为空                          |
+| agentNickName      | String  | 客服昵称，可能为空                          |
+| answered           | Boolean | 是否接听                                    |
+| answerTime         | Long    | 呼叫接通时间（时间戳 毫秒）                 |
+| callDuration       | Integer | 通话时长                                    |
+| callee             | String  | 被叫号码                                    |
+| caller             | String  | 主叫号码                                    |
+| callId             | String  | 通话 id                                     |
+| orderId            | String  | orderid                                     |
+| direction          | Integer | 呼叫方向，0:呼入,1:呼出,2:AICC              |
+| dtmfKeys           | String  | dtmf 按键，多个时候使用英文逗号分割         |
+| endTime            | Long    | 呼叫结束时间（时间戳 毫秒）                 |
+| hangupBy           | Integer | 挂断方，挂断方,0:客服挂断,1:用户挂断,2:未知 |
+| hangupCode         | Integer | 挂断原因码                                  |
+| callStatus         | String  | 通话状态                                    |
+| hangupReason       | String  | 挂断原因说明                                |
+| inQueueTime        | Long    | 入队时间戳（时间戳 毫秒）                   |
+| leaveMsgUrl        | String  | 留言 url                                    |
+| orderId            | String  | 订单 id                                     |
+| other              | String  | 透传信息                                    |
+| intent             | String  | 意图名称                                    |
+| outQueueTime       | Long    | 出队时间戳（时间戳 毫秒）                   |
+| queueDuration      | Integer | 排队时长（单位 秒）                         |
+| recordUrl          | String  | 录音 url                                    |
+| ringDuration       | Integer | 响铃时长（单位 秒）                         |
+| ringTime           | Long    | 呼叫响铃时间（时间戳 毫秒）                 |
+| startTime          | Long    | 呼叫开始时间（时间戳 毫秒）                 |
+| taskId             | String  | 任务 ID，direction=2时展示的AICC任务信息    |
+| totalCustomerPrice | Double  | 费用                                        |
 
 ## 响应示例
 
