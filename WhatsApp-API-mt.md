@@ -63,7 +63,7 @@ image | JsonObject| 否 | [参照请求示例](#图片消息请求示例)  | 图
 -- | -- | -- | -- | --
 link | String | 否（与id 二选一） | - | 图片的URL链接。必须是 HTTP/HTTPS URLs。
 id | String | 否（与link 二选一） | - | 图片的存储ID，通过Media接口上传文件后获得。
-caption | String | 否 | - | 图片描述
+caption | String | 否 | - | 图片描述,最大长度1024字符
 
 ***
 
@@ -79,7 +79,7 @@ video | JsonObject| 否 | [参照请求示例](#视频消息请求示例)  | 视
 -- | -- | -- | -- | --
 link | String | 否（与id 二选一） | - | 视频文件的URL链接。必须是 HTTP/HTTPS URLs。
 id | String | 否（与link 二选一） | - | 视频文件的存储ID，通过Media接口上传文件后获得。
-caption | String | 否 | - | 视频描述
+caption | String | 否 | - | 视频描述,最大长度1024字符
 
 ***
 
