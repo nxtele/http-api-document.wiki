@@ -37,8 +37,8 @@
     "hangupCause": "",
     "hangupCode": 0,
     "hangup": 0,
-    "recordFile": "https://remote.record.nxcloud.com/pns/20221219/228c76b1-a685-4b26-9e48-a8a1d14670d4.mp3"
-    "extensionCaller": "",
+    "recordFile": "https://remote.record.nxcloud.com/pns/20221219/228c76b1-a685-4b26-9e48-a8a1d14670d4.mp3",
+    "extensionCaller": "100024",
     "extensionCallee": "100025"
 }
 ```
