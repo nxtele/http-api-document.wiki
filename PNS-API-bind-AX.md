@@ -1,6 +1,6 @@
 ## 接口说明
-### A(`n`) X B(`n`)
-- A B 代表用户总机号，n代表分机号。
+### A(`n`) X (`n`)
+- A  代表用户总机号，n代表分机号。
 
 ### 请求url
 https://number.nxcloud.com/api/pns/
