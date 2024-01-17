@@ -10,24 +10,19 @@
 ### header参数：
 | **参数名** | **类型** | **必选** | **示例值**               | **说明**                                                 |
 | ------------ | ------------ | ------------ | -------------------------------- | ------------------------------------------------------------ |
-| accessKey    | String       | 是           | fmexxx3ki                    | 用户身份标识                                                 |
-| ts           | String       | 是           | 1655710885431                    | 当前请求的时间戳（单位是毫秒），牛信服务端允许用户端请求最大时间误差为60秒 |
-| bizType      | String       | 是           | 2                                | WhatsApp业务类型，取固定值“2”                      |
-| action       | String       | 是           | getRewardByPhone                 | WhatsApp业务操作，取固定值“getRewardByPhone”                     |
-| sign         | String       | 是           | 6e95xxx826 | API入参参数签名，[签名算法](https://github.com/nxtele/http-api-document/wiki/API接口调用约定) |
+| Authorization    | String       | 是           | Bearer **                    | 用户身份标识                                                 |
 
 ### body参数：
 参数名 | 类型 | 必选 | 示例值 | 说明
 -- | -- | -- | -- | --
-appkey| String | 是 | | 牛信云WhatsApp应用的appkey
 **phone** | String | 是 | 86158xxx1795 | 队长的手机号
+
 ####  
 ## 请求示例
 body（application/json） 参数：
 ```json
 {
-    "phone": "185xxx99",
-    "appkey": "jh42xxxd434"
+    "phone": "185xxx99"
 }
 ```
 
