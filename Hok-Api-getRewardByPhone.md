@@ -80,7 +80,7 @@ dt_event_time| string | 队长发起组队的时间，utc0
 {
     "code": 400,
     "message": "lack param phone.",
-    "data": {},
+    "data": null,
     "traceId": "cc78f981b03447299b1391fac586a833"
 }
 ```
