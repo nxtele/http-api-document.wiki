@@ -75,6 +75,16 @@ dt_event_time| string | 队长发起组队的时间，utc0
 }
 ```
 
+### 号码不存在
+```json
+{
+    "code": 0,
+    "message": "success",
+    "data": null,
+    "traceId": "40093389e5ab48feb8439d1a456ed9f2"
+}
+```
+
 ### 失败示例
 ```json
 {
