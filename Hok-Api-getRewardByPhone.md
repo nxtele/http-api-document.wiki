@@ -1,5 +1,6 @@
-# 查询消息模板
-通过API查询WhatsApp应用下的单个号码绑定的消息模板
+# 根据队长手机号查询奖励档次
+
+
 - URL：`https://whats-dev.nxtele.com:7771/hok/nx-hok/team/getRewardByPhone`
 - Method：`POST`
 - Content-Type：`application/json`
