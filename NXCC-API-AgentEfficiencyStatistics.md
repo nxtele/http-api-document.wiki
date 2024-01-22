@@ -28,6 +28,7 @@
 | **参数名**    | **类型** | **必选** | **示例值**          | **说明**                       |
 | ------------- | -------- | -------- | ------------------- | ------------------------------ |
 | userName      | String   | 否       | 0                   | 用户账号(邮箱或者NX开头的账号) |
+| groupName     | String   | 否       |                     | 坐席组名称                     |
 | tenantId      | Long     | 否       |                     | 团队id(可以在nxlink页面查询)   |
 | staticalType  | enum     | 是       | 0                   | 统计类型：0: 总计， 1:按天统计 |
 | startDateTime | String   | 是       | 2024-01-22 00:00:00 | 开始时间                       |
@@ -42,6 +43,7 @@ body（application/json）：
 ```json
 {
   "userName": "NXAgent0001",
+  "groupName": "NXGroup0001"
   "tenantId": 144,
   "staticalType": 0,
   "size": 20,
