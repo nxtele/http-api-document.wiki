@@ -37,29 +37,33 @@
     "hangupCause": "",
     "hangupCode": 0,
     "hangup": 0,
-    "recordFile": "https://remote.record.nxcloud.com/pns/20221219/228c76b1-a685-4b26-9e48-a8a1d14670d4.mp3"
+    "recordFile": "https://remote.record.nxcloud.com/pns/20221219/228c76b1-a685-4b26-9e48-a8a1d14670d4.mp3",
+    "extensionCaller": "100024",
+    "extensionCallee": "100025"
 }
 ```
 
 **回执结果说明**
 
-| 参数名         | 类型   | 说明                                        |
-| -------------- | ------ | ------------------------------------------- |
-| id             | int64  | 话单ID                                      |
-| businessId     | string | 业务id                                      |
-| customerBindId | string | 客户绑定id                                  |
-| bindId         | string | 绑定id                                      |
-| callId         | string | 呼叫id                                      |
-| did            | string | did号码                                     |
-| caller         | string | 通话双方-主叫号码                           |
-| callee         | string | 通话双方-被叫号码                           |
-| callStatus     | int64  | 通话状态信息，0:未知，1:正常结束,2:异常结束 |
-| callStatusMsg  | string | 通话状态具体原因（由fs提供）                |
-| duration       | int64  | 通话耗时，单位为秒                          |
-| startAt        | int64  | 通话开始时间戳，单位为秒                    |
-| answerAt       | int64  | 通话接听时间戳，单位为秒                    |
-| hangupAt       | int64  | 通话挂断时间戳，单位为秒                    |
-| hangupCause      | string | 挂断原因。参考 https://www.nxcloud.com/document/nxphone/hang-up-explained                                |
-| hangupCode      | int64 | 错误原因的q850描述。参考 https://www.nxcloud.com/document/nxphone/hang-up-explained                               |
-| hangup      | int64 | 挂断方 0-主叫挂断，1-被叫挂断                                |
-| recordFile     | string | 通话状态录音文件                            |
+| 参数名         | 类型   | 说明                                                                        |
+| -------------- | ------ |---------------------------------------------------------------------------|
+| id             | int64  | 话单ID                                                                      |
+| businessId     | string | 业务id                                                                      |
+| customerBindId | string | 客户绑定id                                                                    |
+| bindId         | string | 绑定id                                                                      |
+| callId         | string | 呼叫id                                                                      |
+| did            | string | did号码                                                                     |
+| caller         | string | 通话双方-主叫号码                                                                 |
+| callee         | string | 通话双方-被叫号码                                                                 |
+| callStatus     | int64  | 通话状态信息，0:未知，1:正常结束,2:异常结束                                                 |
+| callStatusMsg  | string | 通话状态具体原因（由fs提供）                                                           |
+| duration       | int64  | 通话耗时，单位为秒                                                                 |
+| startAt        | int64  | 通话开始时间戳，单位为秒                                                              |
+| answerAt       | int64  | 通话接听时间戳，单位为秒                                                              |
+| hangupAt       | int64  | 通话挂断时间戳，单位为秒                                                              |
+| hangupCause      | string | 挂断原因。参考 https://www.nxcloud.com/document/nxphone/hang-up-explained        |
+| hangupCode      | int64 | 错误原因的q850描述。参考 https://www.nxcloud.com/document/nxphone/hang-up-explained |
+| hangup      | int64 | 挂断方 0-主叫挂断，1-被叫挂断                                                         |
+| recordFile     | string | 通话状态录音文件                                                                  |
+| extensionCaller      | string | 主叫的分机号，如果无分机号，则为空                                                         |
+| extensionCallee     | string | 被叫的分机号，如果无分机号，则为空                                                         |
