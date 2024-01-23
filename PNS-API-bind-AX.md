@@ -23,7 +23,7 @@ https://number.nxcloud.com/api/pns/
 | customerBindId | 否  | string | 客户自定义的绑定id（由客户决定，需要保证唯一），可为空                             |
 | flag           | 否  | int | 其他标识,比特组合,0:none,1:录音                                    |
 | expireSecond   | 是  | int | 过期秒数,若是为0，代表不过期                                          |
-| dtmfDelayTime   | 否  | int | 延迟按键时间，用于自动输入分机号场景，需大于收号等待时间                             |
+| dtmfDelayTime   | 否  | int | 延迟按键时间，单位：秒，仅用于自动输入分机号场景，需大于收号等待时间。            |
 
 ## 返回参数
 | 参数名    | 类型   | 说明                        |
