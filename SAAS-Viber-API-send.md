@@ -1,6 +1,6 @@
 # 发送消息
 
-通过API发起WhatsApp号码消息发送服务
+通过API发起Viber号码消息发送服务
 
 - URL：`https://api.nxcloud.com/saas/viber/send`
 - Method：`POST`
