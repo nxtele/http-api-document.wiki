@@ -39,6 +39,8 @@ POST /api/v3/orderCallback
     "callEndTs": 0,
     "callDuration": 0,
     "callAudioUrl": "string",
+    "hangupCause": "string",
+    "termSipCode": "string",
     "intents": [
       {
         "intentID": "string",
@@ -61,7 +63,8 @@ POST /api/v3/orderCallback
       "agentLabel": "string",
       "manualCallStart": 0,
       "manualCallAnswer": 0,
-      "manualCallEnd": 0
+      "manualCallEnd": 0,
+      "manualHangupBy": 0
     },
     "params": [
       {
@@ -99,6 +102,8 @@ POST /api/v3/orderCallback
 |»» callEndTs|body|integer| 是 | 通话挂断时间戳|none|
 |»» callDuration|body|integer| 是 | 通话接听秒数|none|
 |»» callAudioUrl|body|string| 是 | 通话录音Url|通话录音url（有效期3个月），格式为wav,形如https://xxxx.wav|
+|»» hangupCause| body   | string   | 是   | 挂断原因                                    | none                                                         |
+| »» termSipCode       | body   | string   | 是   | sipCode                                     |none|
 |»» intents|body|[object]| 是 | 意向|可通过查询该任务所属话术模板的意向标签设置获取|
 |»»» intentID|body|string| 是 | 意向标签id|none|
 |»»» intentTag|body|string| 是 | 意向标签tag|可通过查询该任务所属话术模板的意向标签设置获取|
@@ -116,6 +121,7 @@ POST /api/v3/orderCallback
 |»»» manualCallStart|body|integer| 是 | 转人工开始时间戳|none|
 |»»» manualCallAnswer|body|integer| 是 | 转人工接通时间戳|none|
 |»»» manualCallEnd|body|integer| 是 | 转人工结束时间戳|none|
+|»»» manualHangupBy|body|integer| 是 | 被谁挂断了0：none，1：坐席挂断，2：用户挂断 |none|
 |»» params|body|[object]| 否 | 变量|none|
 |»»» name|body|string| 是 | 变量名|none|
 |»»» value|body|string| 是 | 变量值|none|
@@ -144,6 +150,10 @@ POST /api/v3/orderCallback
 |»» callStatus|17|通话结束-黑名单号码|
 |»» callStatus|18|通话结束-用户叫停|
 |»» callStatus|21|通话结束-无效号码(号码检测非法,不满足当地号段)|
+|»» callStatus| 22   | 通话结束-响铃不接                              |
+| »» callStatus       | 23   | 通话结束-拨打没响应                            |
+| »» callStatus       | 24   | 通话结束-早媒体-语音信箱                       |
+| »» callStatus       | 25   |通话结束-响铃过长|
 |»»» smsSendTs|0|未发送|
 |»»» smsSendTs|1|已发送|
 |»»» smsSendTs|2|发送成功|
