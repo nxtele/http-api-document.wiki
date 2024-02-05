@@ -138,6 +138,10 @@ Viber
 * [发送消息](https://github.com/nxtele/http-api-document/wiki/Viber-API-mt)
 * [webhook](https://github.com/nxtele/http-api-document/wiki/Viber-webhook)
 
+Viber
+* [发送消息](https://github.com/nxtele/http-api-document/wiki/Zalo-API-mt)
+* [webhook](https://github.com/nxtele/http-api-document/wiki/Zalo-webhook)
+
 Super Message API
 * [发送消息](https://github.com/nxtele/http-api-document/wiki/Super-Message-API-mt) (新接口，未启用)
 * [webhook](https://github.com/nxtele/http-api-document/wiki/Super-Message-API-webhook) (新接口，未启用)
