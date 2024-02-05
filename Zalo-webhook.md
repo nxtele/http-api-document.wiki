@@ -1,0 +1,62 @@
+# 消息回调服务
+对提供的webhook地址，进行Zalo业务相关的推送信息（目前支持推送[消息回执](#消息回执)，[消息回复](#消息回复)）
+
+## 消息回执
+下发Zalo消息后，对消息状态进行回执推送
+- URL：`dr_webhook`
+- Method：`POST`
+- Content-Type：`application/json`
+
+### 回执参数
+- body 参数：
+
+参数名 | 类型 | 说明
+-- | -- | --
+status | String | 回执状态（[delivered](#delivered)）
+requestId | String | 消息发送请求标识
+code | Number | 状态码（[状态码说明](#状态码说明)）
+message | String | 状态码信息
+sendTime | String | 发送时间
+cost | Object | 费用信息（[delivered](#delivered)显示）
+
+- cost json obj:
+
+参数名 | 类型 | 说明
+-- | -- | --
+currency | String | 币种
+originalPrice | Number | 原币价格
+
+### 回执示例
+
+#### delivered
+```json
+{
+    "status": "delivered",
+    "requestId": "f6a7d49946094857ae02812969a83056",
+    "code": 17003,
+    "message": "Zalo message has delivered",
+    "sendTime": "2023-07-13 15:12:11",
+    "cost": {
+        "currency": "USD",
+        "originalPrice": 4.1234
+    }
+}
+```
+
+
+## 状态码说明
+
+code | message | 解决办法
+-- | -- | --
+1100 | Customer does not exist / Status is unavailable | 账号状态异常，联系业务人员处理账号问题
+1102 | Insufficient balance | 账号余额不足，请联系业务人员充值
+9000 | Request parameter error | 参数缺失，请检查必须的参数
+9001 | System business error | 系统业务错误，请联系技术人员排除问题
+9002 | Phone number error | 非法号码，请检查号码正确性
+9003 | Customer APP does not exist / Status is unavailable | 应用状态异常，联系业务人员处理云平台应用创建/禁用问题
+9004 | Customer APP does not have quotation | 应用报价缺失，联系业务人员处理应用报价问题
+9005 | Missing customer APP routes | 应用路由缺失，请联系技术人员排查路由
+9999 | Unknown error | 请联系技术人员排除问题
+17003 | Zalo message has delivered | 消息已送达
+17004 | Zalo send error | Zalo官方发送失败错误信息
+17005 | Zalo engine api timeout | Zalo发送超时
