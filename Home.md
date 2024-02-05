@@ -131,6 +131,11 @@ Viber
 * [发送消息](https://github.com/nxtele/http-api-document/wiki/Viber-API-mt)
 * [webhook](https://github.com/nxtele/http-api-document/wiki/Viber-webhook)
 
+
+Zalo
+* [发送消息](https://github.com/nxtele/http-api-document/wiki/Zalo-API-mt)
+* [webhook](https://github.com/nxtele/http-api-document/wiki/Zalo-webhook)
+
 隐私号
 * [提交AB进行绑定](https://github.com/nxtele/http-api-document/wiki/PNS-API-bind)
 * [提交AB绑定（带分机号）](https://github.com/nxtele/http-api-document/wiki/PNS-API-bind-extension)
