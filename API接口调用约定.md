@@ -34,6 +34,7 @@
 | 6          | OTA         |
 | 7          | Viber       |
 | 8          |voice语音业务       |
+| 9          |Zalo 通知服务业务       |
 
 <a name="yFiqL"></a>
 
