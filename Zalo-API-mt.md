@@ -1,5 +1,5 @@
 # 发送消息
-通过API发起Viber号码消息发送服务
+通过API发起zalo号码消息发送服务
 - URL：`https://api2.nxcloud.com/api/zalo/mt`
 - Method：`POST`
 - Content-Type：`application/json`
@@ -26,8 +26,8 @@
 参数名 | 类型 | 必选 | 示例值 | 说明
 -- | -- | -- | -- | --
 appkey | String | 是 | pem28kje | 应用appkey
-phone | String | 是 | 86158xxxx1795 | 消息接收方的Viber号码，需要带国码。如86158xxxx1795
-functionType | String | 是 | template | Viber消息功能类型，消息支持以下功能类型的发送：<br> `template` <br>
+phone | String | 是 | 86158xxxx1795 | 消息接收方的zalo号码，需要带国码。如86158xxxx1795
+functionType | String | 是 | template | zalo消息功能类型，消息支持以下功能类型的发送：<br> `template` <br>
 messageData | JsonObject | 是 | [参照请求示例](#请求示例) | zalo消息体参数
 
 #### 消息功能类型
