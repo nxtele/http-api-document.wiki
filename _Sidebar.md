@@ -138,7 +138,7 @@ Viber
 * [发送消息](https://github.com/nxtele/http-api-document/wiki/Viber-API-mt)
 * [webhook](https://github.com/nxtele/http-api-document/wiki/Viber-webhook)
 
-Zalo
+Zalo ZNS
 * [发送消息](https://github.com/nxtele/http-api-document/wiki/Zalo-API-mt)
 * [webhook](https://github.com/nxtele/http-api-document/wiki/Zalo-webhook)
 
