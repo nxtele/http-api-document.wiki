@@ -33,7 +33,7 @@ messageData | JsonObject | 是 | [参照请求示例](#请求示例) | zalo消�
 #### 消息功能类型
 
 1. template：
-- [参照template请求示例](#text请求示例)
+- [参照template请求示例](#template请求示例)
 - messageData 参数：
 
 参数名 | 类型 | 必选 | 示例值 | 说明
