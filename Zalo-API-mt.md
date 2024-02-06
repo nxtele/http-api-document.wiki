@@ -1,6 +1,6 @@
 # 发送消息
 通过API发起zalo号码消息发送服务
-- URL：`https://api2.nxcloud.com/api/zalo/mt`
+- URL：`https://api.nxcloud.com/v1/zalo/mt`
 - Method：`POST`
 - Content-Type：`application/json`
 - 需要鉴权：`是`
