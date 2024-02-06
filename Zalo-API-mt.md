@@ -26,7 +26,7 @@
 参数名 | 类型 | 必选 | 示例值 | 说明
 -- | -- | -- | -- | --
 appkey | String | 是 | pem28kje | 应用appkey
-phone | String | 是 | 86158xxxx1795 | 消息接收方的zalo号码，需要带国码。如86158xxxx1795
+phone | String | 是 | 848xxxx1795 | 消息接收方的zalo号码，需要带国码。如848xxxx1795
 functionType | String | 是 | template | zalo消息功能类型，消息支持以下功能类型的发送：<br> `template` <br>
 messageData | JsonObject | 是 | [参照请求示例](#请求示例) | zalo消息体参数
 
