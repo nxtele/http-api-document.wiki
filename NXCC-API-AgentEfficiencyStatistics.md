@@ -74,7 +74,6 @@ body（application/json）：
 | answerCountInTen               | integer(int32)    | 10秒内应答数                                             |
 | answerCountInTwenty            | integer(int32)    | 20秒内应答数                                             |
 | calcDay                        | string(date-time) | 统计日期                                                 |
-| dissatisfiedCount              | integer(int32)    | 不满意数                                                 |
 | evaluateCount                  | integer(int32)    | 客户评价数                                               |
 | groupName                      | string            | 坐席组名称                                               |
 | inAgentNoanswerCount           | integer(int32)    | 呼入坐席未接听次数(坐席未接)                             |
@@ -96,6 +95,7 @@ body（application/json）：
 | outCount                       | integer(int32)    | 坐席呼出次数                                             |
 | outNoanswerCount               | integer(int32)    | 坐席呼出未接听数                                         |
 | satisfiedAndVerySatisfiedCount | integer(int32)    | 非常满意、满意数                                         |
+| dissatisfiedCount              | integer(int32)    | 不满意数                                                 |
 | satisfiedAndVerySatisfiedRate  | string            | 客户满意率(非常满意、满意数÷客户评价数)                  |
 
 ## 响应示例
@@ -114,7 +114,6 @@ body（application/json）：
         "answerCountInTen": 0,
         "answerCountInTwenty": 0,
         "calcDay": "2019-08-24 14:15:22",
-        "dissatisfiedCount": 0,
         "evaluateCount": 0,
         "groupName": "string",
         "inAgentNoanswerCount": 0,
@@ -135,6 +134,7 @@ body（application/json）：
         "outCallDurationAvgTime": 0,
         "outCount": 0,
         "outNoanswerCount": 0,
+        "dissatisfiedCount": 0,
         "satisfiedAndVerySatisfiedCount": 0,
         "satisfiedAndVerySatisfiedRate": "string"
       }

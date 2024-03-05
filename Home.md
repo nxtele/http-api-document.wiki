@@ -26,15 +26,16 @@
 * [语音记录查询](https://github.com/nxtele/http-api-document/wiki/语音记录查询)
 
 云呼叫中心（坐席部分）
-* [呼叫中心SDK](https://github.com/nxtele/nxcc)
-* [通话记录查询](https://github.com/nxtele/http-api-document/wiki/NXCC-API-cdrQuery)
-* [通过自定义orderId查询通话记录](https://github.com/nxtele/http-api-document/wiki/NXCC-API-cdrQueryByOrder)
+* [Web SDK](https://github.com/nxtele/nxcc)
+* [Iframe集成](https://github.com/nxtele/http-api-document/wiki/NXCC-Iframe)
+* [手动拨号通话记录查询](https://github.com/nxtele/http-api-document/wiki/NXCC-API-cdrQuery)
+* [通过orderId查询](https://github.com/nxtele/http-api-document/wiki/NXCC-API-cdrQueryByOrder)
 * [手动拨号记录回调](https://github.com/nxtele/http-api-document/wiki/NXCC-API-webhook)
 * [坐席信息查询](https://github.com/nxtele/http-api-document/wiki/NXCC-API-agentInfo)
 * [坐席状态查询](https://github.com/nxtele/http-api-document/wiki/NXCC-API-agentStatus)
 * [坐席组查询](https://github.com/nxtele/http-api-document/wiki/NXCC-API-queueAgents)
 * [坐席组更新成员](https://github.com/nxtele/http-api-document/wiki/NXCC-API-queueAgentsUpdate)
-* [坐席效率统计](https://github.com/nxtele/http-api-document/wiki/NXCC-API-AgentEfficiencyStatistics)
+* [坐席效率统计](https://github.com/nxtele/http-api-document/wiki/NXCC-API-agentEfficiencyStatistics)
 <!-- * [创建AI外呼任务](https://github.com/nxtele/http-api-document/wiki/NXCC-API-CreateCallTask) -->
 
 云呼叫中心（自动外呼部分）
