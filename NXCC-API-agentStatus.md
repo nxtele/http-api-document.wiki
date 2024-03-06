@@ -27,12 +27,12 @@
 
 ### body ：
 
-| **参数名**    | **类型**                    | **必选** | **示例值**          | **说明**                       |
-| ------------- | --------------------------- | -------- | ------------------- | ------------------------------ |
-| tenantId      | Integer                     | Y        | 144                 | 团队ID, 从牛信页面查询到并配置 |
-| userName      | string                      | Y        | NX10000001          | 用户账号(邮箱或者NX开头的账号) |
-| startDateTime | String(yyyy-mm-dd hh:mm:ss) | Y        | 2024-01-08 00:00:00 | 开始时间                       |
-| endDateTime   | String(yyyy-mm-dd hh:mm:ss) | Y        | 2024-01-08 23:59:59 | 结束时间                       |
+| **参数名**    | **类型** | **必选** | **示例值** | **说明**                       |
+| ------------- | -------- | -------- | ---------- | ------------------------------ |
+| tenantId      | Integer  | Y        | 144        | 团队ID, 从牛信页面查询到并配置 |
+| userName      | string   | Y        | NX10000001 | 用户账号(邮箱或者NX开头的账号) |
+| startDateTime | long     | Y        | 1704643200 | 开始时间(时间戳)               |
+| endDateTime   | long     | Y        | 1704729600 | 结束时间(时间戳)               |
 
 ## 请求示例
 
@@ -42,8 +42,8 @@ body（application/json）：
 {
   "tenantId": 144,
   "userName": "NXAgent0001",
-  "startDateTime":"2024-01-08 00:00:00",
-  "endDateTime":"2024-01-08 23:59:59"
+  "startDateTime":"1704643200",
+  "endDateTime":"1704729600"
 }
 ```
 
@@ -72,6 +72,13 @@ body（application/json）：
 | idleDuration    | Integer |          | 示闲时长(s)                                                  |
 | callingDuration | Integer |          | 通话时长(s)                                                  |
 | ringingDuration | Integer |          | 振铃时长(s)                                                  |
+| meetingDuration | Integer |          | 休息-会议时长(s)                                             |
+| eatingDuration  | Integer |          | 休息-吃饭时长(s)                                             |
+| wcDuration      | Integer |          | 休息-厕所时长(s)                                             |
+| sleepDuration   | Integer |          | 休息-睡觉时长(s)                                             |
+| otherDuration   | Integer |          | 休息-其他会议时长(s)                                         |
+
+
 
 
 
@@ -87,8 +94,8 @@ body（application/json）：
     "data": [
         {
             "sipNumber": "NXAgent000011",
-      	    "nickName": "example1",
-     	    "userName": "example@nxcloud.com",
+            "nickName": "example1",
+            "userName": "example@nxcloud.com",
             "status": 1,
             "busyDuration": 10,
             "wrapupDuration": 0,
@@ -98,8 +105,8 @@ body（application/json）：
         },
         {
             "sipNumber": "NXAgent000012",
-      	    "nickName": "example2",
-     	    "userName": "example@nxcloud.com",
+            "nickName": "example2",
+            "userName": "example@nxcloud.com",
             "status": 3,
             "busyDuration": 10,
             "wrapupDuration": 10,
