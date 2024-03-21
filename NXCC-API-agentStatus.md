@@ -61,22 +61,23 @@ body（application/json）：
 
 - data ：
 
-| name            | type    | Required | Description                                                  |
-| --------------- | ------- | -------- | ------------------------------------------------------------ |
-| nickName        | string  | N        | 坐席昵称                                                     |
-| userName        | string  | Y        | 坐席账号                                                     |
-| sipNumber       | string  | Y        | sip账号(唯一值，不可修改)                                    |
-| status          | string  | Y        | 状态(0-登出，1-示闲，2-通话中，3-示忙，4-话后整理，5-振铃中) |
-| busyDuration    | Integer |          | 示忙时长(s)                                                  |
-| wrapupDuration  | Integer |          | 话后整理时长(s)                                              |
-| idleDuration    | Integer |          | 示闲时长(s)                                                  |
-| callingDuration | Integer |          | 通话时长(s)                                                  |
-| ringingDuration | Integer |          | 振铃时长(s)                                                  |
-| meetingDuration | Integer |          | 休息-会议时长(s)                                             |
-| eatingDuration  | Integer |          | 休息-吃饭时长(s)                                             |
-| wcDuration      | Integer |          | 休息-厕所时长(s)                                             |
-| sleepDuration   | Integer |          | 休息-睡觉时长(s)                                             |
-| otherDuration   | Integer |          | 休息-其他会议时长(s)                                         |
+| name            | type    | Required | Description               |
+| --------------- | ------- | -------- | ------------------------- |
+| nickName        | string  | N        | 坐席昵称                  |
+| userName        | string  | Y        | 坐席账号                  |
+| sipNumber       | string  | Y        | sip账号(唯一值，不可修改) |
+| busyDuration    | Integer |          | 示忙时长(s)               |
+| wrapupDuration  | Integer |          | 话后整理时长(s)           |
+| idleDuration    | Integer |          | 示闲时长(s)               |
+| callingDuration | Integer |          | 通话时长(s)               |
+| ringingDuration | Integer |          | 振铃时长(s)               |
+| meetingDuration | Integer |          | 休息-会议时长(s)          |
+| eatingDuration  | Integer |          | 休息-吃饭时长(s)          |
+| wcDuration      | Integer |          | 休息-厕所时长(s)          |
+| sleepDuration   | Integer |          | 休息-睡觉时长(s)          |
+| otherDuration   | Integer |          | 休息-其他会议时长(s)      |
+| loginTimeStamp  | Long    |          | 坐席登录时间(时间戳)      |
+| logoutTimeStamp | Long    |          | 坐席登出时间(时间戳)      |
 
 
 
@@ -96,23 +97,36 @@ body（application/json）：
             "sipNumber": "NXAgent000011",
             "nickName": "example1",
             "userName": "example@nxcloud.com",
-            "status": 1,
             "busyDuration": 10,
             "wrapupDuration": 0,
             "idleDuration": 0,
             "callingDuration": 0,
-            "ringingDuration": 0
+            "ringingDuration": 0,
+            "meetingDuration": 0,
+            "eatingDuration": 0,
+            "wcDuration": 0,
+            "sleepDuration": 0,
+            "otherDuration": 0,
+            "loginTimeStamp": 1710491315,
+            "logoutTimeStamp": 1711023817
+            
         },
         {
             "sipNumber": "NXAgent000012",
             "nickName": "example2",
             "userName": "example@nxcloud.com",
-            "status": 3,
             "busyDuration": 10,
             "wrapupDuration": 10,
             "idleDuration": 200,
             "callingDuration": 50,
-            "ringingDuration": 10
+            "ringingDuration": 10,
+            "meetingDuration": 0,
+            "eatingDuration": 0,
+            "wcDuration": 0,
+            "sleepDuration": 0,
+            "otherDuration": 0,
+            "loginTimeStamp": 1710491315,
+            "logoutTimeStamp": 1711023817
         }
     ]
 }
