@@ -31,7 +31,7 @@
 | ---------- | -------- | -------- | ---------- | ------------------------------ |
 | tenantId   | Integer  | Y        | 144        | 团队ID, 从牛信页面查询到并配置 |
 | userName   | String   | N        |            | 用户账号(邮箱或者NX开头的账号) |
-| size       | Integer  | Y        | 100        | Page Size (最大100)            |
+| size       | Integer  | Y        | 200        | Page Size (最大200)            |
 | page       | Integer  | Y        | 1          | Page Number (从 1开始)         |
 
 ## 请求示例
