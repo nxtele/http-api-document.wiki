@@ -33,6 +33,7 @@
 * [Web SDK](https://github.com/nxtele/nxcc)
 * [Iframe集成](https://github.com/nxtele/http-api-document/wiki/NXCC-Iframe)
 * [手动拨号通话记录查询](https://github.com/nxtele/http-api-document/wiki/NXCC-API-cdrQuery)
+* [cdr信息查询](https://github.com/nxtele/http-api-document/wiki/NXCC-API-cdrQuery)
 * [通过orderId查询](https://github.com/nxtele/http-api-document/wiki/NXCC-API-cdrQueryByOrder)
 * [手动拨号记录回调](https://github.com/nxtele/http-api-document/wiki/NXCC-API-webhook)
 * [坐席信息查询](https://github.com/nxtele/http-api-document/wiki/NXCC-API-agentInfo)
