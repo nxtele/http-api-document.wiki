@@ -40,14 +40,14 @@ dr_webhook | String | 否 | https://test.com/webhook| 消息状态回调会优�
 
 参数名 | 类型 | 必选 | 示例值 | 说明
 -- | -- | -- | -- | --
-context | JsonObject| 否 | [参照请求示例](#文本消息请求示例) | 文本消息引用内容
+context | JsonObject| 否 | [参照请求示例](#文本消息请求示例) | 此对象包含您所回复的之前的消息ID
 text | JsonObject| 否 | [参照请求示例](#文本消息请求示例) | 文本消息内容，type=text必填
 
 - context object参数：
 
 参数名 | 类型 | 必选 | 示例值 | 说明
 -- | -- | -- | -- | --
-message_id | String | 是 | - | 引用消息ID
+message_id | String | 是 | - | 消息ID
 
 - text object参数：
 
