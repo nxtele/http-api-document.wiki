@@ -292,6 +292,24 @@ body（application/json） 参数：
 }
 ```
 
+```json
+{
+    "appkey": "f543ertg",
+    "business_phone": "185xxxx8399",
+    "messaging_product": "whatsapp",
+    "recipient_type": "individual",
+    "to": "86136xxxx9759",
+    "type": "text",
+    "context": {
+        "message_id": "wa.dfdadadfdfdfdcaxxxxxx"
+    },
+    "text": {
+        "body": "text-message-content",
+        "preview_url": false
+    }
+}
+```
+
 ### 图片消息请求示例
 body（application/json） 参数：
 ```json
