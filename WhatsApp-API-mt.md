@@ -47,7 +47,7 @@ text | JsonObject| 否 | [参照请求示例](#文本消息请求示例) | 文�
 
 参数名 | 类型 | 必选 | 示例值 | 说明
 -- | -- | -- | -- | --
-context | String | 是 | - | 引用消息ID
+message_id | String | 是 | - | 引用消息ID
 
 - text object参数：
 
