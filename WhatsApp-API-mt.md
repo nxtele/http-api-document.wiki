@@ -920,7 +920,7 @@ body（application/json） 参数：
     "to": "86136xxxx9759",
     "type": "interactive",
      "interactive": {
-     "type": "product",
+     "type": "flow",
      "body": {
        "text": "optional body text"
      },
