@@ -40,7 +40,7 @@ dr_webhook | String | 否 | https://test.com/webhook| 消息状态回调会优�
 
 参数名 | 类型 | 必选 | 示例值 | 说明
 -- | -- | -- | -- | --
-context | JsonObject| 否 | [参照请求示例](#文本消息请求示例) | 此对象包含您所回复的之前的消息ID
+context | JsonObject| 否 | [参照请求示例](#引用消息请求示例) | 此对象包含您所回复的之前的消息ID
 text | JsonObject| 否 | [参照请求示例](#文本消息请求示例) | 文本消息内容，type=text必填
 
 - context object参数：
@@ -292,6 +292,7 @@ body（application/json） 参数：
 }
 ```
 
+### 引用消息请求示例
 ```json
 {
     "appkey": "f543ertg",
@@ -301,7 +302,7 @@ body（application/json） 参数：
     "to": "86136xxxx9759",
     "type": "text",
     "context": {
-        "message_id": "wa.dfdadadfdfdfdcaxxxxxx"
+        "message_id": "<meta_message_id>"
     },
     "text": {
         "body": "text-message-content",
@@ -959,13 +960,12 @@ body（application/json） 参数：
     "to": "86136xxxx9759",
     "type": "reaction",
      "reaction": {
-     "message_id": "wamid.HBgNODYxMzE2MzczMTQ2NxUCABIYEkVCQkE4NjdGRUE5RDgyQzg0RAA=",
+     "message_id": "<meta_message_id>",
      "emoji": "❤️"
    }
 }
 
 ```
-
 
 ## 响应参数
 
