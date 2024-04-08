@@ -215,9 +215,6 @@ action | JsonObject | 是 | - | 行为
 |---------|------|----|------|----------------------------------------------------|
 | type     | string | 是  | -    | 您希望使用的标题类型。支持的值：<br>text：用于列表消息、回复按钮和多商品消息。 |
 | text     | string | 条件 | -    | 标题的文本。格式允许使用表情符号，<br>最大长度：60个字符。如果type设置为text，则此字段为必填。 |
-| document | JsonObject | 条件 | -    | 包含此文档的媒体对象。如果type设置为document，则此字段为必填。                  |
-| image    | JsonObject | 条件 | -    | 包含此图片的媒体对象。如果type设置为image，则此字段为必填。                     |
-| video    | JsonObject | 条件 | -    | 包含此视频的媒体对象。如果type设置为video，则此字段为必填。                     |
 
 
 - body object参数：
