@@ -1,6 +1,6 @@
 # 废弃已发布的流
 废弃已发布的流，流状态由DRAFT转换为DEPRECATED
-- URL：`https://api.nxcloud.com/v1/wa/m/deprecateFlow`
+- URL：`/v1/wa/m/flows/deprecateFlow`
 - Method：`POST`
 - Content-Type：`application/json`
 - 需要鉴权：`是`
