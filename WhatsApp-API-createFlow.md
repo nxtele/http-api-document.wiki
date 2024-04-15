@@ -1,7 +1,7 @@
 # 创建流
 创建新流，新流以DRAFT状态存在，此时您可以通过上传更新的JSON文件来更改流。
 
-- URL：`https://api.nxcloud.com/v1/wa/m/createFlow`
+- URL：`/v1/wa/m/flows/createFlow`
 - Method：`POST`
 - Content-Type：`application/json`
 - 需要鉴权：`是`
@@ -28,7 +28,7 @@
 参数名 | 类型 | 必选 | 示例值 | 说明
 -- | -- | -- | -- | --
 appkey| String | 是 | | 牛信云WhatsApp应用的appkey
-**business_phone** | String | 是 | 86158xxx1795 | 商户的WhatsApp号码列表，需要带国码,如185xxx99
+**phone** | String | 是 | 86158xxx1795 | 商户的WhatsApp号码列表，需要带国码,如185xxx99
 messaging_product | String | 是 | whatsapp | 发送消息的通道，应用于WhatsApp消息的发送时，值必须为“whatsapp”
 name| String | 是 | 这是流的名称 | 流名称
 categories| Array[String] | 是 | ["SIGN_UP"] | 流类别列表。可以有多个值，但至少需要一个。值列表：SIGN_UP,SIGN_IN,APPOINTMENT_BOOKING,LEAD_GENERATION,CONTACT_US,CUSTOMER_SUPPORT,SURVEY,OTHER
@@ -44,7 +44,7 @@ body（application/json） 参数：
 {
     "appkey": "8eoxxxos",
     "messaging_product": "whatsapp",
-    "business_phone": "86185xxx99",
+    "phone": "86185xxx99",
     "name": "这是流的名称",
     "categories": ["SIGN_UP"]
 }
