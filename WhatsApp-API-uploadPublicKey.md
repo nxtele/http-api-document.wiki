@@ -1,6 +1,6 @@
 # 上传业务公钥
 上传业务公钥。
-- URL：`https://api.nxcloud.com/v1/wa/m/uploadPublicKey`
+- URL：`/v1/wa/m/flows/uploadPublicKey`
 - Method：`POST`
 - Content-Type：`application/json`
 - 需要鉴权：`是`
@@ -23,7 +23,7 @@
 
 参数名 | 类型 | 必选 | 示例值 | 说明
 -- | -- | -- | -- | --
-**business_phone** | String | 是 | 86158xxx1795 | 商户的WhatsApp号码列表，需要带国码,如185xxx99
+**phone** | String | 是 | 86158xxx1795 | 商户的WhatsApp号码列表，需要带国码,如185xxx99
 messaging_product | String | 是 | whatsapp | 发送消息的通道，应用于WhatsApp消息的发送时，值必须为“whatsapp”
 business_public_key| String  | 是 | -----BEGIN PUBLIC KEY-----\r\n您的公钥\r\n-----END PUBLIC KEY----- | 公钥
 
