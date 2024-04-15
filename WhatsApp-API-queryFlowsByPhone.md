@@ -1,6 +1,6 @@
 # 根据whatsapp号码查询流列表
 根据流ID查询流信息
-- URL：`https://api.nxcloud.com/v1/wa/m/queryFlowsByPhone`
+- URL：`/v1/wa/m/flows/queryFlowsByPhone`
 - Method：`POST`
 - Content-Type：`application/json`
 - 需要鉴权：`是`
@@ -25,7 +25,7 @@
 参数名 | 类型 | 必选 | 示例值 | 说明
 -- | -- | -- | -- | --
 appkey| String | 是 | | 牛信云WhatsApp应用的appkey
-**business_phone** | String | 是 | 86158xxx1795 | 商户的WhatsApp号码列表，需要带国码,如185xxx99
+**phone** | String | 是 | 86158xxx1795 | 商户的WhatsApp号码列表，需要带国码,如185xxx99
 messaging_product | String | 是 | whatsapp | 发送消息的通道，应用于WhatsApp消息的发送时，值必须为“whatsapp”
 after| String | 否 | | 向后分页游标值
 before| String | 否 | | 向前分页游标值
