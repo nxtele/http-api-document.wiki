@@ -36,7 +36,7 @@ limit| integer| 否 | | 每页模板数量 (为空 limit则默认值为20)
 body（application/json） 参数：
 ```json
 {
-    "business_phone": "185xxx99",
+    "phone": "185xxx99",
     "appkey": "jh42xxxd434",
     "messaging_product": "whatsapp"
 }
