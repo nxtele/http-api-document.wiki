@@ -1180,7 +1180,7 @@ body参数：
 {
 	"value": {
 		"business_phone": "1669xxxx193",
-    "wabaId": "1049513xxxx7327",
+                "wabaId": "1049513xxxx7327",
 		"event": "REJECTED",
 		"time": 1713165587,
 		"message_template_id": "1084366229523542",
@@ -1216,8 +1216,8 @@ body参数：
 ```json
 {
 	"value": {
-    "business_phone": "1669xxxx193",
-    "wabaId": "1049513xxxx7327",
+                "business_phone": "1669xxxx193",
+                "wabaId": "1049513xxxx7327",
 		"event": "PAUSED",
 		"message_template_id": 6048,
 		"message_template_name": "welcome",
@@ -1237,8 +1237,8 @@ body参数：
 ```json
 {
 	"value": {
-    "business_phone": "1669xxxx193",
-    "wabaId": "1049513xxxx7327",
+                "business_phone": "1669xxxx193",
+                "wabaId": "1049513xxxx7327",
 		"event": "PENDING_DELETION",
 		"message_template_id": 1137,
 		"message_template_name": "<MY_TEMPLATE_NAME>",
@@ -1256,12 +1256,12 @@ body参数：
 ```json
 {
 	"value": {
-	  "business_phone": "1669xxxx193",
-    "wabaId": "1049513xxxx7327",
+	        "business_phone": "1669xxxx193",
+                "wabaId": "1049513xxxx7327",
 		"phone_number": "PHONE_NUMBER",
 		"event": "VERIFIED_ACCOUNT"
 	},
-  "field": "account_update"
+        "field": "account_update"
 }
 ```
 
@@ -1270,8 +1270,8 @@ body参数：
 ```json
 {
 	"value": {
-    "business_phone": "1669xxxx193",
-    "wabaId": "1049513xxxx7327",
+                "business_phone": "1669xxxx193",
+                "wabaId": "1049513xxxx7327",
 		"event": "DISABLED_UPDATE",
 		"ban_info": {
 			"waba_ban_state": [
@@ -1282,7 +1282,7 @@ body参数：
 			"waba_ban_date": "DATE"
 		}
 	},
-  "field": "account_update"
+        "field": "account_update"
 }
 ```
 
@@ -1291,8 +1291,8 @@ body参数：
 ```json
 {
 	"value": {
-    "business_phone": "1669xxxx193",
-    "wabaId": "1049513xxxx7327",
+                "business_phone": "1669xxxx193",
+                "wabaId": "1049513xxxx7327",
 		"event": "ACCOUNT_VIOLATION",
 		"violation_info": {
 			"violation_type": "VIOLATION_TYPE"
@@ -1307,8 +1307,8 @@ body参数：
 ```json
 {
 	"value": {
-	  "business_phone": "1669xxxx193",
-    "wabaId": "1049513xxxx7327",
+	        "business_phone": "1669xxxx193",
+                "wabaId": "1049513xxxx7327",
 		"event": "ACCOUNT_RESTRICTION",
 		"restriction_info": [
 			{
@@ -1326,11 +1326,11 @@ body参数：
 ```json
 {
 	"value": {
-	  "business_phone": "1669xxxx193",
-    "wabaId": "1049513xxxx7327",
-		"decision": "APPROVED"
+	   "business_phone": "1669xxxx193",
+           "wabaId": "1049513xxxx7327",
+	   "decision": "APPROVED"
 	},
-  "field": "account_review_update"
+        "field": "account_review_update"
 }
 ```
 
@@ -1339,10 +1339,10 @@ body参数：
 ```json
 {
 	"value": {
-    "business_phone": "1669xxxx193",
-    "wabaId": "1049513xxxx7327",
-		"phone_number": "1669xxxx193",
-		"event": "ACCOUNT_DELETED"
+             "business_phone": "1669xxxx193",
+             "wabaId": "1049513xxxx7327",
+	     "phone_number": "1669xxxx193",
+	     "event": "ACCOUNT_DELETED"
 	},
 	"field": "account_update"
 }
@@ -1354,7 +1354,7 @@ body参数：
 {
 	"value": {
 		"business_phone": "1669xxxx193",
-    "wabaId": "1049513xxxx7327",
+                "wabaId": "1049513xxxx7327",
 		"phone_number": "1669xxxx193",
 		"event": "PARTNER_REMOVED"
 	},
