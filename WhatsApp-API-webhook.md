@@ -1201,7 +1201,7 @@ body参数：
       "business_phone": "1669xxxx193",
       "wabaId": "1049513xxxx7327",
       "event": "FLAGGED",
-      "message_template_id": TEMPLATE-ID, 
+      "message_template_id": "TEMPLATE-ID", 
       "message_template_name": "My message template",
       "message_template_language": "en-US",
       "reason": null,
