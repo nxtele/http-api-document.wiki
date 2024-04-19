@@ -50,6 +50,8 @@ POST /callcentre/api/v3/createAndCall
     "startupType": 1,
     "startupAt": 0,
     "zoneSecond": 0,
+    "maxRingTime": 0,
+    "routeID": "",
     "dialAtWeekDay": "string",
     "dialAtUpHour": "string",
     "dialAtDownHour": "string",

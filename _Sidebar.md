@@ -51,6 +51,7 @@
 * [创建自动拨号任务并添加拨打名单](https://github.com/nxtele/http-api-document/wiki/Callbot-API-createTaskAndCall)
 * [任务控制(启动/暂停)](https://github.com/nxtele/http-api-document/wiki/Callbot-API-mgrTaskStatus)
 * [更新任务](https://github.com/nxtele/http-api-document/wiki/Callbot-API-updateTask)
+* [获取通话列表](https://github.com/nxtele/http-api-document/wiki/Callbot-API-callList)
 * [获取任务列表](https://github.com/nxtele/http-api-document/wiki/Callbot-API-taskList)
 * [获取拨打订单列表](https://github.com/nxtele/http-api-document/wiki/Callbot-API-orderList)
 * [停止订单拨打](https://github.com/nxtele/http-api-document/wiki/Callbot-API-stopOrder)
@@ -58,6 +59,8 @@
 * [通话维度回调](https://github.com/nxtele/http-api-document/wiki/Callbot-API-callCallback)
 * [订单维度拨打回调](https://github.com/nxtele/http-api-document/wiki/Callbot-API-orderCallback)
 * [任务状态回调](https://github.com/nxtele/http-api-document/wiki/Callbot-API-taskCallback)
+* [批次-导出最新批次数据](https://github.com/nxtele/http-api-document/wiki/Callbot-API-batchExportCall)
+* [批次-导入最新批次数据](https://github.com/nxtele/http-api-document/wiki/Callbot-API-batchImportCall)
 
 Flash Call
 * [发送FlashCall验证请求](https://github.com/nxtele/http-api-document/wiki/发送FlashCall验证请求)
