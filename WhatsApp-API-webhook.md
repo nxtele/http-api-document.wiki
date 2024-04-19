@@ -184,6 +184,198 @@ body参数：
   ]
 }
 ```
+```json
+{
+	"statuses": [
+		{
+			"id": "wamid.302061d8f10d47fea6136ba290a2bda7",
+			"errors": [
+				{
+					"code": 10000,
+					"meta_code": 132005,
+					"title": "Meta Error((#132005) Translated text too long)"
+				}
+			],
+			"recipient_id": "96650xxxx431",
+			"status": "failed",
+			"timestamp": "1713504965"
+		}
+	]
+}
+```
+```json
+{
+	"statuses": [
+		{
+			"id": "wamid.c14d12fc44d1439c92adf69b4e5a2a43",
+			"errors": [
+				{
+					"code": 10000,
+					"meta_code": 131009,
+					"title": "Meta Error((#131009) Parameter value is not valid)"
+				}
+			],
+			"recipient_id": "96650xxxx431",
+			"status": "failed",
+			"timestamp": "1713503819"
+		}
+	]
+}
+```
+```json
+{
+	"statuses": [
+		{
+			"id": "wamid.456b7a1001754b0a8518517868071de8",
+			"errors": [
+				{
+					"code": 10000,
+					"meta_code": 100,
+					"title": "Meta Error((#100) Invalid parameter)"
+				}
+			],
+			"recipient_id": "96650xxxx431",
+			"status": "failed",
+			"timestamp": "1713500742"
+		}
+	]
+}
+```
+```json
+{
+	"statuses": [
+		{
+			"id": "wamid.f4db92b1ce074156967ca64dfb9b500f",
+			"errors": [
+				{
+					"code": 10000,
+					"meta_code": 131026,
+					"title": "Meta Error((#131026) Receiver is incapable of receiving this message)"
+				}
+			],
+			"recipient_id": "96650xxxx431",
+			"status": "failed",
+			"timestamp": "1713491340"
+		}
+	]
+}
+```
+```json
+{
+	"statuses": [
+		{
+			"id": "wamid.db8cc8d4a8bb4a969df274e25857cca5",
+			"errors": [
+				{
+					"code": 10000,
+					"meta_code": 131000,
+					"title": "Meta Error((#131000) Something went wrong)"
+				}
+			],
+			"recipient_id": "96650xxxx431",
+			"status": "failed",
+			"timestamp": "1713472479"
+		}
+	]
+}
+```
+```json
+{
+	"statuses": [
+		{
+			"id": "wamid.3a9eefbbc792486da5850822dedcd8de",
+			"errors": [
+				{
+					"code": 10000,
+					"meta_code": 130429,
+					"title": "Meta Error((#130429) Rate limit hit)"
+				}
+			],
+			"recipient_id": "96650xxxx431",
+			"status": "failed",
+			"timestamp": "1713367837"
+		}
+	]
+}
+```
+```json
+{
+	"statuses": [
+		{
+			"id": "wamid.f9f92a5a951749898060a257bd5668bb",
+			"errors": [
+				{
+					"code": 10000,
+					"meta_code": 132000,
+					"title": "Meta Error((#132000) Number of parameters does not match the expected number of params)"
+				}
+			],
+			"recipient_id": "96650xxxx431",
+			"status": "failed",
+			"timestamp": "1713426137"
+		}
+	]
+}
+```
+```json
+{
+	"statuses": [
+		{
+			"id": "wamid.e8c6b1835fed401a8786ab1547ebf5af",
+			"errors": [
+				{
+					"code": 10000,
+					"meta_code": 10,
+					"title": "Meta Error((#10) Application does not have permission for this action)"
+				}
+			],
+			"recipient_id": "96650xxxx431",
+			"status": "failed",
+			"timestamp": "1712983756"
+		}
+	]
+}
+```
+```json
+{
+	"statuses": [
+		{
+			"id": "wamid.d7cbc64872dc46ffabf76b8087d39933",
+			"errors": [
+				{
+					"code": 10000,
+					"meta_code": 131056,
+					"title": "Meta Error((#131056) (Business Account, Consumer Account) pair rate limit hit)"
+				}
+			],
+			"recipient_id": "96650xxxx431",
+			"status": "failed",
+			"timestamp": "1712912513"
+		}
+	]
+}
+```
+```json
+{
+	"statuses": [
+		{
+			"id": "wamid.d7cbc64872dc46ffabf76b8087d39933",
+			"errors": [
+				{
+					"code": 10000,
+					"meta_code": 131008,
+					"title": "Meta Error((#131008) Parameter of type text is missing text value)"
+				}
+			],
+			"recipient_id": "96650xxxx431",
+			"status": "failed",
+			"timestamp": "1712912513"
+		}
+	]
+}
+
+```
+
 
 ## 消息回复
 
