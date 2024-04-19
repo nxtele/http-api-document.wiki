@@ -36,6 +36,7 @@ body参数：
 | id              | String                  | 消息ID（发送消息时返回的ID）                                 |
 | costs           | array[cost object]      | 费用信息                                                     |
 | meta_message_id | String                  | meta原始消息ID, 该字段不一定存在；<br> 发送引用消息时可能用到该字段值，id与meta_message_id <br>并存时使用meta_message_id作为被引用的消息id，否则使用id |
+| biz_opaque_callback_data | String                  | 发送消息时携带的追踪参数|
 
 
 - conversation object参数：
