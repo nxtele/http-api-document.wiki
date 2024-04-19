@@ -33,9 +33,19 @@ POST /callcentre/api/v3/createTask
     "startupType": 2,
     "startupAt": 48,
     "zoneSecond": 25,
+    "maxRingTime": 0,
+    "routeID": "",
     "dialAtWeekDay": "incididunt ullamco Lorem in",
     "dialAtUpHour ": "Duis nulla culpa laboris",
-    "dialAtDownHour": "sint non Lorem eiusmod"
+    "dialAtDownHour": "sint non Lorem eiusmod",
+    "maxRingTime": 0,
+    "routeID": "",
+    "manualCallSetting": {
+      "agentGroup": "string",
+      "dispatchType": 0,
+      "ratioCallRate": 0,
+      "predictCallRate": 0
+    }
   },
   "funcFlag": {
     "taskKeep": false,
@@ -125,6 +135,8 @@ POST /callcentre/api/v3/createTask
 |»» dialAtDownHour|body|string| 是 | 拨打小时（下半小时）|多个使用英文逗号分割，针对任务工作时间范围，取值范围为[0,23]，0: [00:30 ~ 01:00]可拨打，1:[01:30 ~ 02:00]可拨,...23:[23:30 ~ 24:00]可以拨打|
 |»» maxCall|body|integer| 是 | 机器人数量|呼叫最大并发数|
 |»» taskName|body|string| 是 | 任务名称|none|
+|»»routeID|body|string| 是 | 路由ID |none|
+|»» maxRingTime|body|integer| 是 | 最大响铃时长/秒 |最大响铃时长/秒|
 |»» taskCallbackUrl|body|string| 是 | 任务状态变动回调地址|url类型，任务状态变动时进行回调|
 |»» manualCallSetting|body|object| 否 | 转人工相关设置|AICC模板才使用|
 |»»» agentGroup|body|string| 是 | 坐席组Id|坐席组Id|
