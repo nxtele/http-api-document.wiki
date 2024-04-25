@@ -26,7 +26,7 @@
 **phone** | String | 是 | 86158xxx1795 | 商户的WhatsApp号码列表，需要带国码,如185xxx99
 messaging_product | String | 是 | whatsapp | 发送消息的通道，应用于WhatsApp消息的发送时，值必须为“whatsapp”
 version | String | 是 | v18.0 | 要调用的api版本
-pageId  | String | 是 | 228279643691111 | 公共主页id
+pageId  | String | 是 | 228279***1111 | 公共主页id
 
 ## 请求示例
 body（application/json） 参数：
@@ -35,7 +35,7 @@ body（application/json） 参数：
     "phone":"18506008399",
     "messaging_product":"whatsapp",
     "version":"v18.0",
-    "pageId":"228279643693501"
+    "pageId":"2282***693501"
 }
 ```
 
