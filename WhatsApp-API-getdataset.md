@@ -1,6 +1,6 @@
 # 根据公共主页ID查询绑定的数据集列表
 根据公共主页ID查询绑定的数据集列表。
-- URL：`/v1/wa/m/wa/getdataset`
+- URL：`/v1/wa/m/ads/getdataset`
 - Method：`POST`
 - Content-Type：`application/json`
 - 需要鉴权：`是`
