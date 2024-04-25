@@ -1,5 +1,5 @@
-# 查询业务公钥
-查询业务公钥。
+# 根据公共主页ID查询绑定的数据集列表
+根据公共主页ID查询绑定的数据集列表。
 - URL：`/v1/wa/m/wa/getdataset`
 - Method：`POST`
 - Content-Type：`application/json`
@@ -16,7 +16,7 @@
 | accessKey    | String       | 是           | fme2na3kdi3ki                    | 用户身份标识                                                 |
 | ts           | String       | 是           | 1655710885431                    | 当前请求的时间戳（单位是毫秒），牛信服务端允许用户端请求最大时间误差为60秒 |
 | bizType      | String       | 是           | 2                                | WhatsApp业务类型，取固定值“2”                      |
-| action       | String       | 是           | getdataset                       | WhatsApp业务操作，取固定值“getBusinessPublicKey”            |
+| action       | String       | 是           | getdataset                       | WhatsApp业务操作，取固定值“getdataset”            |
 | sign         | String       | 是           | 6e9506557d1f289501d333ee2c365826 | API入参参数签名，[签名算法](https://github.com/nxtele/http-api-document/wiki/API接口调用约定) |
 
 ### body参数：
