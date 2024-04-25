@@ -136,8 +136,8 @@ WhatsApp
 * [flows-废弃已发布的流](https://github.com/nxtele/http-api-document/wiki/WhatsApp-API-deprecateFlow)
 * [flows-更新流JSON](https://github.com/nxtele/http-api-document/wiki/WhatsApp-API-updateFlowJson)
 * [flows-上传业务公钥](https://github.com/nxtele/http-api-document/wiki/WhatsApp-API-uploadPublicKey)
-* [flows-查询业务公钥](https://github.com/nxtele/http-api-document/wiki/WhatsApp-API-getBusinessPublicKey)
-
+* [ads-根据公共主页ID查询绑定的数据集列表](https://github.com/nxtele/http-api-document/wiki/WhatsApp-API-getdataset)
+* [ads-根据数据集ID上报CAPI广告数据](https://github.com/nxtele/http-api-document/wiki/WhatsApp-API-uploadenvent)
 
 
 Viber
