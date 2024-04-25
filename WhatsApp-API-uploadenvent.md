@@ -1,5 +1,5 @@
-# 根据公共主页ID查询绑定的数据集列表
-根据公共主页ID查询绑定的数据集列表。
+# 根据数据集ID上报CAPI广告数据
+根据数据集ID上报CAPI广告数据。
 - URL：`/v1/wa/m/wa/uploadenvent`
 - Method：`POST`
 - Content-Type：`application/json`
