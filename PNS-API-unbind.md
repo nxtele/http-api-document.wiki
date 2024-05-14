@@ -1,7 +1,7 @@
 ## 接口说明，根据bindId解绑A、B
 
 ### 请求url
-https://number.nxcloud.com/api/pns/
+https://api.nxcloud.com/v1/api/pns/
 
 ### 请求头
 
@@ -35,7 +35,7 @@ https://number.nxcloud.com/api/pns/
 ## 请求示例
 
 ### 请求url
-https://number.nxcloud.com/api/pns/
+https://api.nxcloud.com/v1/api/pns/
 
 ### Header
 

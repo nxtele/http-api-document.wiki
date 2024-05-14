@@ -3,7 +3,7 @@
 - A B 代表用户总机号，n代表分机号。
 
 ### 请求url
-https://number.nxcloud.com/api/pns/
+https://api.nxcloud.com/v1/api/pns/
 ### 请求头
 | 参数名    | 类型   | 必填 | 说明                                                         | 示例值        |
 | --------- | ------ | ---- | ------------------------------------------------------------ | ------------- |
@@ -42,7 +42,7 @@ data返回参数详情：
 
 ## 请求示例
 ### 请求url
-https://number.nxcloud.com/api/pns/
+https://api.nxcloud.com/v1/api/pns/
 ### Header
 | KEY       | VALUE                            |
 | --------- | -------------------------------- |
