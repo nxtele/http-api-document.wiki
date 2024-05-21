@@ -29,11 +29,10 @@
 * [语音回执回调‐旧版已废弃](https://github.com/nxtele/http-api-document/wiki/语音回执回调‐旧版已废弃)
 
 
-云呼叫中心（坐席）
+云呼叫中心（NXLink）
 * [Web SDK](https://github.com/nxtele/nxcc)
 * [Iframe集成](https://github.com/nxtele/http-api-document/wiki/NXCC-Iframe)
 * [手动拨号通话记录查询](https://github.com/nxtele/http-api-document/wiki/NXCC-API-cdrQuery)
-* [cdr信息查询](https://github.com/nxtele/http-api-document/wiki/NXCC-API-cdrQuery)
 * [通过orderId查询](https://github.com/nxtele/http-api-document/wiki/NXCC-API-cdrQueryByOrder)
 * [手动拨号记录回调](https://github.com/nxtele/http-api-document/wiki/NXCC-API-webhook)
 * [坐席信息查询](https://github.com/nxtele/http-api-document/wiki/NXCC-API-agentInfo)
@@ -41,8 +40,8 @@
 * [坐席组查询](https://github.com/nxtele/http-api-document/wiki/NXCC-API-queueAgents)
 * [坐席组更新成员](https://github.com/nxtele/http-api-document/wiki/NXCC-API-queueAgentsUpdate)
 * [坐席效率统计](https://github.com/nxtele/http-api-document/wiki/NXCC-API-agentEfficiencyStatistics)
+* [创建AICC外呼任务](https://github.com/nxtele/http-api-document/wiki/NXCC-API-createAutoCallTask)
 * [Webhook-手动外呼](https://github.com/nxtele/http-api-document/wiki/NXCC-API-webhook)
-<!-- * [创建AI外呼任务](https://github.com/nxtele/http-api-document/wiki/NXCC-API-CreateCallTask) -->
 
 云呼叫中心（AI自动外呼）
 * [Callbot API概述](https://github.com/nxtele/http-api-document/wiki/Callbot-API-summary)
