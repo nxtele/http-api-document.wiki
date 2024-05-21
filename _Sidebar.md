@@ -41,6 +41,7 @@
 * [坐席组查询](https://github.com/nxtele/http-api-document/wiki/NXCC-API-queueAgents)
 * [坐席组更新成员](https://github.com/nxtele/http-api-document/wiki/NXCC-API-queueAgentsUpdate)
 * [坐席效率统计](https://github.com/nxtele/http-api-document/wiki/NXCC-API-agentEfficiencyStatistics)
+* [Webhook-手动外呼](https://github.com/nxtele/http-api-document/wiki/NXCC-API-webhook)
 <!-- * [创建AI外呼任务](https://github.com/nxtele/http-api-document/wiki/NXCC-API-CreateCallTask) -->
 
 云呼叫中心（AI自动外呼）
