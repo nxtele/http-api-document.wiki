@@ -116,9 +116,7 @@
 {
 	"code": 0,
 	"message": "",
-	"data": {
-		"message_id": "gBGGhSNXV1dfAglVQ0RRuE3YWhc"
-	},
+	"data": null,
 	"traceId": "56bf81643292cd6a89ecde64ae00db13"
 }
 ```
@@ -140,12 +138,6 @@
 | -1 | Failure | 请联系技术人员排除问题 |
 | 1000~100X | Authentication failed | 详情查看API鉴权部分 |
 | 1100 | Customer does not exist / Status is unavailable | 账号状态异常，联系业务人员处理账号问题 |
-| 1102 | Insufficient balance | 账号余额不足，请联系业务人员充值 |
 | 9000 | Request parameter error | 参数缺失，请检查必须的参数 |
 | 9001 | System business error | 系统业务错误，请联系技术人员排除问题 |
-| 9002 | Phone number error | 非法号码，请检查号码正确性 |
-| 9003 | Customer APP does not exist / Status is unavailable | 应用状态异常，联系业务人员处理云平台应用创建/禁用问题 |
-| 9004 | Customer APP does not have quotation | 应用报价缺失，联系业务人员处理应用报价问题 |
-| 9005 | Missing customer APP routes | 应用路由缺失，请联系技术人员排查路由 |
-| 9011 | Customer APP quotation currency error | 报价币种错误，请联系技术人员排查 |
 | 9999 | Unknown error | 请联系技术人员排除问题 |
