@@ -1,8 +1,8 @@
 # 发送消息
 
-通过API发起Viber号码消息发送服务
+通过API发起line号码消息发送服务
 
-- URL：`https://api.nxcloud.com/saas/viber/send`
+- URL：`https://api.nxcloud.com/saas/line/send`
 - Method：`POST`
 - Content-Type：`application/json`
 - 需要鉴权：`是`
@@ -21,7 +21,7 @@
 | accessKey  | String   | 是       | fme2na3kdi3ki                    | 用户身份标识                                                 |
 | ts         | String   | 是       | 1655710885431                    | 当前请求的时间戳（单位是毫秒），牛信服务端允许用户端请求最大时间误差为60秒 |
 | bizType    | String   | 是       | 7                                | Viber业务类型，取固定值“7”                                |
-| action     | String   | 是       | mt                            | Viber业务操作，取固定值“mt”                               |
+| action     | String   | 是       | mt                            | Line业务操作，取固定值“mt”                               |
 | sign       | String   | 是       | 6e9506557d1f289501d333ee2c361111 | API入参参数签名，公共约定                                    |
 
 ### body参数：
