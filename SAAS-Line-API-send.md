@@ -20,7 +20,7 @@
 | ---------- | -------- | -------- | -------------------------------- | ------------------------------------------------------------ |
 | accessKey  | String   | 是       | fme2na3kdi3ki                    | 用户身份标识                                                 |
 | ts         | String   | 是       | 1655710885431                    | 当前请求的时间戳（单位是毫秒），牛信服务端允许用户端请求最大时间误差为60秒 |
-| bizType    | String   | 是       | 7                                | Viber业务类型，取固定值“7”                                |
+| bizType    | String   | 是       | 20                                | Line业务类型，取固定值“20”                                |
 | action     | String   | 是       | mt                            | Line业务操作，取固定值“mt”                               |
 | sign       | String   | 是       | 6e9506557d1f289501d333ee2c361111 | API入参参数签名，公共约定                                    |
 
@@ -32,25 +32,17 @@
 | appkey            | String     | 是   | pem28kje      | 应用appkey                                                   |
 | to                | String     | 是   | 86158xxxx1795 | 消息接收方的WhatsApp号码，需要带国码。如86158xxxx1795        |
 | type              | String     | 是   | 1      | 支持以下消息类型的发送：<br> 文本<br> 图片<br>文本+图片<br> 文本+按钮<br> 文本+图片+按钮<br>               |
-| filename          | String | 否   | -             | 仅消息包含图片时为必须<br>                   |
-| fileUrl          | String | 否   | -             | 媒体文件 url，仅消息包含图片时为必须<br>                   |
+| filename          | String | 否   | -             | 仅消息为图片、视频、语音时为必须<br>                   |
+| originalContentUrl| String | 否   | -             | 媒体文件 url，仅消息为图片、视频、语音时为必须<br>                   |
 | content          | String |  否   | -             | 仅消息包含文本时为必须<br>                   |
-| viber_video_button_info          | Object |  否   | -             | 仅消息包含按钮时为必须<br>                   |
+| previewImageUrl  | String |  否   | -             | 仅消息为视频时必须<br>                   |
+| duration         | Long|  否   | -             | 仅消息为语音时必须<br>                   | 单位为毫秒
 
 #### 消息类型
 - 1: 文本
 - 3: 图片
-- 10: 文本+图片
-- 12: 文本+按钮
-- 11: 文本+图片+按钮
-
-
-viber_video_button_info参数：
-
-| 参数名   | 类型       | 必选 | 示例值                  | 说明                            |
-| -------- | ---------- | ---- | ----------------------- | ------------------------------- |
-| button_text | String | 否   | - | 按钮文本，type=11/12必填 |
-| button_link | String | 否   | - | 按钮跳转地址，type=11/12必填 |
+- 4: 视频
+- 5: 语音
 
 # 请求示例
 ### 文本
@@ -58,7 +50,7 @@ viber_video_button_info参数：
 {
     "tenant_id": 123,
     "appkey": "Exxx",
-    "to": "86137xxxx",
+    "to": "U44d64355f3d939f4db74649d82d25xxx",
     "type": 1,
     "content": "普通文本"
 }
@@ -68,52 +60,34 @@ viber_video_button_info参数：
 {
     "tenant_id": 123,
     "appkey": "Exxx",
-    "to": "86137xxxx",
+    "to": "U44d64355f3d939f4db74649d82d25xxx",
     "type": 3,
     "filename": "7PSg8pGsIuWfHJZ.jpg",
-    "fileUrl": "https://nxtele-hk.oss-cn-hongkong.aliyuncs.com/6.5M.jpeg?Expires=1706089776&OSSAccessKeyId=TMP.3KhCyAyQVWhZt6N1prT69KjWMhXRDFQ5Ad5bj4BNkAx8TC3RuvXofqDdgunV9gQtDJk91X8n7kuypNJRBTJPhtqTcViaa5&Signature=%2FHvdJziTm2eaeqvTW7Y5VVxA5ZA%3D"
+    "originalContentUrl": "https://nxtele-hk.oss-cn-hongkong.aliyuncs.com/6.5M.jpeg?Expires=1706089776&OSSAccessKeyId=TMP.3KhCyAyQVWhZt6N1prT69KjWMhXRDFQ5Ad5bj4BNkAx8TC3RuvXofqDdgunV9gQtDJk91X8n7kuypNJRBTJPhtqTcViaa5&Signature=%2FHvdJziTm2eaeqvTW7Y5VVxA5ZA%3D"
 }
 ```
-### 文本+图片
+### 视频
 ```json
 {
     "tenant_id": 123,
     "appkey": "Exxx",
-    "to": "86137xxxx",
-    "type": 10,
-    "filename": "7PSg8pGsIuWfHJZ.jpg",
-    "fileUrl": "https://s2.loli.net/2024/01/24/7PSg8pGsIuWfHJZ.jpg",
-    "content": "文本+图片的文本"
+    "to": "U44d64355f3d939f4db74649d82d25xxx",
+    "type": 4,
+    "filename": "7PSg8pGsIuWfHJZ.mp4",
+    "originalContentUrl": "https://goss.oss-cn-hongkong.aliyuncs.com/0c803030-17e2-11ef-ae66-d9bd85096f5b?Expires=1716870105&OSSAccessKeyId=LTAI5tBrjWM5EyDe6MA5uc7z&Signature=GoKsgcTERGGG3UNv06plqo84Zw2SI%3D",
+"previewImageUrl": "https://nxtele-hk.oss-cn-hongkong.aliyuncs.com/6.5M.jpeg?Expires=1706089776&OSSAccessKeyId=TMP.3KhCyAyQVWhZt6N1prT69KjWMhXRDFQ5Ad5bj4BNkAx8TC3RuvXofqDdgunV9gQtDJk91X8n7kuypNJRBTJPhtqTcViaa5&Signature=%2FHvdJziTm2eaeqvTW7Y5VVxA5ZA%3D"
 }
 ```
-### 文本+按钮
+### 语音
 ```json
 {
     "tenant_id": 123,
     "appkey": "Exxx",
-    "to": "86137xxxx",
-    "type": 12,
-    "content": "文本+按钮的文本",
-    "viber_video_button_info": {
-        "button_text": "按钮文本",
-        "button_link": "https://www.baidu.com"
-    }
-}
-```
-### 文本+图片+按钮
-```json
-{
-    "tenant_id": 123,
-    "appkey": "Exxx",
-    "to": "86137xxxx",
-    "type": 11,
-    "filename": "7PSg8pGsIuWfHJZ.jpg",
-    "fileUrl": "https://s2.loli.net/2024/01/24/7PSg8pGsIuWfHJZ.jpg",
-    "content": "文本+图片+按钮的文本",
-    "viber_video_button_info": {
-        "button_text": "按钮文本 1",
-        "button_link": "https://www.baidu.com"
-    }
+    "to": "U44d64355f3d939f4db74649d82d25xxx",
+    "type": 5,
+    "filename": "7PSg8pGsIuWfHJZ.m4a",
+    "originalContentUrl": "https://goss.oss-cn-hongkong.aliyuncs.com/0c803030-17e2-11ef-ae66-d9bd85096f5b?Expires=1716870105&OSSAccessKeyId=LTAI5tBrjWM5EyDe6MA5uc7z&Signature=GoKsgcTERGGG3UNv06plqo84Zw2SI%3D",
+"duration": 12000
 }
 ```
 
