@@ -137,7 +137,6 @@
 | 0 | Success | - |
 | -1 | Failure | 请联系技术人员排除问题 |
 | 1000~100X | Authentication failed | 详情查看API鉴权部分 |
-| 1100 | Customer does not exist / Status is unavailable | 账号状态异常，联系业务人员处理账号问题 |
 | 9000 | Request parameter error | 参数缺失，请检查必须的参数 |
 | 9001 | System business error | 系统业务错误，请联系技术人员排除问题 |
 | 9999 | Unknown error | 请联系技术人员排除问题 |
