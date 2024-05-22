@@ -30,8 +30,8 @@
 | ----------------- | ---------- | ---- | ------------- | ------------------------------------------------------------ |
 | tenant_id         | Long       | 是   | 1             | 租户ID                                                       |
 | appkey            | String     | 是   | pem28kje      | 应用appkey                                                   |
-| to                | String     | 是   | 86158xxxx1795 | 消息接收方的WhatsApp号码，需要带国码。如86158xxxx1795        |
-| type              | String     | 是   | 1      | 支持以下消息类型的发送：<br> 文本<br> 图片<br>文本+图片<br> 文本+按钮<br> 文本+图片+按钮<br>               |
+| to                | String     | 是   | U44d64355f3d939f4db74649d82d25xxx| 消息接收方的channelId。如U44d64355f3d939f4db74649d82d25xxx        |
+| type              | String     | 是   | 1      | 支持以下消息类型的发送：<br> 文本<br> 图片<br>视频<br> 语音<br>             |
 | filename          | String | 否   | -             | 仅消息为图片、视频、语音时为必须<br>                   |
 | originalContentUrl| String | 否   | -             | 媒体文件 url，仅消息为图片、视频、语音时为必须<br>                   |
 | content          | String |  否   | -             | 仅消息包含文本时为必须<br>                   |
