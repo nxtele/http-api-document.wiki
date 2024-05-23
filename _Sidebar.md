@@ -38,7 +38,7 @@
 * [坐席信息查询](https://github.com/nxtele/http-api-document/wiki/NXCC-API-agentInfo)
 * [坐席状态查询](https://github.com/nxtele/http-api-document/wiki/NXCC-API-agentStatus)
 * [坐席组查询](https://github.com/nxtele/http-api-document/wiki/NXCC-API-groupQuery)
-* [坐席可用主叫查询](https://github.com/nxtele/http-api-document/wiki/NXCC-API-didQuery)
+* [坐席可用主叫查询](https://github.com/nxtele/http-api-document/wiki/NXCC‐API‐didQuery)
 * [坐席组成员查询](https://github.com/nxtele/http-api-document/wiki/NXCC-API-queueAgents)
 * [坐席组更新成员](https://github.com/nxtele/http-api-document/wiki/NXCC-API-queueAgentsUpdate)
 * [坐席效率统计](https://github.com/nxtele/http-api-document/wiki/NXCC-API-agentEfficiencyStatistics)
