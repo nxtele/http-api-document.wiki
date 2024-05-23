@@ -28,8 +28,8 @@
 | type| String | message |消息类型
 | webhookEventId| String | webhook事件ID |
 | timestamp| Number | 发送时间   |
-| replyToken| String | 费率类型   |
-| mode| String | 模式   |
+| replyToken| String | 引用消息的回复token   |
+| mode| String | 模式   |通道状态：（active：频道已激活;standby: 频道正在等待）
 | message| JsonObject| 消息详情|
 | source| JsonObject| 来源|
 | deliveryContext| JsonObject| 是否是重新传递的事件|
@@ -42,7 +42,7 @@ type| String | 消息类型（text、image、video、audio、file、location）
 id| String| 消息id
 quoteToken| String| 会话信息
 text| String| 文本消息内容（type为text时有值）
-duration| Long| 语音播放时长（type为audio时有值）
+duration| Long| 语音播放时长,单位毫秒（type为audio时有值）
 title| String| 位置名称（type为location时有值）
 address| String| 位置详情（type为location时有值）
 latitude| String| 经度（type为location时有值）
