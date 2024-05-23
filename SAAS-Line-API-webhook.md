@@ -2,9 +2,9 @@
 
 ## 消息回调服务
 
-对提供的webhook地址，进行Viber业务相关的推送信息（目前支持推送消息回执）
+对提供的webhook地址，进行Line业务相关的推送信息（目前支持推送上行消息）
 
-## 消息回执
+## 上行消息
 
 下发Viber消息后，对消息状态进行回执推送
 
@@ -18,14 +18,10 @@
 
 | 参数名    | 类型   | 说明                           |
 |-----------|--------|--------------------------------|
-| status    | String | 回执状态（failed，delivered，seen，expired） |
-| requestId | String | 消息发送请求标识               |
-| code      | Number | 状态码（状态码说明）           |
-| message   | String | 状态码信息                     |
-| sendTime  | String | 发送时间                       |
-| cost      | Object | 费用信息（delivered显示）      |
+| destination | String | 商户channelId |
+| events    | array[event JsonObject]| 事件信息      |
 
-#### cost json obj:
+#### event json obj:
 
 | 参数名        | 类型   | 说明       |
 |---------------|--------|------------|
@@ -40,11 +36,29 @@
 
 ```json
 {
-    "status": "failed",
-    "requestId": "f6a7d49946094857ae02812969a83056",
-    "code": 11000,
-    "message": "Viber send error",
-    "sendTime": "2023-07-13 15:12:11"
+    "destination": "U44d64355f3d939f4db74649d82dxxxx",
+    "events": [
+        {
+            "type": "message",
+            "message": {
+                "type": "text",
+                "id": "509243235328065891",
+                "quoteToken": "d0fu6utH1aziqG3BKtINCjcfF7I5ZFYBYK65sYQnKLrrUvFlP_A_sIU8kfiDFWT7e4PJtevdnaoOchJyX7S1QaHGpHcB51u-Gb7YBP8O-ekuzcyHsIMdG8W-gbbIownHWhEL5OS51peQi-4cdmZ8pQ",
+                "text": "测试"
+            },
+            "webhookEventId": "01HYFM66MC7K0N6QAX1ZVDXD13",
+            "deliveryContext": {
+                "isRedelivery": false
+            },
+            "timestamp": 1716363925648,
+            "source": {
+                "type": "user",
+                "userId": "Ua56c6dca206ce700a3f1b0e49dxxxxx"
+            },
+            "replyToken": "c384d55299124bf4b504e3004fd6bcf0",
+            "mode": "active"
+        }
+    ]
 }
 ```
 
