@@ -25,10 +25,49 @@
 
 | 参数名        | 类型   | 说明       |
 |---------------|--------|------------|
-| currency      | String | 币种       |
-| localPrice    | Number | 本币价格（CNY） |
-| originalPrice | Number | 原币价格   |
-| rateType      | String | 费率类型   |
+| type| String | message |消息类型
+| webhookEventId| String | webhook事件ID |
+| timestamp| Number | 发送时间   |
+| replyToken| String | 费率类型   |
+| mode| String | 模式   |
+| message| JsonObject| 消息详情|
+| source| JsonObject| 来源|
+| deliveryContext| JsonObject| 是否是重新传递的事件|
+
+- message object参数：
+
+参数名 | 类型 | 说明
+-- | -- | --
+type| String | 消息类型（text、image、video、audio、file、location）
+id| String| 消息id
+quoteToken| String| 会话信息
+text| String| 文本消息内容（type为text时有值）
+duration| Long| 语音播放时长（type为audio时有值）
+title| String| 位置名称（type为location时有值）
+address| String| 位置详情（type为location时有值）
+latitude| String| 经度（type为location时有值）
+longitude| String| 纬度（type为location时有值）
+contentProvider| JsonObject| 图像文件的提供者
+
+- contentProvider object参数：
+
+参数名 | 类型 | 说明
+-- | -- | --
+type| String | (取值：line ->图像由 LINE 用户发送)
+
+- source object参数：
+
+参数名 | 类型 | 说明
+-- | -- | --
+type| String | 消息来源（user、multi-person chat、group chat）
+userId| String| 用户id
+
+- deliveryContext object参数：
+
+参数名 | 类型 | 说明
+-- | -- | --
+isRedelivery| boolean| (true：重新传递 webhook 事件; false：发送第一个 webhook 事件)
+
 
 ### 回执示例
 
