@@ -261,35 +261,3 @@ isRedelivery| boolean| (true：重新传递 webhook 事件; false：发送第一
     ]
 }
 ```
-
-#### location
-
-```json
-{
-    "destination": "U44d64355f3d939f4db74649d8xxxxx",
-    "events": [
-        {
-            "type": "message",
-            "message": {
-                "type": "location",
-                "id": "509378006452535330",
-                "title": "xxx",
-                "address": "xxxxxxxx",
-                "latitude": 22.581143,
-                "longitude": 113.954891
-            },
-            "webhookEventId": "01HYJ0SNFXS2SB98NYVT028S1Z",
-            "deliveryContext": {
-                "isRedelivery": false
-            },
-            "timestamp": 1716444255360,
-            "source": {
-                "type": "user",
-                "userId": "Ua56c6dca206ce700a3f1b0xxxxx"
-            },
-            "replyToken": "098edadbd3dc41369bab4be7486debe5",
-            "mode": "active"
-        }
-    ]
-}
-```
