@@ -71,7 +71,7 @@ isRedelivery| boolean| (true：重新传递 webhook 事件; false：发送第一
 
 ### 回执示例
 
-#### failed
+#### text
 
 ```json
 {
@@ -101,44 +101,195 @@ isRedelivery| boolean| (true：重新传递 webhook 事件; false：发送第一
 }
 ```
 
-#### delivered
+#### image
 
 ```json
 {
-    "status": "delivered",
-    "requestId": "f6a7d49946094857ae02812969a83056",
-    "code": 11001,
-    "message": "Viber message has delivered",
-    "sendTime": "2023-07-13 15:12:11",
-    "cost": {
-        "currency": "USD",
-        "localPrice": 29.89465,
-        "originalPrice": 4.1234,
-        "rateType": "Transactional"
-    }
+    "destination": "U44d64355f3d939f4dbxxxxx",
+    "events": [
+        {
+            "type": "message",
+            "message": {
+                "type": "image",
+                "id": "509379024964550871",
+                "quoteToken": "OGU3EwklDuRXKXD8iZtgGHRAvQH24v6JNlJbUaIBlZkejT_Echq9q8n2nGPtajVXvi-z4OFbcCsjJF7cq0CivFvoEJmND1LthUOK-UVYJacQMnpiNBzhuKmk8S7C5BPOtI7A8tOvJHogWfYF1Avl-Q",
+                "contentProvider": {
+                    "type": "line"
+                }
+            },
+            "webhookEventId": "01HYJ1C80FKV2297RK0JZHG497",
+            "deliveryContext": {
+                "isRedelivery": false
+            },
+            "timestamp": 1716444864021,
+            "source": {
+                "type": "user",
+                "userId": "Ua56c6dca206ce700a3f1bxxxx"
+            },
+            "replyToken": "ebf2fd90eb1d44b0aa228c09f2e2a9ae",
+            "mode": "active"
+        }
+    ]
 }
 ```
 
-#### seen
+#### video
 
 ```json
 {
-    "status": "seen",
-    "requestId": "f6a7d49946094857ae02812969a83056",
-    "code": 11002,
-    "message": "Viber message has seen",
-    "sendTime": "2023-07-13 15:12:11"
+    "destination": "U44d64355f3d939f4db746xxxx",
+    "events": [
+        {
+            "type": "message",
+            "message": {
+                "type": "video",
+                "id": "509379284860141587",
+                "quoteToken": "yzG4cpaZqwNDuyDsjHkss8ZYx1ES0RPFZFWdpMGPi3e4g0M6V_ttAk5mSueDIkqq5VtL0j_wIaJVR9QJr230nmkzE-7HP4FR224Uz5gnvkUqdk_bieN5WQiP0DX8_pMcnac-txXZmD6XODt7jcVl-A",
+                "duration": "10735",
+                "contentProvider": {
+                    "type": "line"
+                }
+            },
+            "webhookEventId": "01HYJ1H5444AHFT914RBA6F5N2",
+            "deliveryContext": {
+                "isRedelivery": false
+            },
+            "timestamp": 1716445024988,
+            "source": {
+                "type": "user",
+                "userId": "Ua56c6dca206ce700a3f1b0xxxx"
+            },
+            "replyToken": "d636a28b24fb41709301bed06a78641e",
+            "mode": "active"
+        }
+    ]
 }
 ```
 
-#### expired
+#### audio
 
 ```json
 {
-    "status": "expired",
-    "requestId": "f6a7d49946094857ae02812969a83056",
-    "code": 11003,
-    "message": "Viber message has expired",
-    "sendTime": "2023-07-13 15:12:11"
+    "destination": "U44d64355f3d939f4db74649d82dxxxx",
+    "events": [
+        {
+            "type": "message",
+            "message": {
+                "type": "audio",
+                "id": "507219478615425234",
+                "duration": 60476,
+                "contentProvider": {
+                    "type": "line"
+                }
+            },
+            "webhookEventId": "01HXBNT9593S29CQ8AEFZ4AFQH",
+            "deliveryContext": {
+                "isRedelivery": false
+            },
+            "timestamp": 1715157672843,
+            "source": {
+                "type": "user",
+                "userId": "U727e5ee2977bc7c75dad300cxxxxx"
+            },
+            "replyToken": "3fbcb0d115334482a45174b48dd1174d",
+            "mode": "active"
+        }
+    ]
+}
+```
+
+#### file
+
+```json
+{
+    "destination": "U44d64355f3d939f4db746xxxx",
+    "events": [
+        {
+            "type": "message",
+            "message": {
+                "type": "file",
+                "id": "509379284860141587",
+                "quoteToken": "yzG4cpaZqwNDuyDsjHkss8ZYx1ES0RPFZFWdpMGPi3e4g0M6V_ttAk5mSueDIkqq5VtL0j_wIaJVR9QJr230nmkzE-7HP4FR224Uz5gnvkUqdk_bieN5WQiP0DX8_pMcnac-txXZmD6XODt7jcVl-A",
+                "contentProvider": {
+                    "type": "line"
+                }
+            },
+            "webhookEventId": "01HYJ1H5444AHFT914RBA6F5N2",
+            "deliveryContext": {
+                "isRedelivery": false
+            },
+            "timestamp": 1716445024988,
+            "source": {
+                "type": "user",
+                "userId": "Ua56c6dca206ce700a3f1b0e4xxxx"
+            },
+            "replyToken": "d636a28b24fb41709301bed06a78641e",
+            "mode": "active"
+        }
+    ]
+}
+```
+
+#### location
+
+```json
+{
+    "destination": "U44d64355f3d939f4db74649d8xxxxx",
+    "events": [
+        {
+            "type": "message",
+            "message": {
+                "type": "location",
+                "id": "509378006452535330",
+                "title": "xxx",
+                "address": "xxxxxxxx",
+                "latitude": 22.581143,
+                "longitude": 113.954891
+            },
+            "webhookEventId": "01HYJ0SNFXS2SB98NYVT028S1Z",
+            "deliveryContext": {
+                "isRedelivery": false
+            },
+            "timestamp": 1716444255360,
+            "source": {
+                "type": "user",
+                "userId": "Ua56c6dca206ce700a3f1b0xxxxx"
+            },
+            "replyToken": "098edadbd3dc41369bab4be7486debe5",
+            "mode": "active"
+        }
+    ]
+}
+```
+
+#### location
+
+```json
+{
+    "destination": "U44d64355f3d939f4db74649d8xxxxx",
+    "events": [
+        {
+            "type": "message",
+            "message": {
+                "type": "location",
+                "id": "509378006452535330",
+                "title": "xxx",
+                "address": "xxxxxxxx",
+                "latitude": 22.581143,
+                "longitude": 113.954891
+            },
+            "webhookEventId": "01HYJ0SNFXS2SB98NYVT028S1Z",
+            "deliveryContext": {
+                "isRedelivery": false
+            },
+            "timestamp": 1716444255360,
+            "source": {
+                "type": "user",
+                "userId": "Ua56c6dca206ce700a3f1b0xxxxx"
+            },
+            "replyToken": "098edadbd3dc41369bab4be7486debe5",
+            "mode": "active"
+        }
+    ]
 }
 ```
