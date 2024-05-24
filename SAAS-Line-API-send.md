@@ -31,7 +31,7 @@
 | tenant_id         | Long       | 是   | 1             | 租户ID                                                       |
 | appkey            | String     | 是   | pem28kje      | 应用appkey                                                   |
 | to                | String     | 是   | U44d64355f3d939f4db74649d82d25xxx| 消息接收方的channelId。如U44d64355f3d939f4db74649d82d25xxx        |
-| type              | Integer| 是   | 1      | 支持以下消息类型的发送：<br> 1:文本<br> 3：图片<br>4:视频<br> 5:语音<br>             |
+| type              | Integer| 是   | 1      | 支持以下消息类型的发送：<br> 1:文本<br> 3:图片<br>4:视频<br> 5:语音<br>             |
 | filename          | String | 否   | -             | 仅消息为图片、视频、语音时为必须<br>                   |
 | originalContentUrl| String | 否   | -             | 媒体文件 url，仅消息为图片、视频、语音时为必须<br>                   |
 | content          | String |  否   | -             | 仅消息包含文本时为必须<br>                   |
