@@ -36,7 +36,7 @@
 | originalContentUrl| String | 否   | -             | 媒体文件 url，仅消息为图片、视频、语音时为必须<br>                   |
 | content          | String |  否   | -             | 仅消息包含文本时为必须<br>                   |
 | previewImageUrl  | String |  否   | -             | 预览图，仅消息为视频时必须<br>                   |
-| duration         | Long|  否   | -             | 仅消息为语音时必须<br>                   | 单位为毫秒
+| duration         | Long|  否   | -             | 单位为毫秒,仅消息为语音时必须<br>                   | 
 
 #### 消息类型
 - 1: 文本
