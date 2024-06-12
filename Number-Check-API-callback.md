@@ -128,6 +128,6 @@
 | 263| vendor api_class missed     |线路配置不正确|
 | 264| vendor quotation missed         |线路不支持|
 | 265| vendor new_code missed |线路配置不正确|
-| 266| subBalance failed             |反馈业务排查|
+| 266| subBalance failed             |余额不足|
 | 267|dr data failed       |回执格式不正确|
 | 268| bizApiDetect failed      |联系业务排查|
