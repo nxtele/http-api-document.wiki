@@ -1,4 +1,4 @@
-* ### **NXPhone话机**
+## NXPhone话机
 下载地址：	
 	下载最新版的[NXPhone](https://as01.nxcloud.com/soft/nxphone.exe "NXPhone")软件  
 	支持的操作系统包括Windows XP, Windows 7, Windows 10 
