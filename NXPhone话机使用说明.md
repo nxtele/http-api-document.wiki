@@ -42,11 +42,9 @@ C. 00+国码+号码 00447778889999
 D. 直接本地号码 7778889999
 
 点击号码自动拨号的方式可以查看文档
-[https://www.nxcloud.com/document/nxphone/sip-call](https://www.nxcloud.com/document/nxphone/sip-call)
-[NXPhone]https://www.nxcloud.com/document/nxphone/sip-call
+[https://www.nxcloud.com/document/nxphone/sip-call](/document/nxphone/sip-call)
 
 点击号码自动拨号的方式英文版文档
-https://www.nxcloud.com/document-en/nxphone/sip-call
-
+[https://www.nxcloud.com/document-en/nxphone/sip-call](/document-en/nxphone/sip-call)
 
 
