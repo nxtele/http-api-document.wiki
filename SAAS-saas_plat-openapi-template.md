@@ -452,7 +452,7 @@ id| int| 是 | 1| 模板id
 | id| Long| meta模板id  | 
 | channel| int| 渠道类型     2：WhatsApp  | 
 | name| String | 模板名称       | 
-| status| String| 模板状态       | APPROVED、PENDING、
+| status| String| 模板状态       | REJECTED、PENDING、APPROVED、IN_APPEAL、DISABLED、FLAGGED、REINSTATED、PENDING_DELETION、LOCKED、PAUSED、LIMIT_EXCEEDED、UPDATED、DELETED
 | language| String | 模板语言缩写       | 例如af
 | quality_score| JsonObject| 模板质量    |
 | category| String | 模板类型名称 MARKETING、UTILITY   |  
