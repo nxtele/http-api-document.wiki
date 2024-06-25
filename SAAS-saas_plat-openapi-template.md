@@ -56,7 +56,6 @@ name| String | 否|模板名称 | 模板名称
 | is_close_auto_flow| int| 是否关闭未分配会话 0：不关闭 1:关闭    |  
 
 #### 响应示例
-body（application/json） 参数：
 ```json
 {
     "code": 0,
@@ -91,8 +90,8 @@ body（application/json） 参数：
 
 # 创建模板消息
 通过API获取模板消息列表
-- URL：`https://api.nxcloud.com/saas/wa/template/{phone}?page_number={page_number}&page_size={page_size}&name={name}&tenant_id={tenant_id}`
-- Method：`GET`
+- URL：`https://api.nxcloud.com/saas/wa/template/{phone}`
+- Method：`POST`
 - Content-Type：`application/json`
 - 需要鉴权：`是`
 
@@ -108,15 +107,112 @@ body（application/json） 参数：
 | action       | String       | 是           | mt                               | WhatsApp业务操作，取固定值“mt”                     |
 | sign         | String       | 是           | 6e9506557d1f289501d333ee2c365826 | API入参参数签名，公共约定 |
 
-### parameter 参数：
+### body参数：
 
 参数名 | 类型 | 必选 | 示例值 | 说明
 -- | -- | -- | -- | --
-phone| String | 是 | 86158xxxx1795 | 消息发送方的WhatsApp号码，需要带国码。如86158xxxx1795
 tenant_id | Long| 是 | 1| 租户ID
-page_number| int| 是 | 1| 页数
-page_size| int| 是 | 10| 每页个数
-name| String | 否|模板名称 | 模板名称
+appkey | String | 是 | pem28kje | 应用appkey
+business_phone | String | 是 | 86158xxxx1795 | 消息发送方的WhatsApp号码，需要带国码。如86158xxxx1795
+messaging_product | String | 是 | whatsapp | 发送消息的通道，应用于WhatsApp消息的发送时，值必须为“whatsapp”
+recipient_type | String | 是 | individual | 消息接收方类型，应用于WhatsApp消息的发送时，值必须为“individual”
+to | String | 是 | 86158xxxx1795 | 消息接收方的WhatsApp号码，需要带国码。如86158xxxx1795
+type | String | 是 | template | 支持以下消息类型的发送：<br> template 模板<br>
+template | JsonObject | 是 | - | 仅type= template时为必须，模板消息内容<br>
+
+![Uploading image.png…]()
+
+
+
+#### 参数请求示例
+```json
+{
+    "name": "test_23",
+    "language": "af",
+    "category_type": 1,
+    "content": "发送消息内容：WhatsApp:{{WhatsApp}}，结束消息",
+    "shortLink": null,
+    "variable": null,
+    "channel": 2,
+    "headerType": "3",
+    "headerText": "",
+    "footerText": "脚部",
+    "buttonType": "2",
+    "mediaName": "1705406614735.jpg",
+    "templateMediaId": "4:MTcwNTQwNjYxNDczNS5qcGc=:aW1hZ2UvcG5n:ARYVc4sZwi3xB-cwPixWwFGyXYwd_SZ4JyGw89jmzar1IWgtWQtJmZTokdNe0wJ8LzUM_8QV0wqfw-Lzu5nk0_j2j75qeAxXQMBYLl247jV-tw:e:1719648253:1407008009801826:100084713375965:ARaNsT4tjB0mMOdhv48",
+    "mediaId": "1167113681293447",
+    "originTemplateMediaId": "",
+    "originMediaId": "",
+    "mediaType": "IMAGE",
+    "callActions": [
+
+    ],
+    "flowsButtonText": "",
+    "openFlowsId": null,
+    "tag_ids": [
+        33991
+    ],
+    "is_close_auto_flow": 0,
+    "buttonComponents": [
+        {
+            "customizeType": "conventional",
+            "text": "按钮1",
+            "type": "QUICK_REPLY",
+            "payload": "",
+            "tags": 33991,
+            "template_id": 314,
+            "buttonEvents": [
+                {
+                    "event": "tag",
+                    "tagId": 33991,
+                    "tagName": "Viber标签"
+                },
+                {
+                    "event": "template",
+                    "templateId": 314,
+                    "templateName": "buttontest22"
+                }
+            ]
+        },
+        {
+            "customizeType": "conventional",
+            "text": "按钮2",
+            "type": "QUICK_REPLY",
+            "payload": "测试文本",
+            "autoReplyType": "3",
+            "tags": 33991,
+            "buttonEvents": [
+                {
+                    "event": "tag",
+                    "tagId": 33991,
+                    "tagName": "Viber标签"
+                },
+                {
+                    "event": "text",
+                    "text": "测试文本"
+                }
+            ]
+        },
+        {
+            "customizeType": "conventional",
+            "text": "按钮3",
+            "type": "QUICK_REPLY",
+            "payload": "",
+            "autoReplyType": "2",
+            "template_id": 313,
+            "buttonEvents": [
+                {
+                    "event": "template",
+                    "templateId": 313,
+                    "templateName": "test_8"
+                }
+            ]
+        }
+    ]
+}
+
+```
+
 
 参数名 | 类型 | 必选 | 示例值 | 说明
 -- | -- | -- | -- | --
