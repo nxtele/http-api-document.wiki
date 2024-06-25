@@ -1,7 +1,7 @@
-# 发送消息
-通过API发起WhatsApp号码消息发送服务
-- URL：`https://api.nxcloud.com/saas/wa/send`
-- Method：`POST`
+# 获取模板消息列表
+通过API获取模板消息列表
+- URL：`https://api.nxcloud.com/saas/wa/template/{phone}?page_number={page_number}&page_size={page_size}&name={}&tenant_id={tenant_id}`
+- Method：`GET`
 - Content-Type：`application/json`
 - 需要鉴权：`是`
 
@@ -17,18 +17,15 @@
 | action       | String       | 是           | mt                               | WhatsApp业务操作，取固定值“mt”                     |
 | sign         | String       | 是           | 6e9506557d1f289501d333ee2c365826 | API入参参数签名，公共约定 |
 
-### body参数：
+### parameter 参数：
 
 参数名 | 类型 | 必选 | 示例值 | 说明
 -- | -- | -- | -- | --
+phone| String | 是 | 86158xxxx1795 | 消息发送方的WhatsApp号码，需要带国码。如86158xxxx1795
 tenant_id | Long| 是 | 1| 租户ID
-appkey | String | 是 | pem28kje | 应用appkey
-business_phone | String | 是 | 86158xxxx1795 | 消息发送方的WhatsApp号码，需要带国码。如86158xxxx1795
-messaging_product | String | 是 | whatsapp | 发送消息的通道，应用于WhatsApp消息的发送时，值必须为“whatsapp”
-recipient_type | String | 是 | individual | 消息接收方类型，应用于WhatsApp消息的发送时，值必须为“individual”
-to | String | 是 | 86158xxxx1795 | 消息接收方的WhatsApp号码，需要带国码。如86158xxxx1795
-type | String | 是 | template | 支持以下消息类型的发送：<br> template 模板<br>
-template | JsonObject | 是 | - | 仅type= template时为必须，模板消息内容<br>
+page_number| int| 是 | 1| 页数
+page_size| int| 是 | 10| 每页个数
+name| String | 否|模板名称 | 模板名称
 
 #### 消息类型
 
