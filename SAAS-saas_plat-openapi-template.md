@@ -132,6 +132,7 @@ type | String | 是 | - | 按钮类型，QUICK_REPLY(快速回复按钮)、URL(�
 customizeType| String | 否 | - | 按钮自定义类型，当按钮类型为QUICK_REPLY必填,conventional(常规)、unsubscribe(退订)
 text| String | 是 | - | 按钮名称
 text| String | 是 | - | 按钮名称
+flow_id| String | 否 | - | 流Id，当按钮类型为FLOW必填
 buttonEvents| array[buttonEvent JsonObject] | 否 | - | 按钮关联事件。
 
 - buttonEvent object参数：
@@ -241,6 +242,7 @@ templateName|String | 否 | - | 模板名称，当事件类型为template时必�
 {
 	"name": "test_45",
 	"language": "af",
+        "tenant_id": 1,
 	"category_type": 1,
 	"content": "模板内容https://119.91.210.214:10001/api/shortLink/doAccess/Y3Mjmq  内容结束",
 	"headerText": "测试头部",
@@ -273,6 +275,37 @@ templateName|String | 否 | - | 模板名称，当事件类型为template时必�
 }
 
 ```
+#### 参考截图示例3
+![image](https://github.com/nxtele/http-api-document/assets/38368633/e458417c-a793-47fb-b041-54d87495c600)
+
+#### 参数请求示例2
+```json
+{
+	"name": "test_99",
+	"language": "sq",
+        "tenant_id": 1,
+	"category_type": 1,
+	"content": "模板内容",
+	"headerText": "头部文本",
+	"footerText": "脚部",
+	"mediaName": "",
+	"templateMediaId": "",
+	"mediaId": "",
+	"tag_ids": [33989],
+	"is_close_auto_flow": 0,
+	"buttonComponents": [{
+		"type": "flow",
+		"text": "按钮",
+		"flow_id": "803348158336427"
+	}]
+}
+
+```
+
+
+
+
+
 
 参数名 | 类型 | 必选 | 示例值 | 说明
 -- | -- | -- | -- | --
