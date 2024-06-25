@@ -972,7 +972,7 @@ id| Long| 是 | 1| 模板Id
 
 # 获取WhatsApp表单接口
 通过API获取WhatsApp表单接口
-- URL：`https://api.nxcloud.com/saas/wa//flow/{phone}?tenant_id=123`
+- URL：`https://api.nxcloud.com/saas/wa/flow/{phone}?tenant_id=123`
 - Method：`GET`
 - Content-Type：`application/json`
 - 需要鉴权：`是`
