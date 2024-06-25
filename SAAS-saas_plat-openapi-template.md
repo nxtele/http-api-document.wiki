@@ -1061,7 +1061,7 @@ tenant_id | Long| 是 | 1| 租户ID
 | bizType      | String       | 是           | 2                                | WhatsApp业务类型，取固定值“2”                      |
 | action       | String       | 是           | mt                               | WhatsApp业务操作，取固定值“mt”                     |
 | sign         | String       | 是           | 6e9506557d1f289501d333ee2c365826 | API入参参数签名，公共约定 |
-| file         | MultipartFile       | 是           |                                  | 文件流 |
+
 
 
 ### parameter 参数：
@@ -1070,12 +1070,13 @@ tenant_id | Long| 是 | 1| 租户ID
 -- | -- | -- | -- | --
 phone| String | 是 | 86158xxxx1795 | 消息发送方的WhatsApp号码，需要带国码。如86158xxxx1795
 
+
 ### body参数：
 
 参数名 | 类型 | 必选 | 示例值 | 说明
 -- | -- | -- | -- | --
 tenant_id | Long| 是 | 1| 租户ID
-
+| file         | MultipartFile       | 是           |                                  | 文件流 |
 
 **返回参数说明** 
 
