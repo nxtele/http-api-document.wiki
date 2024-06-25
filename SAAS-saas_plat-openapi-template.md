@@ -112,15 +112,43 @@ name| String | 否|模板名称 | 模板名称
 参数名 | 类型 | 必选 | 示例值 | 说明
 -- | -- | -- | -- | --
 tenant_id | Long| 是 | 1| 租户ID
-appkey | String | 是 | pem28kje | 应用appkey
-business_phone | String | 是 | 86158xxxx1795 | 消息发送方的WhatsApp号码，需要带国码。如86158xxxx1795
-messaging_product | String | 是 | whatsapp | 发送消息的通道，应用于WhatsApp消息的发送时，值必须为“whatsapp”
-recipient_type | String | 是 | individual | 消息接收方类型，应用于WhatsApp消息的发送时，值必须为“individual”
-to | String | 是 | 86158xxxx1795 | 消息接收方的WhatsApp号码，需要带国码。如86158xxxx1795
-type | String | 是 | template | 支持以下消息类型的发送：<br> template 模板<br>
-template | JsonObject | 是 | - | 仅type= template时为必须，模板消息内容<br>
+name| String | 是 | test_1 | 模板名称(不能为中文)
+language| String | 是 | 模板语言 | 如 af
+category_type| int| 是 | 模板类型| 模板类型  1：MARKETING，2：UTILITY
+content| String | 是 | 模板内容 | 模板内容
+headerText| String | 否 | 模板头部文本| 
+mediaName| String | 否 | 模板头部富媒体名称 | 
+mediaId| String | 否 | 模板头部富媒体Id | 
+mediaType| String | 否 | 模板头部富媒体类型 | 当headerType为3时必填，IMAGE、VIDEO
+templateMediaId| String | 否 | 模板头部富媒体模板Id | 
+footerText| String | 否 | 模板页眉 | 
+buttonComponents| array[buttonComponent JsonObject] | 否 | 模板按钮 | 
 
-<img width="631" alt="0EBCDA7A-A2A4-4a45-8A04-FB8E8C23C621" src="https://github.com/nxtele/http-api-document/assets/38368633/f0fce9a8-ff3d-465b-b36f-c4f75090b6ea">
+- buttonComponent object参数：
+
+参数名 | 类型 | 必选 | 示例值 | 说明
+-- | -- | -- | -- | --
+type | String | 是 | - | 按钮类型，QUICK_REPLY(快速回复按钮)、URL(行动号召url按钮)、PHONE_NUMBER(行动号召phone_number按钮)、FLOW(表单按钮)
+customizeType| String | 否 | - | 按钮自定义类型，当按钮类型为QUICK_REPLY必填,conventional(常规)、unsubscribe(退订)
+text| String | 是 | - | 按钮名称
+text| String | 是 | - | 按钮名称
+buttonEvents| array[buttonEvent JsonObject] | 否 | - | 按钮关联事件。
+
+- buttonEvent object参数：
+参数名 | 类型 | 必选 | 示例值 | 说明
+-- | -- | -- | -- | --
+event| String | 是 | - | 事件类型，tag(标签)、text(文本)、template(模板)
+tagName| String | 否 | - | 标签名称，当事件类型为tag时必填
+tagId| String | 否 | - | 标签Id，当事件类型为tag时必填
+text| String | 否 | - | 文本内容，当事件类型为text时必填
+templateId|String | 否 | - | 模板Id，当事件类型为template时必填
+templateName|String | 否 | - | 模板名称，当事件类型为template时必填
+
+
+
+#### 参考截图示例
+<img width="629" alt="6558A92F-E539-4eca-8FF4-A39E865B3284" src="https://github.com/nxtele/http-api-document/assets/38368633/59a2470e-eaff-49f6-a7c8-5a2e2d820c9c">
+
 
 
 
@@ -129,6 +157,7 @@ template | JsonObject | 是 | - | 仅type= template时为必须，模板消息�
 ```json
 {
     "name": "test_23",
+    "tenant_id ": 123,
     "language": "af",
     "category_type": 1,
     "content": "发送消息内容：WhatsApp:{{WhatsApp}}，结束消息",
@@ -142,12 +171,6 @@ template | JsonObject | 是 | - | 仅type= template时为必须，模板消息�
     "mediaName": "1705406614735.jpg",
     "templateMediaId": "4:MTcwNTQwNjYxNDczNS5qcGc=:aW1hZ2UvcG5n:ARYVc4sZwi3xB-cwPixWwFGyXYwd_SZ4JyGw89jmzar1IWgtWQtJmZTokdNe0wJ8LzUM_8QV0wqfw-Lzu5nk0_j2j75qeAxXQMBYLl247jV-tw:e:1719648253:1407008009801826:100084713375965:ARaNsT4tjB0mMOdhv48",
     "mediaId": "1167113681293447",
-    "originTemplateMediaId": "",
-    "originMediaId": "",
-    "mediaType": "IMAGE",
-    "callActions": [
-
-    ],
     "flowsButtonText": "",
     "openFlowsId": null,
     "tag_ids": [
