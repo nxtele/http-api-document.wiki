@@ -941,6 +941,105 @@ buttonEvents| array [buttonEvent object ]| - | 按钮关联事件
 ```
 
 
+# 删除模板
+通过API删除模板
+- URL：`https://api.nxcloud.com/saas/wa/template/{phone}/{id}?tenant_id=123`
+- Method：`DELETE`
+- Content-Type：`application/json`
+- 需要鉴权：`是`
+
+## 请求参数
+
+### header参数：
+
+| **参数名** | **类型** | **必选** | **示例值**               | **说明**                                                 |
+| ------------ | ------------ | ------------ | -------------------------------- | ------------------------------------------------------------ |
+| accessKey    | String       | 是           | fme2na3kdi3ki                    | 用户身份标识                                                 |
+| ts           | String       | 是           | 1655710885431                    | 当前请求的时间戳（单位是毫秒），牛信服务端允许用户端请求最大时间误差为60秒 |
+| bizType      | String       | 是           | 2                                | WhatsApp业务类型，取固定值“2”                      |
+| action       | String       | 是           | mt                               | WhatsApp业务操作，取固定值“mt”                     |
+| sign         | String       | 是           | 6e9506557d1f289501d333ee2c365826 | API入参参数签名，公共约定 |
+
+### parameter 参数：
+
+参数名 | 类型 | 必选 | 示例值 | 说明
+-- | -- | -- | -- | --
+phone| String | 是 | 86158xxxx1795 | 消息发送方的WhatsApp号码，需要带国码。如86158xxxx1795
+tenant_id | Long| 是 | 1| 租户ID
+id| Long| 是 | 1| 模板Id
+
+
+# 获取WhatsApp表单接口
+通过API获取WhatsApp表单接口
+- URL：`https://api.nxcloud.com/saas/wa//flow/{phone}?tenant_id=123`
+- Method：`GET`
+- Content-Type：`application/json`
+- 需要鉴权：`是`
+
+## 请求参数
+
+### header参数：
+
+| **参数名** | **类型** | **必选** | **示例值**               | **说明**                                                 |
+| ------------ | ------------ | ------------ | -------------------------------- | ------------------------------------------------------------ |
+| accessKey    | String       | 是           | fme2na3kdi3ki                    | 用户身份标识                                                 |
+| ts           | String       | 是           | 1655710885431                    | 当前请求的时间戳（单位是毫秒），牛信服务端允许用户端请求最大时间误差为60秒 |
+| bizType      | String       | 是           | 2                                | WhatsApp业务类型，取固定值“2”                      |
+| action       | String       | 是           | mt                               | WhatsApp业务操作，取固定值“mt”                     |
+| sign         | String       | 是           | 6e9506557d1f289501d333ee2c365826 | API入参参数签名，公共约定 |
+
+### parameter 参数：
+
+参数名 | 类型 | 必选 | 示例值 | 说明
+-- | -- | -- | -- | --
+phone| String | 是 | 86158xxxx1795 | 消息发送方的WhatsApp号码，需要带国码。如86158xxxx1795
+tenant_id | Long| 是 | 1| 租户ID
+
+
+
+**返回参数说明** 
+
+| 参数名    | 类型    | 说明                                       |
+| :-------- | :------ | ------------------------------------------ |
+| data      | array[data JsonObject]| 请求结果                                   |
+| message| string  | 请求结果说明                               |
+| code      | integer | 结果编码                                   |
+
+**data**
+
+| 参数名    | 类型    |           说明                            | 
+| :-------- | :------ | :------------------------------------------ |
+| name| String | 表单名称       | 
+| status| String| 表单状态       | PUBLISHED(已发布)、DRAFT(草稿)
+| id| String | 表单Id      | 
+| categories| array[String JsonObject]|    |SIGN_UP、APPOINTMENT_BOOKING
+
+
+
+#### 响应示例3
+```json
+
+{
+    "code": 0,
+    "message": "",
+    "data": {
+        "data": [
+            {
+                "name": "hqq_flow_endpoint_001",
+                "status": "PUBLISHED",
+                "categories": [
+                    "SIGN_UP"
+                ],
+                "validation_errors": [],
+                "id": "803348158336427"
+            }
+        ]
+       
+    "traceId": "e0fcc69fde9547dd919d1ecbeb10787c"
+}
+```
+
+
 
 
 
