@@ -119,7 +119,7 @@ content| String | 是 | 模板内容 | 模板内容
 headerText| String | 否 | 模板头部文本| 
 mediaName| String | 否 | 模板头部富媒体名称 | 
 mediaId| String | 否 | 模板头部富媒体Id | 
-mediaType| String | 否 | 模板头部富媒体类型 | 当headerType为3时必填，IMAGE、VIDEO
+mediaType| String | 否 | 模板头部富媒体类型 | IMAGE, DOCUMENT, VIDEO
 templateMediaId| String | 否 | 模板头部富媒体模板Id | 
 footerText| String | 否 | 模板页眉 | 
 buttonComponents| array[buttonComponent JsonObject] | 否 | 模板按钮 | 
@@ -278,7 +278,7 @@ templateName|String | 否 | - | 模板名称，当事件类型为template时必�
 #### 参考截图示例3
 ![image](https://github.com/nxtele/http-api-document/assets/38368633/e458417c-a793-47fb-b041-54d87495c600)
 
-#### 参数请求示例2
+#### 参数请求示例3
 ```json
 {
 	"name": "test_99",
@@ -304,6 +304,97 @@ templateName|String | 否 | - | 模板名称，当事件类型为template时必�
 
 
 
+
+# 更新模板
+通过API更新模板
+- URL：`https://api.nxcloud.com/saas/wa/template/{phone}`
+- Method：`PUT`
+- Content-Type：`application/json`
+- 需要鉴权：`是`
+
+## 请求参数
+
+### header参数：
+
+| **参数名** | **类型** | **必选** | **示例值**               | **说明**                                                 |
+| ------------ | ------------ | ------------ | -------------------------------- | ------------------------------------------------------------ |
+| accessKey    | String       | 是           | fme2na3kdi3ki                    | 用户身份标识                                                 |
+| ts           | String       | 是           | 1655710885431                    | 当前请求的时间戳（单位是毫秒），牛信服务端允许用户端请求最大时间误差为60秒 |
+| bizType      | String       | 是           | 2                                | WhatsApp业务类型，取固定值“2”                      |
+| action       | String       | 是           | mt                               | WhatsApp业务操作，取固定值“mt”                     |
+| sign         | String       | 是           | 6e9506557d1f289501d333ee2c365826 | API入参参数签名，公共约定 |
+
+### body参数：
+
+参数名 | 类型 | 必选 | 示例值 | 说明
+-- | -- | -- | -- | --
+tenant_id | Long| 是 | 1| 租户ID
+id| Long| 是 | 1| 模板Id
+name| String | 是 | test_1 | 模板名称(不能为中文)
+language| String | 是 | 模板语言 | 如 af
+category_type| int| 是 | 模板类型| 模板类型  1：MARKETING，2：UTILITY
+content| String | 是 | 模板内容 | 模板内容
+headerText| String | 否 | 模板头部文本| 
+mediaName| String | 否 | 模板头部富媒体名称 | 
+mediaId| String | 否 | 模板头部富媒体Id | 
+mediaType| String | 否 | 模板头部富媒体类型 | IMAGE, DOCUMENT, VIDEO
+templateMediaId| String | 否 | 模板头部富媒体模板Id | 
+footerText| String | 否 | 模板页眉 | 
+buttonComponents| array[buttonComponent JsonObject] | 否 | 模板按钮 | 
+
+- buttonComponent object参数：
+
+参数名 | 类型 | 必选 | 示例值 | 说明
+-- | -- | -- | -- | --
+type | String | 是 | - | 按钮类型，QUICK_REPLY(快速回复按钮)、URL(行动号召url按钮)、PHONE_NUMBER(行动号召phone_number按钮)、FLOW(表单按钮)
+customizeType| String | 否 | - | 按钮自定义类型，当按钮类型为QUICK_REPLY必填,conventional(常规)、unsubscribe(退订)
+text| String | 是 | - | 按钮名称
+text| String | 是 | - | 按钮名称
+flow_id| String | 否 | - | 流Id，当按钮类型为FLOW必填
+buttonEvents| array[buttonEvent JsonObject] | 否 | - | 按钮关联事件。
+
+- buttonEvent object参数：
+
+参数名 | 类型 | 必选 | 示例值 | 说明
+-- | -- | -- | -- | --
+event| String | 是 | - | 事件类型，tag(标签)、text(文本)、template(模板)
+tagName| String | 否 | - | 标签名称，当事件类型为tag时必填
+tagId| String | 否 | - | 标签Id，当事件类型为tag时必填
+text| String | 否 | - | 文本内容，当事件类型为text时必填
+templateId|String | 否 | - | 模板Id，当事件类型为template时必填
+templateName|String | 否 | - | 模板名称，当事件类型为template时必填
+
+
+
+
+
+
+#### 参数请求示例2
+```json
+{
+        "id": 317,	
+        "name": "test_99",
+	"language": "sq",
+        "tenant_id": 1,
+	"category_type": 1,
+	"content": "模板内容",
+	"headerText": "头部文本",
+	"footerText": "脚部",
+	"mediaName": "",
+	"templateMediaId": "",
+	"mediaId": "",
+	"mediaType": "",
+	"tag_ids": [33989],
+	"is_close_auto_flow": 0,
+	"buttonComponents": [{
+		"type": "flow",
+		"text": "按钮",
+		"flow_id": "803348158336427"
+	}]
+	
+}
+
+```
 
 
 
