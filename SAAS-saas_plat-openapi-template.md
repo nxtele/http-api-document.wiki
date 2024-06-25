@@ -89,7 +89,7 @@ name| String | 否|模板名称 | 模板名称
 ```
 
 # 创建模板消息
-通过API获取模板消息列表
+通过API创建模板
 - URL：`https://api.nxcloud.com/saas/wa/template/{phone}`
 - Method：`POST`
 - Content-Type：`application/json`
@@ -106,6 +106,12 @@ name| String | 否|模板名称 | 模板名称
 | bizType      | String       | 是           | 2                                | WhatsApp业务类型，取固定值“2”                      |
 | action       | String       | 是           | mt                               | WhatsApp业务操作，取固定值“mt”                     |
 | sign         | String       | 是           | 6e9506557d1f289501d333ee2c365826 | API入参参数签名，公共约定 |
+
+### parameter 参数：
+
+参数名 | 类型 | 必选 | 示例值 | 说明
+-- | -- | -- | -- | --
+phone| String | 是 | 86158xxxx1795 | 消息发送方的WhatsApp号码，需要带国码。如86158xxxx1795
 
 ### body参数：
 
@@ -324,6 +330,14 @@ templateName|String | 否 | - | 模板名称，当事件类型为template时必�
 | action       | String       | 是           | mt                               | WhatsApp业务操作，取固定值“mt”                     |
 | sign         | String       | 是           | 6e9506557d1f289501d333ee2c365826 | API入参参数签名，公共约定 |
 
+
+### parameter 参数：
+
+参数名 | 类型 | 必选 | 示例值 | 说明
+-- | -- | -- | -- | --
+phone| String | 是 | 86158xxxx1795 | 消息发送方的WhatsApp号码，需要带国码。如86158xxxx1795
+
+
 ### body参数：
 
 参数名 | 类型 | 必选 | 示例值 | 说明
@@ -365,11 +379,7 @@ templateId|String | 否 | - | 模板Id，当事件类型为template时必填
 templateName|String | 否 | - | 模板名称，当事件类型为template时必填
 
 
-
-
-
-
-#### 参数请求示例2
+#### 参数请求示例
 ```json
 {
         "id": 317,	
@@ -395,6 +405,237 @@ templateName|String | 否 | - | 模板名称，当事件类型为template时必�
 }
 
 ```
+
+
+# 获取模板详情
+通过API获取模板详情
+- URL：`https://api.nxcloud.com/saas/wa/template/{phone}/{id}?tenant_id={tenant_id}`
+- Method：`GET`
+- Content-Type：`application/json`
+- 需要鉴权：`是`
+
+## 请求参数
+
+### header参数：
+
+| **参数名** | **类型** | **必选** | **示例值**               | **说明**                                                 |
+| ------------ | ------------ | ------------ | -------------------------------- | ------------------------------------------------------------ |
+| accessKey    | String       | 是           | fme2na3kdi3ki                    | 用户身份标识                                                 |
+| ts           | String       | 是           | 1655710885431                    | 当前请求的时间戳（单位是毫秒），牛信服务端允许用户端请求最大时间误差为60秒 |
+| bizType      | String       | 是           | 2                                | WhatsApp业务类型，取固定值“2”                      |
+| action       | String       | 是           | mt                               | WhatsApp业务操作，取固定值“mt”                     |
+| sign         | String       | 是           | 6e9506557d1f289501d333ee2c365826 | API入参参数签名，公共约定 |
+
+### parameter 参数：
+
+参数名 | 类型 | 必选 | 示例值 | 说明
+-- | -- | -- | -- | --
+phone| String | 是 | 86158xxxx1795 | 消息发送方的WhatsApp号码，需要带国码。如86158xxxx1795
+tenant_id | Long| 是 | 1| 租户ID
+id| int| 是 | 1| 模板id
+
+
+
+
+ **返回参数说明** 
+
+| 参数名    | 类型    | 说明                                       |
+| :-------- | :------ | ------------------------------------------ |
+| data      | array[data JsonObject]| 请求结果                                   |
+| message| string  | 请求结果说明                               |
+| code      | integer | 结果编码                                   |
+
+**data**
+
+| 参数名    | 类型    |           说明                            | 
+| :-------- | :------ | :------------------------------------------ |
+| id| Long| meta模板id  | 
+| channel| int| 渠道类型     2：WhatsApp  | 
+| name| String | 模板名称       | 
+| status| String| 模板状态       | APPROVED、PENDING、
+| language| String | 模板语言缩写       | 例如af
+| quality_score| JsonObject| 模板质量    |
+| category| String | 模板类型名称 MARKETING、UTILITY   |  
+| category_type| String | 模板类型  1：MARKETING，2：UTILITY  |  
+| is_close_auto_flow| int| 是否关闭未分配会话 0：不关闭 1:关闭    |  
+| components| int| array[component JsonObject]    |  
+
+- component object参数：
+
+参数名 | 类型  | 示例值 | 说明
+-- | -- | --  | --
+type | String | - | 模板内容，HEADER（页眉） 、BODY（消息体）、FOOTER（页脚）、BUTTONS(按钮)
+format| String  | - | text、IMAGE、DOCUMENT、VIDEO
+text| String |  - | 页眉文本内容
+media_id| String |  - | 媒体id
+h| String |  - | 模板媒体id
+example| example JsonObject|  - | 事例
+filename| String |  - | 媒体文件名称
+buttons| array [button JsonObject]| - | 当type 为BUTTONS时
+
+- example object参数：
+
+参数名 | 类型  | 示例值 | 说明
+-- | -- | --  | --
+header_handle| String | - | 消息头部变量 媒体链接
+file_name| String  | - | 消息头部变量 媒体文件名称
+body_text| array [String]| - | 消息体变量值
+
+
+- button object参数：
+
+参数名 | 类型  | 示例值 | 说明
+-- | -- | --  | --
+type| String | - | 按钮类型，QUICK_REPLY(快速回复按钮)、URL(行动号召url按钮)、PHONE_NUMBER(行动号召phone_number按钮)、FLOW(表单按钮)
+text| String  | - | 按钮名称
+buttonReqs | object | - | 
+
+- buttonReqs object参数：
+
+参数名 | 类型  | 示例值 | 说明
+-- | -- | --  | --
+type| String | - | 按钮类型，QUICK_REPLY(快速回复按钮)、URL(行动号召url按钮)、PHONE_NUMBER(行动号召phone_number按钮)、FLOW(表单按钮)
+text| String  | - | 按钮名称
+customizeType | object | - | 按钮自定义类型，当按钮类型为QUICK_REPLY时有值,conventional(常规)、unsubscribe(退订)
+payload| String| - | 按钮id
+buttonEvents| array [buttonEvent object ]| - | 按钮关联事件
+
+
+- buttonEvent object参数：
+
+参数名 | 类型  | 示例值 | 说明
+-- | -- | --  | --
+event| String | - | 事件类型，tag(标签)、text(文本)、template(模板)
+tagName| String  | - | 标签名称
+tagId| object | - | 标签Id
+templateId| String| - | 模板Id
+templateName| String| - | 模板名称
+buttonEvents| array [buttonEvent object ]| - | 按钮关联事件
+
+
+#### 响应示例
+```json
+{
+    "code": 0,
+    "message": "",
+    "data": {
+        "namespace": null,
+        "name": "test_45",
+        "category": "MARKETING",
+        "category_type": 1,
+        "components": [
+            {
+                "type": "HEADER",
+                "format": "TEXT",
+                "text": "测试头部",
+                "buttons": null,
+                "parameters": null,
+                "sub_type": null,
+                "index": null,
+                "example": null,
+                "filename": null,
+                "url": null,
+                "media_id": null,
+                "h": null,
+                "media_type": null
+            },
+            {
+                "type": "BODY",
+                "format": null,
+                "text": "模板内容https://119.91.210.214:10001/api/shortLink/doAccess/Y3Mjmq  内容结束",
+                "buttons": null,
+                "parameters": null,
+                "sub_type": null,
+                "index": null,
+                "example": null,
+                "filename": null,
+                "url": null,
+                "media_id": null,
+                "h": null,
+                "media_type": null
+            },
+            {
+                "type": "FOOTER",
+                "format": null,
+                "text": "脚部",
+                "buttons": null,
+                "parameters": null,
+                "sub_type": null,
+                "index": null,
+                "example": null,
+                "filename": null,
+                "url": null,
+                "media_id": null,
+                "h": null,
+                "media_type": null
+            },
+            {
+                "type": "BUTTONS",
+                "format": null,
+                "text": null,
+                "buttons": [
+                    {
+                        "type": "PHONE_NUMBER",
+                        "text": "电话",
+                        "payload": null,
+                        "url": null,
+                        "phone_number": "+8613128956698",
+                        "flow_id": null,
+                        "navigate_screen": null,
+                        "flow_action": null,
+                        "buttonReqs": null
+                    },
+                    {
+                        "type": "URL",
+                        "text": "网址1",
+                        "payload": null,
+                        "url": "https://testnxlink.nxcloud.com/",
+                        "phone_number": null,
+                        "flow_id": null,
+                        "navigate_screen": null,
+                        "flow_action": null,
+                        "buttonReqs": null
+                    },
+                    {
+                        "type": "URL",
+                        "text": "网址2",
+                        "payload": null,
+                        "url": "https://www.baidu.com/",
+                        "phone_number": null,
+                        "flow_id": null,
+                        "navigate_screen": null,
+                        "flow_action": null,
+                        "buttonReqs": null
+                    }
+                ],
+                "parameters": null,
+                "sub_type": null,
+                "index": null,
+                "example": null,
+                "filename": null,
+                "url": null,
+                "media_id": null,
+                "h": null,
+                "media_type": null
+            }
+        ],
+        "language": "af",
+        "status": "APPROVED",
+        "id": 1500809463846053,
+        "quality_score": {
+            "score": "UNKNOWN"
+        },
+        "tag_ids": [],
+        "is_close_auto_flow": 0
+    },
+    "traceId": "aeac0bff1d6849d38be39235d276431e"
+}
+```
+
+
+
+
+
 
 
 
