@@ -233,9 +233,8 @@ templateName|String | 否 | - | 模板名称，当事件类型为template时必�
 }
 
 ```
-![image](https://github.com/nxtele/http-api-document/assets/38368633/a160a1da-62b3-461a-984e-19b539e3df7b)
-
-
+#### 参考截图示例2
+<img width="699" alt="76EB1C0C-5C32-4633-A58A-A8D6E42A5460" src="https://github.com/nxtele/http-api-document/assets/38368633/efd79bcc-d0e6-4a7c-93dc-ab8ff1de7314">
 
 #### 参数请求示例2
 ```json
@@ -244,18 +243,11 @@ templateName|String | 否 | - | 模板名称，当事件类型为template时必�
 	"language": "af",
 	"category_type": 1,
 	"content": "模板内容https://119.91.210.214:10001/api/shortLink/doAccess/Y3Mjmq  内容结束",
-	"shortLink": null,
-	"variable": null,
-	"channel": 2,
-	"headerType": "2",
 	"headerText": "测试头部",
 	"footerText": "脚部",
-	"buttonType": "3",
 	"mediaName": "",
 	"templateMediaId": "",
 	"mediaId": "",
-	"originTemplateMediaId": "",
-	"originMediaId": "",
 	"mediaType": "",
 	"flowsButtonText": "",
 	"tag_ids": [],
