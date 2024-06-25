@@ -147,14 +147,10 @@ templateName|String | 否 | - | 模板名称，当事件类型为template时必�
 
 
 
-#### 参考截图示例
+#### 参考截图示例1
 <img width="629" alt="6558A92F-E539-4eca-8FF4-A39E865B3284" src="https://github.com/nxtele/http-api-document/assets/38368633/59a2470e-eaff-49f6-a7c8-5a2e2d820c9c">
 
-
-
-
-
-#### 参数请求示例
+#### 参数请求示例1
 ```json
 {
     "name": "test_23",
@@ -237,7 +233,54 @@ templateName|String | 否 | - | 模板名称，当事件类型为template时必�
 }
 
 ```
+![image](https://github.com/nxtele/http-api-document/assets/38368633/a160a1da-62b3-461a-984e-19b539e3df7b)
 
+
+
+#### 参数请求示例2
+```json
+{
+	"name": "test_45",
+	"language": "af",
+	"category_type": 1,
+	"content": "模板内容https://119.91.210.214:10001/api/shortLink/doAccess/Y3Mjmq  内容结束",
+	"shortLink": null,
+	"variable": null,
+	"channel": 2,
+	"headerType": "2",
+	"headerText": "测试头部",
+	"footerText": "脚部",
+	"buttonType": "3",
+	"mediaName": "",
+	"templateMediaId": "",
+	"mediaId": "",
+	"originTemplateMediaId": "",
+	"originMediaId": "",
+	"mediaType": "",
+	"flowsButtonText": "",
+	"tag_ids": [],
+	"is_close_auto_flow": 0,
+	"buttonComponents": [{
+		"text": "电话",
+		"type": "PHONE_NUMBER",
+		"url": "",
+		"phoneNumber": "8613128xxxx"
+	},
+	{
+		"text": "网址1",
+		"type": "URL",
+		"url": "https://testnxlink.nxcloud.com/",
+		"phoneNumber": ""
+	},
+	{
+		"text": "网址2",
+		"type": "URL",
+		"url": "https://www.baidu.com/",
+		"phoneNumber": ""
+	}]
+}
+
+```
 
 参数名 | 类型 | 必选 | 示例值 | 说明
 -- | -- | -- | -- | --
