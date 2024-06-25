@@ -516,21 +516,33 @@ templateName| String| - | 模板名称
 buttonEvents| array [buttonEvent object ]| - | 按钮关联事件
 
 
-#### 响应示例
+#### 响应示例1
+```json
+
+```
+
+#### 响应示例2
+```json
+
+```
+
+
+
+#### 响应示例3
 ```json
 {
     "code": 0,
     "message": "",
     "data": {
         "namespace": null,
-        "name": "test_45",
+        "name": "test_99",
         "category": "MARKETING",
         "category_type": 1,
         "components": [
             {
                 "type": "HEADER",
                 "format": "TEXT",
-                "text": "测试头部",
+                "text": "头部文本",
                 "buttons": null,
                 "parameters": null,
                 "sub_type": null,
@@ -545,7 +557,7 @@ buttonEvents| array [buttonEvent object ]| - | 按钮关联事件
             {
                 "type": "BODY",
                 "format": null,
-                "text": "模板内容https://119.91.210.214:10001/api/shortLink/doAccess/Y3Mjmq  内容结束",
+                "text": "模板内容",
                 "buttons": null,
                 "parameters": null,
                 "sub_type": null,
@@ -578,36 +590,14 @@ buttonEvents| array [buttonEvent object ]| - | 按钮关联事件
                 "text": null,
                 "buttons": [
                     {
-                        "type": "PHONE_NUMBER",
-                        "text": "电话",
+                        "type": "FLOW",
+                        "text": "按钮",
                         "payload": null,
                         "url": null,
-                        "phone_number": "+8613128956698",
-                        "flow_id": null,
-                        "navigate_screen": null,
-                        "flow_action": null,
-                        "buttonReqs": null
-                    },
-                    {
-                        "type": "URL",
-                        "text": "网址1",
-                        "payload": null,
-                        "url": "https://testnxlink.nxcloud.com/",
                         "phone_number": null,
-                        "flow_id": null,
-                        "navigate_screen": null,
-                        "flow_action": null,
-                        "buttonReqs": null
-                    },
-                    {
-                        "type": "URL",
-                        "text": "网址2",
-                        "payload": null,
-                        "url": "https://www.baidu.com/",
-                        "phone_number": null,
-                        "flow_id": null,
-                        "navigate_screen": null,
-                        "flow_action": null,
+                        "flow_id": "803348158336427",
+                        "navigate_screen": "SIGN_IN",
+                        "flow_action": "NAVIGATE",
                         "buttonReqs": null
                     }
                 ],
@@ -622,20 +612,20 @@ buttonEvents| array [buttonEvent object ]| - | 按钮关联事件
                 "media_type": null
             }
         ],
-        "language": "af",
+        "language": "sq",
         "status": "APPROVED",
-        "id": 1500809463846053,
+        "id": 432230866355873,
         "quality_score": {
             "score": "UNKNOWN"
         },
-        "tag_ids": [],
+        "tag_ids": [
+            33989
+        ],
         "is_close_auto_flow": 0
     },
-    "traceId": "aeac0bff1d6849d38be39235d276431e"
+    "traceId": "67a05b8528114fa29edeb6616458b12a"
 }
 ```
-
-
 
 
 
