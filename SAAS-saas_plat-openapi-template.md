@@ -120,7 +120,8 @@ to | String | 是 | 86158xxxx1795 | 消息接收方的WhatsApp号码，需要带
 type | String | 是 | template | 支持以下消息类型的发送：<br> template 模板<br>
 template | JsonObject | 是 | - | 仅type= template时为必须，模板消息内容<br>
 
-![Uploading image.png…]()
+<img width="631" alt="0EBCDA7A-A2A4-4a45-8A04-FB8E8C23C621" src="https://github.com/nxtele/http-api-document/assets/38368633/f0fce9a8-ff3d-465b-b36f-c4f75090b6ea">
+
 
 
 
