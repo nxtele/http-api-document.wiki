@@ -498,6 +498,9 @@ type| String | - | 按钮类型，QUICK_REPLY(快速回复按钮)、URL(行动�
 text| String  | - | 按钮名称
 customizeType | object | - | 按钮自定义类型，当按钮类型为QUICK_REPLY时有值,conventional(常规)、unsubscribe(退订)
 payload| String| - | 按钮id
+flow_id| String| - | 流id
+navigate_screen| String| - | 流程中的起始屏幕
+flow_action| String| - | 流行为,可选值:navigate,data_exchange; 默认值:navigate
 buttonEvents| array [buttonEvent object ]| - | 按钮关联事件
 
 
