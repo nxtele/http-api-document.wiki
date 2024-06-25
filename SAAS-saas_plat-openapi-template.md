@@ -1,6 +1,6 @@
 # 获取模板消息列表
 通过API获取模板消息列表
-- URL：`https://api.nxcloud.com/saas/wa/template/{phone}?page_number={page_number}&page_size={page_size}&name={}&tenant_id={tenant_id}`
+- URL：`https://api.nxcloud.com/saas/wa/template/{phone}?page_number={page_number}&page_size={page_size}&name={name}&tenant_id={tenant_id}`
 - Method：`GET`
 - Content-Type：`application/json`
 - 需要鉴权：`是`
