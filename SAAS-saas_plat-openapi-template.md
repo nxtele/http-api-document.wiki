@@ -123,10 +123,10 @@ language| String | 是 | 模板语言 | 如 af
 category_type| int| 是 | 模板类型| 模板类型  1：MARKETING，2：UTILITY
 content| String | 是 | 模板内容 | 模板内容
 headerText| String | 否 | 模板头部文本| 
-mediaName| String | 否 | 模板头部富媒体名称 | 
-mediaId| String | 否 | 模板头部富媒体Id | 
+mediaName| String | 否 | 模板头部富媒体名称 | (参考上传媒体(用于上传模板多媒体示例使用和上传文件至meta)返回参数original_filename)
+mediaId| String | 否 | 模板头部富媒体Id | (参考上传媒体(用于上传模板多媒体示例使用和上传文件至meta)返回参数media_id)
 mediaType| String | 否 | 模板头部富媒体类型 | IMAGE, DOCUMENT, VIDEO
-templateMediaId| String | 否 | 模板头部富媒体模板Id | 
+templateMediaId| String | 否 | 模板头部富媒体模板Id | (参考上传媒体(用于上传模板多媒体示例使用和上传文件至meta)返回参数h)
 footerText| String | 否 | 模板页眉 | 
 buttonComponents| array[buttonComponent JsonObject] | 否 | 模板按钮 | 
 
@@ -349,12 +349,13 @@ language| String | 是 | 模板语言 | 如 af
 category_type| int| 是 | 模板类型| 模板类型  1：MARKETING，2：UTILITY
 content| String | 是 | 模板内容 | 模板内容
 headerText| String | 否 | 模板头部文本| 
-mediaName| String | 否 | 模板头部富媒体名称 | 
-mediaId| String | 否 | 模板头部富媒体Id | 
+mediaName| String | 否 | 模板头部富媒体名称 | (参考上传媒体(用于上传模板多媒体示例使用和上传文件至meta)返回参数original_filename)
+mediaId| String | 否 | 模板头部富媒体Id | (参考上传媒体(用于上传模板多媒体示例使用和上传文件至meta)返回参数media_id)
 mediaType| String | 否 | 模板头部富媒体类型 | IMAGE, DOCUMENT, VIDEO
-templateMediaId| String | 否 | 模板头部富媒体模板Id | 
+templateMediaId| String | 否 | 模板头部富媒体模板Id | (参考上传媒体(用于上传模板多媒体示例使用和上传文件至meta)返回参数h)
 footerText| String | 否 | 模板页眉 | 
 buttonComponents| array[buttonComponent JsonObject] | 否 | 模板按钮 | 
+
 
 - buttonComponent object参数：
 
