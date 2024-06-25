@@ -518,15 +518,328 @@ buttonEvents| array [buttonEvent object ]| - | 按钮关联事件
 
 #### 响应示例1
 ```json
-
+{
+    "code": 0,
+    "message": "",
+    "data": {
+        "namespace": null,
+        "name": "test_23",
+        "category": "MARKETING",
+        "category_type": 1,
+        "components": [
+            {
+                "type": "HEADER",
+                "format": "IMAGE",
+                "text": null,
+                "buttons": null,
+                "parameters": null,
+                "sub_type": null,
+                "index": null,
+                "example": {
+                    "header_handle": "https://goss.oss-accelerate.aliyuncs.com/1167113681293447?Expires=1719311172&OSSAccessKeyId=LTAI5tBrjWM5EyDe6MA5uc7z&Signature=BqE8WVjP%2B%2B19G4I4bLuL7ISGyo8%3D",
+                    "file_name": "1705406614735.jpg"
+                },
+                "filename": "1705406614735.jpg",
+                "url": null,
+                "media_id": "1167113681293447",
+                "h": "4:YjZjODg1NGEtMDA4ZC00ZjcwLTkzYjAtZTVjZTdiNGZmNmJmMTcwNTQwNjYxNDczNS5qcGc=:aW1hZ2UvcG5n:ARbSZFssPqLjHjFifodFDQL_79OaBg9JDrz67b_wlP2wrobpzHRv6fqHfHg-YlZVOM4X4bGeYnIv7uXpsVcYvQULdQ1cFqPgVFIl0pkID7Ao6Q:e:1719656714:1407008009801826:100084713375965:ARYtgY7tK8u5Jn3qzt0",
+                "media_type": null
+            },
+            {
+                "type": "BODY",
+                "format": null,
+                "text": "发送消息内容：WhatsApp:{{WhatsApp}}，结束消息",
+                "buttons": null,
+                "parameters": null,
+                "sub_type": null,
+                "index": null,
+                "example": {
+                    "body_text": [
+                        [
+                            "8613800000000"
+                        ]
+                    ]
+                },
+                "filename": null,
+                "url": null,
+                "media_id": null,
+                "h": null,
+                "media_type": null
+            },
+            {
+                "type": "FOOTER",
+                "format": null,
+                "text": "脚部",
+                "buttons": null,
+                "parameters": null,
+                "sub_type": null,
+                "index": null,
+                "example": null,
+                "filename": null,
+                "url": null,
+                "media_id": null,
+                "h": null,
+                "media_type": null
+            },
+            {
+                "type": "BUTTONS",
+                "format": null,
+                "text": null,
+                "buttons": [
+                    {
+                        "type": "QUICK_REPLY",
+                        "text": "按钮1",
+                        "payload": null,
+                        "url": null,
+                        "phone_number": null,
+                        "flow_id": null,
+                        "navigate_screen": null,
+                        "flow_action": null,
+                        "buttonReqs": {
+                            "type": "QUICK_REPLY",
+                            "customizeType": "conventional",
+                            "text": "按钮1",
+                            "phoneNumber": null,
+                            "url": null,
+                            "payload": "305",
+                            "buttonEvents": [
+                                {
+                                    "event": "tag",
+                                    "tagName": "Viber标签",
+                                    "tagId": 33991,
+                                    "templateName": null,
+                                    "templateId": null,
+                                    "text": null
+                                },
+                                {
+                                    "event": "template",
+                                    "tagName": null,
+                                    "tagId": null,
+                                    "templateName": "buttontest22",
+                                    "templateId": 314,
+                                    "text": null
+                                }
+                            ],
+                            "flow_id": null,
+                            "navigate_screen": null,
+                            "flow_action": null
+                        }
+                    },
+                    {
+                        "type": "QUICK_REPLY",
+                        "text": "按钮2",
+                        "payload": null,
+                        "url": null,
+                        "phone_number": null,
+                        "flow_id": null,
+                        "navigate_screen": null,
+                        "flow_action": null,
+                        "buttonReqs": {
+                            "type": "QUICK_REPLY",
+                            "customizeType": "conventional",
+                            "text": "按钮2",
+                            "phoneNumber": null,
+                            "url": null,
+                            "payload": "306",
+                            "buttonEvents": [
+                                {
+                                    "event": "tag",
+                                    "tagName": "Viber标签",
+                                    "tagId": 33991,
+                                    "templateName": null,
+                                    "templateId": null,
+                                    "text": null
+                                },
+                                {
+                                    "event": "text",
+                                    "tagName": null,
+                                    "tagId": null,
+                                    "templateName": null,
+                                    "templateId": null,
+                                    "text": "测试文本"
+                                }
+                            ],
+                            "flow_id": null,
+                            "navigate_screen": null,
+                            "flow_action": null
+                        }
+                    },
+                    {
+                        "type": "QUICK_REPLY",
+                        "text": "按钮3",
+                        "payload": null,
+                        "url": null,
+                        "phone_number": null,
+                        "flow_id": null,
+                        "navigate_screen": null,
+                        "flow_action": null,
+                        "buttonReqs": {
+                            "type": "QUICK_REPLY",
+                            "customizeType": "conventional",
+                            "text": "按钮3",
+                            "phoneNumber": null,
+                            "url": null,
+                            "payload": "307",
+                            "buttonEvents": [
+                                {
+                                    "event": "template",
+                                    "tagName": null,
+                                    "tagId": null,
+                                    "templateName": "test_8",
+                                    "templateId": 313,
+                                    "text": null
+                                }
+                            ],
+                            "flow_id": null,
+                            "navigate_screen": null,
+                            "flow_action": null
+                        }
+                    }
+                ],
+                "parameters": null,
+                "sub_type": null,
+                "index": null,
+                "example": null,
+                "filename": null,
+                "url": null,
+                "media_id": null,
+                "h": null,
+                "media_type": null
+            }
+        ],
+        "language": "af",
+        "status": "APPROVED",
+        "id": 1214365320013059,
+        "quality_score": {
+            "score": "UNKNOWN"
+        },
+        "tag_ids": [
+            33991
+        ],
+        "is_close_auto_flow": 0
+    },
+    "traceId": "6dcc841ca255443c9ea0434e5ed0b7b2"
+}
 ```
 
 #### 响应示例2
 ```json
-
+{
+    "code": 0,
+    "message": "",
+    "data": {
+        "namespace": null,
+        "name": "test_45",
+        "category": "MARKETING",
+        "category_type": 1,
+        "components": [
+            {
+                "type": "HEADER",
+                "format": "TEXT",
+                "text": "测试头部",
+                "buttons": null,
+                "parameters": null,
+                "sub_type": null,
+                "index": null,
+                "example": null,
+                "filename": null,
+                "url": null,
+                "media_id": null,
+                "h": null,
+                "media_type": null
+            },
+            {
+                "type": "BODY",
+                "format": null,
+                "text": "模板内容https://119.91.210.214:10001/api/shortLink/doAccess/Y3Mjmq  内容结束",
+                "buttons": null,
+                "parameters": null,
+                "sub_type": null,
+                "index": null,
+                "example": null,
+                "filename": null,
+                "url": null,
+                "media_id": null,
+                "h": null,
+                "media_type": null
+            },
+            {
+                "type": "FOOTER",
+                "format": null,
+                "text": "脚部",
+                "buttons": null,
+                "parameters": null,
+                "sub_type": null,
+                "index": null,
+                "example": null,
+                "filename": null,
+                "url": null,
+                "media_id": null,
+                "h": null,
+                "media_type": null
+            },
+            {
+                "type": "BUTTONS",
+                "format": null,
+                "text": null,
+                "buttons": [
+                    {
+                        "type": "PHONE_NUMBER",
+                        "text": "电话",
+                        "payload": null,
+                        "url": null,
+                        "phone_number": "+861312895xxx",
+                        "flow_id": null,
+                        "navigate_screen": null,
+                        "flow_action": null,
+                        "buttonReqs": null
+                    },
+                    {
+                        "type": "URL",
+                        "text": "网址1",
+                        "payload": null,
+                        "url": "https://testnxlink.nxcloud.com/",
+                        "phone_number": null,
+                        "flow_id": null,
+                        "navigate_screen": null,
+                        "flow_action": null,
+                        "buttonReqs": null
+                    },
+                    {
+                        "type": "URL",
+                        "text": "网址2",
+                        "payload": null,
+                        "url": "https://www.baidu.com/",
+                        "phone_number": null,
+                        "flow_id": null,
+                        "navigate_screen": null,
+                        "flow_action": null,
+                        "buttonReqs": null
+                    }
+                ],
+                "parameters": null,
+                "sub_type": null,
+                "index": null,
+                "example": null,
+                "filename": null,
+                "url": null,
+                "media_id": null,
+                "h": null,
+                "media_type": null
+            }
+        ],
+        "language": "af",
+        "status": "APPROVED",
+        "id": 1500809463846053,
+        "quality_score": {
+            "score": "UNKNOWN"
+        },
+        "tag_ids": [],
+        "is_close_auto_flow": 0
+    },
+    "traceId": "f42d64bb6b5f4e0fa12baf826b2ff787"
+}
 ```
-
-
 
 #### 响应示例3
 ```json
