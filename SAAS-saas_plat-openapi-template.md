@@ -27,14 +27,14 @@ page_number| int| 是 | 1| 页数
 page_size| int| 是 | 10| 每页个数
 name| String | 否|模板名称 | 模板名称
 
-#### 消息类型
+#### 响应示例
 
-模板消息参数：
+模板消息列表返回参数：
 
 参数名 | 类型 | 必选 | 示例值 | 说明
 -- | -- | -- | -- | --
+code| int| 否 | [参照请求示例](#mbqqsl)  | 模板消息内容，type=template必填
 template | JsonObject| 否 | [参照请求示例](#mbqqsl)  | 模板消息内容，type=template必填
-
 - template object参数：
 
 参数名 | 类型 | 必选 | 示例值 | 说明
