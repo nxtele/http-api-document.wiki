@@ -135,6 +135,7 @@ text| String | 是 | - | 按钮名称
 buttonEvents| array[buttonEvent JsonObject] | 否 | - | 按钮关联事件。
 
 - buttonEvent object参数：
+
 参数名 | 类型 | 必选 | 示例值 | 说明
 -- | -- | -- | -- | --
 event| String | 是 | - | 事件类型，tag(标签)、text(文本)、template(模板)
