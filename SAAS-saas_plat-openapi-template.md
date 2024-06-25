@@ -29,7 +29,39 @@ name| String | 否|模板名称 | 模板名称
 
 #### 响应示例
 
-模板消息列表返回参数：
+
+ **返回参数说明** 
+
+| 参数名    | 类型    | 说明                                       |
+| :-------- | :------ | ------------------------------------------ |
+| data      | array[data JsonObject]| 请求结果                                   |
+| message| string  | 请求结果说明                               |
+| code      | integer | 结果编码                                   |
+
+**data**
+
+| 参数名    | 类型    | 说明                                       |
+| :-------- | :------ | ------------------------------------------ |
+| id| Long| 模板id  |
+| channel| int| 渠道类型       | 2：WhatsApp
+| name| String | 模板名称       | 
+| content| String | 模板内容       | 
+| created_at| String | 模板创建时间       |
+| updated_at| String | 模板修改时间       |
+| status| int| 模板状态       |
+| language| String | 模板语言缩写       |
+| language_name| String | 模板语言名称       |
+| unsubscribe| String | 模板是否退订       |
+| quality| String | 模板质量    |
+| category| String | 模板类型名称    |  MARKETING、UTILITY
+| category_type| String | 模板类型    |  1：MARKETING，2：UTILITY
+| waRejectedReason| String | 模板被拒原因    | 
+| is_close_auto_flow| int| 是否关闭未分配会话    |  0：不关闭 1:关闭 
+
+
+
+
+
 
 参数名 | 类型 | 必选 | 示例值 | 说明
 -- | -- | -- | -- | --
