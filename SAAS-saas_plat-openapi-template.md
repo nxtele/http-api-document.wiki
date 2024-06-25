@@ -56,8 +56,8 @@ name| String | 否|模板名称 | 模板名称
 | is_close_auto_flow| int| 是否关闭未分配会话 0：不关闭 1:关闭    |  
 
 #### 响应示例
-json 
-、、、
+body（application/json） 参数：
+```json
 {
     "code": 0,
     "message": "",
@@ -87,7 +87,7 @@ json
     },
     "traceId": "16f9ca88e70844a8a088f9a4a3806e5e"
 }
-、、、
+```
 
 # 创建模板消息
 通过API获取模板消息列表
