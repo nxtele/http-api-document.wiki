@@ -1047,7 +1047,7 @@ tenant_id | Long| 是 | 1| 租户ID
 用于在创建或者更新模板时,模板头部类型为富媒体时，上传文件获取媒体链接、id以及模板媒体Id等信息
 - URL：`https://api.nxcloud.com/saas/wa//media/{phone}`
 - Method：`POST`
-- Content-Type：`application/json`
+- Content-Type：`multipart/form-data`
 - 需要鉴权：`是`
 
 ## 请求参数
@@ -1076,7 +1076,7 @@ phone| String | 是 | 86158xxxx1795 | 消息发送方的WhatsApp号码，需要�
 参数名 | 类型 | 必选 | 示例值 | 说明
 -- | -- | -- | -- | --
 tenant_id | Long| 是 | 1| 租户ID
-| file         | MultipartFile       | 是           |                                  | 文件流 |
+file         | MultipartFile       | 是           |                                  | 文件流 |
 
 **返回参数说明** 
 
