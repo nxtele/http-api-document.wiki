@@ -27,9 +27,6 @@ page_number| int| 是 | 1| 页数
 page_size| int| 是 | 10| 每页个数
 name| String | 否|模板名称 | 模板名称
 
-#### 响应示例
-
-
  **返回参数说明** 
 
 | 参数名    | 类型    | 说明                                       |
@@ -58,10 +55,68 @@ name| String | 否|模板名称 | 模板名称
 | waRejectedReason| String | 模板被拒原因    | 
 | is_close_auto_flow| int| 是否关闭未分配会话 0：不关闭 1:关闭    |  
 
+#### 响应示例
+json 
+、、、
+{
+    "code": 0,
+    "message": "",
+    "data": {
+        "list": [
+            {
+                "id": 314,
+                "channel": 2,
+                "name": "buttontest22",
+                "content": "Hello, I am the new virtual assistant. I can help you discover products or provide support. Please reach out if I can help!",
+                "created_at": "2024-06-25 14:31:26",
+                "updated_at": "2024-06-25 15:27:39",
+                "status": 2,
+                "language": "en_GB",
+                "language_name": "English (UK)",
+                "unsubscribe": "",
+                "additional": null,
+                "quality": "UNKNOWN",
+                "category": "MARKETING",
+                "category_type": 1,
+                "waRejectedReason": "",
+                "is_close_auto_flow": 0
+            }   
+        ],
+        "total": 1,
+        "has_next_page": false
+    },
+    "traceId": "16f9ca88e70844a8a088f9a4a3806e5e"
+}
+、、、
 
+# 创建模板消息
+通过API获取模板消息列表
+- URL：`https://api.nxcloud.com/saas/wa/template/{phone}?page_number={page_number}&page_size={page_size}&name={name}&tenant_id={tenant_id}`
+- Method：`GET`
+- Content-Type：`application/json`
+- 需要鉴权：`是`
 
+## 请求参数
 
+### header参数：
 
+| **参数名** | **类型** | **必选** | **示例值**               | **说明**                                                 |
+| ------------ | ------------ | ------------ | -------------------------------- | ------------------------------------------------------------ |
+| accessKey    | String       | 是           | fme2na3kdi3ki                    | 用户身份标识                                                 |
+| ts           | String       | 是           | 1655710885431                    | 当前请求的时间戳（单位是毫秒），牛信服务端允许用户端请求最大时间误差为60秒 |
+| bizType      | String       | 是           | 2                                | WhatsApp业务类型，取固定值“2”                      |
+| action       | String       | 是           | mt                               | WhatsApp业务操作，取固定值“mt”                     |
+| sign         | String       | 是           | 6e9506557d1f289501d333ee2c365826 | API入参参数签名，公共约定 |
+
+### parameter 参数：
+
+参数名 | 类型 | 必选 | 示例值 | 说明
+-- | -- | -- | -- | --
+phone| String | 是 | 86158xxxx1795 | 消息发送方的WhatsApp号码，需要带国码。如86158xxxx1795
+tenant_id | Long| 是 | 1| 租户ID
+page_number| int| 是 | 1| 页数
+page_size| int| 是 | 10| 每页个数
+name| String | 否|模板名称 | 模板名称
 
 参数名 | 类型 | 必选 | 示例值 | 说明
 -- | -- | -- | -- | --
