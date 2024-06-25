@@ -1042,134 +1042,77 @@ tenant_id | Long| 是 | 1| 租户ID
 
 
 
+# 上传媒体(用于上传模板多媒体示例使用和上传文件至meta)接口
+用于在创建或者更新模板时,模板头部类型为富媒体时，上传文件获取媒体链接、id以及模板媒体Id等信息
+- URL：`https://api.nxcloud.com/saas/wa//media/{phone}`
+- Method：`POST`
+- Content-Type：`application/json`
+- 需要鉴权：`是`
+
+## 请求参数
+
+### header参数：
+
+| **参数名** | **类型** | **必选** | **示例值**               | **说明**                                                 |
+| ------------ | ------------ | ------------ | -------------------------------- | ------------------------------------------------------------ |
+| accessKey    | String       | 是           | fme2na3kdi3ki                    | 用户身份标识                                                 |
+| ts           | String       | 是           | 1655710885431                    | 当前请求的时间戳（单位是毫秒），牛信服务端允许用户端请求最大时间误差为60秒 |
+| bizType      | String       | 是           | 2                                | WhatsApp业务类型，取固定值“2”                      |
+| action       | String       | 是           | mt                               | WhatsApp业务操作，取固定值“mt”                     |
+| sign         | String       | 是           | 6e9506557d1f289501d333ee2c365826 | API入参参数签名，公共约定 |
+| file         | MultipartFile       | 是           |                                  | 文件流 |
 
 
-参数名 | 类型 | 必选 | 示例值 | 说明
--- | -- | -- | -- | --
-code| int| 否 | [参照请求示例](#mbqqsl)  | 模板消息内容，type=template必填
-template | JsonObject| 否 | [参照请求示例](#mbqqsl)  | 模板消息内容，type=template必填
-- template object参数：
-
-参数名 | 类型 | 必选 | 示例值 | 说明
--- | -- | -- | -- | --
-name | String | 是 | - | 模板名称。
-language | JsonObject | 是 | - | 模板语言设置信息。
-components | array[component JsonObject] | 否 | - | 模板内组件的变量设置信息序列。
-
-- language object参数：
-
-参数名 | 类型 | 必选 | 示例值 | 说明
--- | -- | -- | -- | --
-code | String | 是 | - | 语言代码，[参照支持的模板语言](#mbyy)。
-policy | String | 是 | - | 固定值为deterministic。
-
-- component object参数：
-
-参数名 | 类型 | 必选 | 示例值 | 说明
--- | -- | -- | -- | --
-type | String | 是 | - | 组件类型，可以是header，body <br> 1）当type=header时，设置模板头部的变量信息；<br>2）当type=body时，设置模板内容的变量信息；<br>
-parameters | array[parameter JsonObject] | 否 | - | 组件参数列表。
-
-- parameter object参数：
+### parameter 参数：
 
 参数名 | 类型 | 必选 | 示例值 | 说明
 -- | -- | -- | -- | --
-type | String | 是 | - | 其中：<br>1）当component object的 type=header时，可以为image；<br>2）当component object的 type=body时，取值为text； <br>
-text | String | 否 | - | 仅type= text时为必须，设置对应参数的文本内容。type为其它类型时无该项
-image | JsonObject | 否 | - | 仅type= image时为必须，设置对应参数的图片内容，image object定义参照图片消息。type为其它类型时无该项
+phone| String | 是 | 86158xxxx1795 | 消息发送方的WhatsApp号码，需要带国码。如86158xxxx1795
 
-- image object参数：
+### body参数：
 
 参数名 | 类型 | 必选 | 示例值 | 说明
 -- | -- | -- | -- | --
-link | String | 是 | - | 图片的URL链接。必须是 HTTP/HTTPS URLs。
-
-## 请求示例
-<a name="mbqqsl"></a>
-## 参照请求示例
-
-- 模板消息（参数模板消息）
-![图片](https://user-images.githubusercontent.com/38368633/229672634-ffae93c0-f9e0-475e-a710-9873262d0af8.png)
+tenant_id | Long| 是 | 1| 租户ID
 
 
-body（application/json） 参数：
-```json
-{
-    "tenant_id" : 1,
-    "appkey": "f543ertg",
-    "business_phone": "185xxxx8399",
-    "messaging_product": "whatsapp",
-    "recipient_type": "individual",
-    "to": "86136xxxx9759",
-    "type": "template",
-    "template": {
-		"name": "text_template",
-		"language": {
-			"code": "en_US",
-			"policy": "deterministic"
-		},
-		"components": [
-                        {
-				"type": "header",
-				"parameters": [{
-					"type": "image",
-					"image": {
-						"link": "https://imglink"
-					}
-				}]
-			}
-			{
-				"type": "body",
-				"parameters": [    // 严格按照变量顺序填写参数,重复多次的变量也须多次赋值
-					{
-						"type": "text",  
-						"text": "David"  // {{First Name}}
-					},
-					{
-						"type": "text",
-						"text": "China"   // {{国家}}
-					},
-					{
-						"type": "text",
-						"text": "China"   // {{国家}}
-					},
-                                        {
-						"type": "text",
-						"text": "86138XXX"   // {{手机号码}}
-					}
-				]
-			}
-		]
-	}
-}
-```
+**返回参数说明** 
 
-## 响应参数
+| 参数名    | 类型    | 说明                                       |
+| :-------- | :------ | ------------------------------------------ |
+| data      | array[data JsonObject]| 请求结果                                   |
+| message| string  | 请求结果说明                               |
+| code      | integer | 结果编码                                   |
 
-参数名 | 类型 | 说明
--- | -- | --
-code | Integer | 结果编码
-data | JsonObject | 请求结果
-message | String | 请求结果说明
-traceId | String | 链路追踪ID
+**data**
 
-- data object参数：
+| 参数名    | 类型    |           说明                            | 
+| :-------- | :------ | :------------------------------------------ |
+| h| String | 模板媒体ID       | 
+| media_id| String| 媒体ID      | 
+| original_filename| String | 媒体名称      | 
+| mime_type| String|  媒体类型  |
+| url| String|  媒体链接  |
 
-参数名 | 类型 | 说明
--- | -- | --
-message_id | String | 消息ID
+
+
+
 
 ## 响应示例
 
 ### 成功示例
 ```json
 {
-	"code": 0,
-	"message": "",
-	"data": {
-		"message_id": "gBGGhSNXV1dfAglVQ0RRuE3YWhc"
-	},
-	"traceId": "56bf81643292cd6a89ecde64ae00db13"
+    "code": 0,
+    "message": "",
+    "data": {
+        "h": "4:MTcwNTQwNTM3MTU4MS5qcGc=:aW1hZ2UvcG5n:ARZjTwWzWltYZ7anpdBq9AzRGbkrRnsxni3wUee8aRJhAKLjVV-rpxVMRhiKmssfVzzM4JsxjMNXLKKqfIQeWjk00Ve6hSnfkdxCDE4dfDuIVA:e:1719660668:1407008009801826:100084713375965:ARb9JldW1tEddKyFjg8\n4:MTcwNTQwNTM3MTU4MS5qcGc=:aW1hZ2UvcG5n:ARZEMW29V1o0vRUFe3z3IwtjUC9Ezcl_9ZzarcfekJHOhrSXCQQ90pgHd1suyeLdaMfV244p8c4rBZQ4T47RRq-OSManVUY9IJ6ghTstyg5Bhw:e:1719660668:1407008009801826:100084713375965:ARa48raWz1W1us7SJ8w\n4:MTcwNTQwNTM3MTU4MS5qcGc=:aW1hZ2UvcG5n:ARbEitR5qMUNvmTijnx627fPihUeT6i-mj2zrFI6ZYJBB8WnZCWeNQcAhzC-0u8RZISIbAV3yIyViQ67Bv_63OUxwdXz9xljkQaPs0utUQNT9A:e:1719660668:1407008009801826:100084713375965:ARakUEk8Sab0_H82e4E\n4:MTcwNTQwNTM3MTU4MS5qcGc=:aW1hZ2UvcG5n:ARarzhJe1V3XXnJpy2hW305vLuE8pzKNKynNFp16GxymY96ngrpbWKMd2QHIg7Xfjlcv_DzhSKP7d-YKzGqPeTJul3S5efcJYUJgIxm1ELg6Cw:e:1719660669:1407008009801826:100084713375965:ARZOtE2DJ-x_Q321sTk",
+        "media_id": "1187184585633620",
+        "original_filename": "1705405371581.jpg",
+        "mime_type": "image/png",
+        "url": "https://goss.oss-accelerate.aliyuncs.com/1187184585633620?Expires=1719315130&OSSAccessKeyId=LTAI5tBrjWM5EyDe6MA5uc7z&Signature=8NorCSFNymSYnBq56xKC6L2yaW0%3D"
+    },
+    "traceId": "e45e7e38faca4b39a9ec8905cc639116"
 }
 ```
 
