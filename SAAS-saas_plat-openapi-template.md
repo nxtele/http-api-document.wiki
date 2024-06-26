@@ -129,6 +129,7 @@ mediaType| String | 否 | 模板头部富媒体类型 | IMAGE, DOCUMENT, VIDEO
 templateMediaId| String | 否 | 模板头部富媒体模板Id | (参考上传媒体(用于上传模板多媒体示例使用和上传文件至meta)返回参数h)
 footerText| String | 否 | 模板页眉 | 
 tag_name| String | 否 | 标签名称 | 必须是已经存在的标签，发送模板消息打标签
+syn_meta| boolean| 否 | 同步meta接口 |  默认为true,同步meta接口 true:同步，false:不同步
 is_close_auto_flow | integer| 否 | 是否关闭未分配会话 | 0：不关闭 1:关闭
 buttonComponents| array[buttonComponent JsonObject] | 否 | 模板按钮 | 
 
@@ -340,6 +341,7 @@ mediaType| String | 否 | 模板头部富媒体类型 | IMAGE, DOCUMENT, VIDEO
 templateMediaId| String | 否 | 模板头部富媒体模板Id | (参考上传媒体(用于上传模板多媒体示例使用和上传文件至meta)返回参数h)
 footerText| String | 否 | 模板页眉 | 
 tag_name| String | 否 | 标签名称 | 必须是已经存在的标签，发送模板消息打标签
+syn_meta| boolean| 否 | 同步meta接口 |  默认为true,同步meta接口 true:同步，false:不同步
 is_close_auto_flow | integer| 否 | 是否关闭未分配会话 | 0：不关闭 1:关闭
 buttonComponents| array[buttonComponent JsonObject] | 否 | 模板按钮 | 
 
