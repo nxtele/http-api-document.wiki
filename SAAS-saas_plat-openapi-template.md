@@ -23,8 +23,8 @@
 -- | -- | -- | -- | --
 phone| String | 是 | 86158xxxx1795 | 消息发送方的WhatsApp号码，需要带国码。如86158xxxx1795
 tenant_id | Long| 是 | 1| 租户ID
-page_number| int| 是 | 1| 页数
-page_size| int| 是 | 10| 每页个数
+page_number| integer| 是 | 1| 页数
+page_size| integer| 是 | 10| 每页个数
 name| String | 否|模板名称 | 模板名称
 
  **返回参数说明** 
@@ -40,12 +40,12 @@ name| String | 否|模板名称 | 模板名称
 | 参数名    | 类型    |           说明                            | 
 | :-------- | :------ | :------------------------------------------ |
 | id| Long| 模板id  |
-| channel| int| 渠道类型     2：WhatsApp  | 
+| channel| integer| 渠道类型     2：WhatsApp  | 
 | name| String | 模板名称       | 
 | content| String | 模板内容       | 
 | created_at| String | 模板创建时间       |
 | updated_at| String | 模板修改时间       |
-| status| int| 模板状态       |
+| status| integer| 模板状态       |
 | language| String | 模板语言缩写       |
 | language_name| String | 模板语言名称       |
 | unsubscribe| String | 模板是否退订       |
@@ -53,7 +53,7 @@ name| String | 否|模板名称 | 模板名称
 | category| String | 模板类型名称 MARKETING、UTILITY   |  
 | category_type| String | 模板类型  1：MARKETING，2：UTILITY  |  
 | waRejectedReason| String | 模板被拒原因    | 
-| is_close_auto_flow| int| 是否关闭未分配会话 0：不关闭 1:关闭    |  
+| is_close_auto_flow| integer| 是否关闭未分配会话 0：不关闭 1:关闭    |  
 
 #### 响应示例
 ```json
@@ -120,7 +120,7 @@ phone| String | 是 | 86158xxxx1795 | 消息发送方的WhatsApp号码，需要�
 tenant_id | Long| 是 | 1| 租户ID
 name| String | 是 | test_1 | 模板名称(不能为中文)
 language| String | 是 | 模板语言 | 如 af
-category_type| int| 是 | 模板类型| 模板类型  1：MARKETING，2：UTILITY
+category_type| integer| 是 | 模板类型| 模板类型  1：MARKETING，2：UTILITY
 content| String | 是 | 模板内容 | 模板内容
 headerText| String | 否 | 模板头部文本| 
 mediaName| String | 否 | 模板头部富媒体名称 | (参考上传媒体(用于上传模板多媒体示例使用和上传文件至meta)返回参数original_filename)
@@ -129,7 +129,7 @@ mediaType| String | 否 | 模板头部富媒体类型 | IMAGE, DOCUMENT, VIDEO
 templateMediaId| String | 否 | 模板头部富媒体模板Id | (参考上传媒体(用于上传模板多媒体示例使用和上传文件至meta)返回参数h)
 footerText| String | 否 | 模板页眉 | 
 tagStr| String | 否 | 标签名称 | 必须是已经存在的标签，发送模板消息打标签
-is_close_auto_flow | int| 否 | 是否关闭未分配会话 | 0：不关闭 1:关闭
+is_close_auto_flow | integer| 否 | 是否关闭未分配会话 | 0：不关闭 1:关闭
 buttonComponents| array[buttonComponent JsonObject] | 否 | 模板按钮 | 
 
 - buttonComponent object参数：
@@ -331,7 +331,7 @@ tenant_id | Long| 是 | 1| 租户ID
 id| Long| 是 | 1| 模板Id
 name| String | 是 | test_1 | 模板名称(不能为中文)
 language| String | 是 | 模板语言 | 如 af
-category_type| int| 是 | 模板类型| 模板类型  1：MARKETING，2：UTILITY
+category_type| integer| 是 | 模板类型| 模板类型  1：MARKETING，2：UTILITY
 content| String | 是 | 模板内容 | 模板内容
 headerText| String | 否 | 模板头部文本| 
 mediaName| String | 否 | 模板头部富媒体名称 | (参考上传媒体(用于上传模板多媒体示例使用和上传文件至meta)返回参数original_filename)
@@ -340,7 +340,7 @@ mediaType| String | 否 | 模板头部富媒体类型 | IMAGE, DOCUMENT, VIDEO
 templateMediaId| String | 否 | 模板头部富媒体模板Id | (参考上传媒体(用于上传模板多媒体示例使用和上传文件至meta)返回参数h)
 footerText| String | 否 | 模板页眉 | 
 tagStr| String | 否 | 标签名称 | 必须是已经存在的标签，发送模板消息打标签
-is_close_auto_flow | int| 否 | 是否关闭未分配会话 | 0：不关闭 1:关闭
+is_close_auto_flow | integer| 否 | 是否关闭未分配会话 | 0：不关闭 1:关闭
 buttonComponents| array[buttonComponent JsonObject] | 否 | 模板按钮 | 
 
 
@@ -420,7 +420,7 @@ templateName|String | 否 | - | 模板名称，当事件类型为template时必�
 -- | -- | -- | -- | --
 phone| String | 是 | 86158xxxx1795 | 消息发送方的WhatsApp号码，需要带国码。如86158xxxx1795
 tenant_id | Long| 是 | 1| 租户ID
-id| int| 是 | 1| 模板id
+id| Long| 是 | 1| 模板id
 
 
 
@@ -438,15 +438,15 @@ id| int| 是 | 1| 模板id
 | 参数名    | 类型    |           说明                            | 
 | :-------- | :------ | :------------------------------------------ |
 | id| Long| meta模板id  | 
-| channel| int| 渠道类型     2：WhatsApp  | 
+| channel| integer| 渠道类型     2：WhatsApp  | 
 | name| String | 模板名称       | 
 | status| String| 模板状态       | REJECTED、PENDING、APPROVED、IN_APPEAL、DISABLED、FLAGGED、REINSTATED、PENDING_DELETION、LOCKED、PAUSED、LIMIT_EXCEEDED、UPDATED、DELETED
 | language| String | 模板语言缩写       | 例如af
 | quality_score| JsonObject| 模板质量    |
 | category| String | 模板类型名称 MARKETING、UTILITY   |  
 | category_type| String | 模板类型  1：MARKETING，2：UTILITY  |  
-| is_close_auto_flow| int| 是否关闭未分配会话 0：不关闭 1:关闭    |  
-| components| int| array[component JsonObject]    |  
+| is_close_auto_flow| integer| 是否关闭未分配会话 0：不关闭 1:关闭    |  
+| components| JsonObject| array[component JsonObject]    |  
 
 - component object参数：
 
