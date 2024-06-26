@@ -128,7 +128,7 @@ mediaId| String | 否 | 模板头部富媒体Id | (参考上传媒体(用于上�
 mediaType| String | 否 | 模板头部富媒体类型 | IMAGE, DOCUMENT, VIDEO
 templateMediaId| String | 否 | 模板头部富媒体模板Id | (参考上传媒体(用于上传模板多媒体示例使用和上传文件至meta)返回参数h)
 footerText| String | 否 | 模板页眉 | 
-tagStr| String | 否 | 标签名称 | 必须是已经存在的标签，发送模板消息打标签
+tag_name| String | 否 | 标签名称 | 必须是已经存在的标签，发送模板消息打标签
 is_close_auto_flow | integer| 否 | 是否关闭未分配会话 | 0：不关闭 1:关闭
 buttonComponents| array[buttonComponent JsonObject] | 否 | 模板按钮 | 
 
@@ -165,25 +165,25 @@ templateName|String | 否 | - | 模板名称，当事件类型为template时必�
     "tenant_id ": 123,
     "language": "af",
     "category_type": 1,
-    "content": "发送消息内容：WhatsApp:{{WhatsApp}}，结束消息",
+    "content": "send messsage content：WhatsApp:{{WhatsApp}}，end message",
     "headerText": "",
-    "footerText": "脚部",
+    "footerText": "foot",
     "mediaName": "1705406614735.jpg",
     "templateMediaId": "4:MTcwNTQwNjYxNDczNS5qcGc=:aW1hZ2UvcG5n:ARYVc4sZwi3xB-cwPixWwFGyXYwd_SZ4JyGw89jmzar1IWgtWQtJmZTokdNe0wJ8LzUM_8QV0wqfw-Lzu5nk0_j2j75qeAxXQMBYLl247jV-tw:e:1719648253:1407008009801826:100084713375965:ARaNsT4tjB0mMOdhv48",
     "mediaId": "1167113681293447",
     "mediaType":"IMAGE",
-    "tagStr":"标签1",
+    "tag_name":"tag1",
     "is_close_auto_flow": 0,
     "buttonComponents": [
         {
             "customizeType": "conventional",
-            "text": "按钮1",
+            "text": "button1",
             "type": "QUICK_REPLY",
             "payload": "",
             "buttonEvents": [
                 {
                     "event": "tag",
-                    "tagName": "Viber标签"
+                    "tagName": "Viber tag"
                 },
                 {
                     "event": "template",
@@ -194,23 +194,23 @@ templateName|String | 否 | - | 模板名称，当事件类型为template时必�
         },
         {
             "customizeType": "conventional",
-            "text": "按钮2",
+            "text": "button 2",
             "type": "QUICK_REPLY",
-            "payload": "测试文本",
+            "payload": "test text",
             "buttonEvents": [
                 {
                     "event": "tag",
-                    "tagName": "Viber标签"
+                    "tagName": "Viber tag"
                 },
                 {
                     "event": "text",
-                    "text": "测试文本"
+                    "text": "test text"
                 }
             ]
         },
         {
             "customizeType": "conventional",
-            "text": "按钮3",
+            "text": "button3",
             "type": "QUICK_REPLY",
             "payload": "",
             "buttonEvents": [
@@ -235,30 +235,30 @@ templateName|String | 否 | - | 模板名称，当事件类型为template时必�
 	"language": "af",
         "tenant_id": 1,
 	"category_type": 1,
-	"content": "模板内容https://119.91.210.214:10001/api/shortLink/doAccess/Y3Mjmq  内容结束",
-	"headerText": "测试头部",
-	"footerText": "脚部",
+	"content": "template content https://119.91.210.214:10001/api/shortLink/doAccess/Y3Mjmq ",
+	"headerText": "test head",
+	"footerText": "foot",
 	"mediaName": "",
 	"templateMediaId": "",
 	"mediaId": "",
 	"mediaType": "",
 	"flowsButtonText": "",
-	"tagStr": "标签",
+	"tag_name":"tag1",
 	"is_close_auto_flow": 0,
 	"buttonComponents": [{
-		"text": "电话",
+		"text": "phone",
 		"type": "PHONE_NUMBER",
 		"url": "",
 		"phoneNumber": "8613128xxxx"
 	},
 	{
-		"text": "网址1",
+		"text": "web1",
 		"type": "URL",
 		"url": "https://testnxlink.nxcloud.com/",
 		"phoneNumber": ""
 	},
 	{
-		"text": "网址2",
+		"text": "web2",
 		"type": "URL",
 		"url": "https://www.baidu.com/",
 		"phoneNumber": ""
@@ -276,17 +276,17 @@ templateName|String | 否 | - | 模板名称，当事件类型为template时必�
 	"language": "sq",
         "tenant_id": 1,
 	"category_type": 1,
-	"content": "模板内容",
-	"headerText": "头部文本",
-	"footerText": "脚部",
+	"content": "template content",
+	"headerText": "header content",
+	"footerText": "foot content",
 	"mediaName": "",
 	"templateMediaId": "",
 	"mediaId": "",
-	"tagStr": "标签1",
+	"tag_name":"tag1",
 	"is_close_auto_flow": 0,
 	"buttonComponents": [{
 		"type": "flow",
-		"text": "按钮",
+		"text": "button",
 		"flow_id": "803348158336427"
 	}]
 }
@@ -339,7 +339,7 @@ mediaId| String | 否 | 模板头部富媒体Id | (参考上传媒体(用于上�
 mediaType| String | 否 | 模板头部富媒体类型 | IMAGE, DOCUMENT, VIDEO
 templateMediaId| String | 否 | 模板头部富媒体模板Id | (参考上传媒体(用于上传模板多媒体示例使用和上传文件至meta)返回参数h)
 footerText| String | 否 | 模板页眉 | 
-tagStr| String | 否 | 标签名称 | 必须是已经存在的标签，发送模板消息打标签
+tag_name| String | 否 | 标签名称 | 必须是已经存在的标签，发送模板消息打标签
 is_close_auto_flow | integer| 否 | 是否关闭未分配会话 | 0：不关闭 1:关闭
 buttonComponents| array[buttonComponent JsonObject] | 否 | 模板按钮 | 
 
@@ -375,18 +375,18 @@ templateName|String | 否 | - | 模板名称，当事件类型为template时必�
 	"language": "sq",
         "tenant_id": 1,
 	"category_type": 1,
-	"content": "模板内容",
-	"headerText": "头部文本",
-	"footerText": "脚部",
+	"content": "template content",
+	"headerText": "header content",
+	"footerText": "foot content",
 	"mediaName": "",
 	"templateMediaId": "",
 	"mediaId": "",
 	"mediaType": "",
-        "tagStr":"标签1",
+        "tag_name":"tag1",
 	"is_close_auto_flow": 0,
 	"buttonComponents": [{
 		"type": "flow",
-		"text": "按钮",
+		"text": "button",
 		"flow_id": "803348158336427"
 	}]
 	
@@ -536,7 +536,7 @@ buttonEvents| array [buttonEvent object ]| - | 按钮关联事件
             {
                 "type": "BODY",
                 "format": null,
-                "text": "发送消息内容：WhatsApp:{{WhatsApp}}，结束消息",
+                "text": "send content：WhatsApp:{{WhatsApp}}，end message",
                 "buttons": null,
                 "parameters": null,
                 "sub_type": null,
@@ -557,7 +557,7 @@ buttonEvents| array [buttonEvent object ]| - | 按钮关联事件
             {
                 "type": "FOOTER",
                 "format": null,
-                "text": "脚部",
+                "text": "foot content",
                 "buttons": null,
                 "parameters": null,
                 "sub_type": null,
@@ -576,7 +576,7 @@ buttonEvents| array [buttonEvent object ]| - | 按钮关联事件
                 "buttons": [
                     {
                         "type": "QUICK_REPLY",
-                        "text": "按钮1",
+                        "text": "button1",
                         "payload": null,
                         "url": null,
                         "phone_number": null,
@@ -586,14 +586,14 @@ buttonEvents| array [buttonEvent object ]| - | 按钮关联事件
                         "buttonReqs": {
                             "type": "QUICK_REPLY",
                             "customizeType": "conventional",
-                            "text": "按钮1",
+                            "text": "button1",
                             "phoneNumber": null,
                             "url": null,
                             "payload": "305",
                             "buttonEvents": [
                                 {
                                     "event": "tag",
-                                    "tagName": "Viber标签",
+                                    "tagName": "Viber tag",
                                     "tagId": 33991,
                                     "templateName": null,
                                     "templateId": null,
@@ -615,7 +615,7 @@ buttonEvents| array [buttonEvent object ]| - | 按钮关联事件
                     },
                     {
                         "type": "QUICK_REPLY",
-                        "text": "按钮2",
+                        "text": "tag2",
                         "payload": null,
                         "url": null,
                         "phone_number": null,
@@ -625,14 +625,14 @@ buttonEvents| array [buttonEvent object ]| - | 按钮关联事件
                         "buttonReqs": {
                             "type": "QUICK_REPLY",
                             "customizeType": "conventional",
-                            "text": "按钮2",
+                            "text": "tag2",
                             "phoneNumber": null,
                             "url": null,
                             "payload": "306",
                             "buttonEvents": [
                                 {
                                     "event": "tag",
-                                    "tagName": "Viber标签",
+                                    "tagName": "Viber tag",
                                     "tagId": 33991,
                                     "templateName": null,
                                     "templateId": null,
@@ -644,7 +644,7 @@ buttonEvents| array [buttonEvent object ]| - | 按钮关联事件
                                     "tagId": null,
                                     "templateName": null,
                                     "templateId": null,
-                                    "text": "测试文本"
+                                    "text": "test text"
                                 }
                             ],
                             "flow_id": null,
@@ -654,7 +654,7 @@ buttonEvents| array [buttonEvent object ]| - | 按钮关联事件
                     },
                     {
                         "type": "QUICK_REPLY",
-                        "text": "按钮3",
+                        "text": "button3",
                         "payload": null,
                         "url": null,
                         "phone_number": null,
@@ -664,7 +664,7 @@ buttonEvents| array [buttonEvent object ]| - | 按钮关联事件
                         "buttonReqs": {
                             "type": "QUICK_REPLY",
                             "customizeType": "conventional",
-                            "text": "按钮3",
+                            "text": "button3",
                             "phoneNumber": null,
                             "url": null,
                             "payload": "307",
@@ -724,7 +724,7 @@ buttonEvents| array [buttonEvent object ]| - | 按钮关联事件
             {
                 "type": "HEADER",
                 "format": "TEXT",
-                "text": "测试头部",
+                "text": "test text",
                 "buttons": null,
                 "parameters": null,
                 "sub_type": null,
@@ -739,7 +739,7 @@ buttonEvents| array [buttonEvent object ]| - | 按钮关联事件
             {
                 "type": "BODY",
                 "format": null,
-                "text": "模板内容https://119.91.210.214:10001/api/shortLink/doAccess/Y3Mjmq  内容结束",
+                "text": "template https://119.91.210.214:10001/api/shortLink/doAccess/Y3Mjmq  content",
                 "buttons": null,
                 "parameters": null,
                 "sub_type": null,
@@ -754,7 +754,7 @@ buttonEvents| array [buttonEvent object ]| - | 按钮关联事件
             {
                 "type": "FOOTER",
                 "format": null,
-                "text": "脚部",
+                "text": "foot",
                 "buttons": null,
                 "parameters": null,
                 "sub_type": null,
@@ -773,7 +773,7 @@ buttonEvents| array [buttonEvent object ]| - | 按钮关联事件
                 "buttons": [
                     {
                         "type": "PHONE_NUMBER",
-                        "text": "电话",
+                        "text": "phone",
                         "payload": null,
                         "url": null,
                         "phone_number": "+861312895xxx",
@@ -784,7 +784,7 @@ buttonEvents| array [buttonEvent object ]| - | 按钮关联事件
                     },
                     {
                         "type": "URL",
-                        "text": "网址1",
+                        "text": "web1",
                         "payload": null,
                         "url": "https://testnxlink.nxcloud.com/",
                         "phone_number": null,
@@ -795,7 +795,7 @@ buttonEvents| array [buttonEvent object ]| - | 按钮关联事件
                     },
                     {
                         "type": "URL",
-                        "text": "网址2",
+                        "text": "web2",
                         "payload": null,
                         "url": "https://www.baidu.com/",
                         "phone_number": null,
@@ -843,7 +843,7 @@ buttonEvents| array [buttonEvent object ]| - | 按钮关联事件
             {
                 "type": "HEADER",
                 "format": "TEXT",
-                "text": "头部文本",
+                "text": "header text",
                 "buttons": null,
                 "parameters": null,
                 "sub_type": null,
@@ -858,7 +858,7 @@ buttonEvents| array [buttonEvent object ]| - | 按钮关联事件
             {
                 "type": "BODY",
                 "format": null,
-                "text": "模板内容",
+                "text": "template text",
                 "buttons": null,
                 "parameters": null,
                 "sub_type": null,
@@ -873,7 +873,7 @@ buttonEvents| array [buttonEvent object ]| - | 按钮关联事件
             {
                 "type": "FOOTER",
                 "format": null,
-                "text": "脚部",
+                "text": "foot",
                 "buttons": null,
                 "parameters": null,
                 "sub_type": null,
@@ -892,7 +892,7 @@ buttonEvents| array [buttonEvent object ]| - | 按钮关联事件
                 "buttons": [
                     {
                         "type": "FLOW",
-                        "text": "按钮",
+                        "text": "button",
                         "payload": null,
                         "url": null,
                         "phone_number": null,
