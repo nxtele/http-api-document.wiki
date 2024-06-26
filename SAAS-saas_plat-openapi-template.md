@@ -128,6 +128,8 @@ mediaId| String | 否 | 模板头部富媒体Id | (参考上传媒体(用于上�
 mediaType| String | 否 | 模板头部富媒体类型 | IMAGE, DOCUMENT, VIDEO
 templateMediaId| String | 否 | 模板头部富媒体模板Id | (参考上传媒体(用于上传模板多媒体示例使用和上传文件至meta)返回参数h)
 footerText| String | 否 | 模板页眉 | 
+tagStr| String | 否 | 标签名称 | 必须是已经存在的标签，发送模板消息打标签
+is_close_auto_flow | int| 否 | 是否关闭未分配会话 | 0：不关闭 1:关闭
 buttonComponents| array[buttonComponent JsonObject] | 否 | 模板按钮 | 
 
 - buttonComponent object参数：
@@ -147,7 +149,6 @@ buttonEvents| array[buttonEvent JsonObject] | 否 | - | 按钮关联事件。
 -- | -- | -- | -- | --
 event| String | 是 | - | 事件类型，tag(标签)、text(文本)、template(模板)
 tagName| String | 否 | - | 标签名称，当事件类型为tag时必填
-tagId| String | 否 | - | 标签Id，当事件类型为tag时必填
 text| String | 否 | - | 文本内容，当事件类型为text时必填
 templateId|String | 否 | - | 模板Id，当事件类型为template时必填
 templateName|String | 否 | - | 模板名称，当事件类型为template时必填
@@ -165,21 +166,13 @@ templateName|String | 否 | - | 模板名称，当事件类型为template时必�
     "language": "af",
     "category_type": 1,
     "content": "发送消息内容：WhatsApp:{{WhatsApp}}，结束消息",
-    "shortLink": null,
-    "variable": null,
-    "channel": 2,
-    "headerType": "3",
     "headerText": "",
     "footerText": "脚部",
-    "buttonType": "2",
     "mediaName": "1705406614735.jpg",
     "templateMediaId": "4:MTcwNTQwNjYxNDczNS5qcGc=:aW1hZ2UvcG5n:ARYVc4sZwi3xB-cwPixWwFGyXYwd_SZ4JyGw89jmzar1IWgtWQtJmZTokdNe0wJ8LzUM_8QV0wqfw-Lzu5nk0_j2j75qeAxXQMBYLl247jV-tw:e:1719648253:1407008009801826:100084713375965:ARaNsT4tjB0mMOdhv48",
     "mediaId": "1167113681293447",
-    "flowsButtonText": "",
-    "openFlowsId": null,
-    "tag_ids": [
-        33991
-    ],
+    "mediaType":"IMAGE",
+    "tagStr":"标签1",
     "is_close_auto_flow": 0,
     "buttonComponents": [
         {
@@ -187,12 +180,9 @@ templateName|String | 否 | - | 模板名称，当事件类型为template时必�
             "text": "按钮1",
             "type": "QUICK_REPLY",
             "payload": "",
-            "tags": 33991,
-            "template_id": 314,
             "buttonEvents": [
                 {
                     "event": "tag",
-                    "tagId": 33991,
                     "tagName": "Viber标签"
                 },
                 {
@@ -207,12 +197,9 @@ templateName|String | 否 | - | 模板名称，当事件类型为template时必�
             "text": "按钮2",
             "type": "QUICK_REPLY",
             "payload": "测试文本",
-            "autoReplyType": "3",
-            "tags": 33991,
             "buttonEvents": [
                 {
                     "event": "tag",
-                    "tagId": 33991,
                     "tagName": "Viber标签"
                 },
                 {
@@ -226,8 +213,6 @@ templateName|String | 否 | - | 模板名称，当事件类型为template时必�
             "text": "按钮3",
             "type": "QUICK_REPLY",
             "payload": "",
-            "autoReplyType": "2",
-            "template_id": 313,
             "buttonEvents": [
                 {
                     "event": "template",
@@ -258,7 +243,7 @@ templateName|String | 否 | - | 模板名称，当事件类型为template时必�
 	"mediaId": "",
 	"mediaType": "",
 	"flowsButtonText": "",
-	"tag_ids": [],
+	"tagStr": "标签",
 	"is_close_auto_flow": 0,
 	"buttonComponents": [{
 		"text": "电话",
@@ -297,7 +282,7 @@ templateName|String | 否 | - | 模板名称，当事件类型为template时必�
 	"mediaName": "",
 	"templateMediaId": "",
 	"mediaId": "",
-	"tag_ids": [33989],
+	"tagStr": "标签1",
 	"is_close_auto_flow": 0,
 	"buttonComponents": [{
 		"type": "flow",
@@ -354,6 +339,8 @@ mediaId| String | 否 | 模板头部富媒体Id | (参考上传媒体(用于上�
 mediaType| String | 否 | 模板头部富媒体类型 | IMAGE, DOCUMENT, VIDEO
 templateMediaId| String | 否 | 模板头部富媒体模板Id | (参考上传媒体(用于上传模板多媒体示例使用和上传文件至meta)返回参数h)
 footerText| String | 否 | 模板页眉 | 
+tagStr| String | 否 | 标签名称 | 必须是已经存在的标签，发送模板消息打标签
+is_close_auto_flow | int| 否 | 是否关闭未分配会话 | 0：不关闭 1:关闭
 buttonComponents| array[buttonComponent JsonObject] | 否 | 模板按钮 | 
 
 
@@ -395,7 +382,7 @@ templateName|String | 否 | - | 模板名称，当事件类型为template时必�
 	"templateMediaId": "",
 	"mediaId": "",
 	"mediaType": "",
-	"tag_ids": [33989],
+        "tagStr":"标签1",
 	"is_close_auto_flow": 0,
 	"buttonComponents": [{
 		"type": "flow",
@@ -1126,26 +1113,16 @@ code | message | 解决办法
 -1 | 请求失败 | 请联系技术人员排除问题
 1000~100X | 鉴权问题 | 详情查看API鉴权部分
 21058 | 参数异常 | tenant_id 必填
-21059 | 参数异常 | app_key 必填
 21060 | 参数异常 | business_phone 必填
-21061 | 参数异常 | to (接受方号码) 必填
-21062 | 参数异常 | type 必填,可选值[template]
-21063 | 参数异常 | template 必填
-22020 | 业务异常 | 客户不存在
 22041 | 业务异常 | 云平台发送失败
 22042 | 业务异常 | 发送WhatsApp信息失败
 22049 | 业务异常 | business_phone={0}的商户不存在
+22070 | 业务异常 | 按钮个数最多只能创建3个
 22089 | 业务异常 | 号码不可用(No Core App)
 22090 | 业务异常 | 非法的号码
-22091 | 业务异常 | 非WhatsApp用户
 22092 | 业务异常 | 不存在语言包: {0}
-22093 | 业务异常 | 模板不存在
-22123 | 业务异常 | 商户手机号错误
-22124 | 业务异常 | 应用不存在/不可用
-22122 | 业务异常 | 应用没有对应国家报价
-22125 | 业务异常 | 账号余额不足
-22126 | 业务异常 | 该whatsapp号码未绑定应用
-22141 | 业务异常 | WhatsApp发送失败，具体看message字段
+22216 | 业务异常 | 按钮名称不能为空
+
 
 <a name="mbyy"></a>
 ## 模板语言
