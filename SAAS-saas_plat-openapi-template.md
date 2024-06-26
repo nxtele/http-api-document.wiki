@@ -361,7 +361,6 @@ buttonEvents| array[buttonEvent JsonObject] | 否 | - | 按钮关联事件。
 -- | -- | -- | -- | --
 event| String | 是 | - | 事件类型，tag(标签)、text(文本)、template(模板)
 tagName| String | 否 | - | 标签名称，当事件类型为tag时必填
-tagId| String | 否 | - | 标签Id，当事件类型为tag时必填
 text| String | 否 | - | 文本内容，当事件类型为text时必填
 templateId|String | 否 | - | 模板Id，当事件类型为template时必填
 templateName|String | 否 | - | 模板名称，当事件类型为template时必填
