@@ -164,7 +164,7 @@ template | JsonObject| 否 | [参照请求示例](#模板消息请求示例)  | 
 -- | -- | -- | -- | --
 name | String | 是 | - | 模板名称。
 language | JsonObject | 是 | - | 模板语言设置信息。
-components | array[component JsonObject] | 否 | - | 模板内组件的变量设置信息序列。
+components | array[component JsonObject] | 否 | - | 模板内组件的变量、媒体参数设置信息序列，在组件内设置了变量，媒体参数情况下必填。
 
 - language object参数：
 
