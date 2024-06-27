@@ -180,7 +180,7 @@ policy | String | 是 | - | 固定值为deterministic。
 type | String | 是 | - | 组件类型，可以是header，body，button <br> 1）当type=header时，设置模板头部的变量信息；<br>2）当type=body时，设置模板内容的变量信息；<br>3）当type=button时，设置模板按钮的变量信息
 sub_type | String | 否 | - | 所创建的按钮类型，type=button时必须，<br>可以是url, quick_reply, flow。<br> type为其它类型时无该项。
 index | String | 否 | - | 按钮的位置索引，仅type=button时为必须，仅type=button时为必须，按钮的序号，值域是0-2。
-parameters | array[parameter JsonObject] | 否 | - | 组件参数列表，存在变量和多媒体参数为必填选项。
+parameters | array[parameter JsonObject] | 否 | - | 组件参数列表。
 
 - parameter object参数：
 
