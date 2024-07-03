@@ -204,7 +204,7 @@ interactive | JsonObject| 否 | [参照请求示例](#互动消息请求示例) 
 
 参数名 | 类型 | 必选 | 示例值 | 说明
 -- | -- | -- | -- | --
-type | String | 是 | - | 互动消息类型，可以是</br>button（快速回复）</br>list（列表）</br>catalog_message（目录）</br>product（商品）</br>product_list（商品列表）
+type | String | 是 | - | 互动消息类型，可以是</br>button（快速回复）</br>list（列表）</br>catalog_message（目录）</br>product（商品）</br>product_list（商品列表）</br> cta_url (访问网址) </br> flow
 header | JsonObject | 否 | - | 头部；type=product_list必填
 body | JsonObject | 否 | - | 主体
 footer | JsonObject | 否 | - | 尾部
@@ -216,6 +216,9 @@ action | JsonObject | 是 | - | 行为
 |---------|------|----|------|----------------------------------------------------|
 | type     | string | 是  | -    | 您希望使用的标题类型。支持的值：<br>text：用于列表消息、回复按钮和多商品消息。 |
 | text     | string | 条件 | -    | 标题的文本。格式允许使用表情符号，<br>最大长度：60个字符。如果type设置为text，则此字段为必填。 |
+| image     | object | 条件 | -    | image object只支持link<br>如果type设置为image，则此字段为必填。 |
+| video     | object | 条件 | -    | video object只支持link<br>如果type设置为video，则此字段为必填。 |
+| document     | object | 条件 | -    | document object只支持link<br>如果type设置为document，则此字段为必填。 |
 
 
 - body object参数：
@@ -796,6 +799,42 @@ body（application/json） 参数：
                     }
                 }
             ]
+        }
+    }
+}
+
+```
+
+- 互动消息（访问网址）
+
+```json
+{
+    "appkey": "f54xxxtg",
+    "business_phone": "185xxxx8399",
+    "messaging_product": "whatsapp",
+    "recipient_type": "individual",
+    "to": "86136xxxx9759",
+    "type": "interactive",
+    "interactive": {
+        "type": "cta_url",
+        "header": {
+            "type": "image",
+            "image": {
+                "link": "https://www.nxcloud.com/img/kv_visual_01.a1d1602e.png"
+            }
+        },
+        "body": {
+            "text": " Drive international success for your business through our trusted industry leading partners. "
+        },
+        "footer": {
+            "text": "nxcloud"
+        },
+        "action": {
+            "name": "cta_url",
+            "parameters": {
+                "display_text": "NXCloud",
+                "url": "https://www.nxcloud.com"
+            }
         }
     }
 }
