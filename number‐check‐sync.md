@@ -122,14 +122,16 @@
 | price          | number  | 费用。精确到四位小数                                            |
 | currency       | string  | 币种                                                         |
 
-** basic ** 
+**basic** 
 
+| 参数名         | 类型    | 说明                                                         |
+| :------------- | :------ | ------------------------------------------------------------ |
 | phone          | string  | 手机号                                                       |
 | country| string  | 区号 iso                                                     |
 | numberType     | string| 号码类型。mobile , others,invalid|
 | operator| string  | 运营商                                                       |
-| failCode| string  | 检测失败的code编码  |
-| failReason| string  | 检测失败的原因       |
+| failCode| string  | 检测失败的code编码                                |
+| failReason| string  | 检测失败的原因                 |
 
 
  **失败返回** 
