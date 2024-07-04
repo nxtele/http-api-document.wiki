@@ -123,6 +123,7 @@
 | currency       | string  | 币种                                                         |
 
 ** basic ** 
+
 | phone          | string  | 手机号                                                       |
 | country| string  | 区号 iso                                                     |
 | numberType     | string| 号码类型。mobile , others,invalid|
