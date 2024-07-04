@@ -112,16 +112,23 @@
 | :-------- | :------ | ------------------------------------------ |
 | requestId | string  | 业务id 唯一标识该条检测任务 长度不超过64位  |
 | batchNo   | string  | 批次号 用户主动输入或者系统自动生成        |
+| cost| object  | 费用信息，结构见下方说明                                      |
+| basic| object  | 基础检测结果信息，结构见下方说明                                      |
+
+**cost**
+
+| 参数名         | 类型    | 说明                                                         |
+| :------------- | :------ | ------------------------------------------------------------ |
+| price          | number  | 费用。精确到四位小数                                            |
+| currency       | string  | 币种                                                         |
+
+** basic ** 
 | phone          | string  | 手机号                                                       |
 | country| string  | 区号 iso                                                     |
 | numberType     | string| 号码类型。mobile , others,invalid|
 | operator| string  | 运营商                                                       |
-| price          | number  | 费用。精确到四位小数                                            |
-| currency       | string  | 币种                                                         |
 | failCode| string  | 检测失败的code编码  |
 | failReason| string  | 检测失败的原因       |
-
-
 
 
  **失败返回** 
