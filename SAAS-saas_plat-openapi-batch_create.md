@@ -32,10 +32,9 @@ customers| array| 是 | customers信息| 批量创建,单次限制100
 
 参数名 | 类型 | 必选 | 示例值 | 说明
 -- | -- | -- | -- | --
-first_name | String | 是| -|First Name最大长度为128字符
-last_name| String | 是|-| Last Name最大长度为128字符
+full_name | String | 是| -|full Name最大长度为128字符
 sms_phone| String | 否| -|手机号码最大长度为30字符
-whats_app_phone| String | 否|-| WhatsApp最大长度为30字符
+whats_app_phone| String | 否|-| WhatsApp最大长度为30字符| 必选字段
 country| String | 否| -|国家 最大长度为50字符
 email| String | 否| -|邮箱最大长度为50字符
 address| String | 否|-| 街道最大长度为100字符
