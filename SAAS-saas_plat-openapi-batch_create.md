@@ -35,6 +35,10 @@ customers| array| 是 | customers信息| 批量创建,单次限制100
 full_name | String | 是| -|full Name最大长度为128字符
 sms_phone| String | 否| -|手机号码最大长度为30字符
 whats_app_phone| String | 否|-| WhatsApp最大长度为30字符
+viber_phone| String | 否|-| viber phone最大长度为30字符
+messenger| String | 否|-| messenger最大长度为30字符
+instagram| String | 否|-| instagram最大长度为30字符
+line| String | 否|-| line最大长度为50字符
 country| String | 否| -|国家 最大长度为50字符
 email| String | 否| -|邮箱最大长度为50字符
 address| String | 否|-| 街道最大长度为100字符
@@ -46,7 +50,7 @@ gender| integer| 否 | -| 性别,1男, 0 女
 customize_field| String | 否| -|自定义字段数据
 belong_seat_user | String | 否| -|归属坐席最大长度为128字符
 
-PS:sms_phone、whats_app_phone、email、viber_phone、messenger、instagram、line不能同时为空。
+ps:sms_phone、whats_app_phone、email、viber_phone、messenger、instagram、line不能同时为空。
 ## 请求示例
 
 ### 批量发送请求示例
