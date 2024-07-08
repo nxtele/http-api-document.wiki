@@ -58,7 +58,7 @@ body（application/json） 参数：
 ```json
 {
     "type": 0,
-    "tenant_id": 144,
+    "tenant_id": 1,
     "customers": [
         {
             "full_name": "zhang san",
