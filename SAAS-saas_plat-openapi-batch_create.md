@@ -34,7 +34,7 @@ customers| array| 是 | customers信息| 批量创建,单次限制100
 -- | -- | -- | -- | --
 full_name | String | 是| -|full Name最大长度为128字符
 sms_phone| String | 否| -|手机号码最大长度为30字符
-whats_app_phone| String | 否|-| WhatsApp最大长度为30字符| 必选字段
+whats_app_phone| String | 否|-| WhatsApp最大长度为30字符
 country| String | 否| -|国家 最大长度为50字符
 email| String | 否| -|邮箱最大长度为50字符
 address| String | 否|-| 街道最大长度为100字符
@@ -46,6 +46,7 @@ gender| integer| 否 | -| 性别,1男, 0 女
 customize_field| String | 否| -|自定义字段数据
 belong_seat_user | String | 否| -|归属坐席最大长度为128字符
 
+PS:sms_phone、whats_app_phone、email、viber_phone、messenger、instagram、line不能同时为空。
 ## 请求示例
 
 ### 批量发送请求示例
@@ -56,13 +57,12 @@ body（application/json） 参数：
     "tenant_id": 144,
     "customers": [
         {
-            "first_name": "张",
-            "last_name": "三",
+            "full_name": "zhang san",
             "sms_phone": "18163725558",
             "whats_app_phone": "18667728886",
-            "country": "中国",
+            "country": "China",
             "email": "n.yxceiqtqc@qq.com",
-            "address": "贵州省威海市东坡区",
+            "address": "Wujin District, Tai'an City, Fujian Province",
             "birthday": "1976-04-12",
             "source": "voluptate Excepteur",
             "remark": "nisi amet",
@@ -72,13 +72,12 @@ body（application/json） 参数：
             "customize_field": "{\"customize_1_14\": \"aa\"}"
         },
         {
-            "first_name": "李",
-            "last_name": "四",
+            "full_name": "li si",
             "sms_phone": "18135539411",
             "whats_app_phone": "18178516529",
-            "country": "中国",
+            "country": "China",
             "email": "o.kleejvdy@qq.com",
-            "address": "福建省泰安市武进区",
+            "address": "Wujin District, Tai'an City, Fujian Province",
             "birthday": "2015-08-19",
             "source": "aliquip laboris dolore",
             "remark": "ut",
