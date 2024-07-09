@@ -31,7 +31,7 @@
 
 | 参数名     | 必选 | 类型    | 说明                                                         |
 | :--------- | :--- | :------ | ------------------------------------------------------------ |
-| phone      | 是   | string  | 请求检测的号码，**需要带国码**，只能填一个号码]                |
+| phone      | 是   | string  | 请求检测的号码，**需要带国码**，只能填一个号码               |
 | batchNo    | 否   | string  | 批次号 标识同一批检测中的不同号码 如果没有则自动生成12位随机码，长度不可超过64位 |
 | checkLevel | 否   | integer | 检测类型  不填默认为基础版;  1: 基础版 ; |
 | appkey     | 是   | string  | 应用appkey                                                   |
@@ -93,6 +93,15 @@
 }
 ```
 
+ **失败返回** 
+
+```json
+{
+    "code": 203,
+    "message": "Appkey not available or incorrect"
+}
+```
+
  **返回参数说明** 
 
 | 参数名    | 类型    | 说明                                       |
@@ -128,15 +137,6 @@
 | failCode| string  | 检测失败的code编码                                |
 | failReason| string  | 检测失败的原因                 |
 
-
- **失败返回** 
-
-```json
-{
-    "code": 203,
-    "message": "Appkey not available or incorrect"
-}
-```
 
 #### 错误代码
 
