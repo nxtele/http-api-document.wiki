@@ -5,7 +5,7 @@
 ##### 单次请求一个号码
 
 ### 请求URL
-`http://api2.nxcloud.com/api/number/check`
+`http://api2.nxcloud.com/api/number/get`
 
 ### 请求方式
 - Method: POST
@@ -31,23 +31,19 @@
 
 | 参数名     | 必选 | 类型    | 说明                                                         |
 | :--------- | :--- | :------ | ------------------------------------------------------------ |
-| phone      | 是   | string  | 请求检测的号码，**需要带国码**，例如: 852xxxxxxxxx,8527xxxxxxx [多个号码通过,分隔;并且同一批次中可检测不同国家的号码]                |
+| phone      | 是   | string  | 请求检测的号码，**需要带国码**，只能填一个号码]                |
 | batchNo    | 否   | string  | 批次号 标识同一批检测中的不同号码 如果没有则自动生成12位随机码，长度不可超过64位 |
-| checkLevel | 否   | integer | 检测类型  不填默认为基础版;  1: 基础版 ; 5:HLR版 |
-| drUrl      | 否   | string  | 检测结果回调地址 不填默认使用appkey对应的应用配置的回调地址，若应用也未配置回调地址，则不回调检测结果 |
+| checkLevel | 否   | integer | 检测类型  不填默认为基础版;  1: 基础版 ; |
 | appkey     | 是   | string  | 应用appkey                                                   |
-| sync       | 是   | integer  | 同步检测标识  1=同步检测获得结果 其他值则异步                                                   |
 
 #### 请求示例
 
 ```json
 {
     "phone": "234800001xxxxx",
-    "batchNo": "700265316182",
     "checkLevel": 1,
-    "drUrl": "http://my.callback.url/test",
-    "appkey": "a1b2c3d4",
-    "sync":1
+    "appkey": "a1b2c3d4"
+   
 }
 ```
 
@@ -58,23 +54,22 @@
     "code": 0,
     "message": "Success",
     "data": {
-        "requestId": "c1e35ae3fe0e4e12aa7fd6a9ed7e34eb",
-        "batchNo": "701365618308",
-        "failNumber": [],
+        "requestId": "d62beedc7f4f47fabbbda5de68a5e67c",
+        "batchNo": "401593206904",
         "basic": {
-            "phone": "852*****83",
-            "country": "HK",
-            "numberType": "others",
-            "operator": "Hong Kong Broadband Network (83440025)",
+            "phone": "133xxx",
+            "country": "US",
+            "numberType": "mobile",
+            "operator": "xxx Telecom",
             "failCode": null,
             "failReason": null
         },
         "cost": {
-            "price": 2.1200,
+            "price": 2.0000,
             "currency": "USD"
         }
     },
-    "traceId": "db4547c416a14f6c94436f50b27cb70a"
+    "traceId": "da9426b6242445d19d6921d7a573069b"
 }
 ```
 
