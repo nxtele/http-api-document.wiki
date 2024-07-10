@@ -17,7 +17,7 @@
 | accessKey    | String       | 是           | fmexxx3ki                    | 用户身份标识                                                 |
 | ts           | String       | 是           | 1655710885431                    | 当前请求的时间戳（单位是毫秒），牛信服务端允许用户端请求最大时间误差为60秒 |
 | bizType      | String       | 是           | 2                                | WhatsApp业务类型，取固定值“2”                      |
-| action       | String       | 是           | queryFlowsById                    | WhatsApp业务操作，取固定值“queryFlowById”                     |
+| action       | String       | 是           | queryFlowsById                    | WhatsApp业务操作，取固定值“queryFlowsById”                     |
 | sign         | String       | 是           | 6e95xxx826 | API入参参数签名，[签名算法](https://github.com/nxtele/http-api-document/wiki/API接口调用约定) |
 
 
