@@ -78,7 +78,6 @@
 | country| string  | 区号 iso                                                     |
 | numberType     | string| 号码类型。mobile , others,invalid|
 | operator| string  | 运营商                                                       |
-| failCode| string  | 检测失败的code编码                                |
 | failReason| string  | 检测失败的原因                 |
 
 
@@ -103,8 +102,7 @@
             "price": 2.0000,
             "currency": "USD"
         }
-    },
-    "traceId": "da9426b6242445d19d6921d7a573069b"
+    }
 }
 ```
 
@@ -113,8 +111,7 @@
 ```json
 {
     "code": 209,
-    "message": "Phone number is invalid",
-    "traceId": "0c33e320de98441a87a53021546f0eed"
+    "message": "Phone number is invalid"
 }
 ```
 
@@ -123,8 +120,7 @@
 ```json
 {
     "code": 220,
-    "message": "Only one phone number is supported for detection",
-    "traceId": "6e5d18b75d644e50a431114cd99dc2be"
+    "message": "Only one phone number is supported for detection"
 }
 ```
 
