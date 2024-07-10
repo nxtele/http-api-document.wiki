@@ -123,7 +123,7 @@
 ```json
 {
     "code": 220,
-    "message": "Sync check supports one phone",
+    "message": "Only one phone number is supported for detection",
     "traceId": "6e5d18b75d644e50a431114cd99dc2be"
 }
 ```
@@ -149,9 +149,9 @@
 | 204  | CheckLevel illegal                                   |
 | 205  | DrUrl length beyond the limit 255                                  |
 | 206  | BatchNo length beyond the limit 64                              |
-| 207  | Phone count beyond the limit 5000                                    |
 | 208| Customer app does not have quotation |
 | 209| Phone number is invalid                                       |
 | 210| Phone number repeat                              |
+| 220| Only one phone number is supported for detection                             |
 | -1   | Failure                                           |
 
