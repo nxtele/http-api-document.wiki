@@ -5,7 +5,7 @@
 ##### 单次请求一个号码
 
 ### 请求URL
-`http://api2.nxcloud.com/api/number/get`
+`http://api2.nxcloud.com/api/number/check/get`
 
 ### 请求方式
 - Method: POST
