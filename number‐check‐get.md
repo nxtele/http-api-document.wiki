@@ -95,7 +95,6 @@
             "country": "US",
             "numberType": "mobile",
             "operator": "xxx Telecom",
-            "failCode": null,
             "failReason": null
         },
         "cost": {
