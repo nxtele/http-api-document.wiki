@@ -12,12 +12,12 @@
 
 参数名 | 类型 | 说明
 -- | -- | --
-status | String | 回执状态（[delivered](#delivered),[journeyAcknowledged](#journeyAcknowledged)）
+status | String | 回执状态（[delivered](#delivered),[journey_acknowledged](#journey_acknowledged)）
 requestId | String | 消息发送请求标识
 code | Number | 状态码（[状态码说明](#状态码说明)）
 message | String | 状态码信息
 sendTime | String | 发送时间
-cost | Object | 费用信息（[delivered](#delivered) [journeyAcknowledged](#journeyAcknowledged)显示）
+cost | Object | 费用信息（[delivered](#delivered) [journey_acknowledged](#journey_acknowledged)显示）
 
 - cost json obj:
 
@@ -42,10 +42,10 @@ originalPrice | Number | 原币价格
     }
 }
 ```
-#### journeyAcknowledged
+#### journey_acknowledged
 ```json
 {
-  "status": "journeyAcknowledged",
+  "status": "journey_acknowledged",
   "requestId": "2bd05ee1172ee275bb3a",
   "code": 17006,
   "message": "The journey begins to be charged",
@@ -77,3 +77,4 @@ code | message | 解决办法
 17003 | Zalo message has delivered | 消息已送达
 17004 | Zalo send error | Zalo官方发送失败错误信息
 17005 | Zalo engine api timeout | Zalo发送超时
+17006 | The journey begins to be charged | Zalo Journey Token 计费确认
