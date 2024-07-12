@@ -39,6 +39,7 @@ messageData | JsonObject | 是 | [参照请求示例](#请求示例) | zalo消�
 参数名 | 类型 | 必选 | 示例值 | 说明
 -- | -- | -- | -- | --
 templateId | String| 是 | 133214 | 模板ID
+journeyToken | String| 否 | xOZTk-513uRxumUxxxx..... | 发送journey 消息必填
 templateData | JsonObject | 是 | [参照请求示例](#请求示例) | zalo模板变量参数
 
 ***
