@@ -1,5 +1,5 @@
 # 消息回调服务
-对提供的webhook地址，进行Zalo业务相关的推送信息（目前支持推送[消息回执](#消息回执)，[消息回复](#消息回复)）
+对提供的webhook地址，进行Zalo业务相关的推送信息（目前支持推送[消息回执](#消息回执)）
 
 ## 消息回执
 下发Zalo消息后，对消息状态进行回执推送
@@ -12,12 +12,12 @@
 
 参数名 | 类型 | 说明
 -- | -- | --
-status | String | 回执状态（[delivered](#delivered)）
+status | String | 回执状态（[delivered](#delivered),[journeyAcknowledged](#journeyAcknowledged)）
 requestId | String | 消息发送请求标识
 code | Number | 状态码（[状态码说明](#状态码说明)）
 message | String | 状态码信息
 sendTime | String | 发送时间
-cost | Object | 费用信息（[delivered](#delivered)显示）
+cost | Object | 费用信息（[delivered](#delivered) [journeyAcknowledged](#journeyAcknowledged)显示）
 
 - cost json obj:
 
@@ -40,6 +40,23 @@ originalPrice | Number | 原币价格
         "currency": "USD",
         "originalPrice": 4.1234
     }
+}
+```
+#### journeyAcknowledged
+```json
+{
+  "status": "journey_acknowledged",
+  "requestId": "2bd05ee1172ee275bb3a",
+  "code": 17006,
+  "message": "The journey begins to be charged",
+  "oaId": "30418xxxxxx05770721",
+  "journeyId": "126052xxxx58967296",
+  "appId": "33101xxxx80048",
+  "timestamp": "1720602861913",
+  "cost": {
+    "currency": "EUR",
+    "originalPrice": 130
+  }
 }
 ```
 
