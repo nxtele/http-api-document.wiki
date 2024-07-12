@@ -45,7 +45,7 @@ originalPrice | Number | 原币价格
 #### journeyAcknowledged
 ```json
 {
-  "status": "journey_acknowledged",
+  "status": "journeyAcknowledged",
   "requestId": "2bd05ee1172ee275bb3a",
   "code": 17006,
   "message": "The journey begins to be charged",
