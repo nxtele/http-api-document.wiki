@@ -149,6 +149,8 @@ Viber
 
 Zalo ZNS
 * [发送消息](https://github.com/nxtele/http-api-document/wiki/Zalo-API-mt)
+* [初始化Journey Token](https://github.com/nxtele/http-api-document/wiki/Init‐Journey‐Token)
+* [校验Journey Token](https://github.com/nxtele/http-api-document/wiki/Check‐Journey‐Token)
 * [webhook](https://github.com/nxtele/http-api-document/wiki/Zalo-webhook)
 
 Super Message API
