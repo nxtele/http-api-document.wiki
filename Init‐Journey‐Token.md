@@ -37,7 +37,7 @@ body（application/json） 参数：
 ```json
 {
     "appkey": "cWF32dfsa",
-    "phone": "tokenType",
+    "phone": "848xxxx1795",
     "tokenType": "token_logistics_7"
 }
 ```
