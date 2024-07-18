@@ -73,3 +73,6 @@ code | message | 解决办法
 -- | -- | --
 0 | Success | 
 -1 | Failure | 请联系技术人员排除问题
+9003 | Customer APP does not exist / Status is unavailable | 应用状态异常，联系业务人员处理云平台应用创建/禁用问题
+9005 | Missing customer APP routes | 供应商应用不存在
+9010 | Rate limit exceeded | 超过限速
