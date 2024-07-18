@@ -49,6 +49,8 @@ templateData | JsonObject | 是 | [参照请求示例](#请求示例) | zalo模�
 ### template请求示例
 
 body（application/json） 参数：
+
+#### 普通ZNS消息
 ```json
 {
     "appkey": "cWF32dfsa",
@@ -65,6 +67,7 @@ body（application/json） 参数：
 }
 ```
 
+#### ZNS Journey 消息
 ```json
 {
     "appkey": "cWF32dfsa",
