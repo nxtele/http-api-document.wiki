@@ -12,12 +12,12 @@
 
 参数名 | 类型 | 说明
 -- | -- | --
-status | String | 回执状态（[delivered](#delivered),[journey_acknowledged](#journey_acknowledged)）
+status | String | 回执状态（[delivered](#delivered),[journey_acknowledged](#journey_acknowledged),[journey_time_out](#journey_time_out)）
 requestId | String | 消息发送请求标识
 code | Number | 状态码（[状态码说明](#状态码说明)）
 message | String | 状态码信息
 sendTime | String | 发送时间
-cost | Object | 费用信息（[delivered](#delivered) [journey_acknowledged](#journey_acknowledged)显示）
+cost | Object | 费用信息（[delivered](#delivered),[journey_acknowledged](#journey_acknowledged),[journey_time_out](#journey_time_out)显示）
 
 - cost json obj:
 
@@ -59,7 +59,18 @@ originalPrice | Number | 原币价格
   }
 }
 ```
-
+#### journey_time_out
+```json
+{
+    "status": "journey_time_out",
+    "code": 17007,
+    "message": "Journey expires and has never been used",
+    "journeyId": "126051xxxxxx4045952",
+    "appId": "33101xxxxxx45180048",
+    "oaId": "30418xxxxxx05770721",
+    "timestamp": "1721206920581"
+}
+```
 
 ## 状态码说明
 
