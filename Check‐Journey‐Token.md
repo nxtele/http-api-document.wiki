@@ -76,3 +76,4 @@ code | message | 解决办法
 9003 | Customer APP does not exist / Status is unavailable | 应用状态异常，联系业务人员处理云平台应用创建/禁用问题
 9005 | Missing customer APP routes | 供应商应用不存在
 9010 | Rate limit exceeded | 超过限速
+17008 | Zalo get journey token error({0}) | Token 检验异常
