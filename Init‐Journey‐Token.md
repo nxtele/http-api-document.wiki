@@ -80,6 +80,7 @@ code | message | 解决办法
 9003 | Customer APP does not exist / Status is unavailable | 应用状态异常，联系业务人员处理云平台应用创建/禁用问题
 9004 | Customer APP does not have quotation | 应用报价缺失，联系业务人员处理应用报价问题
 9005 | Missing customer APP routes | 应用路由缺失，请联系技术人员排查路由
+9010 | Rate limit exceeded | 超过限速
 17009 | Zalo vendor token does not exist | 供应商Journey Token 报价不存在
 17010 | Zalo vendor token status is unavailable | 供应商Journey Token报价状态不可用
 9999 | Unknown error | 请联系技术人员排除问题
