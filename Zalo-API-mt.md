@@ -65,6 +65,23 @@ body（application/json） 参数：
 }
 ```
 
+```json
+{
+    "appkey": "cWF32dfsa",
+    "functionType": "template",
+    "phone": "843xxxx9945",
+    "messageData": {
+        "templateId":"3121777",
+        "journeyToken":"xOZTk-513uRxumUxxxx.....",
+        "templateData": {
+            "customer_name": "ZJC",
+            "registered_code": "012432",
+            "registered_date": "20/03/2020"
+        }
+    }
+}
+```
+
 ## 响应示例
 
 ### 成功示例
