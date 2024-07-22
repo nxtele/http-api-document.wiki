@@ -146,7 +146,9 @@ Zalo ZNS
 
 隐私号
 * [提交AB进行绑定](https://github.com/nxtele/http-api-document/wiki/PNS-API-bind)
+* [提交AX进行绑定](https://github.com/nxtele/http-api-document/wiki/PNS-API-bind-AX)
 * [提交AB绑定（带分机号）](https://github.com/nxtele/http-api-document/wiki/PNS-API-bind-extension)
+* [提交AXYB进行绑定](https://github.com/nxtele/http-api-document/wiki/PNS-API-bind-axyb)
 * [解绑AB绑定关系](https://github.com/nxtele/http-api-document/wiki/PNS-API-unbind)
 * [根据A或B查询对手号码](https://github.com/nxtele/http-api-document/wiki/PNS-API-query)
 * [查询AXB关系列表](https://github.com/nxtele/http-api-document/wiki/PNS-API-list)
