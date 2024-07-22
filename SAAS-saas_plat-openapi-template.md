@@ -140,7 +140,8 @@ buttonComponents| array[buttonComponent JsonObject] | 否 | 模板按钮 |
 type | String | 是 | - | 按钮类型，QUICK_REPLY(快速回复按钮)、URL(行动号召url按钮)、PHONE_NUMBER(行动号召phone_number按钮)、FLOW(表单按钮)
 customizeType| String | 否 | - | 按钮自定义类型，当按钮类型为QUICK_REPLY必填,conventional(常规)、unsubscribe(退订)
 text| String | 是 | - | 按钮名称
-text| String | 是 | - | 按钮名称
+phoneNumber| String | 是 | - | 电话号码，行动号召按钮上配置的电话，仅type= PHONE_NUMBER时为必须项
+url| String | 是 | - | 链接地址，行动号召按钮上配置的网址，仅type=URL时为必须项。如果是动态url，则需带上后缀变量1，如{{1}}
 flow_id| String | 否 | - | 流Id，当按钮类型为FLOW必填
 buttonEvents| array[buttonEvent JsonObject] | 否 | - | 按钮关联事件。
 
@@ -353,7 +354,8 @@ buttonComponents| array[buttonComponent JsonObject] | 否 | 模板按钮 |
 type | String | 是 | - | 按钮类型，QUICK_REPLY(快速回复按钮)、URL(行动号召url按钮)、PHONE_NUMBER(行动号召phone_number按钮)、FLOW(表单按钮)
 customizeType| String | 否 | - | 按钮自定义类型，当按钮类型为QUICK_REPLY必填,conventional(常规)、unsubscribe(退订)
 text| String | 是 | - | 按钮名称
-text| String | 是 | - | 按钮名称
+phoneNumber| String | 是 | - | 电话号码，行动号召按钮上配置的电话，仅type= PHONE_NUMBER时为必须项
+url| String | 是 | - | 链接地址，行动号召按钮上配置的网址，仅type=URL时为必须项。如果是动态url，则需带上后缀变量1，如{{1}}
 flow_id| String | 否 | - | 流Id，当按钮类型为FLOW必填
 buttonEvents| array[buttonEvent JsonObject] | 否 | - | 按钮关联事件。
 
