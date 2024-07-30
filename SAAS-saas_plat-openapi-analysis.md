@@ -30,8 +30,7 @@ end_time| String | 是|截止查询日期 | 格式为yyyy-MM-dd (时间查询范
 dimension| integer| 是|统计维度 | 统计维度, 0: 发送方式, 1: 模板名称, 2: 模板语言,3:国家
 source| integer| 否|发送方式 | 当统计维度为发送方式时必填， 发送方式:0 聊天发送，1 群发通知，2对外API,3 机器人4：其他，6：自动通知流程
 search| String | 否|搜索内容 | 当统计维度为模板名称、模板语言时为搜索模板名称，当维度为国家时为国家code码搜索
-channel| integer| 否|渠道 | 2：WhatsApp，3：Voice ，5：Viber，
-response_type| integer| 否|响应类型 | 1:5分钟，2:1小时，3:12小时，4:24小时 (默认为1小时)
+channel| integer| 是|渠道 | 1：SMS，2：WhatsApp，3：Voice ，8：Line
 
  **返回参数说明** 
 
