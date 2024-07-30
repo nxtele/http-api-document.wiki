@@ -45,13 +45,19 @@ response_type| integer| 否|响应类型 | 1:5分钟，2:1小时，3:12小时，
 
 | 参数名    | 类型    |           说明                            | 
 | :-------- | :------ | :------------------------------------------ |
-| id| Long| 模板id  |
-| channel| integer| 渠道类型     2：WhatsApp  | 
-| name| String | 模板名称       | 
-| content| String | 模板内容       | 
+| id| Long| 对话分析id  |
+| user_id| Long| 用户id  | 
+| user_name| String | 用户名称       | 
+| user_email| String | 用户邮箱      | 
+| user_group_id| Long| 分组id  | 
+| user_group_name| String | 分组名称       |
 | created_at| String | 模板创建时间       |
-| updated_at| String | 模板修改时间       |
-| status| integer| 模板状态       |
+| conversation_count| Long| 接入会话数       |
+| conversation_end_count| Long|结束会话数       |
+| message_count| Long|消息总数      |
+
+
+
 | language| String | 模板语言缩写       |
 | language_name| String | 模板语言名称       |
 | unsubscribe| String | 模板是否退订       |
@@ -68,7 +74,31 @@ response_type| integer| 否|响应类型 | 1:5分钟，2:1小时，3:12小时，
     "message": "",
     "data": {
         "list": [
-         
+            {
+                "id": 0,
+                "user_id": 0,
+                "user_name": "",
+                "user_email": "",
+                "user_group_id": 0,
+                "user_group_name": "",
+                "created_at": "",
+                "conversation_count": 0,
+                "conversation_end_count": 0,
+                "message_count": 0,
+                "message_user_count": 0,
+                "message_customer_count": 0,
+                "single_conversation_max_count": 0,
+                "single_conversation_avg_count": 0,
+                "conversation_max_duration": 0,
+                "conversation_avg_duration": 0,
+                "intera_count": 0,
+                "first_response_count": 0,
+                "first_response_duration": 0,
+                "first_response_rate": 0,
+                "response_count": 0,
+                "response_duration": 0,
+                "response_rate": 0
+            }
         ],
         "total": 1,
         "has_next_page": false
