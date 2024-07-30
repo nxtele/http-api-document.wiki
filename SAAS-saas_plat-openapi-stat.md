@@ -55,17 +55,19 @@ response_type| integer| 否|响应类型 | 1:5分钟，2:1小时，3:12小时，
 | conversation_count| Long| 接入会话数       |
 | conversation_end_count| Long|结束会话数       |
 | message_count| Long|消息总数      |
-
-
-
-| language| String | 模板语言缩写       |
-| language_name| String | 模板语言名称       |
-| unsubscribe| String | 模板是否退订       |
-| quality| String | 模板质量    |
-| category| String | 模板类型名称 MARKETING、UTILITY   |  
-| category_type| String | 模板类型  1：MARKETING，2：UTILITY  |  
-| waRejectedReason| String | 模板被拒原因    | 
-| is_close_auto_flow| integer| 是否关闭未分配会话 0：不关闭 1:关闭    |  
+| message_user_count| Long|客服消息数      |
+| message_customer_count| Long|客户消息数      |
+| single_conversation_max_count| Long|单会话消息数最大值     |
+| single_conversation_avg_count| Long|单会话消息平均值      |
+| conversation_max_duration| Long|会话时长最大值      |
+| conversation_avg_duration| Long|会话时长平均值      |
+| intera_count| Long|处理对话数      |
+| first_response_count| Long|首次响应数量      |
+| first_response_duration| Long|首次响应时长      |
+| first_response_rate| double|首次响应率      |
+| response_count| Long|响应数量      |
+| response_duration| Long|响应时长      |
+| response_rate| double|响应率      |
 
 #### 响应示例
 ```json
