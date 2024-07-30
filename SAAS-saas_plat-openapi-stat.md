@@ -88,7 +88,7 @@ response_type| integer| 否|响应类型 | 1:5分钟，2:1小时，3:12小时，
             "user_name": "",
             "user_email": "",
             "user_group_id": 0,
-            "user_group_name": "默认分组",
+            "user_group_name": "",
             "created_at": "2024-07-26",
             "conversation_count": 0,
             "conversation_end_count": 1,
