@@ -1,5 +1,5 @@
-# 对话分析接口
-通过API获取对话分析接口
+# 通知分析接口
+通过API获取通知分析接口
 - URL：`https://api.nxcloud.com/saas/openapi/analysis/query?page_number={page_number}&page_size={page_size}&start_time={start_time}&end_time={end_time}&tenant_id={tenant_id}&appkey={appkey}&dimension={dimension}&channel={channel}&source={source}&search={search}`
 - Method：`GET`
 - Content-Type：`application/json`
