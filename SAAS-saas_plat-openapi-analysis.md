@@ -47,71 +47,57 @@ channel| integer| 是|渠道 | 1：SMS，2：WhatsApp，3：Voice ，8：Line
 
 | 参数名    | 类型    |           说明                            | 
 | :-------- | :------ | :------------------------------------------ |
-| id| Long| 对话分析id  |
-| user_id| Long| 用户id  | 
-| user_name| String | 用户名称       | 
-| user_email| String | 用户邮箱      | 
-| user_group_id| Long| 分组id  | 
-| user_group_name| String | 分组名称       |
-| created_at| String | 模板创建时间       |
-| conversation_count| Long| 接入会话数       |
-| conversation_end_count| Long|结束会话数       |
-| message_count| Long|消息总数      |
-| message_user_count| Long|客服消息数      |
-| message_customer_count| Long|客户消息数      |
-| single_conversation_max_count| Long|单会话消息数最大值     |
-| single_conversation_avg_count| Long|单会话消息平均值      |
-| conversation_max_duration| Double|会话时长最大值      |
-| conversation_avg_duration| Double|会话时长平均值      |
-| intera_count| Long|处理对话数      |
-| first_response_count| Long|首次响应数量      |
-| first_response_duration| Double|首次响应时长      |
-| first_response_rate| Double|首次响应率      |
-| response_count| Long|响应数量      |
-| response_duration| Long|响应时长      |
-| response_rate| doDoubleble|响应率      |
+| sendDate| String | 发送日期  |
+| channel| integer | 渠道  | 
+| templateName| String | 模板名称       | 
+| templateLanguage| String | 模板语言      | 
+| templateType| String | 模板类型      | 
+| country| String | 国家      | 
+| source| integer  | 发送方式| 发送方式:0 聊天发送，1 群发通知，2对外API,3 机器人4：其他，6：自动通知流程
+| sendTotal| Long| 发送数量 | 
+| sent| Long| 已发送数量 | 
+| sentRate| String | 已发送率 | 
+| deliver| Long| 已送达 | 
+| deliverRate| String | 已送达率 | 
+| read| Long| 已读 | 
+| readRate| String | 已读率 | 
+| chatReply| Long| 已回复| 
+| chatReplyRate| String | 已回复率 | 
+
 
 #### 响应示例
 ```json
 {
     "code": 0,
     "message": null,
-    "traceId": "ee0e74276ff14dd58c43512c92ed9958.315.17223186559662193",
-    "total": 19,
+    "traceId": "ee0e74276ff14dd58c43512c92ed9958.316.17223233548652651",
+    "total": 4,
     "page_number": 1,
     "page_size": 10,
     "list": [
         {
-            "id": 1310899,
-            "user_id": 123445,
-            "user_name": "",
-            "user_email": "",
-            "user_group_id": 0,
-            "user_group_name": "",
-            "created_at": "2024-07-26",
-            "conversation_count": 0,
-            "conversation_end_count": 1,
-            "message_count": 0,
-            "message_user_count": 0,
-            "message_customer_count": 0,
-            "single_conversation_max_count": 1,
-            "single_conversation_avg_count": 1,
-            "conversation_max_duration": 1216047.00,
-            "conversation_avg_duration": 1216047.00,
-            "conversation_first_response_avg_duration": 1216047.00,
-            "intera_count": 0,
-            "first_response_count": 0,
-            "first_response_duration": 0,
-            "first_response_rate": 0,
-            "response_count": 0,
-            "response_duration": 0,
-            "response_rate": 0
-        }  
+            "sendDate": "2024-07-30",
+            "channel": 2,
+            "templateName": "",
+            "templateLanguage": "",
+            "templateType": "",
+            "country": "",
+            "sendTotal": 0,
+            "sent": 0,
+            "sentRate": "",
+            "deliver": 0,
+            "deliverRate": "",
+            "read": 0,
+            "readRate": "",
+            "chatReply": 0,
+            "chatReplyRate": "",
+            "source": 0
+        }
     ],
     "ext": null,
     "empty": false,
     "notEmpty": true,
-    "totalPages": 19
+    "totalPages": 4
 }
 ```
 
