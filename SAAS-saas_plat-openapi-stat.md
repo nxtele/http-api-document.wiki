@@ -1,6 +1,6 @@
-# 获取模板消息列表
+# 对话分析接口
 通过API获取模板消息列表
-- URL：`https://api.nxcloud.com/saas/wa/template/{phone}?page_number={page_number}&page_size={page_size}&name={name}&tenant_id={tenant_id}`
+- URL：`https://api.nxcloud.com/saas/openapi/stat/query?page_number={page_number}&page_size={page_size}&start_date={start_date}&end_date={end_date}&tenant_id={tenant_id}&appkey={appkey}&dimension={dimension}&user_name={user_name}&user_group_name={user_group_name}&type={type}&response_type={response_type}`
 - Method：`GET`
 - Content-Type：`application/json`
 - 需要鉴权：`是`
@@ -21,11 +21,17 @@
 
 参数名 | 类型 | 必选 | 示例值 | 说明
 -- | -- | -- | -- | --
-phone| String | 是 | 86158xxxx1795 | 消息发送方的WhatsApp号码，需要带国码。如86158xxxx1795
 tenant_id | Long| 是 | 1| 租户ID
+appkey| String| 是 | DkxxxKt| appkey
 page_number| integer| 是 | 1| 页数
 page_size| integer| 是 | 10| 每页个数
-name| String | 否|模板名称 | 模板名称
+start_date| String | 是|开始查询日期 | 格式为yyyy-mm-dd 
+end_date| String | 是|截止查询日期 | 格式为yyyy-mm-dd (时间查询范围不能超过3个月)
+dimension| integer| 是|统计维度 | 统计维度, 0: 客服, 1: 客服组, 2: 机器人
+type| integer| 是|时间维度 | 时间维度 0:天，1:小时
+user_name| String | 否|搜索用户名称 | 
+user_group_name| String | 否|搜索分组名称 | 
+response_type| integer| 否|响应类型 | 1:5分钟，2:1小时，3:12小时，4:24小时 (默认为1小时)
 
  **返回参数说明** 
 
@@ -62,24 +68,7 @@ name| String | 否|模板名称 | 模板名称
     "message": "",
     "data": {
         "list": [
-            {
-                "id": 314,
-                "channel": 2,
-                "name": "buttontest22",
-                "content": "Hello, I am the new virtual assistant. I can help you discover products or provide support. Please reach out if I can help!",
-                "created_at": "2024-06-25 14:31:26",
-                "updated_at": "2024-06-25 15:27:39",
-                "status": 2,
-                "language": "en_GB",
-                "language_name": "English (UK)",
-                "unsubscribe": "",
-                "additional": null,
-                "quality": "UNKNOWN",
-                "category": "MARKETING",
-                "category_type": 1,
-                "waRejectedReason": "",
-                "is_close_auto_flow": 0
-            }   
+         
         ],
         "total": 1,
         "has_next_page": false
