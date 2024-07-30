@@ -171,6 +171,7 @@ NXLINK
 * [批量创建客户sea](https://github.com/nxtele/http-api-document/wiki/SAAS-saas_sea_plat-openapi-batch_create)
 * [查询客户字段接口](https://github.com/nxtele/http-api-document/wiki/SAAS-saas_plat-openapi-customer_fields)
 * [查询、创建模板相关接口](https://github.com/nxtele/http-api-document/wiki/SAAS-saas_plat-openapi-template)
+* [查询对话分析相关接口](https://github.com/nxtele/http-api-document/wiki/SAAS-saas_plat-openapi-stat)
 
 坐席(旧版)
 * [NXphone PC 使用说明](https://github.com/nxtele/http-api-document/wiki/NXPhone话机使用说明)
