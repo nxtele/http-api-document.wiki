@@ -22,7 +22,7 @@
 参数名 | 类型 | 必选 | 示例值 | 说明
 -- | -- | -- | -- | --
 tenant_id | Long| 是 | 1| 租户ID
-appkey| String| 是 | DkxxxKt| appkey
+appkey| String| 是 | pem28kje | 应用appkey
 page_number| integer| 是 | 1| 页数
 page_size| integer| 是 | 10| 每页个数
 start_date| String | 是|开始查询日期 | 格式为yyyy-mm-dd 
