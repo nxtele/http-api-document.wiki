@@ -37,9 +37,12 @@ response_type| integer| 否|响应类型 | 1:5分钟，2:1小时，3:12小时，
 
 | 参数名    | 类型    | 说明                                       |
 | :-------- | :------ | ------------------------------------------ |
-| data      | array[data JsonObject]| 请求结果                                   |
+| list      | array[data JsonObject]| 请求结果                                   |
 | message| string  | 请求结果说明                               |
 | code      | integer | 结果编码                                   |
+| total      | integer | 列表总数量                                   |
+| page_number| integer | 页数                                  |
+| page_size| integer | 每页数量                                  |
 
 **data**
 
@@ -59,53 +62,57 @@ response_type| integer| 否|响应类型 | 1:5分钟，2:1小时，3:12小时，
 | message_customer_count| Long|客户消息数      |
 | single_conversation_max_count| Long|单会话消息数最大值     |
 | single_conversation_avg_count| Long|单会话消息平均值      |
-| conversation_max_duration| Long|会话时长最大值      |
-| conversation_avg_duration| Long|会话时长平均值      |
+| conversation_max_duration| Double|会话时长最大值      |
+| conversation_avg_duration| Double|会话时长平均值      |
 | intera_count| Long|处理对话数      |
 | first_response_count| Long|首次响应数量      |
-| first_response_duration| Long|首次响应时长      |
-| first_response_rate| double|首次响应率      |
+| first_response_duration| Double|首次响应时长      |
+| first_response_rate| Double|首次响应率      |
 | response_count| Long|响应数量      |
 | response_duration| Long|响应时长      |
-| response_rate| double|响应率      |
+| response_rate| doDoubleble|响应率      |
 
 #### 响应示例
 ```json
 {
     "code": 0,
-    "message": "",
-    "data": {
-        "list": [
-            {
-                "id": 0,
-                "user_id": 0,
-                "user_name": "",
-                "user_email": "",
-                "user_group_id": 0,
-                "user_group_name": "",
-                "created_at": "",
-                "conversation_count": 0,
-                "conversation_end_count": 0,
-                "message_count": 0,
-                "message_user_count": 0,
-                "message_customer_count": 0,
-                "single_conversation_max_count": 0,
-                "single_conversation_avg_count": 0,
-                "conversation_max_duration": 0,
-                "conversation_avg_duration": 0,
-                "intera_count": 0,
-                "first_response_count": 0,
-                "first_response_duration": 0,
-                "first_response_rate": 0,
-                "response_count": 0,
-                "response_duration": 0,
-                "response_rate": 0
-            }
-        ],
-        "total": 1,
-        "has_next_page": false
-    },
-    "traceId": "16f9ca88e70844a8a088f9a4a3806e5e"
+    "message": null,
+    "traceId": "ee0e74276ff14dd58c43512c92ed9958.315.17223186559662193",
+    "total": 19,
+    "page_number": 1,
+    "page_size": 10,
+    "list": [
+        {
+            "id": 1310899,
+            "user_id": 123445,
+            "user_name": "",
+            "user_email": "",
+            "user_group_id": 0,
+            "user_group_name": "默认分组",
+            "created_at": "2024-07-26",
+            "conversation_count": 0,
+            "conversation_end_count": 1,
+            "message_count": 0,
+            "message_user_count": 0,
+            "message_customer_count": 0,
+            "single_conversation_max_count": 1,
+            "single_conversation_avg_count": 1,
+            "conversation_max_duration": 1216047.00,
+            "conversation_avg_duration": 1216047.00,
+            "conversation_first_response_avg_duration": 1216047.00,
+            "intera_count": 0,
+            "first_response_count": 0,
+            "first_response_duration": 0,
+            "first_response_rate": 0,
+            "response_count": 0,
+            "response_duration": 0,
+            "response_rate": 0
+        }  
+    ],
+    "ext": null,
+    "empty": false,
+    "notEmpty": true,
+    "totalPages": 19
 }
 ```
 
