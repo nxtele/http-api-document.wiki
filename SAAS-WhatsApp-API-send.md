@@ -74,6 +74,12 @@ image | JsonObject | 否 | - | 仅type= image时为必须，设置对应参数�
 -- | -- | -- | -- | --
 link | String | 是 | - | 图片的URL链接。必须是 HTTP/HTTPS URLs。
 
+
+- component  object参数：
+
+参数名 | 类型 | 必选 | 示例值 | 说明
+-- | -- | -- | -- | --
+index| int| 否 | - | type=button且sub_type=url时并且url带有变量时必填，位置必须要和创建模板的位置保持一致；
 ## 请求示例
 <a name="mbqqsl"></a>
 ## 参照请求示例
@@ -155,7 +161,7 @@ body（application/json） 参数：
             {
                 "type": "button",
                 "sub_type": "url",
-                "index": "0",
+                "index": 0,
                 "parameters": [
                     {
                         "type": "text",
@@ -166,7 +172,7 @@ body（application/json） 参数：
             {
                 "type": "button",
                 "sub_type": "url",
-                "index": "1",
+                "index": 1,
                 "parameters": [
                     {
                         "type": "text",
