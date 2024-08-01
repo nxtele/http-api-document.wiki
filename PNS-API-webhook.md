@@ -31,6 +31,7 @@
   "pnsType": "axeyb",
   "callStatus": "1",
   "callStatusMsg": "Call Connected",
+  "ext":"xxx1",
   "legList": [
     {
       "callType": 1,
@@ -86,6 +87,7 @@
 | pnsType           | string | 绑定类型描述，axb;ax;axyb;axeb;anxbm;axeyb |
 | callStatus        | int64  | 通话状态码                                 |
 | **callStatusMsg** | string | 通话状态具体描述                           |
+| ext | string | 客户扩展字段                           |
 | **legList**       | object | 单边通话具体信息                           |
 
 **legList**的具体结构如下：
