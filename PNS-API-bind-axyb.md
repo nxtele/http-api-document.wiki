@@ -28,6 +28,10 @@ https://api.nxcloud.com/v1/api/pns/
 | expireSecond       | 是       | int      | 秒级时间戳，过期秒数,若是为0，代表不过期                     |
 | pnsType            | 是       | string   | 标识绑定类型，AXYB模式的请输入"axyb"，AXEYB模式请输入"axeyb" |
 | isNeedPhoneYInXEYB | 否       | int      | 用于指定生成关系时是否需要Y号。在axeyb模式时可使用，可选值为0-需要Y，1-不需要Y。默认值为0。 |
+| apiExpireS         | 否       | int      | api绑定阶段的过期时间，单位秒                                        |
+| expireStrategy     | 否       | int      | 过期时间策略,可选值0-默认，1-重置，3-顺延| 
+| callExpireS        | 否       | int      | 呼入绑定阶段的过期时间，单位秒
+| ext                | 否       | string   | 自定义字段，最大长度为4096
 
 ### **返回参数**
 
