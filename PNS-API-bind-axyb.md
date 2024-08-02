@@ -30,7 +30,7 @@ https://api.nxcloud.com/v1/api/pns/
 | isNeedPhoneYInXEYB | 否       | int      | 用于指定生成关系时是否需要Y号。在axeyb模式时可使用，可选值为0-需要Y，1-不需要Y。默认值为0。 |
 | bindExpireSecond   | 否       | int      | api绑定阶段的过期时间，单位秒                                        |
 | expireStrategy     | 否       | int      | 过期时间策略,可选值0-默认，1-重置，2-顺延| 
-| callinExpireSecond        | 否       | int      | 呼入绑定阶段的过期时间，单位秒
+| callInExpireSecond        | 否       | int      | 呼入绑定阶段的过期时间，单位秒
 | ext                | 否       | string   | 自定义字段，最大长度为4096
 
 ### **返回参数**
