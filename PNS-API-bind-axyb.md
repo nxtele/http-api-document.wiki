@@ -31,7 +31,7 @@ https://api.nxcloud.com/v1/api/pns/
 | bindExpireSecond   | 否       | int      | api绑定阶段的过期时间，单位秒                                        |
 | expireStrategy     | 否       | int      | 过期时间策略,可选值0-默认，1-重置，2-顺延| 
 | callInExpireSecond        | 否       | int      | 呼入绑定阶段的过期时间，单位秒
-| ext                | 否       | string   | 自定义字段，最大长度为4096
+| ext                | 否       | string   | 自定义字段，最大长度为1024
 
 ### **返回参数**
 
