@@ -69,7 +69,7 @@ body（application/json）：
 | busyDuration    | Integer |          | 示忙时长(s)               |
 | wrapupDuration  | Integer |          | 话后整理时长(s)           |
 | idleDuration    | Integer |          | 示闲时长(s)               |
-| callDuration    | Integer |          | 通话时长(s)               |
+| callingDuration    | Integer |          | 通话时长(s)               |
 | ringingDuration | Integer |          | 振铃时长(s)               |
 | meetingDuration | Integer |          | 休息-会议时长(s)          |
 | eatingDuration  | Integer |          | 休息-吃饭时长(s)          |
@@ -100,7 +100,7 @@ body（application/json）：
             "busyDuration": 10,
             "wrapupDuration": 0,
             "idleDuration": 0,
-            "callDuration": 0,
+            "callingDuration": 0,
             "ringingDuration": 0,
             "meetingDuration": 0,
             "eatingDuration": 0,
@@ -118,7 +118,7 @@ body（application/json）：
             "busyDuration": 10,
             "wrapupDuration": 10,
             "idleDuration": 200,
-            "callDuration": 50,
+            "callingDuration": 50,
             "ringingDuration": 10,
             "meetingDuration": 0,
             "eatingDuration": 0,
