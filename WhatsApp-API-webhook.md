@@ -412,7 +412,7 @@ body参数：
 | from      | String     | 发件人的 WhatsApp ID                                         |
 | id        | String     | 消息标识，此 ID 可用于将消息标记为已读                       |
 | timestamp | String     | 消息接收时间戳                                               |
-| type      | String     | 支持接收的消息类型<br>1. text 文本<br>2. image  图片<br>3. video  视频<br>4. voice  语音<br>5. audio  音频<br>6. document  文件<br>7. location 位置<br>8. sticker 贴图表情<br> 9. interactive 互动消息<br> 10. order 下单消息<br>11. referral 被广告引流来的客户消息 |
+| type      | String     | 支持接收的消息类型<br>1. text 文本<br>2. image  图片<br>3. video  视频<br>4. voice  语音<br>5. audio  音频<br>6. document  文件<br>7. location 位置<br>8. sticker 贴图表情<br> 9. interactive 互动消息<br> 10. order 下单消息<br>11. referral 被广告引流来的客户消息<br>12. reaction 心情消息 |
 | context   | JsonObject | 仅在用户回复或与您的消息之一互动时存在                       |
 | cost      | JsonObject | 费用信息                                                     |
 
@@ -664,6 +664,20 @@ body参数：
 | thumbnail_url | String | 当媒体类型为视频时的缩略图URL                                |
 | ctwa_clid     | String | 由Meta为点击至WhatsApp的广告生成的点击ID                     |
 
+
+13. reaction消息参数：
+
+参数名 | 类型 | 必选 | 示例值 | 说明
+-- | -- | -- | -- | --
+reaction| JsonObject| 否 | [参照请求示例](#心情消息示例) | 心情消息内容，type=reaction必填
+
+- reaction object参数：
+
+参数名 | 类型 | 必选 | 示例值 | 说明
+-- | -- | -- | -- | --
+meta_message_id | String     | 是|   -    | meta消息id
+message_id| String | 是 | - | 消息回复id,例如:wamid.HBgNODYxMzE2MzczMTQ2NxUCABIYEkVCQkE4NjdGRUE5RDgyQzg0RAA=
+emoji| String | 是 | - | 表情 例如:"❤️"
 ***
 
 ### 响应示例
@@ -1342,6 +1356,50 @@ body参数：
     ],
   "merchant_phone": "86176xxxx0819",
   "messaging_product": "whatsapp"
+}
+```
+
+### 心情消息示例
+```json
+{
+    "messaging_product": "whatsapp",
+    "contacts": [
+        {
+            "wa_id": "8617xxxx50819",
+            "profile": {
+                "name": "Jay"
+            }
+        }
+    ],
+    "messages": [
+        {
+            "from": "8617xxxx50819",
+            "id": "wamid.HBgNODYxNzYwNjA1MDgxORUCABISVASBMzBDMjVFNkIxRUFGMzAzNTREAA==",
+            "timestamp": "1724118060",
+            "type": "reaction",
+            "reaction": {
+                "message_id": "wamid.4092fc1a7877448f8ec8c8d2216dfdd4",
+                "meta_message_id": "wamid.HBgNODYxNzYwNjA1MDgxORUCABISVASBMzBDMjVFNkIxRUFGMzAzNTREAA=",
+                "emoji": "👍"
+            },
+            "cost": {
+                "currency": "CNY",
+                "price": 0,
+                "foreign_price": 0,
+                "cdr_type": 1,
+                "message_id": "wamid.HBgNODYxNzYwNjA1MDgxORUCABISVASBMzBDMjVFNkIxRUFGMzAzNTREAA==",
+                "direction": 2
+            }
+        }
+    ],
+    "metadata": {
+        "display_phone_number": "8523xxxx859",
+        "phone_number_id": "12487xxxxx14609"
+    },
+    "app_id": "48",
+    "business_phone": "8523xxxx859",
+    "merchant_phone": "8523xxxx859",
+    "channel": 2
 }
 ```
 
