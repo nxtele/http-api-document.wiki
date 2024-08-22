@@ -41,30 +41,46 @@ limit | Long | 是 | 25 | 每页大小，范围1-50
 
 
 #### 消息类型
+- paging参数：
+
+参数名 | 类型 | 必选 | 示例值 | 说明
+-- | -- | -- | -- | --
+after | Long | 是| -| 这是指向已返回的数据页面末尾的游标。
+before| Long | 是| -| 这是指向已返回的数据页面开头的游标。
+previous| Long | 否|-| 上一页数据的开始游标。如果为null，则显示的是第一页数据
+next| Long | 否|-| 下一页数据的开始游标。如果为null，则显示的是最后一页数据
+
+
 
 - customers参数：
 
 参数名 | 类型 | 必选 | 示例值 | 说明
 -- | -- | -- | -- | --
-full_name | String | 是| -|full Name最大长度为128字符
-sms_phone| String | 否| -|手机号码最大长度为30字符
-whats_app_phone| String | 否|-| WhatsApp最大长度为30字符
-viber_phone| String | 否|-| viber phone最大长度为30字符
-messenger| String | 否|-| messenger最大长度为30字符
-instagram| String | 否|-| instagram最大长度为30字符
-line| String | 否|-| line最大长度为50字符
-country| String | 否| -|国家 最大长度为50字符
-email| String | 否| -|邮箱最大长度为50字符
-address| String | 否|-| 街道最大长度为100字符
-birthday| String | 否|-| 生日 yyyy-MM-dd
-tagStr| String | 否| -| 标签
-remark| String | 否|  -|remark 最大长度100个字符
-time_zone| String | 否| -| 时区   
-gender| integer| 否 | -| 性别,1男, 0 女
-customize_field| String | 否| -|自定义字段数据
-belong_seat_user | String | 否| -|归属坐席最大长度为128字符
-
-
+id| Long | 是| 1021110718827683840 | 客户id，游标值
+first_name | String | 否 | simon | 姓
+last_name | String | 否 | kang | 名
+full_name  | String | 否 | simon kang | 姓名
+sms_phone | String | 否 | 8618593271111 | 短信手机号
+whatsApp_phone | String | 否 | 8618593271111 | whatsApp_phone手机号
+viber_phone | String | 否 | 8618593271111 | viber_phone手机号
+line | String | 否 | xxx | line号
+messenger | String | 否 | xxx | messenger号
+instagram | String | 否 | xxx | instagram号
+email | String | 否 | xxx | 邮箱
+country | String | 否 | CN | 国家
+birthday | String | 否 | 2024-08-01 | 生日
+remark | String | 否 | xxx | 备注
+source_type | Integer | 否 | 1 | 来源 0: 未知, 1: 新增, 2: excel导入, 3: 客户主动发起, 4: 短信群发, 5: 语音群发, 6: 第三方API, 7: callbot, 8: 客户发起-呼叫中心, 9: 邮箱渠道, 10: 表单新增, 11: 客户主动发起, 12: 客户发起-Viber, 13: 客户发起-Messenger, 14: 客户发起-Instagram, 15: 客户发起-Line
+source_channel_key | string | 否 | xx | 来源通道
+gender | Integer | 否 | 0 | 0 女 1 男
+created_at | String | 是 | 2024-07-19T17:29:27 | 创建时间
+updated_at | String | 是 | 2024-07-19T17:29:27 | 更新时间
+status | Integer | 否 | 1 | 状态（0禁用、1启用）
+whatApp_subscribe | String | 否 | 1 | 是否订阅whatsApp
+sms_subscribe | String | 否 | 1 | 是否订阅sms
+customize_field | String | 否 | 1 | 自定义字段
+tenant_id | Long | 是 | 1 | 所属租户
+weight | Long | 否 | 1 | 客户等级
 ## 请求示例
 
 ### 批量发送请求示例
@@ -93,62 +109,63 @@ traceId | String | 链路追踪ID
 ### 成功示例
 ```json
 {
-	"code": 0,
-	"message": "",
-	"data": {
-		"customerList": [{
-			"id": 1021110718827683840,
-			"userId": null,
-			"userPhone": null,
-			"firstName": "Simon",
-			"lastName": null,
-			"fullName": "Simon",
-			"smsPhone": null,
-			"whatsAppPhone": "861360301975222",
-			"vberPhone": null,
-			"line": null,
-			"messenger": null,
-			"instagram": null,
-			"email": null,
-			"seatUserId": null,
-			"country": "CN",
-			"birthday": null,
-			"remark": null,
-			"sourceType": 3,
-			"sourceChannelKey": "18506002222",
-			"timeZone": null,
-			"gender": null,
-			"createdAt": "2024-07-19T17:29:27",
-			"status": 1,
-			"updatedAt": "2024-07-30T17:56:39",
-			"tags": [{
-				"id": 27237,
-				"userId": 195,
-				"tenantId": 123,
-				"groupId": 0,
-				"groupName": null,
-				"tagName": "test",
-				"note": "",
-				"createdAt": "2023-02-15T16:45:30",
-				"updatedAt": "2023-02-15T16:45:30",
-				"customerId": 1021110718827683840
-			}],
-			"hisTags": null,
-			"whatAppSubscribe": "1",
-			"smsSubscribe": "1",
-			"customizeField": "{\"customize_4_52\": [\"1\"]}",
-			"tenantId": 123,
-			"weight": 5,
-			"customerFieldMap": null
-		}],
-		"paging": {
-			"after": 1021110718827683840,
-			"before": 1021110718827683840,
-			"previous": null,
-			"next": null
-		}
-	},
-	"traceId": "aaa28078f6924efa8716b408c8e9b12e.329.17243019918820021"
+    "code": 0,
+    "message": null,
+    "traceId": "c650b1e2848c4f30a2eb17f8172a89ef",
+    "data": {
+        "paging": {
+            "after": 1021110718827683840,
+            "before": 1021110718827683840,
+            "previous": null,
+            "next": null
+        },
+        "customer_list": [
+            {
+                "id": 1021110718827683840,
+                "user_id": null,
+                "user_phone": null,
+                "first_name": "Simon",
+                "last_name": null,
+                "full_name": "Simon",
+                "sms_phone": null,
+                "whatsApp_phone": "861360301975912",
+                "viber_phone": null,
+                "line": null,
+                "messenger": null,
+                "instagram": null,
+                "email": null,
+                "country": "CN",
+                "birthday": null,
+                "remark": null,
+                "source_type": 3,
+                "source_channel_key": "18506008399",
+                "time_zone": null,
+                "gender": null,
+                "created_at": "2024-07-19T17:29:27",
+                "status": 1,
+                "updated_at": "2024-07-30T17:56:39",
+                "tags": [
+                    {
+                        "id": 27237,
+                        "user_id": 195,
+                        "tenant_id": 123,
+                        "group_id": 0,
+                        "group_name": null,
+                        "tag_name": "test",
+                        "note": "",
+                        "created_at": "2023-02-15T16:45:30",
+                        "updated_at": "2023-02-15T16:45:30",
+                        "customer_id": 1021110718827683840
+                    }
+                ],
+                "whatApp_subscribe": "1",
+                "sms_subscribe": "1",
+                "customize_field": "{\"customize_4_52\": [\"1\"]}",
+                "tenant_id": 123,
+                "weight": 5
+            }
+        ]
+    }
 }
 ```
 
