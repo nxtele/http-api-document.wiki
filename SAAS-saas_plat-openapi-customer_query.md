@@ -111,7 +111,7 @@ traceId | String | 链路追踪ID
 {
     "code": 0,
     "message": null,
-    "traceId": "c650b1e2848c4f30a2eb17f8172a89ef",
+    "traceId": "44988d9de672422b920182d6960de0a0",
     "data": {
         "paging": {
             "after": 1021110718827683840,
@@ -122,8 +122,6 @@ traceId | String | 链路追踪ID
         "customer_list": [
             {
                 "id": 1021110718827683840,
-                "user_id": null,
-                "user_phone": null,
                 "first_name": "Simon",
                 "last_name": null,
                 "full_name": "Simon",
@@ -139,7 +137,6 @@ traceId | String | 链路追踪ID
                 "remark": null,
                 "source_type": 3,
                 "source_channel_key": "18506008399",
-                "time_zone": null,
                 "gender": null,
                 "created_at": "2024-07-19T17:29:27",
                 "status": 1,
