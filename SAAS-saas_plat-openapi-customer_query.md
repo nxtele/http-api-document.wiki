@@ -64,46 +64,18 @@ gender| integer| 否 | -| 性别,1男, 0 女
 customize_field| String | 否| -|自定义字段数据
 belong_seat_user | String | 否| -|归属坐席最大长度为128字符
 
-ps:sms_phone、whats_app_phone、email、viber_phone、messenger、instagram、line不能同时为空。
+
 ## 请求示例
 
 ### 批量发送请求示例
 body（application/json） 参数：
 ```json
 {
-    "type": 0,
-    "tenant_id": 1,
-    "customers": [
-        {
-            "full_name": "zhang san",
-            "sms_phone": "18163725558",
-            "whats_app_phone": "18667728886",
-            "country": "China",
-            "email": "n.yxceiqtqc@qq.com",
-            "address": "Wujin District, Tai'an City, Fujian Province",
-            "birthday": "1976-04-12",
-            "source": "voluptate Excepteur",
-            "remark": "nisi amet",
-            "tagStr": "test,99",
-            "time_zone": "GMT+8",
-            "gender": 0,
-            "customize_field": "{\"customize_1_14\": \"aa\"}"
-        },
-        {
-            "full_name": "li si",
-            "sms_phone": "18135539411",
-            "whats_app_phone": "18178516529",
-            "country": "China",
-            "email": "o.kleejvdy@qq.com",
-            "address": "Wujin District, Tai'an City, Fujian Province",
-            "birthday": "2015-08-19",
-            "source": "aliquip laboris dolore",
-            "remark": "ut",
-            "time_zone": "GMT+8",
-            "tagStr": "88,99",
-            "gender": 1
-        }
-    ]
+    "tenant_id": 123,
+    "limit": 5,
+    "after": 1022100838976413697,
+    "whatsApp_phone": "861360301975912",
+    "app_key": "8eos"
 }
 ```
 
@@ -123,8 +95,60 @@ traceId | String | 链路追踪ID
 {
 	"code": 0,
 	"message": "",
-	"data": "",
-	"traceId": "56bf81643292cd6a89ecde64ae00db13"
+	"data": {
+		"customerList": [{
+			"id": 1021110718827683840,
+			"userId": null,
+			"userPhone": null,
+			"firstName": "Simon",
+			"lastName": null,
+			"fullName": "Simon",
+			"smsPhone": null,
+			"whatsAppPhone": "861360301975222",
+			"vberPhone": null,
+			"line": null,
+			"messenger": null,
+			"instagram": null,
+			"email": null,
+			"seatUserId": null,
+			"country": "CN",
+			"birthday": null,
+			"remark": null,
+			"sourceType": 3,
+			"sourceChannelKey": "18506002222",
+			"timeZone": null,
+			"gender": null,
+			"createdAt": "2024-07-19T17:29:27",
+			"status": 1,
+			"updatedAt": "2024-07-30T17:56:39",
+			"tags": [{
+				"id": 27237,
+				"userId": 195,
+				"tenantId": 123,
+				"groupId": 0,
+				"groupName": null,
+				"tagName": "test",
+				"note": "",
+				"createdAt": "2023-02-15T16:45:30",
+				"updatedAt": "2023-02-15T16:45:30",
+				"customerId": 1021110718827683840
+			}],
+			"hisTags": null,
+			"whatAppSubscribe": "1",
+			"smsSubscribe": "1",
+			"customizeField": "{\"customize_4_52\": [\"1\"]}",
+			"tenantId": 123,
+			"weight": 5,
+			"customerFieldMap": null
+		}],
+		"paging": {
+			"after": 1021110718827683840,
+			"before": 1021110718827683840,
+			"previous": null,
+			"next": null
+		}
+	},
+	"traceId": "aaa28078f6924efa8716b408c8e9b12e.329.17243019918820021"
 }
 ```
 
