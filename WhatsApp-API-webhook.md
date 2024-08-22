@@ -245,25 +245,6 @@ body参数：
 {
 	"statuses": [
 		{
-			"id": "wamid.f4db92b1ce074156967ca64dfb9b500f",
-			"errors": [
-				{
-					"code": 10000,
-					"meta_code": 131026,
-					"title": "Meta Error((#131026) Receiver is incapable of receiving this message)"
-				}
-			],
-			"recipient_id": "96650xxxx431",
-			"status": "failed",
-			"timestamp": "1713491340"
-		}
-	]
-}
-```
-```json
-{
-	"statuses": [
-		{
 			"id": "wamid.db8cc8d4a8bb4a969df274e25857cca5",
 			"errors": [
 				{
