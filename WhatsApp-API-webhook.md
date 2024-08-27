@@ -441,7 +441,7 @@ body参数：
             ]
         }
     ],
-    "app_id": "187",
+    "app_id": "xxx",
     "business_phone": "852xxxx3862",
     "merchant_phone": "852xxxx3862",
     "channel": 2
@@ -469,7 +469,7 @@ body参数：
             ]
         }
     ],
-    "app_id": "433",
+    "app_id": "xxx",
     "business_phone": "852xxxx3862",
     "merchant_phone": "852xxxx3862",
     "channel": 2
@@ -498,7 +498,7 @@ body参数：
             ]
         }
     ],
-    "app_id": "1247",
+    "app_id": "xxx",
     "business_phone": "852xxxxx313",
     "merchant_phone": "852xxxxx313",
     "channel": 2
@@ -526,7 +526,7 @@ body参数：
             ]
         }
     ],
-    "app_id": "205",
+    "app_id": "xxx",
     "business_phone": "62852xxxx8036",
     "merchant_phone": "62852xxxx8036",
     "channel": 2
@@ -554,7 +554,7 @@ body参数：
             ]
         }
     ],
-    "app_id": "1452",
+    "app_id": "xxx",
     "business_phone": "62852xxxx8036",
     "merchant_phone": "62852xxxx8036",
     "channel": 2
@@ -583,7 +583,7 @@ body参数：
             ]
         }
     ],
-    "app_id": "547",
+    "app_id": "xxx",
     "business_phone": "62852xxxx8036",
     "merchant_phone": "62852xxxx8036",
     "channel": 2
@@ -611,7 +611,7 @@ body参数：
             ]
         }
     ],
-    "app_id": "433",
+    "app_id": "xxx",
     "business_phone": "62852xxxx8036",
     "merchant_phone": "62852xxxx8036",
     "channel": 2
@@ -640,7 +640,7 @@ body参数：
             ]
         }
     ],
-    "app_id": "745",
+    "app_id": "xxx",
     "business_phone": "852664xxxx105",
     "merchant_phone": "852664xxxx105",
     "channel": 2
@@ -669,7 +669,7 @@ body参数：
             ]
         }
     ],
-    "app_id": "330",
+    "app_id": "xxx",
     "business_phone": "852664xxxx105",
     "merchant_phone": "852664xxxx105",
     "channel": 2
@@ -1911,3 +1911,4 @@ emoji| String | 是 | - | 表情 例如:"❤️"
 	"field": "account_update"
 }
 ```
+
