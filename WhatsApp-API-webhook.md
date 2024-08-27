@@ -165,6 +165,27 @@ body参数：
 | 10001 | Wa Engine Error                | WhatsApp-Engine上游错误，请联系相关人员排查    |
 | 10002 | Wa Engine Send Message Timeout | WhatsApp-Engine发送超时，请联系相关人员排查    |
 
+
+```json
+{
+    "statuses": [
+        {
+            "id": "wamid.2e27ab39dbxxxxxxxb124a74b8",
+            "errors": [
+                {
+                    "code": 9001,
+                    "title": "System business error()"
+                }
+            ],
+            "recipient_id": "3934xxxxx6000",
+            "status": "failed",
+            "timestamp": "1723604140"
+        }
+    ],
+    "business_phone": "8523xxxxx862",
+    "messaging_product": "whatsapp"
+}
+```
 ```json
 {
   "statuses": [
@@ -356,6 +377,46 @@ body参数：
 }
 
 ```
+```json
+{
+    "statuses": [
+        {
+            "id": "wamid.8caca9c7fxxxxxxxx2cd1a9a2111",
+            "errors": [
+                {
+                    "code": 10001,
+                    "title": "Wa Engine Error(获取meta message id 失败)"
+                }
+            ],
+            "recipient_id": "386xxxx1268",
+            "status": "failed",
+            "timestamp": "1723500463"
+        }
+    ],
+    "business_phone": "852664xxxx105",
+    "messaging_product": "whatsapp"
+}
+```
+```json
+{
+    "statuses": [
+        {
+            "id": "wamid.807ff7e5026d4a4xxxx532a244232444",
+            "errors": [
+                {
+                    "code": 10002,
+                    "title": "Wa Engine Send Message Timeout"
+                }
+            ],
+            "recipient_id": "417xxxx9752",
+            "status": "failed",
+            "timestamp": "1723337517"
+        }
+    ],
+    "business_phone": "852xxxx3862",
+    "messaging_product": "whatsapp"
+}
+```
 
 ##### Meta回调失败
 ```json
@@ -412,26 +473,6 @@ body参数：
     "business_phone": "852xxxx3862",
     "merchant_phone": "852xxxx3862",
     "channel": 2
-}
-```
-```json
-{
-    "statuses": [
-        {
-            "id": "wamid.807ff7e5026d4a4xxxx532a244232444",
-            "errors": [
-                {
-                    "code": 10002,
-                    "title": "Wa Engine Send Message Timeout"
-                }
-            ],
-            "recipient_id": "417xxxx9752",
-            "status": "failed",
-            "timestamp": "1723337517"
-        }
-    ],
-    "business_phone": "852xxxx3862",
-    "messaging_product": "whatsapp"
 }
 ```
 ```json
@@ -578,26 +619,6 @@ body参数：
 ```
 ```json
 {
-    "statuses": [
-        {
-            "id": "wamid.8caca9c7fxxxxxxxx2cd1a9a2111",
-            "errors": [
-                {
-                    "code": 10001,
-                    "title": "Wa Engine Error(获取meta message id 失败)"
-                }
-            ],
-            "recipient_id": "386xxxx1268",
-            "status": "failed",
-            "timestamp": "1723500463"
-        }
-    ],
-    "business_phone": "852664xxxx105",
-    "messaging_product": "whatsapp"
-}
-```
-```json
-{
     "messaging_product": "whatsapp",
     "metadata": {
         "display_phone_number": "852664xxxx105",
@@ -654,28 +675,6 @@ body参数：
     "channel": 2
 }
 ```
-```json
-{
-    "statuses": [
-        {
-            "id": "wamid.2e27ab39dbxxxxxxxb124a74b8",
-            "errors": [
-                {
-                    "code": 9001,
-                    "title": "System business error()"
-                }
-            ],
-            "recipient_id": "3934xxxxx6000",
-            "status": "failed",
-            "timestamp": "1723604140"
-        }
-    ],
-    "business_phone": "8523xxxxx862",
-    "messaging_product": "whatsapp"
-}
-```
-
-
 
 ## 消息回复
 
@@ -1912,4 +1911,3 @@ emoji| String | 是 | - | 表情 例如:"❤️"
 	"field": "account_update"
 }
 ```
-
