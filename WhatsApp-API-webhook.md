@@ -357,6 +357,325 @@ body参数：
 
 ```
 
+##### Meta回调失败
+```json
+{
+    "messaging_product": "whatsapp",
+    "metadata": {
+        "display_phone_number": "852xxxx3862",
+        "phone_number_id": "161169xxxx19812"
+    },
+    "statuses": [
+        {
+            "meta_message_id": "wamid.HBgMMzkzNTA1OTYxxxxxxERgSMTJEQjQzNEYwRUEzNUI3ODY1AA==",
+            "id": "wamid.4e03bc5bc12d4xxxxa51a9380c4bfb6",
+            "recipient_id": "3935xxxx2976",
+            "status": "failed",
+            "timestamp": "1723337288",
+            "errors": [
+                {
+                    "code": 131026,
+                    "title": "Message Undeliverable."
+                }
+            ]
+        }
+    ],
+    "app_id": "187",
+    "business_phone": "852xxxx3862",
+    "merchant_phone": "852xxxx3862",
+    "channel": 2
+}
+```
+```json
+{
+    "messaging_product": "whatsapp",
+    "metadata": {
+        "display_phone_number": "852xxxx3862",
+        "phone_number_id": "161169xxxx19812"
+    },
+    "statuses": [
+        {
+            "meta_message_id": "wamid.HBgMOTY2NTU3ODk1OTIzxxxxxxxGRjFFNzNFRUE1N0YxRDQyAA==",
+            "id": "wamid.eb78c85b970f4xxxxfdaba8a0f350128",
+            "recipient_id": "9665xxxx5923",
+            "status": "failed",
+            "timestamp": "1723337111",
+            "errors": [
+                {
+                    "code": 131053,
+                    "title": "Unsupported Image mime type image/webp. Please use one of image/png, image/jpeg."
+                }
+            ]
+        }
+    ],
+    "app_id": "433",
+    "business_phone": "852xxxx3862",
+    "merchant_phone": "852xxxx3862",
+    "channel": 2
+}
+```
+```json
+{
+    "statuses": [
+        {
+            "id": "wamid.807ff7e5026d4a4xxxx532a244232444",
+            "errors": [
+                {
+                    "code": 10002,
+                    "title": "Wa Engine Send Message Timeout"
+                }
+            ],
+            "recipient_id": "417xxxx9752",
+            "status": "failed",
+            "timestamp": "1723337517"
+        }
+    ],
+    "business_phone": "852xxxx3862",
+    "messaging_product": "whatsapp"
+}
+```
+```json
+{
+    "messaging_product": "whatsapp",
+    "metadata": {
+        "display_phone_number": "852xxxx3313",
+        "phone_number_id": "24094xxxx439281"
+    },
+    "statuses": [
+        {
+            "meta_message_id": "wamid.HBgLODUyNTQxxxxxxxxI5MTkwRkIzQTlBMEY3RDQ0NjYA",
+            "id": "wamid.30bf536d5ad6xxxxxxe144dcf31",
+            "recipient_id": "852xxxxx409",
+            "status": "failed",
+            "timestamp": "1723345890",
+            "errors": [
+                {
+                    "code": 130472,
+                    "title": "Failed to send message because this user's phone number is part of an experiment",
+                    "href": "https://developers.facebook.com/docs/whatsapp/cloud-api/support/error-codes/"
+                }
+            ]
+        }
+    ],
+    "app_id": "1247",
+    "business_phone": "852xxxxx313",
+    "merchant_phone": "852xxxxx313",
+    "channel": 2
+}
+```
+```json
+{
+    "messaging_product": "whatsapp",
+    "metadata": {
+        "display_phone_number": "6221xxxx0365",
+        "phone_number_id": "10652xxxx19185"
+    },
+    "statuses": [
+        {
+            "meta_message_id": "wamid.HBgNNjI4NTIzNjg5ODAzNhUCABIYIDxxxxxxxxxxxxxxxxxxxTJFNEVFNDIyNDJCRDE4MzUzAA==",
+            "id": "wamid.HBgNNjI4NTIzNjg5ODAzNhUCABIYIDxxxxxxxxxxxxxxxxxxxTJFNEVFNDIyNDJCRDE4MzUzAA==",
+            "recipient_id": "62852xxxx8036",
+            "status": "failed",
+            "timestamp": "1723370701",
+            "errors": [
+                {
+                    "code": 131052,
+                    "title": "Incoming media file validation failed or the received media is in incorrect format, please ask the sender to resend the media message."
+                }
+            ]
+        }
+    ],
+    "app_id": "205",
+    "business_phone": "62852xxxx8036",
+    "merchant_phone": "62852xxxx8036",
+    "channel": 2
+}
+```
+```json
+{
+    "messaging_product": "whatsapp",
+    "metadata": {
+        "display_phone_number": "62852xxxx8036",
+        "phone_number_id": "271352389392750"
+    },
+    "statuses": [
+        {
+            "meta_message_id": "wamid.HBgKNTkyNjIxMzcxMRsxxxxxxxxFNkI5MkVDMDlCMUY5OTE1QgA=",
+            "id": "wamid.870f44e7a4xxxxxxxx4a7763938e7009",
+            "recipient_id": "5926213711",
+            "status": "failed",
+            "timestamp": "1723441066",
+            "errors": [
+                {
+                    "code": 131009,
+                    "title": "Cannot react to a message if it's more than 30 days old or doesn't correspond to any message in the conversation."
+                }
+            ]
+        }
+    ],
+    "app_id": "1452",
+    "business_phone": "62852xxxx8036",
+    "merchant_phone": "62852xxxx8036",
+    "channel": 2
+}
+```
+```json
+{
+    "messaging_product": "whatsapp",
+    "metadata": {
+        "display_phone_number": "62852xxxx8036",
+        "phone_number_id": "10347xxxx349406"
+    },
+    "statuses": [
+        {
+            "meta_message_id": "wamid.HBgNNDkxNTIwNjYxMDI5MhUCABEYEkFGNzUwMDExNDAyQUQ0OUY4QwA=",
+            "id": "wamid.db05dcfd6a5347ac9d97c27e5e7ab68d",
+            "recipient_id": "4915206610292",
+            "status": "failed",
+            "timestamp": "1723444780",
+            "errors": [
+                {
+                    "code": 131047,
+                    "title": "Message failed to send because more than 24 hours have passed since the customer last replied to this number.",
+                    "href": "https://developers.facebook.com/docs/whatsapp/cloud-api/support/error-codes/"
+                }
+            ]
+        }
+    ],
+    "app_id": "547",
+    "business_phone": "62852xxxx8036",
+    "merchant_phone": "62852xxxx8036",
+    "channel": 2
+}
+```
+```json
+{
+    "messaging_product": "whatsapp",
+    "metadata": {
+        "display_phone_number": "62852xxxx8036",
+        "phone_number_id": "268080186388284"
+    },
+    "statuses": [
+        {
+            "meta_message_id": "wamid.HBgMOTcxNTAzMTEwOxxxxxxxxx0ODJEN0ZFRUU4AA==",
+            "id": "wamid.e5fee94051bf4929xxxx31beb6821",
+            "recipient_id": "971503110900",
+            "status": "failed",
+            "timestamp": "1723464255",
+            "errors": [
+                {
+                    "code": 131000,
+                    "title": "Something went wrong."
+                }
+            ]
+        }
+    ],
+    "app_id": "433",
+    "business_phone": "62852xxxx8036",
+    "merchant_phone": "62852xxxx8036",
+    "channel": 2
+}
+```
+```json
+{
+    "statuses": [
+        {
+            "id": "wamid.8caca9c7fxxxxxxxx2cd1a9a2111",
+            "errors": [
+                {
+                    "code": 10001,
+                    "title": "Wa Engine Error(获取meta message id 失败)"
+                }
+            ],
+            "recipient_id": "386xxxx1268",
+            "status": "failed",
+            "timestamp": "1723500463"
+        }
+    ],
+    "business_phone": "852664xxxx105",
+    "messaging_product": "whatsapp"
+}
+```
+```json
+{
+    "messaging_product": "whatsapp",
+    "metadata": {
+        "display_phone_number": "852664xxxx105",
+        "phone_number_id": "277xxxxxxxxx8733"
+    },
+    "statuses": [
+        {
+            "meta_message_id": "wamid.HBgNNjI4MjI3Nzg4OTU5ORUCxxxxxxxxxM3QzlERDUxQjNBQQA=",
+            "id": "wamid.f40485e53bd1xxxxxxxxxc669c3a",
+            "recipient_id": "6282xxxxxxx9599",
+            "status": "failed",
+            "timestamp": "1723616606",
+            "errors": [
+                {
+                    "code": 131031,
+                    "title": "Business account has been locked.",
+                    "href": "https://developers.facebook.com/docs/whatsapp/cloud-api/support/error-codes/"
+                }
+            ]
+        }
+    ],
+    "app_id": "745",
+    "business_phone": "852664xxxx105",
+    "merchant_phone": "852664xxxx105",
+    "channel": 2
+}
+```
+```json
+{
+    "messaging_product": "whatsapp",
+    "metadata": {
+        "display_phone_number": "852664xxxx105",
+        "phone_number_id": "17205xxxxx1593"
+    },
+    "statuses": [
+        {
+            "meta_message_id": "wamid.HBgLMzM3NjIxNjxxxxxxxxxxxxxjg4RUQyRUFBNjFFOTUA",
+            "id": "wamid.61e1f287fxxxxxxx1e37e75adaa6",
+            "recipient_id": "337xxxxx383",
+            "status": "failed",
+            "timestamp": "1723639940",
+            "errors": [
+                {
+                    "code": 131048,
+                    "title": "Message failed to send because there are restrictions on how many messages can be sent from this phone number.This may be because too many previous messages were blocked or flagged as spam.",
+                    "href": "https://developers.facebook.com/docs/whatsapp/cloud-api/support/error-codes/"
+                }
+            ]
+        }
+    ],
+    "app_id": "330",
+    "business_phone": "852664xxxx105",
+    "merchant_phone": "852664xxxx105",
+    "channel": 2
+}
+```
+```json
+{
+    "statuses": [
+        {
+            "id": "wamid.2e27ab39dbxxxxxxxb124a74b8",
+            "errors": [
+                {
+                    "code": 9001,
+                    "title": "System business error()"
+                }
+            ],
+            "recipient_id": "3934xxxxx6000",
+            "status": "failed",
+            "timestamp": "1723604140"
+        }
+    ],
+    "business_phone": "8523xxxxx862",
+    "messaging_product": "whatsapp"
+}
+```
+
+
 
 ## 消息回复
 
