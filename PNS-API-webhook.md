@@ -98,6 +98,7 @@
 | caller          | string | 该次呼叫的主叫号码                                           |
 | callee          | string | 该次呼叫的被叫号码                                           |
 | callStartAt     | int64  | 通话开始时间戳，单位为秒                                     |
+| callRingAt      | int64   |通话响铃时间戳，单位为秒
 | callAnswerAt    | int64  | 通话接听时间戳，单位为秒                                     |
 | callFinishAt    | int64  | 通话挂断时间戳，单位为秒                                     |
 | duration        | int64  | 通话耗时，单位为秒                                           |
