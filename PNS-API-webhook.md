@@ -85,7 +85,7 @@
 | extensionX        | string | AXEYB中的E分机号码                         |
 | callee            | string | 通话双方-被叫号码                          |
 | pnsType           | string | 绑定类型描述，axb;ax;axyb;axeb;anxbm;axeyb |
-| callStatus        | int64  | 通话状态码                                 |
+| callStatus        | string  | 通话状态码                                 |
 | **callStatusMsg** | string | 通话状态具体描述                           |
 | ext | string | 客户扩展字段                           |
 | **legList**       | object | 单边通话具体信息                           |
@@ -107,7 +107,7 @@
 | hangupCause     | string | 挂断原因。参考 https://www.nxcloud.com/document/nxphone/hang-up-explained |
 | uuid            | string | 通话唯一标识                                                 |
 | ringDuration    | int64  | 响铃时长，单位为秒                                           |
-| fsCallStatus    | string | 通话状态码                                                   |
+| fsCallStatus    | int64 | 通话状态码                                                   |
 | fsCallStatusMsg | string | 通话状态具体描述                                             |
 
 call_status和call_status_msg的说明如下：
