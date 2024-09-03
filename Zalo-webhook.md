@@ -12,12 +12,12 @@
 
 参数名 | 类型 | 说明
 -- | -- | --
-status | String | 回执状态（[delivered](#delivered),[journey_acknowledged](#journey_acknowledged),[journey_time_out](#journey_time_out)）
+status | String | 回执状态（[success](#success),[delivered](#delivered),[journey_acknowledged](#journey_acknowledged),[journey_time_out](#journey_time_out)）
 requestId | String | 消息发送请求标识
 code | Number | 状态码（[状态码说明](#状态码说明)）
 message | String | 状态码信息
 sendTime | String | 发送时间
-cost | Object | 费用信息（[delivered](#delivered),[journey_acknowledged](#journey_acknowledged),[journey_time_out](#journey_time_out)显示）
+cost | Object | 费用信息（[success](#success),[delivered](#delivered),[journey_acknowledged](#journey_acknowledged),[journey_time_out](#journey_time_out)显示）
 
 - cost json obj:
 
@@ -27,6 +27,32 @@ currency | String | 币种
 originalPrice | Number | 原币价格
 
 ### 回执示例
+
+#### success
+```json
+{
+    "status": "success",
+    "requestId": "zalomid.a941ccf8dd374dafxxxxxxacbe7a6ea5",
+    "code": 0,
+    "message": "Successfully sent.",
+    "sendTime": "2024-05-01 10:12:39",
+    "zaloRes": {
+        "sysMsg": "Successfully sent.",
+        "cusMsg": "Successfully sent.",
+        "error": 0,
+        "message": "Success",
+        "data": {
+            "sent_time": "1714529559833",
+            "sending_mode": "1",
+            "msg_id": "5c4ee6axxxxxx9692026",
+            "quota": {
+                "remainingQuota": "4999",
+                "dailyQuota": "5000"
+            }
+        }
+    }
+}
+```
 
 #### delivered
 ```json
@@ -76,6 +102,7 @@ originalPrice | Number | 原币价格
 
 code | message | 解决办法
 -- | -- | --
+0 | Successfully sent. | 消息提交成功提交zalo
 1100 | Customer does not exist / Status is unavailable | 账号状态异常，联系业务人员处理账号问题
 1102 | Insufficient balance | 账号余额不足，请联系业务人员充值
 9000 | Request parameter error | 参数缺失，请检查必须的参数
