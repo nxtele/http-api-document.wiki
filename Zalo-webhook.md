@@ -58,7 +58,7 @@ originalPrice | Number | 原币价格
 ```json
 {
     "status": "delivered",
-    "requestId": "f6a7d49946094857ae02812969a83056",
+    "requestId": "zalomid.a941ccf8dd374dafxxxxxxacbe7a6ea5",
     "code": 17003,
     "message": "Zalo message has delivered",
     "sendTime": "2023-07-13 15:12:11",
@@ -72,7 +72,7 @@ originalPrice | Number | 原币价格
 ```json
 {
   "status": "journey_acknowledged",
-  "requestId": "2bd05ee1172ee275bb3a",
+  "requestId": "zalomid.a941ccf8dd374dafxxxxxxacbe7a6ea5",
   "code": 17006,
   "message": "The journey begins to be charged",
   "oaId": "30418xxxxxx05770721",
