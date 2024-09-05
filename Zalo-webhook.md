@@ -72,7 +72,7 @@ originalPrice | Number | 原币价格
 ```json
 {
   "status": "journey_acknowledged",
-  "requestId": "2bd05ee1172ee275bb3a",
+  "requestId": "zalomid.a941ccf8dd374dafxxxxxxacbe7a6ea5",
   "code": 17006,
   "message": "The journey begins to be charged",
   "oaId": "30418xxxxxx05770721",
