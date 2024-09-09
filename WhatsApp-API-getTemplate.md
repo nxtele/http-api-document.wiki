@@ -99,9 +99,9 @@ text| string | 按钮上的显示文字
 url| string | 行动号召按钮上配置的网址，仅type=URL时有此项
 phone_number| string | 行动号召按钮上配置的电话，仅type= PHONE_NUMBER时有此项
 example| array[string]| 示例的URL,例如:https://www.baidu.com/user
-flow_id| string | 必须/无 | 当type =Flow时有值, WhatsApp 提供的流程的唯一标识符。流程必须已发布
-flow_action| string | 必须/无 | 当type =Flow时有值, navigate 或 data_exchange 默认：navigate
-navigate_screen| string | 必须/无 | 当type =Flow时有值, 仅在 flow_action 为 navigate 时，此为必要项。流程的第一个屏幕的.
+flow_id| string | 当type =Flow时有值, WhatsApp 提供的流程的唯一标识符。流程必须已发布
+flow_action| string | 当type =Flow时有值, navigate 或 data_exchange 默认：navigate
+navigate_screen| string | 当type =Flow时有值, 仅在 flow_action 为 navigate 时，此为必要项。流程的第一个屏幕的.
 
 
 - paging object参数:
