@@ -94,11 +94,15 @@ body_text| array[string]| 内容文本变量示例，根据模板BODY的内容�
 
 参数名 | 类型 | 说明
 -- | -- | --
-type| string | 按钮类型，包括QUICK_REPLY, URL , PHONE_NUMBER,<br>QUICK_REPLY即快速回复按钮；URL即行动号召url按钮;<br>PHONE_NUMBER即行动号召phone_number按钮
+type| string | 按钮类型，包括QUICK_REPLY, URL , PHONE_NUMBER,COPY_CODE，FLOW . <br>1. QUICK_REPLY即快速回复按钮；<br>2. URL即行动号召url按钮;<br>3. PHONE_NUMBER即行动号召phone_number按钮;<br> 4. COPY_CODE 复制优化码 <br> 5. FLOW
 text| string | 按钮上的显示文字
 url| string | 行动号召按钮上配置的网址，仅type=URL时有此项
 phone_number| string | 行动号召按钮上配置的电话，仅type= PHONE_NUMBER时有此项
 example| array[string]| 示例的URL,例如:https://www.baidu.com/user
+flow_id| string | 必须/无 | 当type =Flow时有值, WhatsApp 提供的流程的唯一标识符。流程必须已发布
+flow_action| string | 必须/无 | 当type =Flow时有值, navigate 或 data_exchange 默认：navigate
+navigate_screen| string | 必须/无 | 当type =Flow时有值, 仅在 flow_action 为 navigate 时，此为必要项。流程的第一个屏幕的.
+
 
 - paging object参数:
 
