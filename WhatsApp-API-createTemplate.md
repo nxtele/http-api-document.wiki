@@ -58,7 +58,7 @@ body_text| array[array[string]]| 必须/无 |当BODY内容文本中配置了变�
 
 参数名 | 类型 | 是否必须|说明
 -- | --| -- | --
-type| string | 必须/无 | 按钮类型，包括QUICK_REPLY, URL , PHONE_NUMBER<br>QUICK_REPLY即快速回复按钮；<br>URL即行动号召url按钮<br>PHONE_NUMBER即行动号召phone_number按钮
+type| string | 必须/无 | 按钮类型，包括QUICK_REPLY, URL , PHONE_NUMBER,COPY_CODE，FLOW . <br>1. QUICK_REPLY即快速回复按钮；<br>2. URL即行动号召url按钮;<br>3. PHONE_NUMBER即行动号召phone_number按钮;<br> 4. COPY_CODE 复制优化码 <br> 5. FLOW
 text| string | 必须 | 按钮的显示文字
 url| string | 必须/无 | 行动号召按钮上配置的网址，仅type=URL时为必须项。如果是动态url，则需带上后缀变量{{1}}。
 phone_number| string | 必须/无 | 行动号召按钮上配置的电话，仅type= PHONE_NUMBER时为必须项
@@ -67,6 +67,9 @@ otp_type | string | 必须/无 | 验证码按钮类型  固定值  ONE_TAP 或�
 autofill_text | string | 必须/无 | 自动填充按钮文本，展示在按钮上的文案，仅otp_type = ONE_TAP 时为必须项
 package_name| string | 必须/无 | 安卓包名，仅otp_type = ONE_TAP 时为必须项
 signature_hash| string | 必须/无 | 应用hash，仅otp_type = ONE_TAP 时为必须项
+flow_id| string | 必须/无 | 当type =Flow时有值, WhatsApp 提供的流程的唯一标识符。流程必须已发布
+flow_action| string | 必须/无 | 当type =Flow时有值, navigate 或 data_exchange 默认：navigate
+navigate_screen| string | 必须/无 | 当type =Flow时有值, 仅在 flow_action 为 navigate 时，此为必要项。流程的第一个屏幕的.
 
 
 ## 请求示例
@@ -189,6 +192,63 @@ body（application/json） 参数：
 			]
 		}
 	]
+}
+```
+
+- 复制优化码
+```json
+{
+    "appkey": "8exxxs",
+    "messaging_product": "whatsapp",
+    "business_phone": "185xxx99",
+    "category": "MARKETING",
+    "name": "mkt_cpoy_code",
+    "language": "zh_CN",
+    "components": [
+        {
+            "type": "BODY",
+            "text": "hello world"
+        },
+        {
+            "type": "BUTTONS",
+            "buttons": [
+                {
+                "type": "COPY_CODE",
+                "example": "250FF"
+                }
+            ]
+        }
+    ]
+}
+```
+
+- Flow
+```json
+{
+    "appkey": "8exxxs",
+    "messaging_product": "whatsapp",
+    "business_phone": "185xxx99",
+    "category": "MARKETING",
+    "name": "mkt_flow",
+    "language": "zh_CN",
+    "components": [
+        {
+            "type": "BODY",
+            "text": "hello world"
+        },
+        {
+            "type": "BUTTONS",
+            "buttons": [
+                {
+                    "type": "FLOW",
+                    "text": "Flow Demo",
+                    "flow_id": "1090xxxxxx438317",
+                    "flow_action": "navigate",
+                    "navigate_screen": "WELCOME_SCREEN"
+                }
+            ]
+        }
+    ]
 }
 ```
 
