@@ -1,7 +1,7 @@
 ## 接口说明，提交A、X或者B、X两个号码进行查询，返回另一个绑定号码
 
 ### 请求url
-https://number.nxcloud.com/api/pns/
+https://api.nxcloud.com/v1/api/pns/
 
 ###  请求头
 
@@ -47,7 +47,7 @@ data的数据结构如下：
 ## 请求示例
 
 ### 请求url
-https://number.nxcloud.com/api/pns/
+https://api.nxcloud.com/v1/api/pns/
 
 ### **Header**
 

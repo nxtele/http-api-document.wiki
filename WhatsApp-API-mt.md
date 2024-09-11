@@ -33,6 +33,7 @@ to | String | 是 | 86158xxxx1795 | 消息接收方的WhatsApp号码，需要带
 type | String | 是 | text | 支持以下消息类型的发送：<br> 1. text 文本<br> 2. image 图片<br> 3. video 视频<br> 4. audio 音频<br> 5. document 文档<br> 6. location 位置<br> 7. sticker 贴图表情<br> 8. template 模板<br> 9. interactive 互动消息<br> 10. reacticon心情消息<br>
 cus_message_id | String | 否 | wamid.HBgLODUyNTUzMTE3MDUVAgARGBI | 自定义消息id，将会在提交消息成功<br>和消息状态回调里作为消息id返回，请保持全局唯一
 dr_webhook | String | 否 | https://test.com/webhook| 消息状态回调会优先推送到该地址，<br>不填则推送到应用webhook上，webhook接口返回的http状态码必须为200
+biz_opaque_callback_data | String | 否 | | 有助于追踪的任意字符串。<br>例如，您可以在此字段中传递消息模板编号，以从您发送的第一条消息开始追踪客户体验历程。然后，您可以追踪不同消息模板类型的投资回报 (ROI)，以找出最有效的类型。<br> 此字符串包含在 Webhooks 负载的 statuses 对象中，因此任何已在 WhatsApp Business 商业帐号中订阅 messages Webhooks 字段的应用均可获取此字符串。<br> 此字段不会被处理，只会将其作为已发送/已送达/已读消息 Webhooks 的一部分返回。
 
 #### 消息类型
 
@@ -40,7 +41,14 @@ dr_webhook | String | 否 | https://test.com/webhook| 消息状态回调会优�
 
 参数名 | 类型 | 必选 | 示例值 | 说明
 -- | -- | -- | -- | --
+context | JsonObject| 否 | [参照请求示例](#引用消息请求示例) | 此对象包含您所回复的之前的消息ID
 text | JsonObject| 否 | [参照请求示例](#文本消息请求示例) | 文本消息内容，type=text必填
+
+- context object参数：
+
+参数名 | 类型 | 必选 | 示例值 | 说明
+-- | -- | -- | -- | --
+message_id | String | 是 | - | 消息ID
 
 - text object参数：
 
@@ -156,7 +164,7 @@ template | JsonObject| 否 | [参照请求示例](#模板消息请求示例)  | 
 -- | -- | -- | -- | --
 name | String | 是 | - | 模板名称。
 language | JsonObject | 是 | - | 模板语言设置信息。
-components | array[component JsonObject] | 否 | - | 模板内组件的变量设置信息序列。
+components | array[component JsonObject] | 否 | - | 模板内组件的变量、媒体参数设置信息序列，在组件内设置了变量，媒体参数情况下必填。
 
 - language object参数：
 
@@ -196,7 +204,7 @@ interactive | JsonObject| 否 | [参照请求示例](#互动消息请求示例) 
 
 参数名 | 类型 | 必选 | 示例值 | 说明
 -- | -- | -- | -- | --
-type | String | 是 | - | 互动消息类型，可以是</br>button（快速回复）</br>list（列表）</br>catalog_message（目录）</br>product（商品）</br>product_list（商品列表）
+type | String | 是 | - | 互动消息类型，可以是</br>button（快速回复）</br>list（列表）</br>catalog_message（目录）</br>product（商品）</br>product_list（商品列表）</br> cta_url (访问网址) </br> flow
 header | JsonObject | 否 | - | 头部；type=product_list必填
 body | JsonObject | 否 | - | 主体
 footer | JsonObject | 否 | - | 尾部
@@ -206,11 +214,11 @@ action | JsonObject | 是 | - | 行为
 
 | 参数名    | 类型   | 必选 | 示例值 | 说明                                                 |
 |---------|------|----|------|----------------------------------------------------|
-| type     | string | 是  | -    | 您希望使用的标题类型。支持的值：<br>text：用于列表消息、回复按钮和多商品消息。<br>video：用于回复按钮。<br>image：用于回复按钮。<br>document：用于回复按钮。 |
+| type     | string | 是  | -    | 您希望使用的标题类型。支持的值：<br>text：用于列表消息、回复按钮和多商品消息。 |
 | text     | string | 条件 | -    | 标题的文本。格式允许使用表情符号，<br>最大长度：60个字符。如果type设置为text，则此字段为必填。 |
-| document | JsonObject | 条件 | -    | 包含此文档的媒体对象。如果type设置为document，则此字段为必填。                  |
-| image    | JsonObject | 条件 | -    | 包含此图片的媒体对象。如果type设置为image，则此字段为必填。                     |
-| video    | JsonObject | 条件 | -    | 包含此视频的媒体对象。如果type设置为video，则此字段为必填。                     |
+| image     | object | 条件 | -    | image object只支持link<br>如果type设置为image，则此字段为必填。 |
+| video     | object | 条件 | -    | video object只支持link<br>如果type设置为video，则此字段为必填。 |
+| document     | object | 条件 | -    | document object只支持link<br>如果type设置为document，则此字段为必填。 |
 
 
 - body object参数：
@@ -278,6 +286,25 @@ body（application/json） 参数：
     "recipient_type": "individual",
     "to": "86136xxxx9759",
     "type": "text",
+    "text": {
+        "body": "text-message-content",
+        "preview_url": false
+    }
+}
+```
+
+### 引用消息请求示例
+```json
+{
+    "appkey": "f543ertg",
+    "business_phone": "185xxxx8399",
+    "messaging_product": "whatsapp",
+    "recipient_type": "individual",
+    "to": "86136xxxx9759",
+    "type": "text",
+    "context": {
+        "message_id": "<meta_message_id>"
+    },
     "text": {
         "body": "text-message-content",
         "preview_url": false
@@ -778,6 +805,42 @@ body（application/json） 参数：
 
 ```
 
+- 互动消息（访问网址）
+
+```json
+{
+    "appkey": "f54xxxtg",
+    "business_phone": "185xxxx8399",
+    "messaging_product": "whatsapp",
+    "recipient_type": "individual",
+    "to": "86136xxxx9759",
+    "type": "interactive",
+    "interactive": {
+        "type": "cta_url",
+        "header": {
+            "type": "image",
+            "image": {
+                "link": "https://www.nxcloud.com/img/kv_visual_01.a1d1602e.png"
+            }
+        },
+        "body": {
+            "text": " Drive international success for your business through our trusted industry leading partners. "
+        },
+        "footer": {
+            "text": "nxcloud"
+        },
+        "action": {
+            "name": "cta_url",
+            "parameters": {
+                "display_text": "NXCloud",
+                "url": "https://www.nxcloud.com"
+            }
+        }
+    }
+}
+
+```
+
 - 互动消息（目录）
 
 ```json
@@ -895,7 +958,7 @@ body（application/json） 参数：
     "to": "86136xxxx9759",
     "type": "interactive",
      "interactive": {
-     "type": "product",
+     "type": "flow",
      "body": {
        "text": "optional body text"
      },
@@ -934,13 +997,12 @@ body（application/json） 参数：
     "to": "86136xxxx9759",
     "type": "reaction",
      "reaction": {
-     "message_id": "wamid.HBgNODYxMzE2MzczMTQ2NxUCABIYEkVCQkE4NjdGRUE5RDgyQzg0RAA=",
+     "message_id": "<meta_message_id>",
      "emoji": "❤️"
    }
 }
 
 ```
-
 
 ## 响应参数
 
@@ -1035,4 +1097,5 @@ Estonian | et |   | Marathi | mr |   | Turkish | tr
 Filipino | fil |   | Norwegian | nb |   | Ukrainian | uk
 Finnish | fi |   | Persian | fa |   | Urdu | ur
 French | fr |   | Polish | pl |   | Uzbek | uz
-German | de |   |   |   |   | Vietnamese | vi
+German | de |   | Hausa  | ha  |   | Vietnamese | vi
+Malayalam | ml |   | Zulu | zu |   |  | 

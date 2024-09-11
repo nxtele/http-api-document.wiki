@@ -1,6 +1,6 @@
 ## 接口说明，提交A、X或者B、X两个号码进行查询，返回另一个绑定号码
 ### 请求url
-https://number.nxcloud.com/api/pns/
+https://api.nxcloud.com/v1/api/pns/
 ###  请求头
 | 参数名    | 类型   | 必填 | 说明                                                         | 示例值        |
 | --------- | ------ | ---- | ------------------------------------------------------------ | ------------- |
@@ -34,7 +34,7 @@ data的数据结构如下：
 | audioWhenCallFail | string | 若是ret_code!=0且audio_when_call_fail非空，则播放此音频文件，其格式是wav格式 |
 ## 请求示例
 ### 请求url
-https://number.nxcloud.com/api/pns/
+https://api.nxcloud.com/v1/api/pns/
 ### **Header**
 | KEY       | VALUE                            |
 | --------- | -------------------------------- |

@@ -1,6 +1,6 @@
 ## 接口说明，查询当前号码绑定关系列表
 ### 请求url
-https://number.nxcloud.com/api/pns/
+https://api.nxcloud.com/v1/api/pns/
 
 ### 请求头
 
@@ -57,7 +57,7 @@ https://number.nxcloud.com/api/pns/
 ## 请求示例
 
 ### 请求url
-https://number.nxcloud.com/api/pns/
+https://api.nxcloud.com/v1/api/pns/
 
 ### Header
 

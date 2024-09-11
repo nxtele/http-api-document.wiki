@@ -39,6 +39,9 @@ POST /callcentre/api/v3/listOrder
     "intentTag": [
       "string"
     ],
+    "intentLevel": [
+      0
+    ],
     "finish": 1,
     "turnTime": {
       "gt": 0,
@@ -150,7 +153,8 @@ POST /callcentre/api/v3/listOrder
           {
             "intentID": null,
             "intentTag": null,
-            "intentName": null
+            "intentName": null,
+            "intentLevel": 0
           }
         ],
         "sms": [

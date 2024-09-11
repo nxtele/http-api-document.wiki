@@ -45,7 +45,8 @@ POST /api/v3/callCallback
       {
         "intentID": "string",
         "intentTag": "string",
-        "intentName": "string"
+        "intentName": "string",
+        "intentLevel": 0
       }
     ],
     "sms": [
@@ -108,6 +109,7 @@ POST /api/v3/callCallback
 |»»» intentID|body|string| 是 | 意向标签id|none|
 |»»» intentTag|body|string| 是 | 意向标签tag|可通过查询该任务所属话术模板的意向标签设置获取|
 |»»» intentName|body|string| 是 | 意向标签名|none|
+|»»» intentLevel|body|string| 是 | 意向优先级 |none|
 |»» sms|body|[object]| 否 | 短信|none|
 |»»» smsSendTs|body|integer| 是 | 短信发送时间|none|
 |»»» sysMessageID|body|string| 是 | 短信发送id|none|

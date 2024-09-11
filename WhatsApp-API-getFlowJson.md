@@ -1,6 +1,6 @@
 # 查询流JSON
 根据flow_id查询流JSON
-- URL：`https://api.nxcloud.com/v1/wa/m/getFlowJson`
+- URL：`/v1/wa/m/flows/getFlowJson`
 - Method：`POST`
 - Content-Type：`application/json`
 - 需要鉴权：`是`

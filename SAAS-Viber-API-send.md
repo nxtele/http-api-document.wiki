@@ -9,7 +9,7 @@
 
 # 鉴权机制
 
-鉴权规则请参考地址：[API接口调用约定]([URL](https://www.nxcloud.com/document/common/interface-contract))
+鉴权规则请参考地址：[API接口调用约定](https://help.nxcloud.com/nxlink/docs/gong-gong-yue-ding)
 
 
 ## 请求参数

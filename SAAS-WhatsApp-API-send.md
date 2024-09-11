@@ -64,7 +64,7 @@ parameters | array[parameter JsonObject] | 否 | - | 组件参数列表。
 
 参数名 | 类型 | 必选 | 示例值 | 说明
 -- | -- | -- | -- | --
-type | String | 是 | - | 其中：<br>1）当component object的 type=header时，可以为image；<br>2）当component object的 type=body时，取值为text； <br>
+type | String | 是 | - | 其中：<br>1）当component object的 type=header时，可以为image；<br>2）当component object的 type=body时，取值为text；<br>3） 当component object的 type=button且sub_type=url时并且url带有变量(变量只能一个)，取值为text；<br>
 text | String | 否 | - | 仅type= text时为必须，设置对应参数的文本内容。type为其它类型时无该项
 image | JsonObject | 否 | - | 仅type= image时为必须，设置对应参数的图片内容，image object定义参照图片消息。type为其它类型时无该项
 
@@ -74,11 +74,17 @@ image | JsonObject | 否 | - | 仅type= image时为必须，设置对应参数�
 -- | -- | -- | -- | --
 link | String | 是 | - | 图片的URL链接。必须是 HTTP/HTTPS URLs。
 
+
+- component  object参数：
+
+参数名 | 类型 | 必选 | 示例值 | 说明
+-- | -- | -- | -- | --
+index| int| 否 | - | type=button且sub_type=url时并且url带有变量时必填，位置必须要和创建模板的位置保持一致；
 ## 请求示例
 <a name="mbqqsl"></a>
 ## 参照请求示例
 
-- 模板消息（参数模板消息）
+- 模板消息1（参数模板消息）
 ![图片](https://user-images.githubusercontent.com/38368633/229672634-ffae93c0-f9e0-475e-a710-9873262d0af8.png)
 
 
@@ -133,7 +139,52 @@ body（application/json） 参数：
 	}
 }
 ```
+模板消息2（参数模板消息）
+![image](https://github.com/user-attachments/assets/9e807632-4029-4e7a-afd4-4344f8c2bd1e)
+body（application/json） 参数：
+```json
+{
+    "tenant_id" : 1,
+    "appkey": "f543ertg",
+    "business_phone": "185xxxx8399",
+    "messaging_product": "whatsapp",
+    "recipient_type": "individual",
+    "to": "86136xxxx9759",
+    "type": "template",
+    "template": {
+        "name": "test_00045",
+        "language": {
+            "code": "pt_BR",
+            "policy": "deterministic"
+        },
+        "components": [
+            {
+                "type": "button",
+                "sub_type": "url",
+                "index": 0,
+                "parameters": [
+                    {
+                        "type": "text",
+                        "text": "85xxxx"
+                    }
+                ]
+            },
+            {
+                "type": "button",
+                "sub_type": "url",
+                "index": 1,
+                "parameters": [
+                    {
+                        "type": "text",
+                        "text": "Firstxxxx"
+                    }
+                ]
+            }
+        ]
+    }
+}
 
+```
 ## 响应参数
 
 参数名 | 类型 | 说明

@@ -1,5 +1,5 @@
 # 消息回调服务
-对提供的webhook地址，进行Zalo业务相关的推送信息（目前支持推送[消息回执](#消息回执)，[消息回复](#消息回复)）
+对提供的webhook地址，进行Zalo业务相关的推送信息（目前支持推送[消息回执](#消息回执)）
 
 ## 消息回执
 下发Zalo消息后，对消息状态进行回执推送
@@ -12,12 +12,12 @@
 
 参数名 | 类型 | 说明
 -- | -- | --
-status | String | 回执状态（[delivered](#delivered)）
+status | String | 回执状态（[success](#success),[delivered](#delivered),[journey_acknowledged](#journey_acknowledged),[journey_time_out](#journey_time_out)）
 requestId | String | 消息发送请求标识
 code | Number | 状态码（[状态码说明](#状态码说明)）
 message | String | 状态码信息
 sendTime | String | 发送时间
-cost | Object | 费用信息（[delivered](#delivered)显示）
+cost | Object | 费用信息（[success](#success),[delivered](#delivered),[journey_acknowledged](#journey_acknowledged),[journey_time_out](#journey_time_out)显示）
 
 - cost json obj:
 
@@ -28,11 +28,37 @@ originalPrice | Number | 原币价格
 
 ### 回执示例
 
+#### success
+```json
+{
+    "status": "success",
+    "requestId": "zalomid.a941ccf8dd374dafxxxxxxacbe7a6ea5",
+    "code": 0,
+    "message": "Successfully sent.",
+    "sendTime": "2024-05-01 10:12:39",
+    "zaloRes": {
+        "sysMsg": "Successfully sent.",
+        "cusMsg": "Successfully sent.",
+        "error": 0,
+        "message": "Success",
+        "data": {
+            "sent_time": "1714529559833",
+            "sending_mode": "1",
+            "msg_id": "5c4ee6axxxxxx9692026",
+            "quota": {
+                "remainingQuota": "4999",
+                "dailyQuota": "5000"
+            }
+        }
+    }
+}
+```
+
 #### delivered
 ```json
 {
     "status": "delivered",
-    "requestId": "f6a7d49946094857ae02812969a83056",
+    "requestId": "zalomid.a941ccf8dd374dafxxxxxxacbe7a6ea5",
     "code": 17003,
     "message": "Zalo message has delivered",
     "sendTime": "2023-07-13 15:12:11",
@@ -42,12 +68,41 @@ originalPrice | Number | 原币价格
     }
 }
 ```
-
+#### journey_acknowledged
+```json
+{
+  "status": "journey_acknowledged",
+  "requestId": "zalomid.a941ccf8dd374dafxxxxxxacbe7a6ea5",
+  "code": 17006,
+  "message": "The journey begins to be charged",
+  "oaId": "30418xxxxxx05770721",
+  "journeyId": "126052xxxx58967296",
+  "appId": "33101xxxx80048",
+  "timestamp": "1720602861913",
+  "cost": {
+    "currency": "EUR",
+    "originalPrice": 130
+  }
+}
+```
+#### journey_time_out
+```json
+{
+    "status": "journey_time_out",
+    "code": 17007,
+    "message": "Journey expires and has never been used",
+    "journeyId": "126051xxxxxx4045952",
+    "appId": "33101xxxxxx45180048",
+    "oaId": "30418xxxxxx05770721",
+    "timestamp": "1721206920581"
+}
+```
 
 ## 状态码说明
 
 code | message | 解决办法
 -- | -- | --
+0 | Successfully sent. | 消息提交成功提交zalo
 1100 | Customer does not exist / Status is unavailable | 账号状态异常，联系业务人员处理账号问题
 1102 | Insufficient balance | 账号余额不足，请联系业务人员充值
 9000 | Request parameter error | 参数缺失，请检查必须的参数
@@ -60,3 +115,4 @@ code | message | 解决办法
 17003 | Zalo message has delivered | 消息已送达
 17004 | Zalo send error | Zalo官方发送失败错误信息
 17005 | Zalo engine api timeout | Zalo发送超时
+17006 | The journey begins to be charged | Zalo Journey Token 计费确认

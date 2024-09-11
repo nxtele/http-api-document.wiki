@@ -59,28 +59,7 @@
 }
 ```
 
- **呼叫版**
-```json
-{
-    "message": "请求成功",
-    "code": 0,
-    "batchNo": "901946960376",
-    "requestId": "9ddd1a8664124511bf28d3d280994961-000002",
-    "phone": "8613320xxxx",
-    "data": {
-        "numberType": "mobile",
-        "country": "CN",
-        "operator": "china union",
-        "ring": "YES",
-        "answered": "NO",
-        "response": "voicemail"
-    },
-    "cost": {
-        "price": 0.002,
-        "currency": "CNY"
-    }
-}
-```
+ 
 
 **检测失败**
 ```json
@@ -131,17 +110,6 @@
 | ported| string  | 是否携号转网  "YES": 是; "NO": 否; "UNKNOWN": 未知                                                       |
 | active| string  | 是否活跃  "YES": 是; "NO": 否; "UNKNOWN": 未知                                                       |
 
-**呼叫检测返回的data内容**
-
-| 参数名         | 类型    | 说明                                                         |
-| :------------- | :------ | ------------------------------------------------------------ |
-| country| string  | 区号 iso                                                     |
-| numberType     | string| 号码类型。mobile , others,invalid|
-| operator| string  | 运营商                                                       |
-| ring| string  | 是否响铃  "YES": 是; "NO": 否; "UNKNOWN": 未知                                                       |
-| answered| string  | 是否接听  "YES": 是; "NO": 否; "UNKNOWN": 未知                                                       |
-| response       | string  | 响应状态。<br>mute:静音<br>bell: 响铃<br>music: 彩铃<br>voice: 彩铃<br>can_not_connect: 无法连接<br>can_not_be_completed: 无法完成<br>forwarded: 转接<br>line_busy: 线路忙<br>no_answer: 无人接听<br>not_available: 不可用<br>not_reachable: 无法连接<br>out_of_service: 不在服务中<br>out_of_service_area: 不在服务区<br>power_off: 关机<br>power_off_or_not_reachable: 关机或无法连接<br>unable_to_take_your_call:无人接听 <br>not_responding:无回应<br>number_paused:暂停使用<br>out_of_service:停机<br>power_off:关机<br>restricted:受限制的 <br>busy: 用户忙<br>no_response: 用户无应答<br>number_paused: 暂停使用<br>power_off_or_out_of_service: 关机或不在服务区<br>voicemail: 语音信箱<br>others: 暂时无法接通<br>voicemail_is_full: 语音信箱已满 |
-
 **cost**
 
 | 参数名         | 类型    | 说明                                                         |
@@ -160,6 +128,6 @@
 | 263| vendor api_class missed     |线路配置不正确|
 | 264| vendor quotation missed         |线路不支持|
 | 265| vendor new_code missed |线路配置不正确|
-| 266| subBalance failed             |反馈业务排查|
+| 266| subBalance failed             |余额不足|
 | 267|dr data failed       |回执格式不正确|
 | 268| bizApiDetect failed      |联系业务排查|

@@ -26,7 +26,7 @@
 business_phone | String | 是 | 86158xxxx1795 | 商户手机号码，需要带国码。如86158xxxx1795
 messaging_product | String | 是 | whatsapp | 发送消息的通道，应用于WhatsApp消息的发送时，值必须为“whatsapp”
 file | file | 是 | - | 媒体文件
-type | String | 是 | [参照媒体文件格式说明](#媒体文件格式说明) | 媒体文件的上传类型
+type | String | 是 | [参照媒体文件格式说明](#媒体文件格式说明) | 媒体文件上传的格式，支持：image/jpeg, image/png, audio/aac, audio/mp4... 详情看 媒体文件说明的 "格式支持"
 
 ## 请求示例
 body（multipart/form-data） 参数：

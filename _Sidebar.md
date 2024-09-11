@@ -29,7 +29,7 @@
 * [语音回执回调‐旧版已废弃](https://github.com/nxtele/http-api-document/wiki/语音回执回调‐旧版已废弃)
 
 
-云呼叫中心（坐席）
+云呼叫中心（NXLink）
 * [Web SDK](https://github.com/nxtele/nxcc)
 * [Iframe集成](https://github.com/nxtele/http-api-document/wiki/NXCC-Iframe)
 * [手动拨号通话记录查询](https://github.com/nxtele/http-api-document/wiki/NXCC-API-cdrQuery)
@@ -37,10 +37,13 @@
 * [手动拨号记录回调](https://github.com/nxtele/http-api-document/wiki/NXCC-API-webhook)
 * [坐席信息查询](https://github.com/nxtele/http-api-document/wiki/NXCC-API-agentInfo)
 * [坐席状态查询](https://github.com/nxtele/http-api-document/wiki/NXCC-API-agentStatus)
-* [坐席组查询](https://github.com/nxtele/http-api-document/wiki/NXCC-API-queueAgents)
+* [坐席组查询](https://github.com/nxtele/http-api-document/wiki/NXCC-API-groupQuery)
+* [坐席可用主叫查询](https://github.com/nxtele/http-api-document/wiki/NXCC‐API‐didQuery)
+* [坐席组成员查询](https://github.com/nxtele/http-api-document/wiki/NXCC-API-queueAgents)
 * [坐席组更新成员](https://github.com/nxtele/http-api-document/wiki/NXCC-API-queueAgentsUpdate)
 * [坐席效率统计](https://github.com/nxtele/http-api-document/wiki/NXCC-API-agentEfficiencyStatistics)
-<!-- * [创建AI外呼任务](https://github.com/nxtele/http-api-document/wiki/NXCC-API-CreateCallTask) -->
+* [创建AICC外呼任务](https://github.com/nxtele/http-api-document/wiki/NXCC-API-createAutoCallTask)
+* [Webhook-手动外呼](https://github.com/nxtele/http-api-document/wiki/NXCC-API-webhook)
 
 云呼叫中心（AI自动外呼）
 * [Callbot API概述](https://github.com/nxtele/http-api-document/wiki/Callbot-API-summary)
@@ -50,6 +53,7 @@
 * [创建自动拨号任务并添加拨打名单](https://github.com/nxtele/http-api-document/wiki/Callbot-API-createTaskAndCall)
 * [任务控制(启动/暂停)](https://github.com/nxtele/http-api-document/wiki/Callbot-API-mgrTaskStatus)
 * [更新任务](https://github.com/nxtele/http-api-document/wiki/Callbot-API-updateTask)
+* [获取通话列表](https://github.com/nxtele/http-api-document/wiki/Callbot-API-callList)
 * [获取任务列表](https://github.com/nxtele/http-api-document/wiki/Callbot-API-taskList)
 * [获取拨打订单列表](https://github.com/nxtele/http-api-document/wiki/Callbot-API-orderList)
 * [停止订单拨打](https://github.com/nxtele/http-api-document/wiki/Callbot-API-stopOrder)
@@ -57,6 +61,8 @@
 * [通话维度回调](https://github.com/nxtele/http-api-document/wiki/Callbot-API-callCallback)
 * [订单维度拨打回调](https://github.com/nxtele/http-api-document/wiki/Callbot-API-orderCallback)
 * [任务状态回调](https://github.com/nxtele/http-api-document/wiki/Callbot-API-taskCallback)
+* [批次-导出最新批次数据](https://github.com/nxtele/http-api-document/wiki/Callbot-API-batchExportCall)
+* [批次-导入最新批次数据](https://github.com/nxtele/http-api-document/wiki/Callbot-API-batchImportCall)
 
 Flash Call
 * [发送FlashCall验证请求](https://github.com/nxtele/http-api-document/wiki/发送FlashCall验证请求)
@@ -100,6 +106,7 @@ DID号码
 * [提交号码检测](https://github.com/nxtele/http-api-document/wiki/Number-Check-API-submit)
 * [号码检测查询](https://github.com/nxtele/http-api-document/wiki/Number-Check-API-query)
 * [号码检测回执](https://github.com/nxtele/http-api-document/wiki/Number-Check-API-callback)
+* [号码检测同步接口](https://github.com/nxtele/http-api-document/wiki/number%E2%80%90check%E2%80%90sync)
 * [提交号码检测-旧版本已废弃](https://github.com/nxtele/http-api-document/wiki/Number-Check-API-submit-old)
 * [号码检测回执-旧版本已废弃](https://github.com/nxtele/http-api-document/wiki/Number-Check-API-callback-old)
 
@@ -132,8 +139,8 @@ WhatsApp
 * [flows-废弃已发布的流](https://github.com/nxtele/http-api-document/wiki/WhatsApp-API-deprecateFlow)
 * [flows-更新流JSON](https://github.com/nxtele/http-api-document/wiki/WhatsApp-API-updateFlowJson)
 * [flows-上传业务公钥](https://github.com/nxtele/http-api-document/wiki/WhatsApp-API-uploadPublicKey)
-* [flows-查询业务公钥](https://github.com/nxtele/http-api-document/wiki/WhatsApp-API-getBusinessPublicKey)
-
+* [ads-根据公共主页ID查询绑定的数据集列表](https://github.com/nxtele/http-api-document/wiki/WhatsApp-API-getdataset)
+* [ads-根据数据集ID上报CAPI广告数据](https://github.com/nxtele/http-api-document/wiki/WhatsApp-API-uploadenvent)
 
 
 Viber
@@ -142,6 +149,8 @@ Viber
 
 Zalo ZNS
 * [发送消息](https://github.com/nxtele/http-api-document/wiki/Zalo-API-mt)
+* [初始化Journey Token](https://github.com/nxtele/http-api-document/wiki/Init‐Journey‐Token)
+* [校验Journey Token](https://github.com/nxtele/http-api-document/wiki/Check‐Journey‐Token)
 * [webhook](https://github.com/nxtele/http-api-document/wiki/Zalo-webhook)
 
 Super Message API
@@ -152,6 +161,7 @@ Super Message API
 * [提交AB进行绑定](https://github.com/nxtele/http-api-document/wiki/PNS-API-bind)
 * [提交AX进行绑定](https://github.com/nxtele/http-api-document/wiki/PNS-API-bind-AX)
 * [提交AB绑定（带分机号）](https://github.com/nxtele/http-api-document/wiki/PNS-API-bind-extension)
+* [提交AXYB进行绑定](https://github.com/nxtele/http-api-document/wiki/PNS-API-bind-axyb)
 * [解绑AB绑定关系](https://github.com/nxtele/http-api-document/wiki/PNS-API-unbind)
 * [根据A或B查询对手号码](https://github.com/nxtele/http-api-document/wiki/PNS-API-query)
 * [查询AXB关系列表](https://github.com/nxtele/http-api-document/wiki/PNS-API-list)

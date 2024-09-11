@@ -1,7 +1,7 @@
 # 更新流
 创建流程后，您可以使用更新请求更新名称或类别。
 
-- URL：`https://api.nxcloud.com/v1/wa/m/updateFlow`
+- URL：`/v1/wa/m/flows/updateFlow`
 - Method：`POST`
 - Content-Type：`application/json`
 - 需要鉴权：`是`

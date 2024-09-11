@@ -39,6 +39,7 @@ messageData | JsonObject | 是 | [参照请求示例](#请求示例) | zalo消�
 参数名 | 类型 | 必选 | 示例值 | 说明
 -- | -- | -- | -- | --
 templateId | String| 是 | 133214 | 模板ID
+journeyToken | String| 否 | xOZTk-513uRxumUxxxx..... | 发送journey 消息必填
 templateData | JsonObject | 是 | [参照请求示例](#请求示例) | zalo模板变量参数
 
 ***
@@ -48,6 +49,8 @@ templateData | JsonObject | 是 | [参照请求示例](#请求示例) | zalo模�
 ### template请求示例
 
 body（application/json） 参数：
+
+#### 普通ZNS消息
 ```json
 {
     "appkey": "cWF32dfsa",
@@ -55,6 +58,24 @@ body（application/json） 参数：
     "phone": "843xxxx9945",
     "messageData": {
         "templateId":"3121234",
+        "templateData": {
+            "customer_name": "ZJC",
+            "registered_code": "012432",
+            "registered_date": "20/03/2020"
+        }
+    }
+}
+```
+
+#### ZNS Journey 消息
+```json
+{
+    "appkey": "cWF32dfsa",
+    "functionType": "template",
+    "phone": "843xxxx9945",
+    "messageData": {
+        "templateId":"3121777",
+        "journeyToken":"xOZTk-513uRxumUxxxx.....",
         "templateData": {
             "customer_name": "ZJC",
             "registered_code": "012432",

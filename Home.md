@@ -25,7 +25,7 @@
 * [语音回执回调](https://github.com/nxtele/http-api-document/wiki/语音回执回调)
 * [语音记录查询](https://github.com/nxtele/http-api-document/wiki/语音记录查询)
 
-云呼叫中心（坐席部分）
+云呼叫中心（NXLink）
 * [Web SDK](https://github.com/nxtele/nxcc)
 * [Iframe集成](https://github.com/nxtele/http-api-document/wiki/NXCC-Iframe)
 * [手动拨号通话记录查询](https://github.com/nxtele/http-api-document/wiki/NXCC-API-cdrQuery)
@@ -36,9 +36,10 @@
 * [坐席组查询](https://github.com/nxtele/http-api-document/wiki/NXCC-API-queueAgents)
 * [坐席组更新成员](https://github.com/nxtele/http-api-document/wiki/NXCC-API-queueAgentsUpdate)
 * [坐席效率统计](https://github.com/nxtele/http-api-document/wiki/NXCC-API-agentEfficiencyStatistics)
-<!-- * [创建AI外呼任务](https://github.com/nxtele/http-api-document/wiki/NXCC-API-CreateCallTask) -->
+* [创建AICC外呼任务](https://github.com/nxtele/http-api-document/wiki/NXCC-API-createAutoCallTask)
+* [Webhook-手动外呼](https://github.com/nxtele/http-api-document/wiki/NXCC-API-webhook)
 
-云呼叫中心（自动外呼部分）
+云呼叫中心（AI自动外呼）
 * [Callbot API概述](https://github.com/nxtele/http-api-document/wiki/Callbot-API-summary)
 * [Callbot API鉴权](https://github.com/nxtele/http-api-document/wiki/Callbot-API-authorization)
 * [创建自动拨号任务](https://github.com/nxtele/http-api-document/wiki/Callbot-API-createTask)
@@ -46,6 +47,7 @@
 * [创建自动拨号任务并添加拨打名单](https://github.com/nxtele/http-api-document/wiki/Callbot-API-createTaskAndCall)
 * [任务控制(启动/暂停)](https://github.com/nxtele/http-api-document/wiki/Callbot-API-mgrTaskStatus)
 * [更新任务](https://github.com/nxtele/http-api-document/wiki/Callbot-API-updateTask)
+* [获取通话列表](https://github.com/nxtele/http-api-document/wiki/Callbot-API-callList)
 * [获取任务列表](https://github.com/nxtele/http-api-document/wiki/Callbot-API-taskList)
 * [获取拨打订单列表](https://github.com/nxtele/http-api-document/wiki/Callbot-API-orderList)
 * [停止订单拨打](https://github.com/nxtele/http-api-document/wiki/Callbot-API-stopOrder)
@@ -53,6 +55,9 @@
 * [通话维度回调](https://github.com/nxtele/http-api-document/wiki/Callbot-API-callCallback)
 * [订单维度拨打回调](https://github.com/nxtele/http-api-document/wiki/Callbot-API-orderCallback)
 * [任务状态回调](https://github.com/nxtele/http-api-document/wiki/Callbot-API-taskCallback)
+* [批次-导出最新批次数据](https://github.com/nxtele/http-api-document/wiki/Callbot-API-batchExportCall)
+* [批次-导入最新批次数据](https://github.com/nxtele/http-api-document/wiki/Callbot-API-batchImportCall)
+
 
 Flash Call
 * [发送FlashCall验证请求](https://github.com/nxtele/http-api-document/wiki/发送FlashCall验证请求)
@@ -135,11 +140,15 @@ Viber
 
 Zalo ZNS
 * [发送消息](https://github.com/nxtele/http-api-document/wiki/Zalo-API-mt)
+* [初始化Journey Token](https://github.com/nxtele/http-api-document/wiki/Init‐Journey‐Token)
+* [校验Journey Token](https://github.com/nxtele/http-api-document/wiki/Check‐Journey‐Token)
 * [webhook](https://github.com/nxtele/http-api-document/wiki/Zalo-webhook)
 
 隐私号
 * [提交AB进行绑定](https://github.com/nxtele/http-api-document/wiki/PNS-API-bind)
+* [提交AX进行绑定](https://github.com/nxtele/http-api-document/wiki/PNS-API-bind-AX)
 * [提交AB绑定（带分机号）](https://github.com/nxtele/http-api-document/wiki/PNS-API-bind-extension)
+* [提交AXYB进行绑定](https://github.com/nxtele/http-api-document/wiki/PNS-API-bind-axyb)
 * [解绑AB绑定关系](https://github.com/nxtele/http-api-document/wiki/PNS-API-unbind)
 * [根据A或B查询对手号码](https://github.com/nxtele/http-api-document/wiki/PNS-API-query)
 * [查询AXB关系列表](https://github.com/nxtele/http-api-document/wiki/PNS-API-list)
@@ -156,9 +165,14 @@ NXLINK
 * [webhook](https://github.com/nxtele/http-api-document/wiki/SAAS-WhatsApp-API-webhook)
 * [发送Viber消息](https://github.com/nxtele/http-api-document/wiki/SAAS-Viber-API-send)
 * [webhook-viber](https://github.com/nxtele/http-api-document/wiki/SAAS-Viber-API-webhook)
+* [发送Line消息](https://github.com/nxtele/http-api-document/wiki/SAAS-Line-API-send) 
+* [webhook-Line](https://github.com/nxtele/http-api-document/wiki/SAAS-Line-API-webhook)            
 * [批量创建客户](https://github.com/nxtele/http-api-document/wiki/SAAS-saas_plat-openapi-batch_create)
 * [批量创建客户sea](https://github.com/nxtele/http-api-document/wiki/SAAS-saas_sea_plat-openapi-batch_create)
 * [查询客户字段接口](https://github.com/nxtele/http-api-document/wiki/SAAS-saas_plat-openapi-customer_fields)
+* [查询、创建模板相关接口](https://github.com/nxtele/http-api-document/wiki/SAAS-saas_plat-openapi-template)
+* [查询对话分析相关接口](https://github.com/nxtele/http-api-document/wiki/SAAS-saas_plat-openapi-stat)
+* [查询通知分析相关接口](https://github.com/nxtele/http-api-document/wiki/SAAS-saas_plat-openapi-analysis)
 
 坐席(旧版)
 * [NXphone PC 使用说明](https://github.com/nxtele/http-api-document/wiki/NXPhone话机使用说明)

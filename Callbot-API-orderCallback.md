@@ -45,7 +45,8 @@ POST /api/v3/orderCallback
       {
         "intentID": "string",
         "intentTag": "string",
-        "intentName": "string"
+        "intentName": "string",
+        "intentLevel": 0
       }
     ],
     "sms": [

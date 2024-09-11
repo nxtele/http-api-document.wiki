@@ -69,7 +69,7 @@ body（application/json）：
 | busyDuration    | Integer |          | 示忙时长(s)               |
 | wrapupDuration  | Integer |          | 话后整理时长(s)           |
 | idleDuration    | Integer |          | 示闲时长(s)               |
-| callingDuration | Integer |          | 通话时长(s)               |
+| callingDuration    | Integer |          | 通话时长(s)               |
 | ringingDuration | Integer |          | 振铃时长(s)               |
 | meetingDuration | Integer |          | 休息-会议时长(s)          |
 | eatingDuration  | Integer |          | 休息-吃饭时长(s)          |
