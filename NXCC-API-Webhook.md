@@ -1,6 +1,7 @@
 # 通话记录回调
 
 ## 请求URL
+
 - 通话记录推送的Http接口地址（在**呼叫中心设置**中配置）
 - `例如： http://you.domain/cc/callback`
 
@@ -15,7 +16,27 @@
 - 需要鉴权：`是`
 
   
-  
+
+## 鉴权方式
+
+- API key方式：
+
+   采用的是token方式。
+
+
+
+- Digest auth
+
+| **参数名称** | **参数类型** | **是否必填** | **示例值**                       | **参数描述**                                                 |
+| ------------ | ------------ | ------------ | -------------------------------- | ------------------------------------------------------------ |
+| accessKey    | String       | 是           | fme2na3kdi3ki                    | 用户身份标识                                                 |
+| ts           | String       | 是           | 1655710885431                    | 当前请求的时间戳（单位是毫秒），牛信服务端允许用户端请求最大时间误差为60000毫秒 |
+| bizType      | String       | 是           | 8                                | [业务类型](https://github.com/nxtele/http-api-document/wiki/API接口调用约定#hGhKK) |
+| action       | String       | 是           | callback                         | API接口方法，参数值参照各API接口文档中的说明                 |
+| sign         | String       | 是           | 6e9506557d1f289501d333ee2c365826 | API入参参数签名，[签名算法](https://github.com/nxtele/http-api-document/wiki/API接口调用约定#yFiqL) |
+| algorithm    | String       | 否           | md5                              | 签名哈希算法，可用md5，sha256（默认md5）                     |
+
+
 
 ## 参数
 
@@ -50,12 +71,23 @@
 | taskId             | String  | 任务 ID，direction=2时展示的AICC任务信息                         |
 | totalCustomerPrice | Double  | 费用                                     |
 
-
 ## 推送示例
 
 ``` shell
 curl POST '<client_server_address>/callback' \
 --header 'token: <token>' \
+--header 'Content-Type: application/json' \
+--data-raw '{"agentName":"fang.cheng@nxcloud.com","answerTime":1691372192000,"callDuration":7,"callId":"b1920376-5e15-4f22-9996-6233f297685e","callee":"NX09445G000025@43.134.225.234:5060","caller":"85235757581","direction":2,"endTime":1691372213000,"intent":"转人工-成功","orderId":"ORDER_ID","other":"OTHER","startTime":1691372191000,"taskId":"1688363452814331904"}'
+```
+
+``` shell
+curl POST '<client_server_address>/callback' \
+--header 'accessKey: <accessKey>' \
+--header 'ts: <ts>' \
+--header 'bizType: <bizType>' \
+--header 'action: <action>' \
+--header 'sign: <sign>' \
+--header 'algorithm: <algorithm>' \
 --header 'Content-Type: application/json' \
 --data-raw '{"agentName":"fang.cheng@nxcloud.com","answerTime":1691372192000,"callDuration":7,"callId":"b1920376-5e15-4f22-9996-6233f297685e","callee":"NX09445G000025@43.134.225.234:5060","caller":"85235757581","direction":2,"endTime":1691372213000,"intent":"转人工-成功","orderId":"ORDER_ID","other":"OTHER","startTime":1691372191000,"taskId":"1688363452814331904"}'
 ```

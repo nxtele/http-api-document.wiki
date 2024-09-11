@@ -57,18 +57,13 @@ body（application/json）：
 
 - data 参数：
 
-| 名称          | 类型           | 必选  | 约束 | 中文名 | 说明                                   |
-| ------------- | -------------- | ----- | ---- | ------ | -------------------------------------- |
-| callOutPrefix | string         | false | none |        | 呼出前缀                               |
-| countryId     | integer(int64) | false | none |        | cc_country.id                          |
-| countryName   | string         | false | none |        | cc_country.cname                       |
-| gatewayId     | integer(int64) | false | none |        | 外部网关ID                             |
-| number        | string         | false | none |        | 号码                                   |
-| remark        | string         | false | none |        | 备注                                   |
-| remoteIp      | string         | false | none |        | IP地址                                 |
-| routerId      | string         | false | none |        | 路由id                                 |
-| routerName    | string         | false | none |        | 路由名称                               |
-| type          | integer(int32) | false | none |        | 号码类型 0 DID号码,-1 随机号码，1-路由 |
+| 名称       | 类型           | 必选  | 约束 | 中文名 | 说明                                   |
+| ---------- | -------------- | ----- | ---- | ------ | -------------------------------------- |
+| number     | string         | false | none |        | 号码                                   |
+| remark     | string         | false | none |        | 备注                                   |
+| routerId   | string         | false | none |        | 路由id                                 |
+| routerName | string         | false | none |        | 路由名称                               |
+| type       | integer(int32) | false | none |        | 号码类型 0 DID号码,-1 随机号码，1-路由 |
 
 
 
@@ -83,25 +78,15 @@ body（application/json）：
     "msg": "Success",
     "data": [
         {
-      		"callOutPrefix": "string",
-      		"countryId": 0,
-      		"countryName": "string",
-      		"gatewayId": 0,
       		"number": "string",
       		"remark": "string",
-      		"remoteIp": "string",
       		"routerId": "string",
       		"routerName": "string",
       		"type": 0
     	},
         {
-            "callOutPrefix": "string",
-      		"countryId": 0,
-      		"countryName": "string",
-      		"gatewayId": 0,
       		"number": "string",
       		"remark": "string",
-      		"remoteIp": "string",
       		"routerId": "string",
       		"routerName": "string",
       		"type": 1
