@@ -135,6 +135,7 @@ code | message | 解决办法
 ## 国际域名缩写说明
 
 iso2| 国家名称（中文）| 国家名称（英文）
+-- | -- | --
 | AD| 安道尔| ANDORRA |
 | AE | 阿拉伯联合酋长国 | UNITED ARAB EMIRATES |
 |AF|阿富汗|AFGHANISTAN|
