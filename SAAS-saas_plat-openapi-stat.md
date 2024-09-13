@@ -355,16 +355,3 @@ YT|马约特岛|Mayotte
 ZA|南非|SOUTH AFRICA
 ZM|赞比亚|ZAMBIA
 ZW|津巴布韦|ZIMBABWE
-|波斯尼亚和黑塞哥维那|BOSNIA & HERZEGOVINA
-|文莱达鲁萨兰国|BRUNEI DARUSSALAM
-|刚果金|CONGO D.R.
-|科索沃|KOSOVO
-|巴勒斯坦领土|PALESTINIAN TERRITORY
-|圣基茨和尼维斯|ST KITTS & NEVIS
-|圣露西亚|ST LUCIA
-|圣彼埃尔和密克隆岛|ST PIERRE & MIQUELON
-|圣文森特和格林纳丁斯|ST VINCENT & THE GRENADINES
-|英属维京群岛|VIRGIN ISLANDS BRITISH
-|美属维珍群岛|VIRGIN ISLANDS U.S.
-|瓦利斯和福图纳岛|Wallis & Futuna
-|英属根西岛|Guernsey
