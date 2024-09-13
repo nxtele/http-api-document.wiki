@@ -34,23 +34,24 @@ POST /callcentre/api/v3/mgrTaskStatus
 
 ### header:
 
-| 名称      | 类型   | 必选 | 中文名 | 说明                |
-| --------- | ------ | ---- | ------ | ------------------- |
-| requestID | string | 是   |        | 请求唯一id          |
-| uuid      | string | 是   |        | uuid,由被调用方给出 |
-| createTs  | string | 是   |        | 请求时间戳,(秒级)   |
-| sign      | string | 是   |        | 签名                |
+| 名称      | 类型   | 必选 | 说明                                     |
+| --------- | ------ | ---- | ---------------------------------------- |
+| requestID | string | 是   | 请求唯一id                               |
+| uuid      | string | 是   | uuid,由被调用方给出                      |
+| createTs  | string | 是   | 请求时间戳,(秒级)                        |
+| sign      | string | 是   | 签名                                     |
+| algorithm | string | 否   | 签名的算法：MD5或者SHA256，不填默认用MD5 |
 
 
 
 ### 请求体
 
-|名称|类型|必选|中文名|说明|
-|---|---|---|---|---|
-|productID|string| 是 | 产品id|定值"callbot"|
-|userTaskID|string| 是 | 任务id|请求方的任务id(调用方生成并且保证唯一)，建议使用uuid|
-|taskOperate|integer| 是 | 任务操作参数|none|
-|delCall|integer| 否 ||是否删除未拨打的数据，0:none，1:删除(谨慎使用)|
+|名称|类型|必选|说明|
+|---|---|---|---|
+|productID|string| 是 | 产品id，定值"callbot" |
+|userTaskID|string| 是 | 任务id，请求方的任务id(调用方生成并且保证唯一)，建议使用uuid |
+|taskOperate|integer| 是 | 任务操作参数|
+|delCall|integer| 否 |是否删除未拨打的数据，0:none，1:删除(谨慎使用)|
 
 #### 枚举值
 
@@ -84,13 +85,13 @@ POST /callcentre/api/v3/mgrTaskStatus
 
 状态码 **200**
 
-|名称|类型|必选|约束|中文名|说明|
-|---|---|---|---|---|---|
-|retCode|integer|true|none|响应码|0为成功，其余为失败|
-|retMsg|string|true|none|响应消息|none|
-|responseID|string|true|none|响应id|随机唯一id，用于请求追踪，定位问题时需要提供该次请求的responseID|
-|taskID|string|true|none|任务id|被调用方返回的实际任务id|
-|taskStatus|integer|true|none|任务状态|none|
+|名称|类型|必选|约束|说明|
+|---|---|---|---|---|
+|retCode|integer|true|none|响应码，0为成功，其余为失败|
+|retMsg|string|true|none|响应消息|
+|responseID|string|true|none|响应id，随机唯一id，用于请求追踪，定位问题时需要提供该次请求的responseID|
+|taskID|string|true|none|任务id|
+|taskStatus|integer|true|none|任务状态|
 
 #### 枚举值
 

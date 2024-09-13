@@ -38,8 +38,8 @@ POST /callcentre/api/v3/addBatchCall
         "customerName": "string",
         "params": [
           {
-            "name": null,
-            "value": null
+            "name": "string",
+            "value": "string"
           }
         ]
       }
@@ -50,27 +50,28 @@ POST /callcentre/api/v3/addBatchCall
 
 ### 请求参数
 
-|名称|位置|类型|必选|中文名|说明|
-|---|---|---|---|---|---|
-|requestID|header|string| 是 ||请求唯一id|
-|uuid|header|string| 是 ||uuid,由被调用方给出|
-|createTs|header|string| 是 ||请求时间戳,(秒级)|
-|sign|header|string| 是 ||签名|
-|body|body|object| 否 ||none|
-|» productID|body|string| 是 | 产品id|定值"callbot"|
-|» userTaskID|body|string| 是 | 任务id|请求方的任务id(调用方生成并且保证唯一)，建议使用uuid|
-|» callInfoList|body|object| 是 ||none|
-|»» orderCallbackUrl|body|string| 是 | 通话订单回调地址|通话订单完成后回调地址|
-|»» callCallbackUrl|body|string| 是 | 通话回调地址|通话完成后回调地址|
-|»» callList|body|[object]| 是 | 通话订单列表|一个号码即为一个订单，一个订单会进行一轮或多轮通话|
-|»»» orderID|body|string| 是 | 通话订单id|调用方生成，并保证全局唯一，建议使用uuid，|
-|»»» userPhone|body|string| 是 | 用户订单号码|带有用户手机区号，不带符号，如 86156xxxxxxxx|
-|»»» other|body|string| 是 | 透传字段|none|
-|»»» userName|body|string| 是 | 用户名称|可以为空字符串|
-|»»» customerName|body|string| 是 | 客户名称|可以为空字符串|
-|»»» params|body|[object]| 是 | 变量列表|如话术模板中含有变量，则需填入所有变量，可通过话术管理->变量设置  查询模板名，并按照变量类型规定，输入对应的字符串值|
-|»»»» name|body|string| 是 | 变量名|none|
-|»»»» value|body|string| 是 | 变量值|none|
+|名称|位置|类型|必选|说明|
+|---|---|---|---|---|
+|requestID|header|string| 是 |请求唯一id|
+|uuid|header|string| 是 |uuid,由被调用方给出|
+|createTs|header|string| 是 |请求时间戳,(秒级)|
+|sign|header|string| 是 |签名|
+|algorithm|header|string| 否 |签名的算法：MD5或者SHA256，不填默认用MD5|
+|body|body|object| 是 |none|
+|» productID|body|string| 是 |定值"callbot"|
+|» userTaskID|body|string| 是 |请求方的任务id(调用方生成并且保证唯一)，建议使用uuid|
+|» callInfoList|body|object| 是 |none|
+|»» orderCallbackUrl|body|string| 是 |通话订单完成后回调地址|
+|»» callCallbackUrl|body|string| 是 |通话完成后回调地址|
+|»» callList|body|[object]| 是 |一个号码即为一个订单，一个订单会进行一轮或多轮通话|
+|»»» orderID|body|string| 是 |调用方生成，并保证全局唯一，建议使用uuid，|
+|»»» userPhone|body|string| 是 |带有用户手机区号，不带符号，如 86156xxxxxxxx|
+|»»» other|body|string| 是 |透传字段|
+|»»» userName|body|string| 是 |可以为空字符串|
+|»»» customerName|body|string| 是 |可以为空字符串|
+|»»» params|body|[object]| 是 |如话术模板中含有变量，则需填入所有变量，可通过话术管理->变量设置  查询模板名，并按照变量类型规定，输入对应的字符串值|
+|»»»» name|body|string| 是 |变量名称|
+|»»»» value|body|string| 是 |变量值|
 
 > 返回示例
 
@@ -102,13 +103,13 @@ POST /callcentre/api/v3/addBatchCall
 
 状态码 **200**
 
-|名称|类型|必选|约束|中文名|说明|
-|---|---|---|---|---|---|
-|» retCode|integer|true|none|响应码|0为成功，其余为失败|
-|» retMsg|string|true|none|响应消息|none|
-|» responseID|string|true|none|响应id|随机唯一id，用于请求追踪，定位问题时需要提供该次请求的responseID|
-|» totalCount|integer|true|none|导入总数|none|
-|» successCount|integer|true|none|导入成功数|none|
-|» errList|[object]|false|none|错误列表|none|
-|»» phone|string|true|none|导入失败手机号|none|
-|»» errMsg|string|true|none|导入失败原因|none|
+|名称|类型|必选|约束|说明|
+|---|---|---|---|---|
+|» retCode|integer|true|none|0为成功，其余为失败|
+|» retMsg|string|true|none|none|
+|» responseID|string|true|none|随机唯一id，用于请求追踪，定位问题时需要提供该次请求的responseID|
+|» totalCount|integer|true|none|总数|
+|» successCount|integer|true|none|成功数|
+|» errList|[object]|false|none|失败列表|
+|»» phone|string|true|none|失败的号码|
+|»» errMsg|string|true|none|失败的原因|

@@ -84,35 +84,36 @@ POST /callcentre/api/v3/listCall
 
 ### 请求参数
 
-|名称|位置|类型|必选|中文名|说明|
-|---|---|---|---|---|---|
-|requestID|header|string| 是 ||请求唯一id|
-|uuid|header|string| 是 ||uuid,由被调用方给出|
-|createTs|header|string| 是 ||请求时间戳,(秒级)|
-|sign|header|string| 是 ||签名|
-|Accept-Encoding|header|string| 否 ||如果填了gzip,那么响应体将会压缩返回|
-|body|body|object| 否 ||none|
-|» productID|body|string| 是 | 产品id|定值"callbot"|
-|» userTaskID|body|string| 是 | 任务id|请求方的任务id(调用方生成并且保证唯一)，建议使用uuid|
-|» options|body|object| 是 | 查询条件|none|
-|»» callID|body|[string]¦null| 否 | 通话id|none|
-|»» intentID|body|[string]¦null| 否 | 意向标签id|后台意向标签id，可通过查询该任务所属话术模板的意向标签设置获取|
-|»» intentName|body|[string]¦null| 否 | 意向标签名|后台意向标签名，可通过查询该任务所属话术模板的意向标签设置获取|
-|»» intentTag|body|[string]¦null| 否 | 意向标签tag|用户自定义的意向标签tag|
-|»» intentLevel|body|[integer]| 是 | 意向优先级|后台意向优先级|
-|»» turnTime|body|object¦null| 否 | 对话轮次|none|
-|»»» gt|body|integer| 否 | 大于|none|
-|»»» lt|body|integer| 否 | 小于|none|
-|»»» enable|body|boolean| 是 | 使用对话轮次条件|none|
-|»» callDuration|body|object¦null| 否 | 通话时长|none|
-|»»» gt|body|integer| 否 | 大于|none|
-|»»» lt|body|integer| 否 | 小于|none|
-|»»» enable|body|boolean| 是 | 条件是否使用|none|
-|»» callStatus|body|[integer]¦null| 否 | 通话状态|通话订单所属的通话的状态。枚举值请参考《通话状态枚举值文档》|
-|»» startTs|body|integer| 是 | 通话拨打时间筛选开始时间|秒级时间戳|
-|»» endTs|body|integer| 是 | 通话拨打时间筛选结束时间|秒级时间戳|
-|» page|body|integer| 是 | 页码|none|
-|» size|body|integer| 是 | 页面大小|none|
+|名称|位置|类型|必选|说明|
+|---|---|---|---|---|
+|requestID|header|string| 是 |请求唯一id|
+|uuid|header|string| 是 |uuid,由被调用方给出|
+|createTs|header|string| 是 |请求时间戳,(秒级)|
+|sign|header|string| 是 |签名|
+|algorithm|header|string| 否 |签名的算法：MD5或者SHA256，不填默认用MD5|
+|Accept-Encoding|header|string| 否 |如果填了gzip,那么响应体将会压缩返回|
+|body|body|object| 否 ||
+|» productID|body|string| 是 | 产品id，定值"callbot" |
+|» userTaskID|body|string| 是 | 任务id，请求方的任务id(调用方生成并且保证唯一)，建议使用uuid |
+|» options|body|object| 是 | 查询条件|
+|»» callID|body|[string]¦null| 否 | 通话id|
+|»» intentID|body|[string]¦null| 否 | 意向标签id，后台意向标签id，可通过查询该任务所属话术模板的意向标签设置获取 |
+|»» intentName|body|[string]¦null| 否 | 意向标签名，后台意向标签名，可通过查询该任务所属话术模板的意向标签设置获取 |
+|»» intentTag|body|[string]¦null| 否 | 意向标签tag，用户自定义的意向标签tag |
+|»» intentLevel|body|[integer]| 是 | 意向优先级，后台意向优先级 |
+|»» turnTime|body|object¦null| 否 | 对话轮次|
+|»»» gt|body|integer| 否 | 大于|
+|»»» lt|body|integer| 否 | 小于|
+|»»» enable|body|boolean| 是 | 使用对话轮次条件|
+|»» callDuration|body|object¦null| 否 | 通话时长|
+|»»» gt|body|integer| 否 | 大于|
+|»»» lt|body|integer| 否 | 小于|
+|»»» enable|body|boolean| 是 | 条件是否使用|
+|»» callStatus|body|[integer]¦null| 否 | 通话状态，通话订单所属的通话的状态。枚举值请参考《通话状态枚举值文档》 |
+|»» startTs|body|integer| 是 | 通话拨打时间筛选开始时间，秒级时间戳，大于等于 |
+|»» endTs|body|integer| 是 | 通话拨打时间筛选结束时间，秒级时间戳，小于 |
+|» page|body|integer| 是 | 页码|
+|» size|body|integer| 是 | 页面大小|
 
 #### 枚举值
 
@@ -217,52 +218,52 @@ POST /callcentre/api/v3/listCall
 
 状态码 **200**
 
-|名称|类型|必选|约束|中文名|说明|
-|---|---|---|---|---|---|
-|» retCode|integer|true|none|响应码|0为成功，其余为失败|
-|» retMsg|string|true|none|响应消息|none|
-|» responseID|string|true|none|响应id|随机唯一id，用于请求追踪，定位问题时需要提供该次请求的responseID|
-|» totalCount|integer|true|none|通话总数|none|
-|» callList|[object]|true|none|返回订单列表|none|
-|»» orderID|string|true|none|订单id|none|
-|»» userPhone|string|true|none|手机号|none|
-|»» userName|string|true|none|用户名|none|
-|»» sceneID|string|true|none|话术模板id|none|
-|»» userTaskID|string|true|none|用户任务id|none|
-|»» taskID|string|true|none|任务id|none|
-|»» other|string|true|none|透传字段|none|
-|»» callInfoDetail|object|true|none|通话详细信息|none|
-|»»» callID|string|true|none|通话id|none|
-|»»» callStatus|integer|true|none|通话状态|none|
-|»»» callStartTs|integer|true|none|通话拨打时间戳|none|
-|»»» callAnswerTs|integer|true|none|通话接听时间戳|接听时间戳有值不代表通话被接听，请参照callStatus判断通话状态|
-|»»» callEndTs|integer|true|none|通话挂断时间戳|none|
-|»»» callDuration|integer|true|none|通话接听秒数|none|
-|»»» callAudioUrl|string|true|none|通话录音Url|通话录音url（有效期3个月），格式为wav,形如https://xxxx.wav|
-|»»» hangupCause|string|true|none|挂断原因|none|
-|»»» termSipCode|string|true|none|sipCode|none|
-|»»» intents|[object]|true|none|意向|可通过查询该任务所属话术模板的意向标签设置获取|
-|»»»» intentID|string|true|none|意向标签id|none|
-|»»»» intentTag|string|true|none|意向标签tag|可通过查询该任务所属话术模板的意向标签设置获取|
-|»»»» intentName|string|true|none|意向标签名|none|
-|»»»» intentLevel|integer|true|none|意向优先级|none|
-|»»» sms|[object]|false|none|短信|none|
-|»»»» smsSendTs|integer|true|none|短信发送时间|none|
-|»»»» sysMessageID|string|true|none|短信发送id|none|
-|»»»» smsContent|string|true|none|短信发送内容|none|
-|»»» agent|object|false|none|坐席相关信息|none|
-|»»»» agentName|string|true|none|接听坐席名|话机账号|
-|»»»» agentGroup|string|true|none|接听坐席组|坐席组名称|
-|»»»» agentCallStatus|integer|true|none|坐席接听状态|none|
-|»»»» agentCallElapsed|integer|true|none|坐席接听时长|none|
-|»»»» agentLabel|string|true|none|坐席标签|none|
-|»»»» manualCallStart|integer|true|none|转人工开始时间戳|none|
-|»»»» manualCallAnswer|integer|true|none|转人工应答时间戳|none|
-|»»»» manualCallEnd|integer|true|none|转人工结束时间戳|none|
-|»»»» manualHangupBy|integer|true|none|被谁挂断了0：none，1：坐席挂断，2：用户挂断|none|
-|»»» params|[object]|false|none|变量|none|
-|»»»» name|string|true|none|变量名|none|
-|»»»» value|string|true|none|变量值|none|
+|名称|类型|必选|约束|说明|
+|---|---|---|---|---|
+|» retCode|integer|true|none|响应码，0为成功，其余为失败|
+|» retMsg|string|true|none|响应消息|
+|» responseID|string|true|none|响应id，随机唯一id，用于请求追踪，定位问题时需要提供该次请求的responseID|
+|» totalCount|integer|true|none|通话总数|
+|» callList|[object]|true|none|返回订单列表|
+|»» orderID|string|true|none|订单id|
+|»» userPhone|string|true|none|手机号|
+|»» userName|string|true|none|用户名|
+|»» sceneID|string|true|none|话术模板id|
+|»» userTaskID|string|true|none|用户任务id|
+|»» taskID|string|true|none|任务id|
+|»» other|string|true|none|透传字段|
+|»» callInfoDetail|object|true|none|通话详细信息|
+|»»» callID|string|true|none|通话id|
+|»»» callStatus|integer|true|none|通话状态|
+|»»» callStartTs|integer|true|none|通话拨打时间戳|
+|»»» callAnswerTs|integer|true|none|通话接听时间戳，接听时间戳有值不代表通话被接听，请参照callStatus判断通话状态|
+|»»» callEndTs|integer|true|none|通话挂断时间戳|
+|»»» callDuration|integer|true|none|通话接听秒数|
+|»»» callAudioUrl|string|true|none|通话录音Url，通话录音url（有效期3个月），格式为wav,形如https://xxxx.wav|
+|»»» hangupCause|string|true|none|挂断原因|
+|»»» termSipCode|string|true|none|sipCode|
+|»»» intents|[object]|true|none|意向，可通过查询该任务所属话术模板的意向标签设置获取|
+|»»»» intentID|string|true|none|意向标签id|
+|»»»» intentTag|string|true|none|意向标签tag，可通过查询该任务所属话术模板的意向标签设置获取|
+|»»»» intentName|string|true|none|意向标签名|
+|»»»» intentLevel|integer|true|none|意向优先级|
+|»»» sms|[object]|false|none|短信|
+|»»»» smsSendTs|integer|true|none|短信发送时间|
+|»»»» sysMessageID|string|true|none|短信发送id|
+|»»»» smsContent|string|true|none|短信发送内容|
+|»»» agent|object|false|none|坐席相关信息|
+|»»»» agentName|string|true|none|接听坐席名|
+|»»»» agentGroup|string|true|none|接听坐席组|
+|»»»» agentCallStatus|integer|true|none|坐席接听状态|
+|»»»» agentCallElapsed|integer|true|none|坐席接听时长|
+|»»»» agentLabel|string|true|none|坐席标签|
+|»»»» manualCallStart|integer|true|none|转人工开始时间戳|
+|»»»» manualCallAnswer|integer|true|none|转人工应答时间戳|
+|»»»» manualCallEnd|integer|true|none|转人工结束时间戳|
+|»»»» manualHangupBy|integer|true|none|被谁挂断了0：none，1：坐席挂断，2：用户挂断|
+|»»» params|[object]|false|none|变量|
+|»»»» name|string|true|none|变量名|
+|»»»» value|string|true|none|变量值|
 
 #### 枚举值
 

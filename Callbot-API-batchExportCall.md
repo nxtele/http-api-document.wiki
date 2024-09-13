@@ -4,43 +4,43 @@
 
 Base URLs:
 
-* <a href="https://nxbot.nxcloud.com">Production Environment: https://nxbot.nxcloud.com</a>
+* <a href="https://nxbot.nxcloud.com"><a href="https://nxbot.nxcloud.com">正式环境: https://nxbot.nxcloud.com</a>
 
-# aibot External API v3.0/Order Operation
+# aibot外部接口v3.0/订单操作
 
-## Authentication Method
+## 鉴权方式
 
-Please refer to the documentation for authentication:https://github.com/nxtele/http-api-document/wiki/Callbot-API-authorization
+鉴权请查看文档https://github.com/nxtele/http-api-document/wiki/Callbot-API-authorization
 
 
 
-## POST Batch Export Call
+## POST 批次-列出通话订单
 
 POST /callcentre/api/v3/exportBatchCall
 
 
 
-# Response Code Enumeration
+# 返回响应码枚举值
 
-| Response Code | Error Reason                                                 |
-| ------------- | ------------------------------------------------------------ |
-| 0             | Success                                                      |
-| 1             | General Error                                                |
-| 2             | Missing Parameters                                           |
-| 3             | Parameter Format Error                                       |
-| 4             | Invalid Parameter Value                                      |
-| 4001          | Parameter Content Capacity Error (Too many array elements)   |
-| 5             | Server Maintenance                                           |
-| 5001          | Internal Server Error                                        |
-| 6             | Incorrect Signature                                          |
-| 6001          | Missing Signature Error                                      |
-| 6001          | Missing Signature Error                                      |
-| 6002          | Account Does Not Exist                                       |
-| 6003          | User Does Not Have Permission                                |
-| 7             | System Busy                                                  |
-| 1001          | Batch import is in progress and import/export is not available |
+| 返回响应码 | 错误原因                       |
+| ---------- | ------------------------------ |
+| 0          | 成功                           |
+| 1          | 通用错误                       |
+| 2          | 参数丢失                       |
+| 3          | 参数格式错误                   |
+| 4          | 参数值错误                     |
+| 4001       | 参数内容容量错误(数组元素过多) |
+| 5          | 服务器维护                     |
+| 5001       | 服务器内部错误                 |
+| 6          | 签名不正确                     |
+| 6001       | 签名错误丢失                   |
+| 6001       | 签名错误丢失                   |
+| 6002       | 账号不存在                     |
+| 6003       | 用户没有权限                   |
+| 7          | 系统正忙                       |
+| 1001       | 批次导入进行中，不可导入导出   |
 
-> Request Body
+> Body 请求参数
 
 ```json
 {
@@ -49,20 +49,21 @@ POST /callcentre/api/v3/exportBatchCall
 }
 ```
 
-### Request Parameters
-
-| **Name**        | **Location** | **Type** | **Required** | **Chinese Name** | **Description**                                              |
-|---|---|---|---|---|---|
-| requestID       | header       | string   | Yes          |                  | Unique request ID                                            |
-| uuid            | header       | string   | Yes          |                  | UUID provided by the callee                                  |
-| createTs        | header       | string   | Yes          |                  | Request timestamp (in seconds)                               |
-| sign            | header       | string   | Yes          |                  | Signature                                                    |
-|Accept-Encoding|header|string| No ||If "gzip" is specified, the response body will be compressed and returned.|
-|body|body|object| No ||none|
-| » productID     | body         | string   | Yes          | Product ID       | Fixed value: "callbot"                                       |
-| » userTaskID    | body         | string   | Yes          | Task ID          | Task ID of the requester (generated and guaranteed to be unique by the caller), recommended to use UUID |
-
-> Response Example
+> ### 请求参数
+>
+> | 名称            | 位置   | 类型   | 必选 | 说明                                                 |
+> | --------------- | ------ | ------ | ---- | ---------------------------------------------------- |
+> | requestID       | header | string | 是   | 请求唯一id                                           |
+> | uuid            | header | string | 是   | uuid,由被调用方给出                                  |
+> | createTs        | header | string | 是   | 请求时间戳,(秒级)                                    |
+> | sign            | header | string | 是   | 签名                                                 |
+> | algorithm       | header | string | 否   | 签名的算法：MD5或者SHA256，不填默认用MD5             |
+> | Accept-Encoding | header | string | 否   | 如果填了gzip,那么响应体将会压缩返回                  |
+> | body            | body   | object | 否   | none                                                 |
+> | » productID     | body   | string | 是   | 定值"callbot"                                        |
+> | » userTaskID    | body   | string | 是   | 请求方的任务id(调用方生成并且保证唯一)，建议使用uuid |
+>
+> > 返回示例
 
 > 200 Response
 
@@ -94,33 +95,32 @@ POST /callcentre/api/v3/exportBatchCall
 }
 ```
 
-### Response Result
+### 返回结果
 
-| **Status Code** | Status Code Meaning                                     | **Description** | **Data Model** |
-| --------------- | ------------------------------------------------------- | --------------- | -------------- |
-| 200             | [OK](https://tools.ietf.org/html/rfc7231#section-6.3.1) | Success         | Inline         |
+| 状态码 | 状态码含义                                              | 说明 |
+| ------ | ------------------------------------------------------- | ---- |
+| 200    | [OK](https://tools.ietf.org/html/rfc7231#section-6.3.1) | 成功 |
 
-### Response Data Structure
+### 返回数据结构
 
-Status Code **200**
+状态码 **200**
 
-| Name            | Type     | Required | Constraints | Chinese Name         | Description |
-|---|---|---|---|---|---|
-|» retCode|integer|true|none|Response code|none|
-|» retMsg|string|true|none|Response message|none|
-|» responseID|string|true|none|Response ID|none|
-|» totalCount|integer|true|none|Total calls|none|
-|» batchID|string|true|none|Batch ID|none|
-|» callList|[object]|true|none|Call List|none|
-|»» orderID|string|false|none|Order id|none|
-|»» userPhone|string|false|none|Phone number|none|
-|»» other|string|false|none|Additional field|none|
-|»» callID|string|false|none|Call ID|none|
-|»» callStatus|integer|false|none|Call status|none|
-|»» callStartTs|integer|false|none|Call start timestamp|none|
-|»» intents|[object]|false|none|Intents|none|
-|»»» intentID|string|false|none|Intent tag ID|none|
-|»»» intentTag|string|false|none|Intent tag|none|
-|»»» intentName|string|false|none|Intent tag name|none|
-|»»» intentLevel|integer|true|none|Intent tag Level|none|
-
+| 名称            | 类型     | 必选  | 约束 | 说明           |
+| --------------- | -------- | ----- | ---- | -------------- |
+| » retCode       | integer  | true  | none | 响应码         |
+| » retMsg        | string   | true  | none | 响应消息       |
+| » responseID    | string   | true  | none | 响应id         |
+| » totalCount    | integer  | true  | none | 订单总数       |
+| » batchID       | string   | true  | none | 批次ID         |
+| » callList      | [object] | true  | none | 返回通话列表   |
+| »» orderID      | string   | false | none | 订单id         |
+| »» userPhone    | string   | false | none | 手机号         |
+| »» other        | string   | false | none | 透传字段       |
+| »» callID       | string   | false | none | 通话ID         |
+| »» callStatus   | integer  | false | none | 通话状态       |
+| »» callStartTs  | integer  | false | none | 通话拨打时间戳 |
+| »» intents      | [object] | false | none | 意向           |
+| »»» intentID    | string   | false | none | 意向标签id     |
+| »»» intentTag   | string   | false | none | 意向标签tag    |
+| »»» intentName  | string   | false | none | 意向标签名     |
+| »»» intentLevel | integer  | true  | none | 意向优先级     |

@@ -79,53 +79,53 @@ POST /api/v3/orderCallback
 
 ### 请求参数
 
-|名称|位置|类型|必选|中文名|说明|
-|---|---|---|---|---|---|
-|requestID|header|string| 是 ||请求唯一id|
-|uuid|header|string| 是 ||uuid,由被调用方给出|
-|createTs|header|string| 是 ||请求时间戳,(秒级)|
-|sign|header|string| 是 ||签名|
-|body|body|object| 否 ||none|
-|» callbackType|body|string| 是 ||none|
-|» orderID|body|string| 是 | 订单id|none|
-|» userPhone|body|string| 是 | 手机号|none|
-|» userName|body|string| 是 | 用户名|none|
-|» sceneID|body|string| 是 | 话术模板id|none|
-|» userTaskID|body|string| 是 | 用户任务id|none|
-|» taskID|body|string| 是 | 任务id|none|
-|» finish|body|boolean| 是 | 订单完成|none|
-|» other|body|string| 是 | 透传字段|none|
-|» callInfoDetail|body|object| 是 | 通话详细信息|none|
-|»» callID|body|string| 是 | 通话id|none|
-|»» callStatus|body|integer| 是 | 通话状态|none|
-|»» callStartTs|body|integer| 是 | 通话拨打时间戳|none|
-|»» callAnswerTs|body|integer| 是 | 通话接听时间戳|接听时间戳有值不代表通话被接听，请参照callStatus判断通话状态|
-|»» callEndTs|body|integer| 是 | 通话挂断时间戳|none|
-|»» callDuration|body|integer| 是 | 通话接听秒数|none|
-|»» callAudioUrl|body|string| 是 | 通话录音Url|通话录音url（有效期3个月），格式为wav,形如https://xxxx.wav|
-|»» hangupCause| body   | string   | 是   | 挂断原因                                    | none                                                         |
-| »» termSipCode       | body   | string   | 是   | sipCode                                     |none|
-|»» intents|body|[object]| 是 | 意向|可通过查询该任务所属话术模板的意向标签设置获取|
-|»»» intentID|body|string| 是 | 意向标签id|none|
-|»»» intentTag|body|string| 是 | 意向标签tag|可通过查询该任务所属话术模板的意向标签设置获取|
-|»»» intentName|body|string| 是 | 意向标签名|none|
-|»» sms|body|[object]| 否 | 短信|none|
-|»»» smsSendTs|body|integer| 是 | 短信发送时间|none|
-|»»» sysMessageID|body|string| 是 | 短信发送id|none|
-|»»» smsContent|body|string| 是 | 短信发送内容|none|
-|»» agent|body|object| 否 | 坐席相关信息|none|
-|»»» agentName|body|string| 是 | 接听坐席名|none|
-|»»» agentGroup|body|string| 是 | 接听坐席组|none|
-|»»» agentCallStatus|body|integer| 是 | 坐席接听状态|none|
-|»»» agentCallElapsed|body|integer| 是 | 坐席接听时长|none|
-|»»» agentLabel|body|string| 是 | 坐席标签|none|
-|»»» manualCallStart|body|integer| 是 | 转人工开始时间戳|none|
-|»»» manualCallAnswer|body|integer| 是 | 转人工接通时间戳|none|
-|»»» manualCallEnd|body|integer| 是 | 转人工结束时间戳|none|
-|»»» manualHangupBy|body|integer| 是 | 被谁挂断了0：none，1：坐席挂断，2：用户挂断 |none|
-|»» params|body|[object]| 否 | 变量|none|
-|»»» name|body|string| 是 | 变量名|none|
-|»»» value|body|string| 是 | 变量值|none|
+|名称|位置|类型|必选|说明|
+|---|---|---|---|---|
+|requestID|header|string| 是 |请求唯一id|
+|uuid|header|string| 是 |uuid,由被调用方给出|
+|createTs|header|string| 是 |请求时间戳,(秒级)|
+|sign|header|string| 是 |签名,使用的签名算法可在后台->开发者 查看|
+|body|body|object| 否 ||
+|» callbackType|body|string| 是 ||
+|» orderID|body|string| 是 | 订单id|
+|» userPhone|body|string| 是 | 手机号|
+|» userName|body|string| 是 | 用户名|
+|» sceneID|body|string| 是 | 话术模板id|
+|» userTaskID|body|string| 是 | 用户任务id|
+|» taskID|body|string| 是 | 任务id|
+|» finish|body|boolean| 是 | 订单完成|
+|» other|body|string| 是 | 透传字段|
+|» callInfoDetail|body|object| 是 | 通话详细信息|
+|»» callID|body|string| 是 | 通话id|
+|»» callStatus|body|integer| 是 | 通话状态|
+|»» callStartTs|body|integer| 是 | 通话拨打时间戳|
+|»» callAnswerTs|body|integer| 是 | 通话接听时间戳，接听时间戳有值不代表通话被接听，请参照callStatus判断通话状态 |
+|»» callEndTs|body|integer| 是 | 通话挂断时间戳|
+|»» callDuration|body|integer| 是 | 通话接听秒数|
+|»» callAudioUrl|body|string| 是 | 通话录音url（有效期3个月），格式为wav,形如https://xxxx.wav |
+|»» hangupCause| body   | string   | 是   | 挂断原因                                    |
+| »» termSipCode       | body   | string   | 是   | sipCode                                     |
+|»» intents|body|[object]| 是 | 意向，可通过查询该任务所属话术模板的意向标签设置获取 |
+|»»» intentID|body|string| 是 | 意向标签id|
+|»»» intentTag|body|string| 是 | 意向标签tag，可通过查询该任务所属话术模板的意向标签设置获取 |
+|»»» intentName|body|string| 是 | 意向标签名|
+|»» sms|body|[object]| 否 | 短信|
+|»»» smsSendTs|body|integer| 是 | 短信发送时间|
+|»»» sysMessageID|body|string| 是 | 短信发送id|
+|»»» smsContent|body|string| 是 | 短信发送内容|
+|»» agent|body|object| 否 | 坐席相关信息|
+|»»» agentName|body|string| 是 | 接听坐席名|
+|»»» agentGroup|body|string| 是 | 接听坐席组|
+|»»» agentCallStatus|body|integer| 是 | 坐席接听状态|
+|»»» agentCallElapsed|body|integer| 是 | 坐席接听时长|
+|»»» agentLabel|body|string| 是 | 坐席标签|
+|»»» manualCallStart|body|integer| 是 | 转人工开始时间戳|
+|»»» manualCallAnswer|body|integer| 是 | 转人工接通时间戳|
+|»»» manualCallEnd|body|integer| 是 | 转人工结束时间戳|
+|»»» manualHangupBy|body|integer| 是 | 被谁挂断了0：none，1：坐席挂断，2：用户挂断 |
+|»» params|body|[object]| 否 | 变量|
+|»»» name|body|string| 是 | 变量名|
+|»»» value|body|string| 是 | 变量值|
 
 #### 枚举值
 
@@ -189,8 +189,8 @@ POST /api/v3/orderCallback
 
 状态码 **200**
 
-|名称|类型|必选|约束|中文名|说明|
-|---|---|---|---|---|---|
-|» retCode|integer|true|none|响应码|0为成功，其余为失败|
-|» retMsg|string|true|none|响应消息|none|
-|» responseID|string|true|none|响应id|随机唯一id，用于请求追踪，定位问题时需要提供该次请求的responseID|
+|名称|类型|必选|约束|说明|
+|---|---|---|---|---|
+|» retCode|integer|true|none|响应码，0为成功，其余为失败|
+|» retMsg|string|true|none|响应消息|
+|» responseID|string|true|none|响应id，随机唯一id，用于请求追踪，定位问题时需要提供该次请求的responseID|

@@ -2,6 +2,7 @@
 
 uuid可在后台->开发者 查看
 secretKey可在后台->开发者 查看
+algorithm可在后台->开发者 查看与设置
 
 body 为请求体
 createTs 请求秒级时间戳
@@ -9,8 +10,9 @@ requestID 随机唯一请求id(调用方进行赋值)
 
 加密原串 通过如下方式组装
 authRaw= fmt.Sprintf("%s&body=%s&createTs=%s&requestID=%s&uuid=%s",secretKey, body, createTs, requestID, uuid)
-签名由加密原串 md5加密后转为大写
+签名由加密原串 MD5或者SHA256加密后转为大写
 示例sign = md5(authRaw).upper()
+示例sign = sha256(authRaw).upper()
 
 请求示例-python3版-以下为示例key和uid
 

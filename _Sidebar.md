@@ -48,6 +48,7 @@
 云呼叫中心（AI自动外呼）
 * [Callbot API概述](https://github.com/nxtele/http-api-document/wiki/Callbot-API-summary)
 * [Callbot API鉴权](https://github.com/nxtele/http-api-document/wiki/Callbot-API-authorization)
+* [Callbot 接口探活](https://github.com/nxtele/http-api-document/wiki/Callbot-API-ping)
 * [创建自动拨号任务](https://github.com/nxtele/http-api-document/wiki/Callbot-API-createTask)
 * [批量添加拨打名单](https://github.com/nxtele/http-api-document/wiki/Callbot-API-addBatchOrder)
 * [创建自动拨号任务并添加拨打名单](https://github.com/nxtele/http-api-document/wiki/Callbot-API-createTaskAndCall)
