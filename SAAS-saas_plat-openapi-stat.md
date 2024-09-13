@@ -135,25 +135,25 @@ code | message | 解决办法
 ## 国际域名缩写说明
 
 iso2| 国家名称（中文）| 国家名称（英文）
-AD|安道尔|ANDORRA
-AE|阿拉伯联合酋长国|UNITED ARAB EMIRATES
-AF|阿富汗|AFGHANISTAN
-AG|安提瓜和巴布达岛|ANTIGUA & BARBUDA
-AI |安圭拉|ANGUILLA
-AL|阿尔巴尼亚|ALBANIA
-AM|亚美尼亚|ARMENIA
-AN|荷属安的列斯群岛|NETHERLANDS ANTILLES
-AO|安哥拉|ANGOLA
-AR|阿根廷|ARGENTINA
-AS|美国萨摩亚|AMERICAN SAMOA
-AT|奥地利|AUSTRIA
-AU|澳大利亚|AUSTRALIA
-AW|阿鲁巴|ARUBA
-AZ|阿塞拜疆|AZERBAIJAN
-BB|巴巴多斯|BARBADOS
-BD|孟加拉国|BANGLADESH
-BE|比利时|BELGIUM
-BF|布基纳法索|BURKINA FASO
+|AD|安道尔|ANDORRA|
+AE|阿拉伯联合酋长国|UNITED ARAB EMIRATES|
+|AF|阿富汗|AFGHANISTAN
+|AG|安提瓜和巴布达岛|ANTIGUA & BARBUDA|
+|AI |安圭拉|ANGUILLA|
+|AL|阿尔巴尼亚|ALBANIA|
+|AM|亚美尼亚|ARMENIA|
+|AN|荷属安的列斯群岛|NETHERLANDS ANTILLES|
+|AO|安哥拉|ANGOLA|
+|AR|阿根廷|ARGENTINA|
+|AS|美国萨摩亚|AMERICAN SAMOA|
+|AT|奥地利|AUSTRIA
+|AU|澳大利亚|AUSTRALIA|
+|AW|阿鲁巴|ARUBA|
+|AZ|阿塞拜疆|AZERBAIJAN|
+|BB|巴巴多斯|BARBADOS|
+|BD|孟加拉国|BANGLADESH|
+|BE|比利时|BELGIUM|
+|BF|布基纳法索|BURKINA FASO|
 BG|保加利亚|BULGARIA
 BH|巴林|BAHRAIN
 BI|布隆迪|BURUNDI
@@ -354,6 +354,16 @@ YT|马约特岛|Mayotte
 ZA|南非|SOUTH AFRICA
 ZM|赞比亚|ZAMBIA
 ZW|津巴布韦|ZIMBABWE
-
-
-
+|波斯尼亚和黑塞哥维那|BOSNIA & HERZEGOVINA
+|文莱达鲁萨兰国|BRUNEI DARUSSALAM
+|刚果金|CONGO D.R.
+|科索沃|KOSOVO
+|巴勒斯坦领土|PALESTINIAN TERRITORY
+|圣基茨和尼维斯|ST KITTS & NEVIS
+|圣露西亚|ST LUCIA
+|圣彼埃尔和密克隆岛|ST PIERRE & MIQUELON
+|圣文森特和格林纳丁斯|ST VINCENT & THE GRENADINES
+|英属维京群岛|VIRGIN ISLANDS BRITISH
+|美属维珍群岛|VIRGIN ISLANDS U.S.
+|瓦利斯和福图纳岛|Wallis & Futuna
+|英属根西岛|Guernsey
