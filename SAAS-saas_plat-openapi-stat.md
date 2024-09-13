@@ -108,7 +108,7 @@ country_iso2| String| 否|国际域名缩写 | 当dimension为3时，搜索国�
             "response_count": 0,
             "response_duration": 0,
             "response_rate": 0,
-            "country": "China"
+            "country": "CHINA"
         }  
     ],
     "ext": null,
