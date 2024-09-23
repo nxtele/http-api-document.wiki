@@ -31,7 +31,7 @@ messaging_product | String | 是 | whatsapp | 发送消息的通道，应用于W
 category| String | 是 |MARKETING| 模板类型 <br>枚举值: <br>"MARKETING" : "包括促销或优惠、信息更新或邀请客户回应/采取行动的信息。任何不符合效用或身份验证用途均为营销",<br>"UTILITY" : "促成商定的某个具体请求或交易，或向客户提供与进行中的交易相关的最新信息，包括售后通知和定期账单",<br>"AUTHENTICATION" ："使商家可以使用一次性密码验证用户身份，可能会在登录过程的多个步骤中出现（如帐号认证、帐号找回、诚信挑战）"
 language| String | 是 |zh_CN | 语言编码，例如zh_CN
 name| String | 是 | | 模板名称
-message_send_ttl_seconds| int | 否 | | 模板发送的过期时间，小于等于60，单位秒
+message_send_ttl_seconds| int | 否 | | 模板发送的过期时间，单位秒,值>=60,仅支持 category=AUTHENTICATION
 components| array[component object]| 是 | | 模板组件
 
 - component object参数:
