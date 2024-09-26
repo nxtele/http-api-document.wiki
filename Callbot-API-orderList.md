@@ -194,6 +194,16 @@ POST /callcentre/api/v3/listOrder
 |---|---|---|---|
 |200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|成功|Inline|
 
+### 响应的header
+
+| 名称      | 类型   | 必选 | 说明                                                   |
+| --------- | ------ | ---- | ------------------------------------------------------ |
+| requestID | string | 是   | 与请求头一致                                           |
+| uuid      | string | 是   | 与请求头一致                                           |
+| createTs  | string | 是   | 响应时的秒级时间戳                                     |
+| sign      | string | 是   | 生成方法与请求头sign生成算法一样                       |
+| algorithm | string | 否   | 与请求头一致，签名的算法：MD5或者SHA256，不填默认用MD5 |
+
 ### 返回数据结构
 
 状态码 **200**
