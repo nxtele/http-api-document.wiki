@@ -88,7 +88,7 @@
 | did               | string | did号码(该字段后续会废弃,axb和axeb模式下，可用didX号码)                                 |
 | didX              | string | X号码                                     |
 | didY              | string | Y号码                                     |
-| extensionX        | string | AXEYB中的E分机号码                         |
+| extensionX        | string | AXEYB、NXEYB、AXEB中的E分机号码            |
 | callee            | string | 通话双方-被叫号码                           |
 | pnsType           | string | 绑定类型描述，axb;axyb;axeb;axeyb,xyb,nxeyb |
 | callStatus        | string  | 通话状态码                                 |
