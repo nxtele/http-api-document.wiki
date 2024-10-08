@@ -158,7 +158,7 @@ Super Message API
 * [发送消息](https://github.com/nxtele/http-api-document/wiki/Super-Message-API-mt) (新接口，未启用)
 * [webhook](https://github.com/nxtele/http-api-document/wiki/Super-Message-API-webhook) (新接口，未启用)
 
-隐私号
+隐私号(旧)
 * [提交AB进行绑定](https://github.com/nxtele/http-api-document/wiki/PNS-API-bind)
 * [提交AX进行绑定](https://github.com/nxtele/http-api-document/wiki/PNS-API-bind-AX)
 * [提交AB绑定（带分机号）](https://github.com/nxtele/http-api-document/wiki/PNS-API-bind-extension)
@@ -169,6 +169,10 @@ Super Message API
 * [Webhook](https://github.com/nxtele/http-api-document/wiki/PNS-API-webhook)
 * [错误码](https://github.com/nxtele/http-api-document/wiki/PNS-API-Error-Code)
 * [错误信息推送](https://github.com/nxtele/http-api-document/wiki/PNS-API-Error-Webhook)
+
+
+PNS
+* [绑定axb]()
 
 坐席（旧版）
 * [NXphone PC 使用说明](https://github.com/nxtele/http-api-document/wiki/NXPhone话机使用说明)
