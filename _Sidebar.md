@@ -172,7 +172,7 @@ Super Message API
 
 
 PNS
-* [绑定axb]()
+* [绑定axb](https://github.com/nxtele/http-api-document/wiki/PNS-BIND-AXB)
 
 坐席（旧版）
 * [NXphone PC 使用说明](https://github.com/nxtele/http-api-document/wiki/NXPhone话机使用说明)
