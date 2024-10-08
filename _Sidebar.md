@@ -177,6 +177,8 @@ PNS
 * [绑定xyb](https://github.com/nxtele/http-api-document/wiki/PNS-BIND-XYB)
 * [绑定axeyb](https://github.com/nxtele/http-api-document/wiki/PNS-BIND-AXEYB)
 * [绑定nxeyb](https://github.com/nxtele/http-api-document/wiki/PNS-BIND-NXEYB)
+* [错误码](https://github.com/nxtele/http-api-document/wiki/PNS-ERROR-CODE)
+
 
 坐席（旧版）
 * [NXphone PC 使用说明](https://github.com/nxtele/http-api-document/wiki/NXPhone话机使用说明)
