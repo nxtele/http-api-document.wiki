@@ -178,6 +178,8 @@ PNS
 * [绑定axeyb](https://github.com/nxtele/http-api-document/wiki/PNS-BIND-AXEYB)
 * [绑定nxeyb](https://github.com/nxtele/http-api-document/wiki/PNS-BIND-NXEYB)
 * [错误码](https://github.com/nxtele/http-api-document/wiki/PNS-ERROR-CODE)
+* [webhook](https://github.com/nxtele/http-api-document/wiki/PNS-BIND-WEBHOOK)
+
 
 
 坐席（旧版）
