@@ -15,7 +15,7 @@
 | 参数名    | 类型   | 必填 | 说明                                                         | 示例值        |
 | --------- | ------ | ---- | ------------------------------------------------------------ | ------------- |
 | accessKey | string | 是   | 用户的accessKey                                              | fme2na3kdi3ki |
-| action    | string | 是   | 请求方法                                                     | bindAXB      |
+| action    | string | 是   | 请求方法                                                     | unbind      |
 | bizType   | string | 是   | [业务类型] 固定值 用来标识隐私号服务                         | 5             |
 | ts        | string | 是   | 当前请求的时间戳（单位是毫秒），牛信服务端允许用户端请求最大时间误差为60秒 | 1655710885431 |
 | sign      | string | 是   | API入参参数签名，[签名算法](https://github.com/nxtele/http-api-document/wiki/API%E6%8E%A5%E5%8F%A3%E8%B0%83%E7%94%A8%E7%BA%A6%E5%AE%9A) |               |
@@ -40,7 +40,7 @@
 - CURL 格式
 ```
 curl --location --request POST 'https://api.nxcloud.com/v1/pns/bind/lift' \
---header 'action: bindAxb' \
+--header 'action: unbind' \
 --header 'bizType: 5' \
 --header 'accessKey: yyds' \
 --header 'Content-Type: application/json' \
