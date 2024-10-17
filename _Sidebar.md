@@ -177,6 +177,7 @@ PNS
 * [绑定xyb模式](https://github.com/nxtele/http-api-document/wiki/PNS-BIND-XYB)
 * [绑定axeyb模式](https://github.com/nxtele/http-api-document/wiki/PNS-BIND-AXEYB)
 * [绑定nxeyb模式](https://github.com/nxtele/http-api-document/wiki/PNS-BIND-NXEYB)
+* [解绑绑定关系](https://github.com/nxtele/http-api-document/wiki/PNS-BIND-UNBIND)
 * [错误码](https://github.com/nxtele/http-api-document/wiki/PNS-ERROR-CODE)
 * [webhook](https://github.com/nxtele/http-api-document/wiki/PNS-BIND-WEBHOOK)
 
