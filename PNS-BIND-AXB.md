@@ -33,7 +33,7 @@
 | bindExpireSecond            | 是  | int | 过期秒数                              |
 | ext                         |否  | string | 自定义字段,会在话单时透传          |
 | extensionB             |否  | string | 号码b的分机号                          |
-| dtmfDelayTimeB         |否  | string | 号码b分机号延迟输入时间 单位秒（extensionB有值时，该字段必须）       |
+| dtmfDelayTimeB         |否  | int | 号码b分机号延迟输入时间 单位秒（extensionB有值时，该字段必须）       |
 
 
 
