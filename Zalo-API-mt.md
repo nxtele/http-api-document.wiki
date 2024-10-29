@@ -30,7 +30,7 @@ phone | String | 是 | 848xxxx1795 | 消息接收方的zalo号码，需要带国
 functionType | String | 是 | template | zalo消息功能类型，消息支持以下功能类型的发送：<br> `template` <br>
 messageData | JsonObject | 是 | [参照请求示例](#请求示例) | zalo消息体参数
 drWebhook | String | 否  | https://xxxx/xxxx| dr自定义推送地址（优先推送自定义地址）|
-ext | String | 否  | | 透传字段，该字段为自定义信息，在回执中会原样返回|
+ext | String | 否  | | 透传字段，该字段为自定义信息，填写后在回执[success](#success),[delivered](#delivered)中会原样返回|
 
 #### 消息功能类型
 
