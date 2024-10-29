@@ -26,8 +26,8 @@ tenant_id| integer| 是 | 123| 租户id
 app_key| string| 是 | 46oKF=os| appkey
 start_time | string | 否 | 2024-05-07 00:00:00 | 开始时间 
 end_time | string | 否 | 2024-05-08 00:00:00 | 结束时间
-tags | List<tagInfo> | 否 |  | 标签id
-his_tags | List<tagInfo> | 否 |  | 历史标签id
+tags | array[data JsonObject] | 否 |  | 标签id
+his_tags | array[data JsonObject] | 否 |  | 历史标签id
 source_type | Integer | 否 | 1 | 来源 0: 未知, 1: 新增, 2: excel导入, 3: 客户主动发起, 4: 短信群发, 5: 语音群发, 6: 第三方API, 7: callbot, 8: 客户发起-呼叫中心, 9: 邮箱渠道, 10: 表单新增, 11: 客户主动发起, 12: 客户发起-Viber, 13: 客户发起-Messenger, 14: 客户发起-Instagram, 15: 客户发起-Line
 name | string | 否 | test | first_name
 tags_logic_type | string | 否 | and | tags列表逻辑类型。"and",且; "or",或; 不选择时传空串""
@@ -40,7 +40,7 @@ after | Long | 否 | 693324 | 向后分页游标值
 before | Long | 否 | 693324 | 向前分页游标值
 limit | Long | 是 | 25 | 每页大小，范围1-50
 
-- tagInfo参数：
+- data 参数：
 
 参数名 | 类型 | 必选 | 示例值 | 说明
 -- | -- | -- | -- | --
