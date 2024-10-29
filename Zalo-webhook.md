@@ -36,6 +36,7 @@ originalPrice | Number | 原币价格
     "code": 0,
     "message": "Successfully sent.",
     "sendTime": "2024-05-01 10:12:39",
+    "ext": "测试EXT",
     "zaloRes": {
         "sysMsg": "Successfully sent.",
         "cusMsg": "Successfully sent.",
