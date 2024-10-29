@@ -63,6 +63,7 @@ originalPrice | Number | 原币价格
     "code": 17003,
     "message": "Zalo message has delivered",
     "sendTime": "2023-07-13 15:12:11",
+    "ext": "测试EXT",
     "cost": {
         "currency": "USD",
         "originalPrice": 4.1234
