@@ -12,7 +12,7 @@
 
 参数名 | 类型 | 说明
 -- | -- | --
-status | String | 回执状态（[success](#success),[delivered](#delivered),[journey_acknowledged](#journey_acknowledged),[journey_time_out](#journey_time_out)）
+status | String | 回执状态（[success](#success),[failed](#failed),[delivered](#delivered),[journey_acknowledged](#journey_acknowledged),[journey_time_out](#journey_time_out)）
 requestId | String | 消息发送请求标识
 code | Number | 状态码（[状态码说明](#状态码说明)）
 message | String | 状态码信息
@@ -52,6 +52,25 @@ originalPrice | Number | 原币价格
                 "dailyQuota": "5000"
             }
         }
+    }
+}
+```
+
+#### failed
+```json
+{
+    "status": "failed",
+    "requestId": "zalomid.68d9cc28ba9546f797ebe41419333e23",
+    "code": 17004,
+    "message": "Zalo send error(Zalo account not existed)",
+    "sendTime": "2024-10-30 10:34:40",
+    "ext": "ext info",
+    "zaloRes": {
+        "sysMsg": "Zalo send error(Zalo account not existed)",
+        "cusMsg": "Zalo send error(Zalo account not existed)",
+        "error": -118,
+        "message": "Zalo account not existed",
+        "data": null
     }
 }
 ```
