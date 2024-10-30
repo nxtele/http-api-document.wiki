@@ -60,7 +60,7 @@ originalPrice | Number | 原币价格
 ```json
 {
     "status": "failed",
-    "requestId": "zalomid.68d9cc28ba9546f797ebe41419333e23",
+    "requestId": "zalomid.68d9cc28ba9546f797exxxxxx9333e23",
     "code": 17004,
     "message": "Zalo send error(Zalo account not existed)",
     "sendTime": "2024-10-30 10:34:40",
