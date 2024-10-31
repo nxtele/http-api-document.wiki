@@ -40,7 +40,7 @@ messageData | JsonObject | 是 | [参照请求示例](#请求示例) | Viber消�
 -- | -- | -- | -- | --
 rateType | String| 是 | Transactional | 可用的计费类型（`Transactional`(验证码类型)/`Session`(会话类型)/ `OtpTemplate`(otp模板类型)）
 text | String| 否 | Your code is 989724. | 文本消息内容（当计费类型为`Transactional`/`Session`时必填）
-templateId | String| 否 | c2cdc028-a48b-4187-bbaf-3aaa137b6e23 | 模板id(当计费类型为`OtpTemplate`时必填) - [参照Otp模板说明](##Otp模板说明)
+templateId | String| 否 | c2cdc028-a48b-4187-bbaf-3aaa137b6e23 | 模板id(当计费类型为`OtpTemplate`时必填) - [参照Otp模板说明](#Otp模板说明)
 templateParams | JsonObject| 否 | {"code":"123456"} | 模板参数(当计费类型为`OtpTemplate`时必填)
 templateLang | String | 否 | en | 模板语言(当计费类型为`OtpTemplate`时必填) 
 ***
