@@ -381,5 +381,8 @@ Spreadsheet | .xls, .xlsx, .ods, .fods, .csv, .xlsm, .xltx | 200MB
 ## Otp模板说明
 模板id | 模板参数 | 模板英文示例 
 -- | -- | -- 
-1  | pin(string) | Your code is {{pin}}. Please don't share your code with ANYONE. We'll never call or message you and ask for it.
+1  | pin(String) | Your code is {{pin}}. Please don't share your code with ANYONE. We'll never call or message you and ask for it.
+2  | pin(String) | Your code is {{pin}}. It's valid for 5 minutes. Please don't share your code with ANYONE. We'll never call or message you and ask for it
+3  | pin(String)、 businessPlatformName(String) | {{business_platform_name}}: Your code is {{pin}}. Please don't share your code with ANYONE. We'll never call or message you and ask for it
+4  | pin(String)、codeValidityTime(int) | Your code is {{pin}}. It's valid for {{code_validity_time}} minutes. Please don't share your code with ANYONE. We'll never call or message you and ask for it.
 
