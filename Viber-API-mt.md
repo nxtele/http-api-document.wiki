@@ -379,5 +379,7 @@ Spreadsheet | .xls, .xlsx, .ods, .fods, .csv, .xlsm, .xltx | 200MB
 - 没有开启会话的情况下，发会话消息统一都按`Promotional`计费。
 
 ## Otp模板说明
-模板id | 模板参数 | 模板英文示例 |
+模板id | 模板参数 | 模板英文示例 
+-- | -- | -- 
+1  | pin(string) | Your code is {{pin}}. Please don't share your code with ANYONE. We'll never call or message you and ask for it.
 
