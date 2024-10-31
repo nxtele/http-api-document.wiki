@@ -379,4 +379,5 @@ Spreadsheet | .xls, .xlsx, .ods, .fods, .csv, .xlsm, .xltx | 200MB
 - 没有开启会话的情况下，发会话消息统一都按`Promotional`计费。
 
 ## Otp模板说明
+模板id | 模板参数 | 模板英文示例 |
 
