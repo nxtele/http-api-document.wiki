@@ -29,8 +29,8 @@
 | didX         | 否  | string | 预期绑定的X号码，须与A、B号码的国码保持一致，有值时选择固定DID，无值时随机选择DID |
 | customerBindId          | 否  | string | 客户自定义的绑定id（由客户决定，需要保证唯一），可为空                  |
 | businessId              | 否 | string | 业务id                                                  |
-| recoding                    | 否  | boolean | 默认false                        |
-| bindExpireSecond            | 是  | int | 过期秒数                              |
+| recoding                    | 否  | boolean | 是否录音,默认false                        |
+| bindExpireSecond            | 是  | int | 绑定关系的过期时间(单位秒)                          |
 | ext                         |否  | string | 自定义字段,会在话单时透传          |
 | extensionB             |否  | string | 号码b的分机号                          |
 | dtmfDelayTimeB         |否  | int | 号码b分机号延迟输入时间 单位秒（extensionB有值时，该字段必须）       |
