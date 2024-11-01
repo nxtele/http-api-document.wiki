@@ -18,7 +18,7 @@ code | Number | 状态码（[状态码说明](#状态码说明)）
 message | String | 状态码信息
 sendTime | String | 发送时间
 cost | Object | 费用信息（[success](#success),[delivered](#delivered),[journey_acknowledged](#journey_acknowledged),[journey_time_out](#journey_time_out)显示）
-ext| String| 透传字段，该字段为发送接口中的非必填字段，填写后在回执[success](#success),[failed](#failed),[delivered](#delivered)中会原样返回
+ext| String| 透传字段，该字段为发送接口中的非必填字段，填写后在回执[success](#success),[failed](#failed),[delivered](#delivered),[journey_acknowledged](#journey_acknowledged)中会原样返回
 
 - cost json obj:
 
@@ -101,6 +101,7 @@ originalPrice | Number | 原币价格
   "journeyId": "126052xxxx58967296",
   "appId": "33101xxxx80048",
   "timestamp": "1720602861913",
+  "ext": "ext info",
   "cost": {
     "currency": "EUR",
     "originalPrice": 130
