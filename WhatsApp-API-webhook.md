@@ -1828,6 +1828,24 @@ emoji| String | 是 | - | 表情 例如:"❤️"
 }
 ```
 
+### 模板质量变更
+
+```json
+{
+    "value": {
+        "business_phone": "852xxxx3867",
+        "time": 1730390145,
+        "message_template_id": "301336xxxx511624",
+        "message_template_name": "simon_def2",
+        "message_template_language": "en_US",
+        "previous_quality_score": "UNKNOWN",
+        "new_quality_score": "YELLOW",
+        "wabaId": "10903xxxxxx0925"
+    },
+    "field": "message_template_quality_update"
+}
+```
+
 ## WABA账号更新
 
 ### 沙盒号码升级为验证帐户
