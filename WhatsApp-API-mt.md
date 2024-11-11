@@ -1006,6 +1006,40 @@ body（application/json） 参数：
 
 ```
 
+### 复制优惠码消息请求示例
+body（application/json） 参数：
+```json
+{
+    "appkey": "8exxxyos",
+    "business_phone": "852xxxx3867",
+    "messaging_product": "whatsapp",
+    "recipient_type": "individual",
+    "to": "86136xxxx9759",
+    "type": "template",
+    "template": {
+        "name": "simon_six",
+        "language": {
+            "code": "en_US",
+            "policy": "deterministic"
+        },
+        "components": [
+            {
+                "type": "button",
+                "sub_type": "COPY_CODE",
+                "index": 4,
+                "parameters": [
+                    {
+                        "type": "coupon_code",
+                        "coupon_code": "123456"
+                    }
+                ]
+            }
+        ]
+    }
+}
+
+```
+
 ## 响应参数
 
 参数名 | 类型 | 说明
