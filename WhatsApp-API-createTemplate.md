@@ -344,24 +344,6 @@ body（application/json） 参数：
     ]
 }
 ```
-- 复制优惠码
-```json
-{
-        "name": "test_copy_code",
-	"language": "pt_BR",
-	"category": "MARKETING",
-	"components": [{
-		"text": "This is body content.",
-		"type": "body"
-	}, {
-		"buttons": [{
-			"type": "COPY_CODE",
-			"example": "1234"
-		}],
-		"type": "buttons"
-	}]
-}
-```
 
 ## 响应参数
 
