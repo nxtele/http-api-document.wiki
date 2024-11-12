@@ -66,6 +66,9 @@ otp_type | string | 必须/无 | 验证码按钮类型  固定值  ONE_TAP 或�
 autofill_text | string | 必须/无 | 自动填充按钮文本，展示在按钮上的文案，仅otp_type = ONE_TAP 时为必须项
 package_name| string | 必须/无 | 安卓包名，仅otp_type = ONE_TAP 时为必须项
 signature_hash| string | 必须/无 | 应用hash，仅otp_type = ONE_TAP 时为必须项
+flow_id| string | 必须/无 | 当type =Flow时有值, WhatsApp 提供的流程的唯一标识符。流程必须已发布
+flow_action| string | 必须/无 | 当type =Flow时有值, navigate 或 data_exchange 默认：navigate
+navigate_screen| string | 必须/无 | 当type =Flow时有值, 仅在 flow_action 为 navigate 时，此为必要项。流程的第一个屏幕的.
 
 
 ## 请求示例
