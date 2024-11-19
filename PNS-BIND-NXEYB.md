@@ -1,4 +1,4 @@
-## 接口说明: 绑定nxeyb模式,绑定时建立xeb关系。支持不同的主叫a呼入x，建立多个axeyb绑定。例如a1和a2呼入x1,会生成a1x1e1y1b1,a2x1e1y2b1
+## 接口说明: 绑定nxeyb模式时建立xeb关系，y在a呼入时被分配。支持不同的主叫a呼入x，建立多个axeyb绑定。例如a1和a2呼入x1,会生成a1x1e1y1b1,a2x1e1y2b1
 
 ### 请求方式
 - URL: `https://api.nxcloud.com/v1/pns/bind/nxeyb`
