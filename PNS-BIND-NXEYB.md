@@ -1,4 +1,4 @@
-## 接口说明: 绑定nxeyb模式,支持y呼入时分配，支持不同的主叫呼入x。
+## 接口说明: 绑定nxeyb模式,支持不同的主叫a呼入x，建立多个axeyb绑定
 
 ### 请求方式
 - URL: `https://api.nxcloud.com/v1/pns/bind/nxeyb`
