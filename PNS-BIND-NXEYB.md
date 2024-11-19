@@ -29,7 +29,7 @@
 | didY         | 否  | string | 预期绑定的Y号码，须与A、B号码的国码保持一致，有值时选择固定DID，无值时随机选择DID |
 | customerBindId          | 否  | string | 客户自定义的绑定id（由客户决定，需要保证唯一），可为空                  |
 | businessId              | 否 | string | 业务id                                                  |
-| recoding                    | 否  | int | 其他标识,比特组合,0:不录音,1:录音;默认值为0                        |
+| recoding                    | 否  | boolean | 其他标识,默认false                        |
 | bindExpireSecond            | 是  | int | 过期秒数                              |
 | ext                         |否  | string | 自定义字段,会在话单时透传          |
 
