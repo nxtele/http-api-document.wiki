@@ -87,13 +87,6 @@
 | ported| string  | 是否携号转网  "YES": 是; "NO": 否; "UNKNOWN": 未知                                              |
 | active| string  | 是否活跃  "YES": 是; "NO": 否; "UNKNOWN": 未知                                           |
 
-#### 呼叫版检测额外字段返回
-| 参数名         | 类型    | 说明                                                         |
-| :------------- | :------ | ------------------------------------------------------------ |
-| ring          | string  | 是否响铃 "YES": 是; "NO": 否; "UNKNOWN": 未知                |
-| answered       | string  | 是否接听 "YES": 是; "NO": 否; "UNKNOWN": 未知                |
-| response       | string  | 响应状态。<br>bell: 响铃<br>music: 彩铃<br>busy: 用户忙<br>no_response: 用户无应答<br>invalid_number: 空号<br>not_available: 号码不可用<br>number_paused: 暂停使用<br>power_off: 关机<br>power_off_or_out_of_service: 关机或不在服务区<br>voicemail: 语音信箱<br>others: 暂时无法接通 |
-
  
  **成功返回1**
 ```json 
