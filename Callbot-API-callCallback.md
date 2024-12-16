@@ -97,6 +97,8 @@ POST /api/v3/callCallback
 |» other|body|string| 是 | 透传字段|
 |» callInfoDetail|body|object| 是 | 通话详细信息|
 |»» callID|body|string| 是 | 通话id|
+|»» callingNumber|body|string| 是 | 主叫号码 |
+|»» lineAddress|body|string| 是 | 线路IP |
 |»» callStatus|body|integer| 是 | 通话状态|
 |»» callStartTs|body|integer| 是 | 通话拨打时间戳|
 |»» callAnswerTs|body|integer| 是 | 通话接听时间戳，接听时间戳有值不代表通话被接听，请参照callStatus判断通话状态 |
