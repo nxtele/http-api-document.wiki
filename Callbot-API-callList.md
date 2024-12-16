@@ -97,6 +97,8 @@ POST /callcentre/api/v3/listCall
 |» userTaskID|body|string| 是 | 任务id，请求方的任务id(调用方生成并且保证唯一)，建议使用uuid |
 |» options|body|object| 是 | 查询条件|
 |»» callID|body|[string]¦null| 否 | 通话id|
+|»»» callingNumber|string|true|none|主叫号码|
+|»»» lineAddress|string|true|none|线路IP|
 |»» intentID|body|[string]¦null| 否 | 意向标签id，后台意向标签id，可通过查询该任务所属话术模板的意向标签设置获取 |
 |»» intentName|body|[string]¦null| 否 | 意向标签名，后台意向标签名，可通过查询该任务所属话术模板的意向标签设置获取 |
 |»» intentTag|body|[string]¦null| 否 | 意向标签tag，用户自定义的意向标签tag |
