@@ -225,6 +225,8 @@ POST /callcentre/api/v3/listOrder
 |»» other|string|true|none|透传字段|
 |»» callInfoDetail|object|true|none|通话详细信息|
 |»»» callID|string|true|none|通话id|
+|»»» callingNumber|string|true|none|主叫号码|
+|»»» lineAddress|string|true|none|线路IP|
 |»»» callStatus|integer|true|none|通话状态|
 |»»» callStartTs|integer|true|none|通话拨打时间戳|
 |»»» callAnswerTs|integer|true|none|接听时间戳有值不代表通话被接听，请参照callStatus判断通话状态|
