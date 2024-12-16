@@ -70,6 +70,8 @@
 | startTime          | Long    | 呼叫开始时间（时间戳 毫秒）                             |
 | taskId             | String  | 任务 ID，direction=2时展示的AICC任务信息                         |
 | totalCustomerPrice | Double  | 费用                                     |
+| lineIp | String  | 线路IP                                     |
+
 
 ## 推送示例
 
