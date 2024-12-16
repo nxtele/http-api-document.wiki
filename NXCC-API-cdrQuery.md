@@ -99,6 +99,7 @@ body（application/json） 参数：
 | startTime          | Long    | 呼叫开始时间（时间戳 毫秒）                 |
 | taskId             | String  | 任务 ID，direction=2时展示的AICC任务信息    |
 | totalCustomerPrice | Double  | 费用                                        |
+| lineIp | String  | 线路IP                                        |
 
 ## 响应示例
 
@@ -138,7 +139,8 @@ body（application/json） 参数：
             "ringTime": 1690442492000,
             "startTime": 1690442492841,
             "taskId": "",
-            "totalCustomerPrice": 0.035
+            "totalCustomerPrice": 0.035,
+            "lineIp": ""
         },
         {
             "agentName": "NX094450006938",
@@ -168,7 +170,8 @@ body（application/json） 参数：
             "ringTime": 1690423237000,
             "startTime": 1690423237704,
             "taskId": "",
-            "totalCustomerPrice": 0.035
+            "totalCustomerPrice": 0.035,
+            "lineIp": ""
         }
     ]
 }
