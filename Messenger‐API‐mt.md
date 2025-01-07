@@ -21,13 +21,10 @@ POST /api/meta/mt
 |-----|------|---------|
 | text | 文本 | messageData{rateType=Message，text不能为空} |
 | image | 图片 | messageData{rateType=Message，image不能为空} |
-| text_image | 文本+图片 | messageData{rateType=Message，text/image不能为空} |
-| text_image_button | 文本+图片+按钮 | messageData{rateType=Message，text/image/buttonText/buttonLink不能为空} |
-| text_button | 文本+按钮 | messageData{rateType=Message，text/buttonText/buttonLink不能为空} |
-| file | 文件 | messageData{rateType=Message，fileName/fileLink/fileType不能为空} |
-| video | 视频 | messageData{rateType=Message，thumbnail/videoLink不能为空} |
-| video_text | 视频+文本 | messageData{rateType=Message，thumbnail/videoLink/text不能为空} |
-| video_text_button | 视频+文本+按钮 | messageData{rateType=Message，thumbnail/videoLink/text/buttonText不能为空} |
+| audio | 音频 | messageData{rateType=Message，url不能为空} |
+| video | 视频 | messageData{rateType=Message，url不能为空} |
+| template | 普通模板 | messageData{rateType=Message，title不能为空} |
+| button_template | 按钮模板 | messageData{rateType=Message，text/elements不能为空} |
 
 ### messageData 消息体参数说明
 | 参数名 | 类型 | 必填 | 描述 |
@@ -63,55 +60,122 @@ POST /api/meta/mt
 #### 发送文本消息
 json
 {
-"pageId": "123456789",
-"recipientId": "987654321",
-"functionType": "text",
-"messageData": {
-"rateType": "Message",
-"text": "Hello World!"
-},
-"appkey": "your_app_key",
-"productionType": "messenger"
+  "appkey": "your_app_key",
+  "pageId": "your_page_id",
+  "recipientId": "recipient_id",
+  "functionType": "text",
+  "productionType": "messenger",
+  "messageData": {
+    "text": "Hello World!",
+    "rateType": "Promotional"
+  }
 }
 
 #### 发送图片消息
-son
+json
 {
-"pageId": "123456789",
-"recipientId": "987654321",
-"functionType": "image",
-"messageData": {
-"rateType": "Message",
-"url": "https://example.com/image.jpg"
-},
-"appkey": "your_app_key",
-"productionType": "messenger"
+  "appkey": "your_app_key",
+  "pageId": "your_page_id",
+  "recipientId": "recipient_id",
+  "functionType": "image",
+  "productionType": "messenger",
+  "messageData": {
+    "url": "your_url",
+    "rateType": "Message"
+  }
 }
 
-#### 发送带按钮的模板消息
+#### 发送音频消息
+json
+{
+"appkey": "your_app_key",
+"pageId": "your_page_id",
+"recipientId": "recipient_id",
+"functionType": "audio",
+"productionType": "messenger",
+"messageData": {
+"url": "your_audio_url",
+"rateType": "Promotional"
+}
+}
+
+#### 发送视频消息
+json
+{
+"appkey": "your_app_key",
+"pageId": "your_page_id",
+"recipientId": "recipient_id",
+"functionType": "video",
+"productionType": "messenger",
+"messageData": {
+"url": "your_video_url",
+"rateType": "Promotional"
+}
+}
+
+#### 发送普通模板消息
+json
+{
+"appkey": "your_app_key",
+"pageId": "your_page_id",
+"recipientId": "recipient_id",
+"functionType": "template",
+"productionType": "messenger",
+"messageData": {
+"elements": [
+{
+"title": "Welcome!",
+"image_url": "https://example.com/image.jpg",
+"subtitle": "We have the right hat for everyone.",
+"action": {
+"type": "web_url",
+"url": "https://www.example.com"
+},
+"buttons": [
+{
+"type": "web_url",
+"url": "https://www.example.com",
+"title": "View Website"
+}
+]
+}
+],
+"type": "generic",
+"rateType": "Promotional"
+}
+}
+
+#### 发送按钮模板消息
 son
 {
-"pageId": "123456789",
-"recipientId": "987654321",
-"functionType": "text_image_button",
-"messageData": {
-"rateType": "Message",
-"text": "Welcome to our store!",
-"url": "https://example.com/store.jpg",
-"elements": [{
-"title": "Special Offer",
-"subtile": "Get 20% off today",
-"imageUrl": "https://example.com/offer.jpg",
-"buttons": [{
-"type": "web_url",
-"url": "https://example.com/shop",
-"title": "Shop Now"
-}]
-}]
-},
 "appkey": "your_app_key",
-"productionType": "messenger"
+"pageId": "your_page_id",
+"recipientId": "recipient_id",
+"functionType": "button_template",
+"productionType": "messenger",
+"messageData": {
+"text": "button template",
+"elements": [
+{
+"buttons": [
+{
+"type": "web_url",
+"url": "https://www.example.com",
+"title": "访问网站"
+},
+{
+"type": "postback",
+"payload": "POSTBACK_PAYLOAD",
+"title": "回调按钮"
 }
+]
+}
+],
+"type": "button",
+"rateType": "Promotional"
+}
+}
+
 
 ### 响应参数
 | 参数名 | 类型 | 描述 |
