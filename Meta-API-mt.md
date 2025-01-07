@@ -2,9 +2,17 @@
 
 ## 发送消息接口
 
-### 请求地址
-http
-POST /api/meta/mt
+# 发送消息
+通过API发起Viber号码消息发送服务
+- URL：`https://api2.nxcloud.com/api/meta/mt`
+- Method：`POST`
+- Content-Type：`application/json`
+- 需要鉴权：`是`
+
+## 鉴权机制
+
+鉴权规则请参考地址：[API接口调用约定](https://github.com/nxtele/http-api-document/wiki/API%E6%8E%A5%E5%8F%A3%E8%B0%83%E7%94%A8%E7%BA%A6%E5%AE%9A)
+
 
 ### 请求参数
 | 参数名 | 类型 | 必填 | 描述 |
