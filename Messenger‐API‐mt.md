@@ -90,95 +90,95 @@ POST /api/meta/mt
 #### 发送音频消息
 ```json
 {
-"appkey": "your_app_key",
-"pageId": "your_page_id",
-"recipientId": "recipient_id",
-"functionType": "audio",
-"productionType": "messenger",
-"messageData": {
-"url": "your_audio_url",
-"rateType": "Promotional"
-}
+  "appkey": "your_app_key",
+  "pageId": "your_page_id",
+  "recipientId": "recipient_id",
+  "functionType": "audio",
+  "productionType": "messenger",
+  "messageData": {
+    "url": "your_audio_url",
+    "rateType": "Message"
+  }
 }
 ```
 
 #### 发送视频消息
 ```json
 {
-"appkey": "your_app_key",
-"pageId": "your_page_id",
-"recipientId": "recipient_id",
-"functionType": "video",
-"productionType": "messenger",
-"messageData": {
-"url": "your_video_url",
-"rateType": "Promotional"
-}
+  "appkey": "your_app_key",
+  "pageId": "your_page_id",
+  "recipientId": "recipient_id",
+  "functionType": "video",
+  "productionType": "messenger",
+  "messageData": {
+    "url": "your_video_url",
+    "rateType": "Message"
+  }
 }
 ```
 
 #### 发送普通模板消息
 ```json
 {
-"appkey": "your_app_key",
-"pageId": "your_page_id",
-"recipientId": "recipient_id",
-"functionType": "template",
-"productionType": "messenger",
-"messageData": {
-"elements": [
-{
-"title": "Welcome!",
-"image_url": "https://example.com/image.jpg",
-"subtitle": "We have the right hat for everyone.",
-"action": {
-"type": "web_url",
-"url": "https://www.example.com"
-},
-"buttons": [
-{
-"type": "web_url",
-"url": "https://www.example.com",
-"title": "View Website"
-}
-]
-}
-],
-"type": "generic",
-"rateType": "Promotional"
-}
+  "appkey": "your_app_key",
+  "pageId": "your_page_id",
+  "recipientId": "recipient_id",
+  "functionType": "template",
+  "productionType": "messenger",
+  "messageData": {
+    "elements": [
+      {
+        "title": "Welcome!",
+        "image_url": "https://example.com/image.jpg",
+        "subtitle": "We have the right hat for everyone.",
+        "action": {
+          "type": "web_url",
+          "url": "https://www.example.com"
+        },
+        "buttons": [
+          {
+            "type": "web_url",
+            "url": "https://www.example.com",
+            "title": "View Website"
+          }
+        ]
+      }
+    ],
+    "type": "generic",
+    "rateType": "Message"
+  }
 }
 ```
 
 #### 发送按钮模板消息
 ```json
 {
-"appkey": "your_app_key",
-"pageId": "your_page_id",
-"recipientId": "recipient_id",
-"functionType": "button_template",
-"productionType": "messenger",
-"messageData": {
-"text": "button template",
-"elements": [
-{
-"buttons": [
-{
-"type": "web_url",
-"url": "https://www.example.com",
-"title": "访问网站"
-},
-{
-"type": "postback",
-"payload": "POSTBACK_PAYLOAD",
-"title": "回调按钮"
-}
-]
-}
-],
-"type": "button",
-"rateType": "Promotional"
-}
+  "appkey": "your_app_key",
+  "pageId": "your_page_id",
+  "recipientId": "recipient_id",
+  "functionType": "button_template",
+  "productionType": "messenger",
+  "messageData": {
+    "text": "button template",
+    "elements": [
+      {
+        "buttons": [
+          {
+            "type": "web_url",
+            "url": "https://www.example.com",
+            "title": "访问网站"
+          },
+          {
+            "type": "postback",
+            "payload": "POSTBACK_PAYLOAD",
+            "title": "回调按钮"
+          }
+        ]
+      }
+    ],
+    "type": "button",
+    "rateType": "Message"
+  }
 }
 ```
 
@@ -190,14 +190,15 @@ POST /api/meta/mt
 | data | Object | 响应数据 |
 
 ### 响应示例
-json
+```json
 {
-"code": 200,
-"msg": "success",
-"data": {
-"messageId": "msg123456789"
+  "code": 200,
+  "msg": "success",
+  "data": {
+    "messageId": "msg123456789"
+  }
 }
-}
+```
 
 ### 错误码说明
 | 错误码 | 描述 |
