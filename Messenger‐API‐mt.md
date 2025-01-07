@@ -58,7 +58,7 @@ POST /api/meta/mt
 ### 请求示例
 
 #### 发送文本消息
-json
+```json
 {
   "appkey": "your_app_key",
   "pageId": "your_page_id",
@@ -70,9 +70,10 @@ json
     "rateType": "Promotional"
   }
 }
+```
 
 #### 发送图片消息
-json
+```json
 {
   "appkey": "your_app_key",
   "pageId": "your_page_id",
@@ -84,9 +85,10 @@ json
     "rateType": "Message"
   }
 }
+```
 
 #### 发送音频消息
-json
+```json
 {
 "appkey": "your_app_key",
 "pageId": "your_page_id",
@@ -98,9 +100,10 @@ json
 "rateType": "Promotional"
 }
 }
+```
 
 #### 发送视频消息
-json
+```json
 {
 "appkey": "your_app_key",
 "pageId": "your_page_id",
@@ -112,9 +115,10 @@ json
 "rateType": "Promotional"
 }
 }
+```
 
 #### 发送普通模板消息
-json
+```json
 {
 "appkey": "your_app_key",
 "pageId": "your_page_id",
@@ -144,9 +148,10 @@ json
 "rateType": "Promotional"
 }
 }
+```
 
 #### 发送按钮模板消息
-son
+```json
 {
 "appkey": "your_app_key",
 "pageId": "your_page_id",
@@ -175,7 +180,7 @@ son
 "rateType": "Promotional"
 }
 }
-
+```
 
 ### 响应参数
 | 参数名 | 类型 | 描述 |
