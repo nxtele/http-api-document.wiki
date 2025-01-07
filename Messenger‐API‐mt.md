@@ -19,20 +19,20 @@ POST /api/meta/mt
 ### functionType 消息类型说明
 | 类型 | 描述 | 必填参数 |
 |-----|------|---------|
-| text | 文本 | messageData{rateType=Transactional/Session，text不能为空} |
-| image | 图片 | messageData{rateType=Promotional/Session，image不能为空} |
-| text_image | 文本+图片 | messageData{rateType=Promotional/Session，text/image不能为空} |
-| text_image_button | 文本+图片+按钮 | messageData{rateType=Promotional，text/image/buttonText/buttonLink不能为空} |
-| text_button | 文本+按钮 | messageData{rateType=Promotional，text/buttonText/buttonLink不能为空} |
-| file | 文件 | messageData{rateType=Transactional/Session，fileName/fileLink/fileType不能为空} |
-| video | 视频 | messageData{rateType=Promotional，thumbnail/videoLink不能为空} |
-| video_text | 视频+文本 | messageData{rateType=Promotional，thumbnail/videoLink/text不能为空} |
-| video_text_button | 视频+文本+按钮 | messageData{rateType=Promotional，thumbnail/videoLink/text/buttonText不能为空} |
+| text | 文本 | messageData{rateType=Message，text不能为空} |
+| image | 图片 | messageData{rateType=Message，image不能为空} |
+| text_image | 文本+图片 | messageData{rateType=Message，text/image不能为空} |
+| text_image_button | 文本+图片+按钮 | messageData{rateType=Message，text/image/buttonText/buttonLink不能为空} |
+| text_button | 文本+按钮 | messageData{rateType=Message，text/buttonText/buttonLink不能为空} |
+| file | 文件 | messageData{rateType=Message，fileName/fileLink/fileType不能为空} |
+| video | 视频 | messageData{rateType=Message，thumbnail/videoLink不能为空} |
+| video_text | 视频+文本 | messageData{rateType=Message，thumbnail/videoLink/text不能为空} |
+| video_text_button | 视频+文本+按钮 | messageData{rateType=Message，thumbnail/videoLink/text/buttonText不能为空} |
 
 ### messageData 消息体参数说明
 | 参数名 | 类型 | 必填 | 描述 |
 |-------|------|-----|------|
-| rateType | String | 是 | 计费类型(Transactional/Promotional/Session) |
+| rateType | String | 是 | 计费类型(Message) |
 | text | String | 否 | 文本内容 |
 | url | String | 否 | 地址(根据functionType确定是图片/音频/视频地址) |
 | type | String | 否 | 类型(当functionType为template特有，generic/button) |
@@ -41,9 +41,7 @@ POST /api/meta/mt
 ### rateType 计费类型说明
 | 类型 | 描述 |
 |-----|------|
-| Transactional | 事务型，otp |
-| Promotional | 营销 |
-| Session | 会话 |
+| Message | 消息 |
 
 ### elements 元素参数说明
 | 参数名 | 类型 | 必填 | 描述 |
@@ -69,7 +67,7 @@ json
 "recipientId": "987654321",
 "functionType": "text",
 "messageData": {
-"rateType": "Transactional",
+"rateType": "Message",
 "text": "Hello World!"
 },
 "appkey": "your_app_key",
@@ -83,7 +81,7 @@ son
 "recipientId": "987654321",
 "functionType": "image",
 "messageData": {
-"rateType": "Promotional",
+"rateType": "Message",
 "url": "https://example.com/image.jpg"
 },
 "appkey": "your_app_key",
@@ -97,7 +95,7 @@ son
 "recipientId": "987654321",
 "functionType": "text_image_button",
 "messageData": {
-"rateType": "Promotional",
+"rateType": "Message",
 "text": "Welcome to our store!",
 "url": "https://example.com/store.jpg",
 "elements": [{
