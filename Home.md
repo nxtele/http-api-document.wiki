@@ -140,8 +140,8 @@ Viber
 
 
 Messenger
-* [发送消息](https://github.com/nxtele/http-api-document/wiki/Meta-API-mt)
-* [webhook](https://github.com/nxtele/http-api-document/wiki/Meta-webhook)
+* [发送消息](https://github.com/nxtele/http-api-document/wiki/Messenger-API-mt)
+* [webhook](https://github.com/nxtele/http-api-document/wiki/Messenger-webhook)
 
 
 Zalo ZNS
