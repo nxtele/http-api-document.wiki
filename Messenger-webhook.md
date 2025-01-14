@@ -3,7 +3,7 @@
 
 ## 消息回复
 终端用户回应客户下发消息，对终端用户回复消息内容进行推送（目前只支持用户对下发消息回复）
-- URL：`/api/meta/callback/msg`
+- URL：`message_webhook`
 - Method：`POST`
 - Content-Type：`application/json`
 
