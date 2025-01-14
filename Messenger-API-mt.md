@@ -4,7 +4,7 @@
 
 # 发送消息
 通过API发起Messenger消息发送服务
-- URL：`https://api2.nxcloud.com/api/meta/mt`
+- URL：`https://api2.nxcloud.com/api/messenger/mt`
 - Method：`POST`
 - Content-Type：`application/json`
 - 需要鉴权：`是`
@@ -22,7 +22,6 @@
 | functionType | String | 是 | 消息类型 |
 | messageData | Object | 是 | 消息体参数 |
 | appkey | String | 是 | 应用唯一标识 |
-| productionType | String | 是 | 产品类型(messenger, instagram) |
 
 ### functionType 消息类型说明
 | 类型 | 描述 | 必填参数 |
@@ -72,7 +71,6 @@
   "pageId": "your_page_id",
   "recipientId": "recipient_id",
   "functionType": "text",
-  "productionType": "messenger",
   "messageData": {
     "text": "Hello World!",
     "rateType": "Promotional"
@@ -87,7 +85,6 @@
   "pageId": "your_page_id",
   "recipientId": "recipient_id",
   "functionType": "image",
-  "productionType": "messenger",
   "messageData": {
     "url": "your_url",
     "rateType": "Message"
@@ -102,7 +99,6 @@
   "pageId": "your_page_id",
   "recipientId": "recipient_id",
   "functionType": "audio",
-  "productionType": "messenger",
   "messageData": {
     "url": "your_audio_url",
     "rateType": "Message"
@@ -117,7 +113,6 @@
   "pageId": "your_page_id",
   "recipientId": "recipient_id",
   "functionType": "video",
-  "productionType": "messenger",
   "messageData": {
     "url": "your_video_url",
     "rateType": "Message"
@@ -132,7 +127,6 @@
   "pageId": "your_page_id",
   "recipientId": "recipient_id",
   "functionType": "template",
-  "productionType": "messenger",
   "messageData": {
     "elements": [
       {
@@ -165,7 +159,6 @@
   "pageId": "your_page_id",
   "recipientId": "recipient_id",
   "functionType": "button_template",
-  "productionType": "messenger",
   "messageData": {
     "text": "button template",
     "elements": [
@@ -194,26 +187,25 @@
 | 参数名 | 类型 | 描述 |
 |-------|------|------|
 | code | Integer | 响应码 |
-| msg | String | 响应描述 |
+| message | String | 响应描述 |
 | data | Object | 响应数据 |
+| traceId | Object | 链路追踪id |
 
 ### 响应示例
 ```json
 {
-  "code": 200,
-  "msg": "success",
-  "data": {
-    "messageId": "msg123456789"
-  }
+	"code": 0,
+	"message": "Success",
+	"data": {
+		"requestId": "metamid.xxxx"
+	},
+	"traceId": "xxxx"
 }
 ```
 
 ### 错误码说明
 | 错误码 | 描述 |
 |-------|------|
-| 200 | 成功 |
-| 400 | 参数错误 |
-| 401 | 未授权 |
-| 403 | 禁止访问 |
-| 500 | 服务器错误 |
+| 0 | 成功 |
+| 9000 | 参数错误 |
 
