@@ -1,9 +1,9 @@
-# Meta API Documentation
+# Messenger API Documentation
 
 ## 发送消息接口
 
 # 发送消息
-通过API发起Viber号码消息发送服务
+通过API发起Messenger消息发送服务
 - URL：`https://api2.nxcloud.com/api/meta/mt`
 - Method：`POST`
 - Content-Type：`application/json`
