@@ -4,7 +4,7 @@
 
 # 发送消息
 通过API发起Messenger消息发送服务
-- URL：`https://api2.nxcloud.com/api/messenger/mt`
+- URL：`https://api.nxcloud.com/v1/messenger/mt`
 - Method：`POST`
 - Content-Type：`application/json`
 - 需要鉴权：`是`
