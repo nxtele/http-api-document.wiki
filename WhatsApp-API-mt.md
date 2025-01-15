@@ -179,7 +179,7 @@ policy | String | 是 | - | 固定值为deterministic。
 参数名 | 类型 | 必选 | 示例值 | 说明
 -- | -- | -- | -- | --
 type | String | 是 | - | 组件类型，可以是header，body，button <br> 1）当type=header时，设置模板头部的变量信息；<br>2）当type=body时，设置模板内容的变量信息；<br>3）当type=button时，设置模板按钮的变量信息
-sub_type | String | 否 | - | 所创建的按钮类型，type=button时必须，<br>可以是url, quick_reply, flow,COPY_CODE。<br> type为其它类型时无该项。
+sub_type | String | 否 | - | 所创建的按钮类型，type=button时必须，<br>可以是URL, QUICK_REPLY, FLOW,COPY_CODE。<br> type为其它类型时无该项。
 index | String | 否 | - | 按钮的位置索引，仅type=button时为必须，仅type=button时为必须，按钮的序号,0 为起始值。
 parameters | array[parameter JsonObject] | 否 | - | 组件参数列表。
 
@@ -187,7 +187,7 @@ parameters | array[parameter JsonObject] | 否 | - | 组件参数列表。
 
 参数名 | 类型 | 必选 | 示例值 | 说明
 -- | -- | -- | -- | --
-type | String | 是 | - | 其中：<br>1）当component object的 type=header时，可以为text，image，video，document；<br>2）当component object的 type=body时，取值为text； <br>3）当component object的 type=button且sub_type=url时，取值为text； <br>4）当component object的 type=button且sub_type= quick_reply时，取值为payload; <br>4）当component object的 type=button且sub_type= COPY_CODE时，取值为coupon_code
+type | String | 是 | - | 其中：<br>1）当component object的 type=header时，可以为text，image，video，document；<br>2）当component object的 type=body时，取值为text； <br>3）当component object的 type=button且sub_type=URL时，取值为text； <br>4）当component object的 type=button且sub_type= QUICK_REPLY时，取值为payload; <br>4）当component object的 type=button且sub_type= COPY_CODE时，取值为coupon_code
 text | String | 否 | - | 仅type= text时为必须，设置对应参数的文本内容。type为其它类型时无该项
 payload | String | 否 | - | 仅type= payload时为必须，设置对应参数的负载内容，payload object定义参照视频消息。type为其它类型时无该项
 image | JsonObject | 否 | - | 仅type= image时为必须，设置对应参数的图片内容，image object定义参照图片消息。type为其它类型时无该项
