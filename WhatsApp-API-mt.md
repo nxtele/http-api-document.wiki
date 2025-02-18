@@ -1107,6 +1107,7 @@ code | message | 解决办法
 9003 | Customer APP does not exist / Status is unavailable | 应用状态异常（不存在/禁用），联系业务人员处理云平台应用创建/禁用问题
 9004 | Customer APP does not have quotation | 应用没有对应国家报价，联系业务人员处理应用报价问题
 10003 | WhatsApp business phone is not bind app | 该whatsapp号码未绑定应用，请联系业务人员处理应用和手机号绑定操作
+10005 | WhatsApp Template does not exist or low quality | WhatsApp 模板不存在或者质量低
 
 ## 模板语言
 
