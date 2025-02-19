@@ -53,36 +53,41 @@ body（application/json）：
 
 - data ：
 
-| 参数名             | 类型    | 说明                                        |
-| ------------------ | ------- | ------------------------------------------- |
-| agentName          | String  | 客服账号，可能为空                          |
-| agentNickName      | String  | 客服昵称，可能为空                          |
-| answered           | Boolean | 是否接听                                    |
-| answerTime         | Long    | 呼叫接通时间（时间戳 毫秒）                 |
-| callDuration       | Integer | 通话时长                                    |
-| callee             | String  | 被叫号码                                    |
-| caller             | String  | 主叫号码                                    |
-| callId             | String  | 通话 id                                     |
-| direction          | Integer | 呼叫方向，0:呼入,1:呼出,2:AICC              |
-| dtmfKeys           | String  | dtmf 按键，多个时候使用英文逗号分割         |
-| endTime            | Long    | 呼叫结束时间（时间戳 毫秒）                 |
-| hangupBy           | Integer | 挂断方，挂断方,0:客服挂断,1:用户挂断,2:未知 |
-| hangupCode         | Integer | 挂断原因码                                  |
-| callStatus         | String  | 通话状态                                    |
-| hangupReason       | String  | 挂断原因说明                                |
-| inQueueTime        | Long    | 入队时间戳（时间戳 毫秒）                   |
-| leaveMsgUrl        | String  | 留言 url                                    |
-| orderId            | String  | 订单 id                                     |
-| other              | String  | 透传信息                                    |
-| intent             | String  | 意图名称                                    |
-| outQueueTime       | Long    | 出队时间戳（时间戳 毫秒）                   |
-| queueDuration      | Integer | 排队时长（单位 秒）                         |
-| recordUrl          | String  | 录音 url                                    |
-| ringDuration       | Integer | 响铃时长（单位 秒）                         |
-| ringTime           | Long    | 呼叫响铃时间（时间戳 毫秒）                 |
-| startTime          | Long    | 呼叫开始时间（时间戳 毫秒）                 |
-| taskId             | String  | 任务 ID，direction=2时展示的AICC任务信息    |
-| totalCustomerPrice | Double  | 费用                                        |
+| 参数名             | 类型       | 说明                                        |
+| ------------------ | ---------- | ------------------------------------------- |
+| agentName          | String     | 客服账号，可能为空                          |
+| agentNickName      | String     | 客服昵称，可能为空                          |
+| answered           | Boolean    | 是否接听                                    |
+| answerTime         | Long       | 呼叫接通时间（时间戳 毫秒）                 |
+| callDuration       | Integer    | 通话时长                                    |
+| callee             | String     | 被叫号码                                    |
+| caller             | String     | 主叫号码                                    |
+| callId             | String     | 通话 id                                     |
+| direction          | Integer    | 呼叫方向，0:呼入,1:呼出,2:AICC              |
+| dtmfKeys           | String     | dtmf 按键，多个时候使用英文逗号分割         |
+| endTime            | Long       | 呼叫结束时间（时间戳 毫秒）                 |
+| hangupBy           | Integer    | 挂断方，挂断方,0:客服挂断,1:用户挂断,2:未知 |
+| hangupCode         | Integer    | 挂断原因码                                  |
+| callStatus         | String     | 通话状态                                    |
+| hangupReason       | String     | 挂断原因说明                                |
+| inQueueTime        | Long       | 入队时间戳（时间戳 毫秒）                   |
+| leaveMsgUrl        | String     | 留言 url                                    |
+| orderId            | String     | 订单 id                                     |
+| other              | String     | 透传信息                                    |
+| intent             | String     | 意图名称                                    |
+| outQueueTime       | Long       | 出队时间戳（时间戳 毫秒）                   |
+| queueDuration      | Integer    | 排队时长（单位 秒）                         |
+| recordUrl          | String     | 录音 url                                    |
+| ringDuration       | Integer    | 响铃时长（单位 秒）                         |
+| ringTime           | Long       | 呼叫响铃时间（时间戳 毫秒）                 |
+| startTime          | Long       | 呼叫开始时间（时间戳 毫秒）                 |
+| taskId             | String     | 任务 ID，direction=2时展示的AICC任务信息    |
+| totalCustomerPrice | BigDecimal | 费用                                        |
+| lineIp             | String     | 线路IP                                      |
+| mediaIp            | String     | 预留，目前为空值                            |
+| termSipCode        | Integer    | 线路返回的sipcode                           |
+| hangupCause        | String     | 线路返回的hangupCause                       |
+| mos                | BigDecimal | 语言质量mos值，值越大语言质量越好           |
 
 ## Response Example
 
@@ -177,3 +182,61 @@ body（application/json）：
 | 88        | Failure              | 请联系技术人员排除问题 |
 | 99        | System Error         | 请联系技术人员排除问题 |
 | 1000~100X | Authorization Failed | 详情查看 API 鉴权部分  |
+
+## hangupCode含义
+
+| 挂断码 | 类型 | 说明                               |
+| ------ | ---- | ---------------------------------- |
+| 1000   | 呼入 | 正常结束                           |
+| 1001   | 呼入 | 正常结束-坐席挂断                  |
+| 1002   | 呼入 | 正常结束-用户挂断                  |
+| 1003   | 呼入 | 正常结束-留言信箱                  |
+| 1004   | 呼入 | 正常结束-网络中断                  |
+| 10031  | 呼入 | 正常结束-留言信箱-坐席全忙         |
+| 10032  | 呼入 | 正常结束-留言信箱-无坐席在线       |
+| 1101   | 呼入 | 呼入未接-坐席速挂                  |
+| 1102   | 呼入 | 呼入未接-用户速挂                  |
+| 1103   | 呼入 | 呼入未接-用户排队放弃              |
+| 11031  | 呼入 | 呼入未接-用户排队放弃-坐席全忙     |
+| 11032  | 呼入 | 呼入未接-用户排队放弃-无坐席在线   |
+| 1104   | 呼入 | 呼入未接-用户排队超时              |
+| 11041  | 呼入 | 呼入未接-用户排队超时-坐席全忙     |
+| 11042  | 呼入 | 呼入未接-用户排队超时-无坐席在线   |
+| 1105   | 呼入 | 呼入未接-无坐席在线                |
+| 1106   | 呼入 | 呼入未接-坐席全忙                  |
+| 1107   | 呼入 | 呼入未接-黑名单号码                |
+| 1108   | 呼入 | 呼入未接-用户取消                  |
+| 1109   | 呼入 | 呼入转外部号码-外线挂断            |
+| 1110   | 呼入 | 呼入转外部号码-无法接通            |
+| 1111   | 呼入 | 呼入转外部号码-用户挂断            |
+| 2000   | 呼出 | 正常结束                           |
+| 2001   | 呼出 | 正常结束-坐席挂断                  |
+| 2002   | 呼出 | 正常结束-用户挂断                  |
+| 2003   | 呼出 | 正常结束-坐席取消                  |
+| 2004   | 呼出 | 正常结束-网络中断                  |
+| 2101   | 呼出 | 呼出未接-坐席速挂                  |
+| 2102   | 呼出 | 呼出未接-用户速挂                  |
+| 2103   | 呼出 | 呼出未接-用户响铃拒接              |
+| 2104   | 呼出 | 呼出未接-超时未接                  |
+| 2105   | 呼出 | 呼出未接-黑名单号码                |
+| 2106   | 呼出 | 呼出未接-呼叫限制号码              |
+| 2107   | 呼出 | 呼出未接-呼叫限制（体验次数）      |
+| 2201   | 呼出 | 无法接通-呼叫拒绝                  |
+| 2202   | 呼出 | 无法接通-暂时无法接通              |
+| 2203   | 呼出 | 无法接通-线路繁忙                  |
+| 2204   | 呼出 | 无法接通-呼叫异常                  |
+| 2205   | 呼出 | 无法接通-无法接通                  |
+| 2206   | 呼出 | 无法接通-坐席取消                  |
+| 3000   | AICC | 正常结束                           |
+| 3001   | AICC | 转人工成功-坐席挂断                |
+| 3002   | AICC | 转人工成功-用户挂断                |
+| 3003   | AICC | 转人工成功-网络中断                |
+| 3101   | AICC | 转人工失败-坐席速挂                |
+| 3102   | AICC | 转人工失败-用户速挂                |
+| 3103   | AICC | 转人工失败-用户排队放弃            |
+| 3104   | AICC | 转人工失败-用户排队超时            |
+| 31041  | AICC | 转人工失败-用户排队超时-坐席全忙   |
+| 31042  | AICC | 转人工失败-用户排队超时-无坐席在线 |
+| 3105   | AICC | 转人工失败-无坐席在线              |
+| 3106   | AICC | 转人工失败-坐席全忙                |
+| 3107   | AICC | 转人工失败-用户取消                |
