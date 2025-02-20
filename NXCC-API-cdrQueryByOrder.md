@@ -127,7 +127,12 @@ body（application/json）：
             "ringTime": 1690442492000,
             "startTime": 1690442492841,
             "taskId": "",
-            "totalCustomerPrice": 0.035
+            "totalCustomerPrice": 0.035,
+            "lineIp": "127.0.0.1",
+            "mediaIp": "",
+            "termSipCode": 487,
+            "hangupCause": "ORIGINATOR_CANCEL",
+            "mos": 4.4200
         },
         {
             "agentName": "NX094450006938",
@@ -157,7 +162,12 @@ body（application/json）：
             "ringTime": 1690423237000,
             "startTime": 1690423237704,
             "taskId": "",
-            "totalCustomerPrice": 0.035
+            "totalCustomerPrice": 0.035,
+            "lineIp": "127.0.0.1",
+            "mediaIp": "",
+            "termSipCode": 487,
+            "hangupCause": "ORIGINATOR_CANCEL",
+            "mos": 4.4200
         }
     ]
 }

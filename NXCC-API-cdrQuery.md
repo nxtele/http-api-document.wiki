@@ -144,7 +144,12 @@ body（application/json） 参数：
             "startTime": 1690442492841,
             "taskId": "",
             "totalCustomerPrice": 0.035,
-            "lineIp": ""
+            "lineIp": "127.0.0.1",
+            "mediaIp": "",
+            "termSipCode": 487,
+            "hangupCause": "ORIGINATOR_CANCEL",
+            "mos": 4.4200
+            
         },
         {
             "agentName": "NX094450006938",
@@ -175,7 +180,11 @@ body（application/json） 参数：
             "startTime": 1690423237704,
             "taskId": "",
             "totalCustomerPrice": 0.035,
-            "lineIp": ""
+            "lineIp": "127.0.0.1",
+            "mediaIp": "",
+            "termSipCode": 487,
+            "hangupCause": "ORIGINATOR_CANCEL",
+            "mos": 4.4200
         }
     ]
 }
