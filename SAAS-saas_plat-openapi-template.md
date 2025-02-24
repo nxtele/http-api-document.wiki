@@ -31,7 +31,7 @@ name| String | 否|模板名称 | 模板名称
 
 | 参数名    | 类型    | 说明                                       |
 | :-------- | :------ | ------------------------------------------ |
-| data      | array[data JsonObject]| 请求结果                                   |
+| data      | data JsonObject| 请求结果                                   |
 | message| string  | 请求结果说明                               |
 | code      | integer | 结果编码                                   |
 
@@ -432,7 +432,7 @@ id| Long| 是 | 1| 模板id
 
 | 参数名    | 类型    | 说明                                       |
 | :-------- | :------ | ------------------------------------------ |
-| data      | array[data JsonObject]| 请求结果                                   |
+| data      | data JsonObject| 请求结果                                   |
 | message| string  | 请求结果说明                               |
 | code      | integer | 结果编码                                   |
 
@@ -992,7 +992,7 @@ tenant_id | Long| 是 | 1| 租户ID
 
 | 参数名    | 类型    | 说明                                       |
 | :-------- | :------ | ------------------------------------------ |
-| data      | array[data JsonObject]| 请求结果                                   |
+| data      | data JsonObject| 请求结果                                   |
 | message| string  | 请求结果说明                               |
 | code      | integer | 结果编码                                   |
 
@@ -1072,7 +1072,7 @@ file         | MultipartFile       | 是           |                            
 
 | 参数名    | 类型    | 说明                                       |
 | :-------- | :------ | ------------------------------------------ |
-| data      | array[data JsonObject]| 请求结果                                   |
+| data      | data JsonObject| 请求结果                                   |
 | message| string  | 请求结果说明                               |
 | code      | integer | 结果编码                                   |
 
