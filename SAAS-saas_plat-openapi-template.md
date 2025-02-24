@@ -992,7 +992,7 @@ tenant_id | Long| 是 | 1| 租户ID
 
 | 参数名    | 类型    | 说明                                       |
 | :-------- | :------ | ------------------------------------------ |
-| data      | data JsonObject| 请求结果                                   |
+| data      | array[data JsonObject]| 请求结果                                   |
 | message| string  | 请求结果说明                               |
 | code      | integer | 结果编码                                   |
 
