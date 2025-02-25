@@ -45,7 +45,7 @@ name| String | 否|模板名称 | 模板名称
 | content| String | 模板内容       | 
 | created_at| String | 模板创建时间       |
 | updated_at| String | 模板修改时间       |
-| status| integer| 模板状态       |
+| status| integer| 模板状态       |0:已拒绝。1:待处理；2:使用中；3:已提出上诉；6:不可用；9:待删除；11:暂时停用”；12:超出限制；14:已删除
 | language| String | 模板语言缩写       |
 | language_name| String | 模板语言名称       |
 | unsubscribe| String | 模板是否退订       |
