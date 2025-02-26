@@ -178,10 +178,18 @@ policy | String | 是 | - | 固定值为deterministic。
 
 参数名 | 类型 | 必选 | 示例值 | 说明
 -- | -- | -- | -- | --
-type | String | 是 | - | 组件类型，可以是header，body，button <br> 1）当type=header时，设置模板头部的变量信息；<br>2）当type=body时，设置模板内容的变量信息；<br>3）当type=button时，设置模板按钮的变量信息
+type | String | 是 | - | 组件类型，可以是header，body，button, carousel <br> 1）当type=header时，设置模板头部的变量信息；<br>2）当type=body时，设置模板内容的变量信息；<br>3）当type=button时，设置模板按钮的变量信息；<br>4）当type=carousel时，设置轮播模板卡片组件信息
 sub_type | String | 否 | - | 所创建的按钮类型，type=button时必须，<br>可以是URL, QUICK_REPLY, FLOW,COPY_CODE。<br> type为其它类型时无该项。
 index | String | 否 | - | 按钮的位置索引，仅type=button时为必须，仅type=button时为必须，按钮的序号,0 为起始值。
 parameters | array[parameter JsonObject] | 否 | - | 组件参数列表。
+cards | array[card JsonObject] | 否 | - | 当type=carousel时 必填.
+
+- card object参数：
+
+参数名 | 类型 | 必选 | 示例值 | 说明
+-- | -- | -- | -- | --
+card_index | int | 是 | - | 轮播图卡片序号
+components | array[component JsonObject] | 否 | - | 轮播图组件,且component的type取值为HEADER, BODY, BUTTONS.
 
 - parameter object参数：
 
@@ -1038,6 +1046,164 @@ body（application/json） 参数：
     }
 }
 
+```
+
+### 轮播模板消息请求示例
+body（application/json） 参数：
+```json
+{
+    "appkey": "8exxxyos",
+    "business_phone": "852xxxx3867",
+    "messaging_product": "whatsapp",
+    "recipient_type": "individual",
+    "to": "86136xxxx9759",
+    "type": "template",
+    "template": {
+        "name": "carousel_template_media_cards_v1",
+        "language": {
+            "code": "en_US",
+            "policy": "deterministic"
+        },
+        "components": [
+            {
+                "type": "body",
+                "parameters": [
+                    {
+                        "type": "text",
+                        "text": "AAAA"
+                    },
+                    {
+                        "type": "text",
+                        "text": "BBB"
+                    },
+                    {
+                        "type": "text",
+                        "text": "CCC"
+                    }
+                ]
+            },
+            {
+                "type": "carousel",
+                "cards": [
+                    {
+                        "components": [
+                            {
+                                "type": "header",
+                                "parameters": [
+                                    {
+                                        "type": "image",
+                                        "image": {
+                                            "id": "653936870328698"
+                                        }
+                                    }
+                                ]
+                            },
+                            {
+                                "type": "button",
+                                "index": 0,
+                                "parameters": [
+                                    {
+                                        "type": "payload",
+                                        "payload": "more-aloes"
+                                    }
+                                ],
+                                "sub_type": "quick_reply"
+                            },
+                            {
+                                "type": "button",
+                                "index": 1,
+                                "parameters": [
+                                    {
+                                        "type": "text",
+                                        "text": "blue-elf"
+                                    }
+                                ],
+                                "sub_type": "url"
+                            }
+                        ],
+                        "card_index": 0
+                    },
+                    {
+                        "components": [
+                            {
+                                "type": "header",
+                                "parameters": [
+                                    {
+                                        "type": "image",
+                                        "image": {
+                                            "id": "1118343899978698"
+                                        }
+                                    }
+                                ]
+                            },
+                            {
+                                "type": "button",
+                                "index": 0,
+                                "parameters": [
+                                    {
+                                        "type": "payload",
+                                        "payload": "more-crassulas"
+                                    }
+                                ],
+                                "sub_type": "quick_reply"
+                            },
+                            {
+                                "type": "button",
+                                "index": 1,
+                                "parameters": [
+                                    {
+                                        "type": "text",
+                                        "text": "buddhas-temple"
+                                    }
+                                ],
+                                "sub_type": "url"
+                            }
+                        ],
+                        "card_index": 1
+                    },
+                    {
+                        "components": [
+                            {
+                                "type": "header",
+                                "parameters": [
+                                    {
+                                        "type": "image",
+                                        "image": {
+                                            "id": "608602548800223"
+                                        }
+                                    }
+                                ]
+                            },
+                            {
+                                "type": "button",
+                                "index": 0,
+                                "parameters": [
+                                    {
+                                        "type": "payload",
+                                        "payload": "more-echeverias"
+                                    }
+                                ],
+                                "sub_type": "quick_reply"
+                            },
+                            {
+                                "type": "button",
+                                "index": 1,
+                                "parameters": [
+                                    {
+                                        "type": "text",
+                                        "text": "black-prince"
+                                    }
+                                ],
+                                "sub_type": "url"
+                            }
+                        ],
+                        "card_index": 2
+                    }
+                ]
+            }
+        ]
+    }
+}
 ```
 
 ## 响应参数
