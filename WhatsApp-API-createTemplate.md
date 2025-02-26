@@ -378,7 +378,7 @@ body（application/json） 参数：
                             "format": "image",
                             "example": {
                                 "header_handle": [
-                                    "4:bWtsLmpwZWc=:aW1hZ2UvanBlZw==:ARbeXrzb1o9ZRhUcMwhS8rQqosuTKUrftwUNHez-UZEi338_IenYTwv48I7fdlKvfZlBby0Sh6EIhE9ikYUzWoDwDOtxSwL6kaw4NbSSQo-_2A:e:1740735962:1407008009801826:100084713375965:ARY-72kJw95axz2A1YU"
+                                    "4:bWtsLmpwZWc=:aW1hZ2UvanBlZw==:--_2A:e:1740735962::"
                                 ]
                             }
                         },
@@ -412,7 +412,7 @@ body（application/json） 参数：
                             "format": "image",
                             "example": {
                                 "header_handle": [
-                                    "4:cGV4ZWxzLWRhbmlsYS1ydXNhbm92LTk4MzE1ODAuanBn:aW1hZ2UvanBlZw==:ARaG6v_Mg3974ZmumW6APSYrPA90o_v4Aeh2TxANjQnY-ZBPdzn_SDMI_boAYDDcZu-UHKrEYzry4TVxdrrOuxbBkBs7MgdmnlSS_KAj2EHq6w:e:1740735994:1407008009801826:100084713375965:ARYf2GbDZXPyfjPqdAs\n4:cGV4ZWxzLWRhbmlsYS1ydXNhbm92LTk4MzE1ODAuanBn:aW1hZ2UvanBlZw==:ARa_1erSqrx4zKQp1kcveAGZrNQoM60QIyT4wGYqZAxEAmxZH5BDXtC13cheDqJvLziYKoQTWWUefXm3DaQYvZ4Jzd4jU6IwKCkRgDVN-UmNPA:e:1740735994:1407008009801826:100084713375965:ARYkbSpzEa62O_MLMoI\n4:cGV4ZWxzLWRhbmlsYS1ydXNhbm92LTk4MzE1ODAuanBn:aW1hZ2UvanBlZw==:ARaC4_MaAD7BZaoNvrEkqeBzrKaCADrcYyZhE-u-sAH9i_3f-BlxpBxKZLJ6EvtdNNbHpZPG0HwRaMZji9xkPFq0CtwB1CirIR3vtVzaPWF_KQ:e:1740735994:1407008009801826:100084713375965:ARbloiaC8pKewHd7GD8"
+                                    "4:bWtsLmpwZWc=:aW1hZ2UvanBlZw==:--_2A:e:1740735962::"
                                 ]
                             }
                         },
@@ -446,7 +446,7 @@ body（application/json） 参数：
                             "format": "image",
                             "example": {
                                 "header_handle": [
-                                    "4:MjAyNTAyMjEwOTM1MzBfTmFoaWRhLnBuZw==:aW1hZ2UvanBlZw==:ARbKAuSgOMJE_tsT_FafO22vfFFKrvilEiAqKcsqK96SHbZ7EgwCUFiuVaNK8mhhB6XS3VacBKQJt9ID2f42017ifDsW4Q9AV9iHpDf56YDSQA:e:1740734958:1407008009801826:100084713375965:ARa-DsGq9FT7voTlC8Q"
+                                    "4:bWtsLmpwZWc=:aW1hZ2UvanBlZw==:--_2A:e:1740735962::"
                                 ]
                             }
                         },
