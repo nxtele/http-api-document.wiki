@@ -43,7 +43,13 @@ example   | object | 必须/无| 变量示例，当HEADER或者BODY内容中配�
 buttons   | array[button object]| 必须/无| 仅type=BUTTONS时，为必须项，否则无此项。
 add_security_recommendation | boolean |必须/无| 添加安全建议  身份验证模板 type = BODY 时可选  值为 true/false。
 code_expiration_minutes | integer |必须/无| 验证码的失效时间 身份验证模板 type = FOOTER 时可选 值的可填范围是 1-90。
-cards| array[component object]| 必须/无 | 轮播模板组件. 仅type=CAROUSEL 必填，且component的type取值为HEADER, BODY, BUTTONS.
+cards| array[card object]| 必须/无 | 仅type=CAROUSEL 必填,轮播模板卡片.
+
+- card object参数:
+
+参数名 | 类型 |是否必须| 说明
+-- | -- | -- | --
+components | array[component object]| 必须/无 | 轮播模板组件. 且component的type取值为HEADER, BODY, BUTTONS.
 
 - example object参数:
 
