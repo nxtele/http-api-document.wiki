@@ -38,13 +38,14 @@ components| array[component object]| 是 | | 模板组件
 
 参数名 | 类型 |是否必须| 说明
 -- | -- | -- | --
-type      | string |必须| 组件类型，取值包括：HEADER, BODY, FOOTER, BUTTONS
+type      | string |必须| 组件类型，取值包括：HEADER, BODY, FOOTER, BUTTONS,CAROUSEL
 format    | string |必须/无| 仅type= HEADER时有此项且为必须项，type!=HEADER时，无此项。<br>描述HEADER里内容的类型。取值范围包括：TEXT，DOCUMENT，IMAGE， VIDEO
 text      | string | 必须/无| type= HEADER且format=text时，为必须项；type=BODY时，为必须项；<br>type=FOOTER时，为必须项；type=BUTTONS时，无此项。
 example   | object | 必须/无| 变量示例，当HEADER或者BODY内容中配置了变量时，为必须项。否则无此项。
 buttons   | array[button object]| 必须/无| 仅type=BUTTONS时，为必须项，否则无此项。
 add_security_recommendation | boolean |必须/无| 添加安全建议  身份验证模板 type = BODY 时可选  值为 true/false。 
 code_expiration_minutes | integer |必须/无| 验证码的失效时间 身份验证模板 type = FOOTER 时可选 值的可填范围是 1-90。
+cards| array[component object]| 必须/无 | 轮播模板组件. 仅type=CAROUSEL 必填
 
 - example object参数:
 
