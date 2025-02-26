@@ -345,7 +345,7 @@ body（application/json） 参数：
     ]
 }
 ```
-- 轮播模板示例
+- 轮播模板示例，对应发送API中的轮播模板示例
 ```json
 {
     "appkey": "8exxxs",
