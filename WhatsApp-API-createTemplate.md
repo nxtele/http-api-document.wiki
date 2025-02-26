@@ -47,7 +47,7 @@ add_security_recommendation | boolean |必须/无| 添加安全建议  身份验
 code_expiration_minutes | integer |必须/无| 验证码的失效时间 身份验证模板 type = FOOTER 时可选 值的可填范围是 1-90。
 cards| array[card object]| 必须/无 | 仅type=CAROUSEL 必填,轮播模板卡片.
 
-- example object参数:
+- card object参数:
 
 参数名 | 类型 |是否必须| 说明
 -- | -- | -- | --
