@@ -189,7 +189,7 @@ cards | array[card JsonObject] | 否 | - | 当type=carousel时 必填.
 参数名 | 类型 | 必选 | 示例值 | 说明
 -- | -- | -- | -- | --
 card_index | int | 是 | - | 轮播图卡片序号
-components | array[component JsonObject] | 是 | - | 轮播图组件,且component的type取值为HEADER, BODY, BUTTONS.
+components | array[component JsonObject] | 是 | - | 轮播图组件,且component的type取值为header，body，button.
 
 - parameter object参数：
 
