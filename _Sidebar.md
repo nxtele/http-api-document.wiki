@@ -105,7 +105,9 @@ DID号码
 
 号码检测
 * [提交号码检测](https://github.com/nxtele/http-api-document/wiki/Number-Check-API-submit)
-* [号码检测查询](https://github.com/nxtele/http-api-document/wiki/Number-Check-API-query)
+* [号码检测结果批量查询](https://github.com/nxtele/http-api-document/wiki/Number-Check-API-query)
+* [号码检测结果单个查询](https://github.com/nxtele/http-api-document/wiki/Number-Check-API-get)
+
 * [号码检测回执](https://github.com/nxtele/http-api-document/wiki/Number-Check-API-callback)
 * [号码检测同步接口](https://github.com/nxtele/http-api-document/wiki/number%E2%80%90check%E2%80%90sync)
 * [提交号码检测-旧版本已废弃](https://github.com/nxtele/http-api-document/wiki/Number-Check-API-submit-old)
