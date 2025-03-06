@@ -109,8 +109,6 @@ DID号码
 * [号码检测结果单个查询](https://github.com/nxtele/http-api-document/wiki/Number-Check-API-get)
 * [号码检测回执](https://github.com/nxtele/http-api-document/wiki/Number-Check-API-callback)
 * [号码检测同步接口](https://github.com/nxtele/http-api-document/wiki/number%E2%80%90check%E2%80%90sync)
-* [提交号码检测-旧版本已废弃](https://github.com/nxtele/http-api-document/wiki/Number-Check-API-submit-old)
-* [号码检测回执-旧版本已废弃](https://github.com/nxtele/http-api-document/wiki/Number-Check-API-callback-old)
 
 WhatsApp
 * [发送消息](https://github.com/nxtele/http-api-document/wiki/WhatsApp-API-mt)
