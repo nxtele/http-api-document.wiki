@@ -1,9 +1,12 @@
 ## 概要
 
-- 号码检测查询接口[分页查询]
+- 号码检测批量查询接口[分页查询]
+- 频率限制 每3秒一次请求
 
 ### 请求URL
 `http://api2.nxcloud.com/api/number/query`
+
+
 
 ### 请求方式
 - Method: POST
