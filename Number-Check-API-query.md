@@ -1,6 +1,6 @@
 ## 概要
 
-- 号码检测批量查询接口[分页查询]
+- 号码检测结果批量查询接口[分页查询]
 - 频率限制 每3秒一次请求
 
 ### 请求URL
@@ -154,4 +154,4 @@
 | 0    | Success|
 | -1| Failure                      |
 | 9000| date format incorrect [yyyy-MM-dd]                                     |
-
+| 211| Request frequency limited to once every 3 seconds                                  |
