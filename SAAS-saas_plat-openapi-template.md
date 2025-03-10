@@ -296,7 +296,50 @@ templateName|String | 否 | - | 模板名称，当事件类型为template时必�
 
 ```
 
+#### 参数请求示例4
+```json
+{
+  "category_type": 1,
+  "tenant_id": 123,
+  "language": "en_US",
+  "name": "ten_btn3",
+  "content": "10个按钮",
+  "buttonComponents": [
+    {
+      "type": "URL",
+      "text": "百度",
+      "url": "https://www.baidu.com"
+    },
+    {
+      "type": "URL",
+      "text": "谷歌",
+      "url": "https://www.google.com"
+    },
+    {
+      "phoneNumber": "8615773549503",
+      "text": "phone",
+      "type": "PHONE_NUMBER"
+    },
+    {
+      "example": [
+        "121314"
+      ],
+      "type": "COPY_CODE"
+    },
+    {
+      "type": "QUICK_REPLY",
+      "customizeType": "conventional",
+      "text": "dome1"
+    },
+    {
+      "type": "QUICK_REPLY",
+      "customizeType": "unsubscribe",
+      "text": "退订"
+    }
+  ]
+}
 
+```
 
 
 # 更新模板
