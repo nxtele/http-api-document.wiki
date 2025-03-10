@@ -144,7 +144,7 @@ phoneNumber| String | 是 | - | 电话号码，行动号召按钮上配置的电
 url| String | 是 | - | 链接地址，行动号召按钮上配置的网址，仅type=URL时为必须项。如果是动态url，则需带上后缀变量1，如{{1}}
 flow_id| String | 否 | - | 流Id，当按钮类型为FLOW必填
 buttonEvents| array[buttonEvent JsonObject] | 否 | - | 按钮关联事件。
-example| array[string]| 必须/无 | - | type=URL，且为动态url时为必须项，例如:https://www.baidu.com/user <br> type=COPY_CODE,为必填项
+example| array[string]| 否 | - | type=URL，且为动态url时为必须项，例如:https://www.baidu.com/user <br> type=COPY_CODE,为必填项
 
 - buttonEvent object参数：
 
