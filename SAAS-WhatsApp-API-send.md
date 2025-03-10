@@ -185,6 +185,40 @@ body（application/json） 参数：
 }
 
 ```
+模板消息3（参数模板消息）
+```
+{
+  "tenant_id": 123,
+  "appkey": "8exxxxyos",
+  "business_phone": "852xxxx867",
+  "messaging_product": "whatsapp",
+  "recipient_type": "individual",
+  "to": "86136xxxx759",
+  "type": "template",
+  "template": {
+    "name": "ten_btn4",
+    "language": {
+      "code": "en_US",
+      "policy": "deterministic"
+    },
+    "components": [
+      {
+        "type": "button",
+        "sub_type": "COPY_CODE",
+        "index": 3,
+        "parameters": [
+          {
+            "type": "coupon_code",
+            "coupon_code": "123123"
+          }
+        ]
+      }
+    ]
+  }
+}
+```
+
+
 ## 响应参数
 
 参数名 | 类型 | 说明
