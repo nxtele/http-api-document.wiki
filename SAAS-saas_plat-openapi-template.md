@@ -296,6 +296,9 @@ templateName|String | 否 | - | 模板名称，当事件类型为template时必�
 
 ```
 
+### 参考截图示例4
+<img width="647" alt="image" src="https://github.com/user-attachments/assets/a8a0c0cc-c133-495e-9ee0-88d4cc6d4176" />
+
 #### 参数请求示例4
 ```json
 {
