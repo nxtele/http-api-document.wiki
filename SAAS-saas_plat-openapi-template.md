@@ -137,7 +137,7 @@ buttonComponents| array[buttonComponent JsonObject] | 否 | 模板按钮 |
 
 参数名 | 类型 | 必选 | 示例值 | 说明
 -- | -- | -- | -- | --
-type | String | 是 | - | 按钮类型，QUICK_REPLY(快速回复按钮)、URL(行动号召url按钮)、PHONE_NUMBER(行动号召phone_number按钮)、FLOW(表单按钮)
+type | String | 是 | - | 按钮类型，QUICK_REPLY(快速回复按钮)、URL(行动号召url按钮)、PHONE_NUMBER(行动号召phone_number按钮)、FLOW(表单按钮)、COPY_CODE(即复制代码按钮)
 customizeType| String | 否 | - | 按钮自定义类型，当按钮类型为QUICK_REPLY必填,conventional(常规)、unsubscribe(退订)
 text| String | 是 | - | 按钮名称
 phoneNumber| String | 是 | - | 电话号码，行动号召按钮上配置的电话，仅type= PHONE_NUMBER时为必须项
