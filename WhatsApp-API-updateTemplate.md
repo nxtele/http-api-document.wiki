@@ -55,7 +55,7 @@ components | array[component object]| 必须/无 | 轮播模板组件. 且compon
 
 参数名 | 类型 |是否必须| 说明
 -- | -- | -- | --
-header_handle| string |必须/无 | 当HEADER中 format=DOCUMENT或format=IMAGE或format=VIDEO时，与custom_header_handle_url二选一，否则无此项，如果与custom_header_handle_url同时存在时，以custom_header_handle_url为准
+header_handle| string |必须/无 | 当HEADER中 format=DOCUMENT或format=IMAGE或format=VIDEO时，与custom_header_handle_url二选一，否则无此项，如果与custom_header_handle_url同时存在时，以custom_header_handle_url为准。[上传文件模板示例 获取取header_handle 值](https://github.com/nxtele/http-api-document/wiki/WhatsApp-API-uploadTemplateFile)
 custom_header_handle_url| string |必须/无 | 当HEADER中 format=DOCUMENT或format=IMAGE或format=VIDEO时，与header_handle二选一，否则无此项,示例媒体url建议小于1M，否则会超时。如果与header_handle同时存在时，以custom_header_handle_url为准
 header_text| array[string]| 必须/无 |当HEADER中 format=TEXT时为必须项，否则无此项
 body_text| array[array[string]]| 必须/无 |当BODY内容文本中配置了变量时为必须项，根据变量配置，数组中可能有1个或多个值。当BODY内容文本中未配置变量则无此项。
