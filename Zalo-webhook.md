@@ -65,6 +65,10 @@ originalPrice | Number | 原币价格
     "message": "Zalo send error(Zalo account not existed)",
     "sendTime": "2024-10-30 10:34:40",
     "ext": "ext info",
+    "cost": {
+        "currency": "USD",
+        "originalPrice": 4.1234
+    },
     "zaloRes": {
         "sysMsg": "Zalo send error(Zalo account not existed)",
         "cusMsg": "Zalo send error(Zalo account not existed)",
@@ -83,11 +87,7 @@ originalPrice | Number | 原币价格
     "code": 17003,
     "message": "Zalo message has delivered",
     "sendTime": "2023-07-13 15:12:11",
-    "ext": "ext info",
-    "cost": {
-        "currency": "USD",
-        "originalPrice": 4.1234
-    }
+    "ext": "ext info"
 }
 ```
 #### journey_acknowledged
