@@ -40,6 +40,101 @@ body（application/json） 参数：
 ```json
 
 
+
+
+
+
+
+```
+
+## 响应参数
+
+参数名 | 类型 | 说明
+-- | -- | --
+
+## 响应参数
+
+参数名 | 类型 | 说明
+-- | -- | --
+code | Integer | 结果编码
+message | String | 请求结果说明
+traceId | String | 链路追踪ID
+total | Integer | 总记录数
+page_number | Integer | 当前页码
+page_size | Integer | 每页大小
+list | Array | 任务列表
+empty | Boolean | 是否为空列表
+notEmpty | Boolean | 是否非空列表
+totalPages | Integer | 总页数
+ext | Object | 扩展信息
+
+### list元素
+
+参数名 | 类型 | 说明
+-- | -- | --
+id | Long | 参与id
+taskId | String | 任务id
+nxUserId | Long | 云平台用户id
+tenantId | Long | 中台租户id
+saasUserId | Long | saas用户id
+userTaskId | String | 用户定义的任务id
+autoFlowId | Long | 机器人id
+autoFlowName | String | 机器人名称
+taskStatus | Integer | 任务状态
+pauseReason | Integer | 暂停原因
+taskName | String | 任务名称
+taskDesc | String | 任务描述
+taskKeep | Integer | 任务是否保活，0:不保活，1:保活
+startupType | Integer | 启动方式，0:none,1:手动启动,2:定时启动,3:立即启动
+startupAt | Long | 谁启动，startup_type=2时候启动时间戳
+shutdownAt | Long | startup_type=2 定时任务暂停时间戳
+startupBy | String | 谁启动，startup_type=1时候启动人
+routeId | String | 任务选择的路由
+maxCall | Integer | 最大并发
+importType | Integer | 导入用户的类型
+funcFlag | Integer | 功能标志
+maxRingTime | Integer | 响铃时长设置 / 秒
+strategyId | String | 策略id
+agentGroupId | String | 坐席组id
+taskCallbackUrl | String | 回调url
+createTs | Long | 创建秒级时间戳
+version | Integer | 数据版本
+lastUpdateTs | String | 最后一次更新时间
+orderMaxCall | Long | 拨打次数
+replayInterval | Long | 重播时间
+statInfo | Object | 统计信息
+
+### statInfo对象
+
+参数名 | 类型 | 说明
+-- | -- | --
+id | Long | 参与id
+taskId | String | 任务id
+autoFlowId | Long | 机器人id
+answerOrderCount | Integer | 接通订单数，订单结束时统计
+finishOrderCount | Integer | 完成订单数，订单结束时统计
+totalOrderCount | Integer | 总订单数,导入时统计
+dialedOrderCount | Integer | 已拨打订单数一个订单打完第一次电话时统计
+totalCallElapsed | Integer | 通话总时长，秒
+answerCallCount | Integer | 接通通话数，通话结束时统计
+totalCallCount | Integer | 总通话数，通话结束时统计
+manualElapsed | Integer | 转人工通话总时长，秒
+manualAnswerCount | Integer | 转人工接听通话数量
+manualFailCount | Integer | 转人工失败通话数量
+createTs | Long | 创建秒级时间戳
+version | Integer | 数据版本
+lastUpdateTs | String | 最后一次更新时间
+answerRate | String | 接通率 (已接通通话数/总通话数)
+dialProgress | String | 外呼进度 (已拨打订单数/总订单数)
+finishRate | String | 完成率 (完成订单数/总订单数)
+manualAnswerRate | String | 人工转接成功率 (转人工接听通话数/(转人工接听通话数+转人工失败通话数))
+avgCallDuration | Integer | 平均通话时长(秒) (通话总时长/接通通话数)
+avgManualDuration | Integer | 平均人工通话时长(秒) (转人工通话总时长/转人工接听通话数)
+
+
+## 响应示例
+### 成功示例
+```json
 {
     "code": 0,
     "message": null,
@@ -106,31 +201,6 @@ body（application/json） 参数：
     "empty": false,
     "notEmpty": true,
     "totalPages": 20
-}
-
-
-
-
-```
-
-## 响应参数
-
-参数名 | 类型 | 说明
--- | -- | --
-code | Integer | 结果编码
-data | JsonObject | 请求结果
-message | String | 请求结果说明
-traceId | String | 链路追踪ID
-
-## 响应示例
-
-### 成功示例
-```json
-{
-	"code": 0,
-	"message": "",
-	"data": "",
-	"traceId": "56bf81643292cd6a89ecde64ae00db13"
 }
 ```
 
