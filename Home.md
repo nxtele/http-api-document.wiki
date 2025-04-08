@@ -199,5 +199,5 @@ NXLINK
 
 AI Agent（对外api）
 * [查询AI Agent外呼](https://github.com/nxtele/http-api-document/wiki/AI-Agent%E5%A4%96%E5%91%BC)
-
+* [查询通话记录](https://github.com/nxtele/http-api-document/wiki/%E9%80%9A%E8%AF%9D%E8%AE%B0%E5%BD%95)
 
