@@ -198,3 +198,10 @@ PNS
 * [查询话机](https://github.com/nxtele/http-api-document/wiki/查询话机)
 * [WebRTC SDK使用说明](https://github.com/nxtele/http-api-document/wiki/WebCall-SDK-webrtc)
 <!--* [呼叫状态回调推送接口(V1.0)](https://github.com/nxtele/http-api-document/wiki/呼叫状态回调推送接口(V1.0))-->
+
+
+AI Agent（对外api）
+* [查询AI Agent外呼](https://github.com/nxtele/http-api-document/wiki/AI-Agent%E5%A4%96%E5%91%BC)
+* [查询通话记录](https://github.com/nxtele/http-api-document/wiki/%E9%80%9A%E8%AF%9D%E8%AE%B0%E5%BD%95)
+* [删除拨打](https://github.com/nxtele/http-api-document/wiki/%E5%88%A0%E9%99%A4%E6%8B%A8%E6%89%93)
+* [追加号码](https://github.com/nxtele/http-api-document/wiki/%E8%BF%BD%E5%8A%A0%E5%8F%B7%E7%A0%81)
