@@ -196,3 +196,8 @@ NXLINK
 * [查询话机](https://github.com/nxtele/http-api-document/wiki/查询话机)
 * [呼叫挂断原因解释](https://github.com/nxtele/http-api-document/wiki/呼叫挂断原因解释)
 <!--* [呼叫状态回调推送接口(V1.0)](https://github.com/nxtele/http-api-document/wiki/呼叫状态回调推送接口(V1.0))-->
+
+Ai Agent（对外api）
+* [查询ai外呼任务](https://github.com/nxtele/http-api-document/wiki/NXPhone话机使用说明)
+
+
