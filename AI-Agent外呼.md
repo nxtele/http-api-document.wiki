@@ -39,6 +39,7 @@ pageSize | integer | 是 | 10 | 每页大小，默认10，最大1000
 body（application/json） 参数：
 ```json
 
+
 {
     "code": 0,
     "message": null,
@@ -55,7 +56,6 @@ body（application/json） 参数：
             "saasUserId": 203,
             "userTaskId": "",
             "autoFlowId": 158,
-            "autoFlowName": null,
             "taskStatus": 5,
             "pauseReason": null,
             "taskName": "update_task_name_xxx1",
@@ -66,12 +66,6 @@ body（application/json） 参数：
             "shutdownAt": null,
             "startupBy": "",
             "routeId": "CJq6rtX2lg",
-            "zoneSecond": 3600,
-            "weekDay": "1,2,3,4,5,6",
-            "firstFifteen": "0,1,2,3,4,5,6,7,8,9,10,11",
-            "secondFifteen": "0,1,2,3,4,5,6,7,8,9,10,11",
-            "thirdFifteen": "0,1,2,3,4,5,6,7,8,9,10,11",
-            "fourthFifteen": "0,1,2,3,4,5,6,7,8,9,10,11",
             "maxCall": 0,
             "importType": 0,
             "funcFlag": 0,
@@ -81,7 +75,6 @@ body（application/json） 参数：
             "taskCallbackUrl": "",
             "createTs": 1731663717,
             "version": 2,
-            "lastUpdateTs": "2024-12-09T14:36:56",
             "statInfo": {
                 "id": 72,
                 "taskId": "52145b00-abc9-4a87-94c2-ed1e1e42ec1c",
@@ -98,7 +91,6 @@ body（application/json） 参数：
                 "manualFailCount": 0,
                 "createTs": 1731663717,
                 "version": 0,
-                "lastUpdateTs": "2024-11-15T17:41:51",
                 "answerRate": null,
                 "dialProgress": null,
                 "finishRate": null,
@@ -115,9 +107,6 @@ body（application/json） 参数：
     "notEmpty": true,
     "totalPages": 20
 }
-
-
-
 
 
 
