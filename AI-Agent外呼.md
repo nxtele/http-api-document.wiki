@@ -74,8 +74,6 @@ ext | Object | 扩展信息
 -- | -- | --
 id | Long | 参与id
 taskId | String | 任务id
-nxUserId | Long | 云平台用户id
-tenantId | Long | 中台租户id
 saasUserId | Long | saas用户id
 userTaskId | String | 用户定义的任务id
 autoFlowId | Long | 机器人id
@@ -146,8 +144,6 @@ avgManualDuration | Integer | 平均人工通话时长(秒) (转人工通话总�
         {
             "id": 74,
             "taskId": "52145b00-abc9-4a87-94c2-ed1e1e42ec1c",
-            "nxUserId": 7051,
-            "tenantId": 123,
             "saasUserId": 203,
             "userTaskId": "",
             "autoFlowId": 158,
