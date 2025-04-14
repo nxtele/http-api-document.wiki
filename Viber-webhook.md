@@ -30,6 +30,24 @@ rateType | String | 费率类型
 
 ### 回执示例
 
+
+#### success
+```json
+{
+    "status": "success",
+    "requestId": "f6a7d49946094857ae02812969a83056",
+    "code": 0,
+    "message": "Successfully sent.",
+    "sendTime": "2023-07-13 15:12:11",
+    "cost": {
+        "currency": "USD",
+        "localPrice": 29.89465,
+        "originalPrice": 4.1234,
+        "rateType": "Transactional"
+    }
+}
+```
+
 #### failed
 ```json
 {
