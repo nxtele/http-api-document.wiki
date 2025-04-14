@@ -12,7 +12,7 @@
 
 参数名 | 类型 | 说明
 -- | -- | --
-status | String | 回执状态（[failed](#failed)，[delivered](#delivered)，[seen](#seen)，[expired](#expired)）
+status | String | 回执状态（[success](#success)，[failed](#failed)，[delivered](#delivered)，[seen](#seen)，[expired](#expired)）
 requestId | String | 消息发送请求标识
 code | Number | 状态码（[状态码说明](#状态码说明)）
 message | String | 状态码信息
