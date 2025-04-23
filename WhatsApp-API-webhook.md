@@ -1846,6 +1846,31 @@ emoji| String | 是 | - | 表情 例如:"❤️"
 }
 ```
 
+### 模板状态变更
+```json
+{
+    "entry": [
+        {
+            "id": "2739396xxx62900",
+            "time": 17434xxx74,
+            "changes": [
+                {
+                    "value": {
+                        "message_template_id": 3598229xxxx00607,
+                        "message_template_name": "in_otp",
+                        "message_template_language": "id",
+                        "new_category": "UTILITY",
+                        "correct_category": "AUTHENTICATION"
+                    },
+                    "field": "template_category_update"
+                }
+            ]
+        }
+    ],
+    "object": "whatsapp_business_account"
+}
+```
+
 ## WABA账号更新
 
 ### 沙盒号码升级为验证帐户
