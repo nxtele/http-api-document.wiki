@@ -24,7 +24,7 @@
 -- | -- | -- | -- | --
 taskName | string | 否 | "营销任务-2023" | 任务名称
 taskStatus | integer | 否 | 1 | 任务状态：0-已删除，1-准备就绪，2-进行中，3-已完成，4-失败，5-已暂停，6-余额不足暂停
-createStartTime| string | 是 | 025-04-01 12:12:00| 开始时间yyyy-MM-dd HH:mm:ss
+createStartTime| string | 是 | 2025-04-01 12:12:00| 开始时间yyyy-MM-dd HH:mm:ss
 createEndTime| string | 是 | 2025-04-01 10:12:00| 结束时间 yyyy-MM-dd HH:mm:ss
 timeZone| string | 是 | UTC+8:00| 时区 UTC+8:00
 minCallsAnsweredRate | double | 否 | 50.0 | 最小接通率，范围0.0-100.0
