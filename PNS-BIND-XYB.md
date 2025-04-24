@@ -30,7 +30,7 @@
 | customerBindId          | 否  | string | 客户自定义的绑定id（由客户决定，需要保证唯一)                  |
 | delayedGetY             | 否  | boolean | 延迟分配y号码,默认false         |  
 | customerUserId          | 是  | string  | 客户的用户唯一标识或用户的设备id                               |
-| businessId              | 否  | string  | 业务id                                                   |
+| businessId              | 是  | string  | 应用key                                                   |
 | recoding                | 否  | boolean    | 其他标识,比特组合,默认false                        |
 | bindExpireSecond        | 是  | int   | api绑定过期时间，单位秒                              |
 | bindExpireStrategy      | 否 | int   |  api绑定过期策略,0:默认,1:重置, 2:顺延。缺省值为0            |
