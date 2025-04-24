@@ -1849,25 +1849,17 @@ emoji| String | 是 | - | 表情 例如:"❤️"
 ### 模板状态变更
 ```json
 {
-    "entry": [
-        {
-            "id": "2739396xxx62900",
-            "time": 17434xxx74,
-            "changes": [
-                {
-                    "value": {
-                        "message_template_id": 3598229xxxx00607,
-                        "message_template_name": "in_otp",
-                        "message_template_language": "id",
-                        "new_category": "UTILITY",
-                        "correct_category": "AUTHENTICATION"
-                    },
-                    "field": "template_category_update"
-                }
-            ]
-        }
-    ],
-    "object": "whatsapp_business_account"
+    "field": "template_category_update",
+    "value": {
+        "business_phone": "1850xxx8399",
+        "previous_category": "UTILITY",
+        "message_template_id": "109038xxx50925",
+        "message_template_language": "zh_CN",
+        "message_template_name": "test_service_1",
+        "new_category": "MARKETING",
+        "time": 1745385279,
+        "wabaId": "10903xxx250925"
+    }
 }
 ```
 
