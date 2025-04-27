@@ -1,6 +1,6 @@
 # AI Agent外呼
 查询AI Agent外呼任务
-- URL：`https://xxxxxxxx/openapi/aigent/call/task/page`
+- URL：`https://xxxxxxxx/openapi/aiagent/call/task/page`
 - Method：`GET`
 - Content-Type：`application/json`
 - 需要鉴权：`是`
@@ -39,7 +39,7 @@ pageSize | integer | 是 | 10 | 每页大小，默认10，最大1000
 ### 请求示例
  参数拼接：
 ```
-https://xxxx/openapi/aigent/call/task/page?createStartTime=2025-04-02 00:00:00&createEndTime=2025-04-02 23:59:59&minCallsAnsweredRate=&maxCallsAnsweredRate=&minTaskTotalQuantity=&maxTaskTotalQuantity=&pageNumber=1&pageSize=10&timeZone=UTC+08:00
+https://xxxx/openapi/aiagent/call/task/page?createStartTime=2025-04-02 00:00:00&createEndTime=2025-04-02 23:59:59&minCallsAnsweredRate=&maxCallsAnsweredRate=&minTaskTotalQuantity=&maxTaskTotalQuantity=&pageNumber=1&pageSize=10&timeZone=UTC+08:00
 
 ```
 
