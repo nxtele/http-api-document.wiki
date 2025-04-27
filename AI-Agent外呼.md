@@ -1,6 +1,6 @@
 # AI Agent外呼
 查询AI Agent外呼任务
-- URL：`https://xxxxxxxx/nxai/openapi/call/task/page`
+- URL：`https://xxxxxxxx/openapi/aigent/call/task/page`
 - Method：`GET`
 - Content-Type：`application/json`
 - 需要鉴权：`是`
