@@ -196,6 +196,16 @@ avgManualDuration | Integer | 平均人工通话时长(秒) (转人工通话总�
 }
 ```
 
+错误码  
+
+值 | 说明
+-- | --
+1001 | Authentication failed (missing public parameters)
+1002 | Authentication failed (parameter error)
+1003 | Authentication failed (invalid signature)
+1004 | Authentication failed (timestamp expired)
+1005 | Authentication failed (insufficient authority)
+20000| Business Error
 
 
 
