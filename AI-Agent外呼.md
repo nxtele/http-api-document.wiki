@@ -1,6 +1,6 @@
 # AI Agent外呼
 查询AI Agent外呼任务
-- URL：`https://xxxxxxxx/openapi/aiagent/call/task/page`
+- URL：`https://api-westus.nxlink.ai/openapi/aiagent/call/task/page`
 - Method：`GET`
 - Content-Type：`application/json`
 - 需要鉴权：`是`
@@ -24,8 +24,8 @@
 -- | -- | -- | -- | --
 taskName | string | 否 | "营销任务-2023" | 任务名称
 taskStatus | integer | 否 | 1 | 任务状态：1-准备就绪，2-进行中，3-已完成，4-失败，5-已暂停，6-余额不足暂停
-createStartTime| string | 是 | 2025-04-01 12:12:00| 开始时间yyyy-MM-dd HH:mm:ss
-createEndTime| string | 是 | 2025-04-01 10:12:00| 结束时间 yyyy-MM-dd HH:mm:ss
+createStartTime| string | 否 | 2025-04-01 12:12:00| 开始时间yyyy-MM-dd HH:mm:ss
+createEndTime| string | 否 | 2025-04-01 10:12:00| 结束时间 yyyy-MM-dd HH:mm:ss
 timeZone| string | 是 | UTC+8:00| 时区 UTC+8:00
 minCallsAnsweredRate | double | 否 | 50.0 | 最小接通率，范围0.0-100.0
 maxCallsAnsweredRate | double | 否 | 100.0 | 最大接通率，范围0.0-100.0
@@ -39,7 +39,7 @@ pageSize | integer | 是 | 10 | 每页大小，默认10，最大1000
 ### 请求示例
  参数拼接：
 ```
-https://xxxx/openapi/aiagent/call/task/page?createStartTime=2025-04-02 00:00:00&createEndTime=2025-04-02 23:59:59&minCallsAnsweredRate=&maxCallsAnsweredRate=&minTaskTotalQuantity=&maxTaskTotalQuantity=&pageNumber=1&pageSize=10&timeZone=UTC+08:00
+https://api-westus.nxlink.ai/openapi/aiagent/call/task/page?createStartTime=2025-04-02 00:00:00&createEndTime=2025-04-02 23:59:59&minCallsAnsweredRate=&maxCallsAnsweredRate=&minTaskTotalQuantity=&maxTaskTotalQuantity=&pageNumber=1&pageSize=10&timeZone=UTC+08:00
 
 ```
 
