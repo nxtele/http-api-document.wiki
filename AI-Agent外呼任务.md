@@ -138,7 +138,7 @@ avgManualDuration | Integer | 平均人工通话时长(秒) (转人工通话总�
 {
     "code": 0,
     "message": "success",
-    "traceId": "3287f5aa-b8db-4dd7-97b0-03fabac2f4c7"",
+    "traceId": "3287f5aa-b8db-4dd7-97b0-03fabac2f4c7",
     "total": 20,
     "pageNumber": 1,
     "pageSize": 10,
