@@ -105,7 +105,7 @@ statInfo | Object | 统计信息
 
 参数名 | 类型 | 说明
 -- | -- | --
-id | Long | 参与id
+id | Long | id
 taskId | String | 任务id
 autoFlowId | Long | 机器人id
 answerOrderCount | Integer | 接通订单数，订单结束时统计
@@ -119,8 +119,6 @@ manualElapsed | Integer | 转人工通话总时长，秒
 manualAnswerCount | Integer | 转人工接听通话数量
 manualFailCount | Integer | 转人工失败通话数量
 createTs | Long | 创建秒级时间戳
-version | Integer | 数据版本
-lastUpdateTs | String | 最后一次更新时间
 answerRate | String | 接通率 (已接通通话数/总通话数)
 dialProgress | String | 外呼进度 (已拨打订单数/总订单数)
 finishRate | String | 完成率 (完成订单数/总订单数)
