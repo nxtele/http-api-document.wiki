@@ -74,9 +74,8 @@ list | Array | 任务列表
 
 参数名 | 类型 | 说明
 -- | -- | --
-id | Long | 参与id
+id | Long | id
 taskId | String | 任务id
-saasUserId | Long | saas用户id
 userTaskId | String | 用户定义的任务id
 autoFlowId | Long | 机器人id
 autoFlowName | String | 机器人名称
@@ -98,8 +97,6 @@ strategyId | String | 策略id
 agentGroupId | String | 坐席组id
 taskCallbackUrl | String | 回调url
 createTs | Long | 创建秒级时间戳
-version | Integer | 数据版本
-lastUpdateTs | String | 最后一次更新时间
 orderMaxCall | Long | 拨打次数
 replayInterval | Long | 重播时间
 statInfo | Object | 统计信息
