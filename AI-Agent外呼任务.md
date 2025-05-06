@@ -162,7 +162,6 @@ avgManualDuration | Integer | 平均人工通话时长(秒) (转人工通话总�
             "agentGroupId": "",
             "taskCallbackUrl": "",
             "createTs": 1731663717,
-            "version": 2,
             "statInfo": {
                 "id": 72,
                 "taskId": "52145b00-abc9-4a87-94c2-ed1e1e42ec1c",
@@ -178,7 +177,6 @@ avgManualDuration | Integer | 平均人工通话时长(秒) (转人工通话总�
                 "manualAnswerCount": 0,
                 "manualFailCount": 0,
                 "createTs": 1731663717,
-                "version": 0,
                 "answerRate": null,
                 "dialProgress": null,
                 "finishRate": null,
