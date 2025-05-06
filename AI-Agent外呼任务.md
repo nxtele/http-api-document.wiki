@@ -12,9 +12,9 @@
 
 | **参数名** | **类型** | **必选** | **示例值**               | **说明**                                                 |
 | ------------ | ------------ | ------------ | -------------------------------- | ------------------------------------------------------------ |
-| accessKey    | String       | 是           | nx-6230339248928541113-2133      | 用户身份标识                                                 |
+| accessKey    | String       | 是           | AK-6230339248928541113-2133      | 用户身份标识                                                 |
 | ts           | String       | 是           | 1655710885431                    | 当前请求的时间戳（单位是毫秒），牛信服务端允许用户端请求最大时间误差为60秒 |
-| bizType      | String       | 是           | 1                                | 业务类型，取固定值“1”                      |
+| bizType      | String       | 是           | 100                                | 业务类型，取固定值“100”                      |
 | action       | String       | 是           | nxai                               | 业务操作，取固定值“nxai”                     |
 | sign         | String       | 是           | 6e9506557d1f289501d333ee2c365826 | API入参参数签名 查看公共约定 |
 
@@ -40,7 +40,7 @@ pageSize | integer | 是 | 10 | 每页大小，默认10，最大1000
  请求body：
 ```
 {
-  "createStartTime": "2025-04-02 00:00:00",
+  "createStartTime": "2025-01-02 00:00:00",
   "createEndTime": "2025-04-02 23:59:59",
   "minCallsAnsweredRate": "",
   "maxCallsAnsweredRate": "",
@@ -137,8 +137,8 @@ avgManualDuration | Integer | 平均人工通话时长(秒) (转人工通话总�
 ```json
 {
     "code": 0,
-    "message": null,
-    "traceId": null,
+    "message": "success",
+    "traceId": "3287f5aa-b8db-4dd7-97b0-03fabac2f4c7"",
     "total": 20,
     "pageNumber": 1,
     "pageSize": 10,
