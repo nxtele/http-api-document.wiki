@@ -1,7 +1,7 @@
 # AI Agent外呼
 查询AI Agent外呼任务
 - URL：`https://api-westus.nxlink.ai/openapi/aiagent/call/task/page`
-- Method：`GET`
+- Method：`POST`
 - Content-Type：`application/json`
 - 需要鉴权：`是`
 
@@ -37,9 +37,19 @@ pageSize | integer | 是 | 10 | 每页大小，默认10，最大1000
 
 
 ### 请求示例
- 参数拼接：
+ 请求body：
 ```
-https://api-westus.nxlink.ai/openapi/aiagent/call/task/page?createStartTime=2025-04-02 00:00:00&createEndTime=2025-04-02 23:59:59&minCallsAnsweredRate=&maxCallsAnsweredRate=&minTaskTotalQuantity=&maxTaskTotalQuantity=&pageNumber=1&pageSize=10&timeZone=UTC+08:00
+{
+  "createStartTime": "2025-04-02 00:00:00",
+  "createEndTime": "2025-04-02 23:59:59",
+  "minCallsAnsweredRate": "",
+  "maxCallsAnsweredRate": "",
+  "minTaskTotalQuantity": "",
+  "maxTaskTotalQuantity": "",
+  "pageNumber": 1,
+  "pageSize": 10,
+  "timeZone": "UTC+08:00"
+}
 
 ```
 
@@ -56,13 +66,9 @@ code | Integer | 结果编码
 message | String | 请求结果说明
 traceId | String | 链路追踪ID
 total | Integer | 总记录数
-page_number | Integer | 当前页码
-page_size | Integer | 每页大小
+pageNumber | Integer | 当前页码
+pageSize | Integer | 每页大小
 list | Array | 任务列表
-empty | Boolean | 是否为空列表
-notEmpty | Boolean | 是否非空列表
-totalPages | Integer | 总页数
-ext | Object | 扩展信息
 
 ### list元素
 
@@ -134,8 +140,8 @@ avgManualDuration | Integer | 平均人工通话时长(秒) (转人工通话总�
     "message": null,
     "traceId": null,
     "total": 20,
-    "page_number": 1,
-    "page_size": 10,
+    "pageNumber": 1,
+    "pageSize": 10,
     "list": [
         {
             "id": 74,
@@ -188,11 +194,7 @@ avgManualDuration | Integer | 平均人工通话时长(秒) (转人工通话总�
             "orderMaxCall": null,
             "replayInterval": null
         }  
-    ],
-    "ext": null,
-    "empty": false,
-    "notEmpty": true,
-    "totalPages": 20
+    ]
 }
 ```
 
