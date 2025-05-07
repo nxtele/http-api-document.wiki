@@ -29,8 +29,8 @@ createEndTime| string | 否 | 2025-04-01 10:12:00| 结束时间 yyyy-MM-dd HH:mm
 timeZone| string | 是 | UTC+8:00| 时区 UTC+8:00
 minCallsAnsweredRate | double | 否 | 50.0 | 最小接通率，范围0.0-100.0
 maxCallsAnsweredRate | double | 否 | 100.0 | 最大接通率，范围0.0-100.0
-minTaskTotalQuantity | integer | 否 | 100 | 最小任务总量
-maxTaskTotalQuantity | integer | 否 | 1000 | 最大任务总量
+minTaskTotalQuantity | integer | 否 | 100 | 最小客户数
+maxTaskTotalQuantity | integer | 否 | 1000 | 最大客户数
 pageNumber | integer | 是 | 1 | 页码，默认1
 pageSize | integer | 是 | 10 | 每页大小，默认10，最大1000
 
