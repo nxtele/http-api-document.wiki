@@ -169,6 +169,7 @@ Super Message API
 
 
 PNS
+* [绑定模式说明](https://github.com/nxtele/http-api-document/wiki/PNS-MODEL-DESCTIPTION)
 * [绑定axb模式](https://github.com/nxtele/http-api-document/wiki/PNS-BIND-AXB)
 * [绑定axyb模式](https://github.com/nxtele/http-api-document/wiki/PNS-BIND-AXYB)
 * [绑定xyb模式](https://github.com/nxtele/http-api-document/wiki/PNS-BIND-XYB)
