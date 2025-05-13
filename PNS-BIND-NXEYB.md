@@ -35,7 +35,7 @@
 | customerBindId          | 否  | string | 客户自定义的绑定id（由客户决定，需要保证唯一），可为空                  |
 | businessId              | 是| string | 应用key                                                  |
 | recoding                    | 否  | boolean | 其他标识,默认false                        |
-| bindExpireSecond            | 是  | int | 过期秒数                              |
+| bindExpireSecond            | 是  | int | 绑定关系过期秒数,默认7200s                              |
 | ext                         |否  | string | 自定义字段,会在话单时透传          |
 
 
