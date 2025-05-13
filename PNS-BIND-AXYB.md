@@ -36,7 +36,7 @@
 | delayedGetY             | 否  | boolean | 延迟分配y号码,默认false         |  
 | businessId              | 是  | string  | 应用key                                                  |
 | recoding                | 否  | boolean    | 默认值为false                    |
-| bindExpireSecond        | 是  | int | 过期秒数                              |
+| bindExpireSecond        | 是  | int | 绑定关系过期秒数,默认7200s                              |
 | ext                     | 否  | string | 自定义字段,会在话单时透传          |
 
 
