@@ -51,7 +51,7 @@ data返回参数详情：
 | 参数名 | 类型   | 说明                            |
 | ------ | ------ | ------------------------------- |
 | bindId | string | 绑定id                          |
-| didX    | string | pns的绑定虚拟号码               |
+| didX    | string | 绑定的x号码                    |
 | extensionX    | string | x号码的分机号(4位)               |
 
 
