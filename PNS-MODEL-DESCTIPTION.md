@@ -1,7 +1,7 @@
 ## 模式说明
 
 ### AX模式
-<img src="[path/to/your/image.jpg](https://github.com/nxtele/http-api-document/blob/main/ax_process.png)" width="200">
+<img src="https://github.com/nxtele/http-api-document/blob/main/ax_process.png" width="200">
 ![AX流程图](https://github.com/nxtele/http-api-document/blob/main/ax_process.png)
 - **呼叫体验**: 为A号码绑定一个隐私号码X,任何用户B都可以通过拨打X联系到A。A、B双方真实号码均被隐藏。
 - **模式约束**: 该模式不支持A拨打X，且X号码只能被一个号码绑定。
