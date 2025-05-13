@@ -47,6 +47,7 @@
 <img src="https://github.com/nxtele/http-api-document/blob/main/nxeyb_process.png" title="NXEYB模式流程" width="600">
 
 - **呼叫体验**: 绑定时只形成XEB关系，任意用户A可通过拨打X，输入E后，系统自动分配Y，接通B，显号Y，形成AXEYB。例如: A1拨打X,输入E后,Y1呼通B，新增A1XEY1B关系，B回拨时,拨打Y1,X呼通A1,显号X;  A2拨打X,输入E后,Y2呼通B，新增A2XEY2B，B回拨时,拨打Y2,X呼通A2,显号X。A、B双方真实号码均被隐藏。
+- **模式约束**: XE不能重复，YB不能重复
 - **绑定数量**: 可绑定次数为3000。
 - **延迟分配**: 该模式Y只能呼入时分配。无法在绑定时分配Y。
 - **主叫未知**: 该模式A仅能通过呼入X时绑定。
