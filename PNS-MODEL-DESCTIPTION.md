@@ -56,8 +56,8 @@
 ### XYB模式
 <img src="https://github.com/nxtele/http-api-document/blob/main/xyb_process.png" title="XYB模式流程" width="600">
 
-- **呼叫体验**: X号码只允许存在一个XYB绑定关系中,等有用户A呼入X号,Y呼通B,显号Y,XYB形成了AXYB时，X号码才允许存在其他的XYB关系。B回拨时,拨打Y,X呼通A,显号X。A、B双方真实号码均被隐藏。
-- **模式约束**: 当X号码是被绑定XYB时,X号码将不在允许其他号码绑定。等有用户A呼入X号,XYB形成了AXYB时，X号码才允许其他号码进行绑定。该模式有个扩展参数customerUserId(客户用户唯一标识),customerUserIdX不能重复,YB不能重复。
+- **呼叫体验**: 绑定时只有XYB,首次拨打X的用户A将被绑定形成AXYB。Y呼通B,显号Y。B回拨时,拨打Y,X呼通A,显号X。A、B双方真实号码均被隐藏。
+- **模式约束**:  X号码只允许存在一个XYB绑定关系中，等有用户A呼入X号,XYB形成了AXYB时，X号码才允许存在其他的XYB关系。该模式有个扩展参数customerUserId(客户用户唯一标识),customerUserIdX不能重复，YB不能重复。
 - **绑定数量**: 可绑定次数为3000。
 - **延迟分配**: 可在有号码呼入X时，再延迟分配Y。
 - **主叫未知**: 该模式A仅能通过呼入X时绑定，且只有在首次呼入。例如: 已有绑定关系XYB。此时A1拨打X,通话正常。XYB变成了A1XYB关系。A2在A1后拨打X，将提示绑定关系不存在。
