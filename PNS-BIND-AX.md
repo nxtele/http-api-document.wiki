@@ -26,15 +26,15 @@
 
 - #### Body 参数
 
-| 参数名                  | 必填 | 类型   | 说明                                            |
-| ----------------------- |----| ------ |-----------------------------------------------|
-| phoneA                  | 是  | string | A的号码                           |
-| didX         | 否  | string | 预期绑定的X号码，须与A、X号码的国码保持一致，有值时选择固定DID，无值时随机选择DID |
-| customerBindId          | 否  | string | 客户自定义的绑定id（由客户决定，需要保证唯一,系统会根据该字段做幂等），可为空                  |
-| businessId              | 是 | string | 应用key                                                  |
-| recoding                    | 否  | boolean | 是否录音,默认false                        |
-| bindExpireSecond            | 是  | int | 绑定关系的过期时间(单位秒)                          |
-| ext                         |否  | string | 自定义字段,会在话单时透传          |
+| 参数名                  | 必填 | 类型    | 说明                                            |
+| ----------------------- |---- | ------- |-----------------------------------------------|
+| phoneA                  | 是  | string  | A的号码                           |
+| didX                    | 否  | string  | 预期绑定的X号码，须与A、X号码的国码保持一致，有值时选择固定DID，无值时随机选择DID |
+| customerBindId          | 否  | string  | 客户自定义的绑定id（由客户决定，需要保证唯一,系统会根据该字段做幂等），可为空                  |
+| businessId              | 是  | string  | 应用key                                                  |
+| recoding                | 否  | boolean | 是否录音,默认false                        |
+| bindExpireSecond        | 是  | int     | 绑定关系的过期时间(单位秒),默认7200s                          |
+| ext                     |否   | string  | 自定义字段,会在话单时透传          |
 
 
 ### 返回参数说明
