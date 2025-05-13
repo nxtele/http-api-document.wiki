@@ -56,7 +56,7 @@ data返回参数详情：
 | bindId | string | 绑定id                          |
 | didX    | string | 绑定的x号码               |
 | didY    | string | 绑定的y号码               |
-| extensionX    | string | x号码的分机号           |
+| extensionX    | string | x号码的分机号(4位)           |
 
 
 
