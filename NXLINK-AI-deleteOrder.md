@@ -1,4 +1,4 @@
-
+在任务中删除号码名单
 
 - URL：`https://api-westus.nxlink.ai/openapi/aiagent/order/delete`
 - Method：`POST`

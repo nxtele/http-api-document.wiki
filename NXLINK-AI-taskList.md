@@ -1,4 +1,5 @@
-查询AI Agent外呼任务
+查询外呼任务列表
+
 - URL：`https://api-westus.nxlink.ai/openapi/aiagent/task/list`
 - Method：`POST`
 - Content-Type：`application/json`

@@ -197,10 +197,9 @@ NXLINK
 * [呼叫挂断原因解释](https://github.com/nxtele/http-api-document/wiki/呼叫挂断原因解释)
 <!--* [呼叫状态回调推送接口(V1.0)](https://github.com/nxtele/http-api-document/wiki/呼叫状态回调推送接口(V1.0))-->
 
-AI Agent（对外api）
-* [查询AI Agent外呼任务](https://github.com/nxtele/http-api-document/wiki/%E6%9F%A5%E8%AF%A2AI%20Agent%E5%A4%96%E5%91%BC%E4%BB%BB%E5%8A%A1)
-* [查询通话记录](https://github.com/nxtele/http-api-document/wiki/%E6%9F%A5%E8%AF%A2%E9%80%9A%E8%AF%9D%E8%AE%B0%E5%BD%95)
-* [删除拨打](https://github.com/nxtele/http-api-document/wiki/%E5%88%A0%E9%99%A4%E6%8B%A8%E6%89%93)
-* [追加号码](https://github.com/nxtele/http-api-document/wiki/%E8%BF%BD%E5%8A%A0%E5%8F%B7%E7%A0%81)
-* [通话记录回调](https://github.com/nxtele/http-api-document/wiki/%E9%80%9A%E8%AF%9D%E8%AE%B0%E5%BD%95%E5%9B%9E%E8%B0%83)
-
+AI Agent
+* [查询外呼任务列表](https://github.com/nxtele/http-api-document/wiki/NXLINK-AI-taskList)
+* [查询外呼记录](https://github.com/nxtele/http-api-document/wiki/NXLINK-AI-callList)
+* [删除号码名单](https://github.com/nxtele/http-api-document/wiki/NXLINK-AI-deleteOrder)
+* [任务追加号码](https://github.com/nxtele/http-api-document/wiki/NXLINK-AI-callAppend)
+* [通话记录回调](https://github.com/nxtele/http-api-document/wiki/NXLINK-AI-callback)
