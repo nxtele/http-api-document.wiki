@@ -112,6 +112,7 @@ WhatsApp
 * [查询号码信息](https://github.com/nxtele/http-api-document/wiki/WhatsApp-API-getPhone)
 * [查询消息模板](https://github.com/nxtele/http-api-document/wiki/WhatsApp-API-getTemplate)
 * [创建消息模板](https://github.com/nxtele/http-api-document/wiki/WhatsApp-API-createTemplate)
+* [异步创建消息模板](https://github.com/nxtele/http-api-document/wiki/WhatsApp-API-createTemplateAsync)
 * [编辑消息模板](https://github.com/nxtele/http-api-document/wiki/WhatsApp-API-updateTemplate)
 * [删除消息模板](https://github.com/nxtele/http-api-document/wiki/WhatsApp-API-deleteTemplate)
 * [上传模板示例文件](https://github.com/nxtele/http-api-document/wiki/WhatsApp-API-uploadTemplateFile)
