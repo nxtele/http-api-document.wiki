@@ -30,7 +30,7 @@ messaging_product | String | 是 | whatsapp | 发送消息的通道，应用于W
 recipient_type | String | 是 | individual | 消息接收方类型，应用于WhatsApp消息的发送时，值必须为“individual”
 to | String | 是 | 86158xxxx1795 | 消息接收方的WhatsApp号码，需要带国码。如86158xxxx1795
 category| String | 否 | AUTHENTICATION | 模板类型, AUTHENTICATION 或者 UTILITY  为空则默认为AUTHENTICATION 
-content| String | 是 | 189384 | 发送的消息验证码内容，4-6个连续的数字，如果有其他字符，则会提取验证码
+content| String | 是 | 189384 | 发送的消息验证码内容，4-8个连续的数字，如果有其他字符，则会提取验证码
 language_code| String | 是 | en| 使用指定的模板语言进行发送
 cus_message_id | String | 否 | wamid.HBgLODUyNTUzMTE3MDUVAgARGBI | 自定义消息id，将会在提交消息成功<br>和消息状态回调里作为消息id返回，请保持全局唯一
 dr_webhook | String | 否 | https://test.com/webhook| 消息状态回调会优先推送到该地址，<br>不填则推送到应用webhook上，webhook接口返回的http状态码必须为200
