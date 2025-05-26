@@ -111,6 +111,7 @@ DID号码
 
 WhatsApp
 * [发送消息](https://github.com/nxtele/http-api-document/wiki/WhatsApp-API-mt)
+* [发送otp消息](https://github.com/nxtele/http-api-document/wiki/WhatsApp-API-otp)
 * [webhook](https://github.com/nxtele/http-api-document/wiki/WhatsApp-API-webhook)
 * [标记入站消息已读](https://github.com/nxtele/http-api-document/wiki/WhatsApp-API-markMessageAsRead)
 * [上传媒体文件](https://github.com/nxtele/http-api-document/wiki/WhatsApp-API-uploadMedia)
