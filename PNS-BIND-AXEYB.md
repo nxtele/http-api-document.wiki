@@ -35,6 +35,7 @@
 | customerBindId          | 否  | string | 客户自定义的绑定id（由客户决定，需要保证唯一），可为空                  |
 | businessId              | 是 | string | 应用key                                                  |
 | recording                    | 否  | boolean | 其他标识,默认false                        |
+| delayedGetY             | 否  | boolean | 延迟分配y号码,默认false                         |  
 | bindExpireSecond            | 是  | int | 过期秒数，默认7200s                            |
 | ext                         |否  | string | 自定义字段,会在话单时透传          |
 
