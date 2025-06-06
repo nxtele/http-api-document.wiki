@@ -31,7 +31,6 @@
 | ----------------------- |----| ------ |-----------------------------------------------|
 | phoneB                  | 是  | string | B的号码                           |
 | didX         | 否  | string | 预期绑定的X号码，须与B号码的国码保持一致，有值时选择固定DID，无值时随机选择DID |
-| didY         | 否  | string | 预期绑定的Y号码，须与B号码的国码保持一致，有值时选择固定DID，无值时随机选择DID |
 | customerBindId          | 否  | string | 客户自定义的绑定id（由客户决定，需要保证唯一），可为空                  |
 | businessId              | 是| string | 应用key                                                  |
 | recording                    | 否  | boolean | 其他标识,默认false                        |
