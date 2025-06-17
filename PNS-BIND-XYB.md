@@ -30,7 +30,7 @@
 | 参数名                  | 必填 | 类型   | 说明                                            |
 | ----------------------- |----| ------  |-----------------------------------------------|
 | businessId              | 是  | string  | 应用key                                                   |
-| phoneB                  | 是  | string | B的号码                          |
+| phoneB                  | 是  | string | B的号码，号码格式:需要带国码前缀                           |
 | bindExpireSecond        | 是  | int   | api绑定过期时间，单位秒,默认7200s                              |
 | customerUserId          | 是  | string  | 客户的用户唯一标识或用户的设备id                               |
 | didX                    | 否  | string | 预期绑定的X号码，有值时选择固定DID，无值时随机选择DID |
