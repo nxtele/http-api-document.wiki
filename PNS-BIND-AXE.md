@@ -35,6 +35,8 @@
 | recording                    | 否  | boolean | 是否录音,默认false                        |
 | bindExpireSecond            | 是  | int | 绑定关系的过期时间(单位秒),默认7200s                          |
 | ext                         |否  | string | 自定义字段,会在话单时透传          |
+| iso2X                   |否   | string  | didX的iso2, 当didX没有传时，该值可以指定didX的方向            |
+
 
 
 ### 返回参数说明
