@@ -28,13 +28,13 @@
 
 | 参数名                  | 必填 | 类型   | 说明                                            |
 | ----------------------- |----| ------ |-----------------------------------------------|
+| businessId              | 是 | string | 应用key                                                  |
 | phoneA                  | 是  | string | A的号码                           |
 | phoneB                  | 是  | string | B的号码                            |
+| bindExpireSecond            | 是  | int | 绑定关系的过期时间(单位秒),默认7200s                      |
 | didX         | 否  | string | 预期绑定的X号码，有值时选择固定DID，无值时随机选择DID |
 | customerBindId          | 否  | string | 客户自定义的绑定id（由客户决定，需要保证唯一,系统会根据该字段做幂等），可为空                  |
-| businessId              | 是 | string | 应用key                                                  |
 | recording                    | 否  | boolean | 是否录音,默认false                                  |
-| bindExpireSecond            | 是  | int | 绑定关系的过期时间(单位秒),默认7200s                      |
 | ext                         |否  | string | 自定义字段,会在话单时透传          |
 | iso2X                   |否   | string  | didX的iso2, 当didX没有传时，该值可以指定didX的方向            |
 
