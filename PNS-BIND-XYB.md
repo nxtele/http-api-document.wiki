@@ -29,15 +29,15 @@
 
 | 参数名                  | 必填 | 类型   | 说明                                            |
 | ----------------------- |----| ------  |-----------------------------------------------|
+| businessId              | 是  | string  | 应用key                                                   |
 | phoneB                  | 是  | string | B的号码                          |
+| bindExpireSecond        | 是  | int   | api绑定过期时间，单位秒,默认7200s                              |
+| customerUserId          | 是  | string  | 客户的用户唯一标识或用户的设备id                               |
 | didX                    | 否  | string | 预期绑定的X号码，有值时选择固定DID，无值时随机选择DID |
 | didY                    | 否  | string | 预期绑定的y号码，有值时选择固定DID，无值时随机选择DID |
 | customerBindId          | 否  | string | 客户自定义的绑定id（由客户决定，需要保证唯一)                  |
 | delayedGetY             | 否  | boolean | 延迟分配y号码,默认false         |  
-| customerUserId          | 是  | string  | 客户的用户唯一标识或用户的设备id                               |
-| businessId              | 是  | string  | 应用key                                                   |
 | recording                | 否  | boolean    | 其他标识,比特组合,默认false                        |
-| bindExpireSecond        | 是  | int   | api绑定过期时间，单位秒,默认7200s                              |
 | bindExpireStrategy      | 否 | int   |  api绑定过期策略,0:默认,1:重置, 2:顺延。缺省值为0            |
 | callInExpireSecond      | 否 | int   |  号码a呼入绑定过期时间，单位秒
 | callInExpireStrategy    | 否 | int   |  号码a呼入绑定过期策略,0:默认,1:重置,2:顺延。缺省值为0 |
