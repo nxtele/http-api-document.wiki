@@ -28,15 +28,15 @@
 
 | 参数名                  | 必填 | 类型   | 说明                                            |
 | ----------------------- |----| ------  |-----------------------------------------------|
+| businessId              | 是  | string  | 应用key                                                  |
 | phoneA                  | 是  | string | A的号码                         |
 | phoneB                  | 是  | string | B的号码                         |
+| bindExpireSecond        | 是  | int | 绑定关系过期秒数,默认7200s                              |
 | didX                    | 否  | string | 预期绑定的X号码 |
 | didY                    | 否  | string | 预期绑定的y号码 |
 | customerBindId          | 否  | string | 客户自定义的绑定id（由客户决定，需要保证唯一)                  |
 | delayedGetY             | 否  | boolean | 延迟分配y号码,默认false         |  
-| businessId              | 是  | string  | 应用key                                                  |
 | recording                | 否  | boolean    | 默认值为false                    |
-| bindExpireSecond        | 是  | int | 绑定关系过期秒数,默认7200s                              |
 | ext                     | 否  | string | 自定义字段,会在话单时透传          |
 | iso2X                   |否   | string  | didX的iso2, 当didX没有传时，该值可以指定didX的方向            |
 | iso2Y                   |否   | string  | didY的iso2, 当didY没有传时，该值可以指定didY的方向            |
