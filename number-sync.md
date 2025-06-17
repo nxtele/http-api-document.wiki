@@ -43,7 +43,6 @@
     "phone": "234800001xxxxx",
     "batchNo": "700265316182",
     "checkLevel": 1,
-    "drUrl": "http://my.callback.url/test",
     "appkey": "a1b2c3d4"
 }
 ```
@@ -55,11 +54,19 @@
     "code": 0,
     "message": "Success",
     "data": {
-        "requestId": "309b8fb7ce694391a17aa35f5b512209",
-        "batchNo": "101813108534",
-        "failNumber": []
-    },
-    "traceId": "e8e81d8209164cde9ca509a5c3f241f1"
+        "requestId": "03afb3160b974b8f848f1162512de05f",
+        "batchNo": "801954138129",
+        "basic": {
+            "phone": "8523xxx83",
+            "country": "HK",
+            "numberType": "others",
+            "operator": "US OP"
+        },
+        "cost": {
+            "price": 2.12,
+            "currency": "USD"
+        }
+    }
 }
 ```
 
@@ -139,7 +146,3 @@ requestId= uuid 或者 requestId= uuid-6位递增码<br>
 | -1   | Failure                                           |
 
 
-### 回调（Webhook）
-请求成功之后，NXCLOUD会排队进行检测，检测结果通过异步推送的方式推到回调地址，回调地址可以通过提交API指定，或者在平台统一配置。
-回调协议请参考:
-* [号码检测回调](https://github.com/nxtele/http-api-document/wiki/Number-Check-API-callback)
