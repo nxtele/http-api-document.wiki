@@ -29,8 +29,8 @@
 | 参数名                  | 必填 | 类型   | 说明                                            |
 | ----------------------- |----| ------  |-----------------------------------------------|
 | businessId              | 是  | string  | 应用key                                                  |
-| phoneA                  | 是  | string | A的号码                         |
-| phoneB                  | 是  | string | B的号码                         |
+| phoneA                  | 是  | string | A的号码，号码格式:需要带国码前缀                          |
+| phoneB                  | 是  | string | B的号码，号码格式:需要带国码前缀                          |
 | bindExpireSecond        | 是  | int | 绑定关系过期秒数,默认7200s                              |
 | didX                    | 否  | string | 预期绑定的X号码，有值时选择固定DID，无值时随机选择DID    |
 | didY                    | 否  | string | 预期绑定的y号码，有值时选择固定DID，无值时随机选择DID   |
