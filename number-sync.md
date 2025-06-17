@@ -113,11 +113,6 @@
 | number| string  |错误号码  |
 | code| integer| 错误号码对应的错误原因code        |
 
-requestId= uuid 或者 requestId= uuid-6位递增码<br>
-请求返回的requestId和回执接口返回的requestId说明<br>
-如果一个批次中只有一个号码  则请求返回的requestId和回执接口返回的requestId相同<br>
-如果一个批次中有多个号码  则请求返回的requestId= uuid，回执接口返回的 requestId= uuid-6位递增码 [通过-拼接]<br>
-
 
  **失败返回** 
 
