@@ -32,8 +32,8 @@
 | phoneA                  | 是  | string | A的号码                         |
 | phoneB                  | 是  | string | B的号码                         |
 | bindExpireSecond        | 是  | int | 绑定关系过期秒数,默认7200s                              |
-| didX                    | 否  | string | 预期绑定的X号码 |
-| didY                    | 否  | string | 预期绑定的y号码 |
+| didX                    | 否  | string | 预期绑定的X号码，有值时选择固定DID，无值时随机选择DID    |
+| didY                    | 否  | string | 预期绑定的y号码，有值时选择固定DID，无值时随机选择DID   |
 | customerBindId          | 否  | string | 客户自定义的绑定id（由客户决定，需要保证唯一)                  |
 | delayedGetY             | 否  | boolean | 延迟分配y号码,默认false         |  
 | recording                | 否  | boolean    | 默认值为false                    |
