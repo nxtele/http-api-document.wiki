@@ -37,6 +37,7 @@ body参数：
 | costs           | array[cost object]      | 费用信息                                                     |
 | meta_message_id | String                  | meta原始消息ID, 该字段不一定存在；<br> 发送引用消息时可能用到该字段值，id与meta_message_id <br>并存时使用meta_message_id作为被引用的消息id，否则使用id |
 | biz_opaque_callback_data | String                  | 发送消息时携带的追踪参数|
+| pricing  |JsonObject              |计费模式|
 
 
 - conversation object参数：
@@ -53,6 +54,23 @@ body参数：
 | ------ | ------ | ------------------------------------------------------------ |
 | type   | String | 会话类型，marketing（营销会话），utility（通知会话），authentication（验证会话），service（服务会话），referral_conversion（免费会话），marketing_lite（MM Lite API会话) |
 
+- pricing object参数:
+| 参数名    | 类型    | 说明                                    |
+| --------- | ------- | --------------------------------------- |
+| billable| boolean| 指示给定消息或对话是否计费。值因定价模型而异。
+1. 如果对话是从自由入口点false发起的，则此标志设置为。从免费入口点发起的对话不计费
+2. 对于所有其他对话，它设置为true |
+| category| String  | authentication — 表示身份验证模板消息
+authentication_international — 表示向具有身份验证国际价格的国家或地区境内的 WhatsApp 用户发送的身份验证模板消息。
+marketing — 表示营销模板消息
+utility — 表示交易相关模板消息
+service — 表示非模板消息
+referral_conversion — 表示该消息是免费接入点对话的一部分                              |
+| pricing_model| String  | CBP — 表示对话导向型定价适用
+PMP — 表示单条消息定价适用                            |
+| type| String  | regular — 表示消息需要付费
+free_customer_service — 表示消息免费，因为该消息是在客户服务时间窗内发送的交易相关模板消息或非模板消息
+free_entry_point — 表示消息免费，因为该消息是免费接入点对话的一部分                                |
 
 - error object参数：
 
