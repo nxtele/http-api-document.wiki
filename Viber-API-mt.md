@@ -153,7 +153,7 @@ buttonText | String| 是 | Click me | 按钮标题
 
 ***
 
-10. List：
+10. list：
 - [参照List请求示例](#list请求示例)
 - messageData 参数：
 
@@ -164,6 +164,27 @@ text | String| 是 | Please select a string of numbers. | 问答文本
 surveyOptions| List<String>| 是 | ["123","456"] | 可选回复集合
 
 ***
+
+11. carousel：
+- [参照carousel请求示例](#carousel请求示例)
+- messageData 参数：
+
+参数名 | 类型 | 必选 | 示例值 | 说明
+-- | -- | -- | -- | --
+rateType | String| 是 | Transactional| 可用的计费类型（`Transactional`(验证类型)）
+text | String| 是 | Please select a string of numbers. | 问答文本
+carouselItems| List<#CarouselItem>| 是 |  | 轮播item
+***
+- ###carouselItems 参数:
+参数名 | 类型 | 必选 | 示例值 | 说明
+-- | -- | -- | -- | --
+title| String| 是 | Transactional| 可用的计费类型（`Transactional`(验证类型)）
+imageUrl| String| 是 | Please select a string of numbers. | 问答文本
+primaryButton | Object| 是 |  | 轮播item
+secondaryButton| Object| 是 |  | 轮播item
+
+
+
 
 ## 请求示例
 
