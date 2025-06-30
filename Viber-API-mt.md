@@ -175,7 +175,7 @@ rateType | String| 是 | Promotional| 可用的计费类型（`Promotional`(营�
 text | String| 是 | 文本内容. | 消息文本（最大长度为1000个字符，推荐长度200）
 carouselItems| List| 是 | [查看集合元素CarouselItem对象结构](#CarouselItem参数) | 轮播项集合（长度为2-5个）
 ***
-- ### CarouselItem参数:
+- #### CarouselItem参数:
 参数名 | 类型 | 必选 | 示例值 | 说明
 -- | -- | -- | -- | --
 title| String| 是 | 这是一个轮播项的标题| 轮播项标题（字符长度为2-38）
@@ -183,7 +183,7 @@ imageUrl| String| 是 | http://deff.com/qwdqd.png | 轮播项展示图片(图片
 primaryButton | Object| 是 | [查看Button对象结构](#Button参数) | 主要按钮
 secondaryButton| Object| 是 | [查看Button对象结构](#Button参数) | 次要按钮
 
-#### Button参数
+- #### Button参数:
 参数名 | 类型 | 必选 | 示例值 | 说明
 -- | -- | -- | -- | --
 label| String| 是 | 这是一个轮播项的标题| 按钮标题（在primaryButton中最大为10个字符，在secondaryButton中最大为12个字符）
@@ -361,6 +361,48 @@ body（application/json） 参数：
     }
 }
 ```
+
+### carsoucel请求示例
+
+body（application/json） 参数：
+```json
+{
+    "appkey": "TexxxP6",
+    "phone": "791xxxxx730",
+    "functionType": "carsoucel",
+    "messageData": {
+        "rateType": "Promotional",
+        "text": "消息文本",
+        "carouselItems": [
+            {
+                "title": "标题1",
+                "imageUrl": "http://xxxx.png",
+                "primaryButton": {
+                    "label": "按钮1文案",
+                    "actionUrl": "https://www.xxx.com"
+                },
+                "secondaryButton": {
+                    "label": "按钮2文案",
+                    "actionUrl": "https://www.xxx.com"
+                }
+            },
+            {
+                "title": "标题2",
+                "imageUrl": "https://example.com/images/sum.jpg",
+                "primaryButton": {
+                    "label": "按钮1文案",
+                    "actionUrl": "https://www.xxx.com"
+                },
+                "secondaryButton": {
+                    "label": "按钮2文案",
+                    "actionUrl": "https://www.xxxx.com/"
+                }
+            }
+        ]
+    }
+}
+```
+
 
 ## 响应示例
 
