@@ -186,7 +186,7 @@ secondaryButton| Object| 是 | [查看Button对象结构](#Button参数) | 次�
 - #### Button参数:
 参数名 | 类型 | 必选 | 示例值 | 说明
 -- | -- | -- | -- | --
-label| String| 是 | 这是一个轮播项的标题| 按钮标题（在primaryButton中最大为10个字符，在secondaryButton中最大为12个字符）
+label| String| 是 | 这是一个按钮文案| 按钮文案（在primaryButton中最大为10个字符，在secondaryButton中最大为12个字符）
 actionUrl| Object| 是 | http://www.xxxx.com | 按钮触发的url
 
 ## 请求示例
@@ -362,7 +362,7 @@ body（application/json） 参数：
 }
 ```
 
-### caroucel请求示例
+### carousel请求示例
 
 body（application/json） 参数：
 ```json
