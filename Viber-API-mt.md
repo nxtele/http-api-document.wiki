@@ -173,9 +173,9 @@ surveyOptions| List<String>| 是 | ["123","456"] | 可选回复集合
 -- | -- | -- | -- | --
 rateType | String| 是 | Transactional| 可用的计费类型（`Transactional`(验证类型)）
 text | String| 是 | Please select a string of numbers. | 问答文本
-carouselItems| List<CarouselItem>| 是 | [查看CarouselItem对象结构](#CarouselItem参数) | 轮播item
+carouselItems| List<Object>| 是 | [查看CarouselItem对象结构](#CarouselItem参数) | 轮播item
 ***
-### CarouselItem参数:
+- ### CarouselItem参数:
 参数名 | 类型 | 必选 | 示例值 | 说明
 -- | -- | -- | -- | --
 title| String| 是 | Transactional| 可用的计费类型（`Transactional`(验证类型)）
