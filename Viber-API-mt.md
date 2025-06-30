@@ -153,6 +153,18 @@ buttonText | String| 是 | Click me | 按钮标题
 
 ***
 
+10. List：
+- [参照List请求示例](#list请求示例)
+- messageData 参数：
+
+参数名 | 类型 | 必选 | 示例值 | 说明
+-- | -- | -- | -- | --
+rateType | String| 是 | Transactional| 可用的计费类型（`Transactional`(验证类型)）
+text | String| 是 | Please select a string of numbers. | 问答文本
+surveyOptions| List<String>| 是 | ["123","456"] | 可选回复集合
+
+***
+
 ## 请求示例
 
 ### text请求示例
@@ -306,6 +318,22 @@ body（application/json） 参数：
         "videoLink": "https://***.mp4",
         "text": "Your code is 989724.",
         "buttonText": "button text"
+    }
+}
+```
+
+### list请求示例
+
+body（application/json） 参数：
+```json
+{
+    "appkey": "TexxxP6",
+    "phone": "791xxxxx730",
+    "functionType": "list",
+    "messageData": {
+        "rateType": "Transactional",
+        "surveyOptions": ["123","456"],
+        "text": "Please select a string of numbers"
     }
 }
 ```
