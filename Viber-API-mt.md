@@ -160,8 +160,8 @@ buttonText | String| 是 | Click me | 按钮标题
 参数名 | 类型 | 必选 | 示例值 | 说明
 -- | -- | -- | -- | --
 rateType | String| 是 | Transactional| 可用的计费类型（`Transactional`(验证类型)）
-text | String| 是 | Please select a string of numbers. | 问答文本
-surveyOptions| List<String>| 是 | ["123","456"] | 可选回复集合
+text | String| 是 | Please select a string of numbers. | 问答文本（最大长度为85个字符）
+surveyOptions| List| 是 | ["123","456"] | 可选回复集合（长度为2-5）
 
 ***
 
@@ -171,20 +171,23 @@ surveyOptions| List<String>| 是 | ["123","456"] | 可选回复集合
 
 参数名 | 类型 | 必选 | 示例值 | 说明
 -- | -- | -- | -- | --
-rateType | String| 是 | Transactional| 可用的计费类型（`Transactional`(验证类型)）
-text | String| 是 | Please select a string of numbers. | 问答文本
-carouselItems| List<Object>| 是 | [查看CarouselItem对象结构](#CarouselItem参数) | 轮播item
+rateType | String| 是 | Promotional| 可用的计费类型（`Promotional`(营销类型)）
+text | String| 是 | 文本内容. | 消息文本（最大长度为1000个字符，推荐长度200）
+carouselItems| List| 是 | [查看集合元素CarouselItem对象结构](#CarouselItem参数) | 轮播项集合（长度为2-5个）
 ***
 - ### CarouselItem参数:
 参数名 | 类型 | 必选 | 示例值 | 说明
 -- | -- | -- | -- | --
-title| String| 是 | Transactional| 可用的计费类型（`Transactional`(验证类型)）
-imageUrl| String| 是 | Please select a string of numbers. | 问答文本
-primaryButton | Object| 是 |  | 轮播item
-secondaryButton| Object| 是 |  | 轮播item
+title| String| 是 | 这是一个轮播项的标题| 轮播项标题（字符长度为2-38）
+imageUrl| String| 是 | http://deff.com/qwdqd.png | 轮播项展示图片(图片必须为png/jpg/jpeg, 推荐尺寸:215x185)
+primaryButton | Object| 是 | [查看Button对象结构](#Button参数) | 主要按钮
+secondaryButton| Object| 是 | [查看Button对象结构](#Button参数) | 次要按钮
 
-
-
+#### Button参数
+参数名 | 类型 | 必选 | 示例值 | 说明
+-- | -- | -- | -- | --
+label| String| 是 | 这是一个轮播项的标题| 按钮标题（在primaryButton中最大为10个字符，在secondaryButton中最大为12个字符）
+actionUrl| Object| 是 | http://www.xxxx.com | 按钮触发的url
 
 ## 请求示例
 
