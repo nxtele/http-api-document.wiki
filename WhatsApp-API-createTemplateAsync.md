@@ -341,16 +341,78 @@ body（application/json） 参数：
                 {
                     "type": "OTP",
                     "otp_type": "ONE_TAP",
-                    "text": "Copy Code2",
+                    "text": "Copy Code",
                     "autofill_text": "Autofill2",
-                    "package_name": "com.example.myapplication",
-                    "signature_hash": "K8a%2FAINcGX7"
+                    "supported_apps": [
+                        {
+                            "package_name": "com.example.myapplication",
+                            "signature_hash": "K8a/AINcGX8"
+                        },
+                        {
+                            "package_name": "com.example.myapplication",
+                            "signature_hash": "K8a/AINcGX9"
+                        },
+                        {
+                            "package_name": "com.example.myapplication",
+                            "signature_hash": "K8a/AINcGX0"
+                        }
+                    ]
                 }
             ]
         }
     ]
 }
 ```
+
+- 零触式验证模板
+```json
+{
+    "appkey": "8exxxs",
+    "messaging_product": "whatsapp",
+    "business_phone": "185xxx99",
+    "category": "AUTHENTICATION",
+    "name": "otp_test_03",
+    "language": "zh_CN",
+    "components": [
+        {
+            "type": "BODY",
+            "add_security_recommendation": true
+        },
+        {
+            "type": "FOOTER",
+            "code_expiration_minutes": 5
+        },
+        {
+            "type": "BUTTONS",
+            "buttons": [
+                {
+                    "type": "OTP",
+                    "otp_type": "ZERO_TAP",
+                    "zero_tap_terms_accepted": true,
+                    "text": "Copy Code",
+                    "autofill_text": "Autofill",
+                    "supported_apps": [
+                        {
+                            "package_name": "com.example.myapplication",
+                            "signature_hash": "K8a/AINcGX8"
+                        },
+                        {
+                            "package_name": "com.example.myapplication",
+                            "signature_hash": "K8a/AINcGX9"
+                        },
+                        {
+                            "package_name": "com.example.myapplication",
+                            "signature_hash": "K8a/AINcGX0"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}
+
+```
+
 - 轮播模板示例，对应发送API中的轮播模板示例
 ```json
 {
