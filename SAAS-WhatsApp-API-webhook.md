@@ -69,7 +69,17 @@ title| String | 错误信息
         "origin": {
           "type": "business_initiated"
         }
-      }
+      },
+      "costs": [
+        {
+          "cdr_type": 5,
+          "currency": "CNY",
+          "direction": 1,
+          "foreign_price": 0.1713,
+          "message_id": "wamid.HBgNODYxNzYwNjA1MDgxORUCABEYEjI4RTcyNzFGRDVGQTQwQkQ1RAA=",
+          "price": 0.0238
+        }
+      ]
     }
   ]
 }
