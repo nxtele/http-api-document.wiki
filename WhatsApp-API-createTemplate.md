@@ -70,8 +70,8 @@ type| string | 必须/无 | 按钮类型，包括QUICK_REPLY, URL , PHONE_NUMBER
 text| string | 必须 | 按钮的显示文字
 url| string | 必须/无 | 行动号召按钮上配置的网址，仅type=URL时为必须项。如果是动态url，则需带上后缀变量{{1}}。
 phone_number| string | 必须/无 | 行动号召按钮上配置的电话，仅type= PHONE_NUMBER时为必须项
-example| array[string]| 必须/无 | type=URL，且为动态url时为必须项，例如:https://www.baidu.com/user <br> type=COPY_CODE,为必填项，并且类型为String
-otp_type | string | 必须/无 | 验证码按钮类型  固定值  ONE_TAP 或者 COPY_CODE ；ONE_TAP的含义是一键填充  COPY_CODE的含义是复制验证码
+example| array[string]| 必须/无 | 
+otp_type | string | 必须/无 | 验证码按钮类型  固定值  ONE_TAP 或者 COPY_CODE ,ZERO_TAP；ONE_TAP的含义是一键填充  COPY_CODE的含义是复制验证码 ZERO_TAP的含义是零触式验证码
 autofill_text | string | 必须/无 | 自动填充按钮文本，展示在按钮上的文案，
 supported_apps| array[string]| 必须/无 | 一个或者多个，最多支持5个
 flow_id| string | 必须/无 | 当type =Flow时有值, WhatsApp 提供的流程的唯一标识符。流程必须已发布
