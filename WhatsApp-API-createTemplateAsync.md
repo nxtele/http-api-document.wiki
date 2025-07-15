@@ -73,12 +73,17 @@ phone_number| string | 必须/无 | 行动号召按钮上配置的电话，仅ty
 example| array[string]| 必须/无 | type=URL，且为动态url时为必须项，例如:https://www.baidu.com/user <br> type=COPY_CODE,为必填项，并且类型为String
 otp_type | string | 必须/无 | 验证码按钮类型  固定值  ONE_TAP 或者 COPY_CODE ；ONE_TAP的含义是一键填充  COPY_CODE的含义是复制验证码
 autofill_text | string | 必须/无 | 自动填充按钮文本，展示在按钮上的文案，仅otp_type = ONE_TAP 时为必须项
-package_name| string | 必须/无 | 安卓包名，仅otp_type = ONE_TAP 时为必须项
-signature_hash| string | 必须/无 | 应用hash，仅otp_type = ONE_TAP 时为必须项
+supported_apps| array[string]| 必须/无 | 一个或者多个，最多支持5个
 flow_id| string | 必须/无 | 当type =Flow时有值, WhatsApp 提供的流程的唯一标识符。流程必须已发布
 flow_action| string | 必须/无 | 当type =Flow时有值, navigate 或 data_exchange 默认：navigate
 navigate_screen| string | 必须/无 | 当type =Flow时有值, 仅在 flow_action 为 navigate 时，此为必要项。流程的第一个屏幕的.
 
+- supported_apps object参数: 
+
+参数名 | 类型 | 是否必须|说明
+-- | --| -- | --
+package_name| string | 必须/无 | 安卓包名，
+signature_hash| string | 必须/无 | 应用hash，
 
 ## 请求示例
 - 普通文本模板
