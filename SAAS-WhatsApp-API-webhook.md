@@ -59,7 +59,7 @@ title| String | 错误信息
 {
   "statuses": [
     {
-      "id": "wamid.HBgNODYxNzYwNjA1MDgxORUCABEYEjI4RTcyNzFGRDVGQTQwQkQ1RAA=",
+      "id": "wamid.edcf691d49c04b939c8e3331f07f9cd1",
       "status": "sent",
       "timestamp": "1660019986",
       "recipient_id": "86176xxxx0819",
@@ -76,7 +76,6 @@ title| String | 错误信息
           "currency": "CNY",
           "direction": 1,
           "foreign_price": 0.1713,
-          "message_id": "wamid.HBgNODYxNzYwNjA1MDgxORUCABEYEjI4RTcyNzFGRDVGQTQwQkQ1RAA=",
           "price": 0.0238
         }
       ]
@@ -91,7 +90,7 @@ title| String | 错误信息
 {
   "statuses": [
     {
-      "id": "wamid.HBgNODYxNzYwNjA1MDgxORUCABEYEjI4RTcyNzFGRDVGQTQwQkQ1RAA=",
+      "id": "wamid.edcf691d49c04b939c8e3331f07f9cd1",
       "status": "delivered",
       "timestamp": "1660019987",
       "recipient_id": "86176xxxx0819",
@@ -112,7 +111,7 @@ title| String | 错误信息
 {
   "statuses": [
     {
-      "id": "wamid.HBgNODYxNzYwNjA1MDgxORUCABEYEjI4RTcyNzFGRDVGQTQwQkQ1RAA=",
+      "id": "wamid.edcf691d49c04b939c8e3331f07f9cd1",
       "status": "read",
       "timestamp": "1660019990",
       "recipient_id": "86176xxxx0819"
