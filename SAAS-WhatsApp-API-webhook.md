@@ -49,8 +49,7 @@ type| String | 会话类型
 | 参数名        | 类型    | 说明                                                         |
 | ------------- | ------- | ------------------------------------------------------------ |
 | currency      | String  | 币种                                                         |
-| price         | number  | 客户售价（本币CNY）                                          |
-| foreign_price | number  | 客户售价（外币）                                             |
+| foreign_price | number  | 客户售价（客户币种费用）                                             |
 | cdr_type      | Integer | cdr类型， 1（消息），4（营销会话），5（通知会话），6（验证会话），7（服务会话），8（免费会话），9（国际验证），10（MM Lite Api） |
 | message_id    | String  | wa消息id                                                     |
 | direction     | Integer | 方向，1（下行），2（上行）                                   |
@@ -86,8 +85,7 @@ title| String | 错误信息
           "cdr_type": 5,
           "currency": "CNY",
           "direction": 1,
-          "foreign_price": 0.1713,
-          "price": 0.0238
+          "foreign_price": 0.1713
         }
       ]
     }
