@@ -44,6 +44,17 @@ origin | JsonObject | 会话类型信息
 -- | -- | --
 type| String | 会话类型
 
+- cost object参数:
+
+| 参数名        | 类型    | 说明                                                         |
+| ------------- | ------- | ------------------------------------------------------------ |
+| currency      | String  | 币种                                                         |
+| price         | number  | 客户售价（本币CNY）                                          |
+| foreign_price | number  | 客户售价（外币）                                             |
+| cdr_type      | Integer | cdr类型， 1（消息），4（营销会话），5（通知会话），6（验证会话），7（服务会话），8（免费会话），9（国际验证），10（MM Lite Api） |
+| message_id    | String  | wa消息id                                                     |
+| direction     | Integer | 方向，1（下行），2（上行）                                   |
+
 - error object参数：
 
 参数名 | 类型 | 说明
