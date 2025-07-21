@@ -283,6 +283,9 @@ reaction| JsonObject| 否 | [参照请求示例](#心情消息请求示例) | �
 message_id| String | 是 | - | 消息回复id,例如:wamid.HBgNODYxMzE2MzczMTQ2NxUCABIYEkVCQkE4NjdGRUE5RDgyQzg0RAA=
 emoji| String | 是 | - | 表情 例如:"❤️"
 
+11. 发送互动-支付类消息 
+
+[Brazil API](https://github.com/nxtele/nxcloud-doc-en/wiki/Send-order-payments-API-%E2%80%90-Brazil)
 
 ## 请求示例
 
