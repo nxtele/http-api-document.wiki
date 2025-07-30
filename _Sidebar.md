@@ -142,7 +142,8 @@ WhatsApp
 * [flows-上传业务公钥](https://github.com/nxtele/http-api-document/wiki/WhatsApp-API-uploadPublicKey)
 * [ads-根据公共主页ID查询绑定的数据集列表](https://github.com/nxtele/http-api-document/wiki/WhatsApp-API-getdataset)
 * [ads-根据数据集ID上报CAPI广告数据](https://github.com/nxtele/http-api-document/wiki/WhatsApp-API-uploadenvent)
-
+* [封锁用户](https://github.com/nxtele/http-api-document/wiki/封锁用户)
+* [业务主页](https://github.com/nxtele/http-api-document/wiki/业务主页)
 
 Viber
 * [发送消息](https://github.com/nxtele/http-api-document/wiki/Viber-API-mt)
