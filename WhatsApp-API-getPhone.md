@@ -56,6 +56,9 @@ business_phones | array[business_phone object]| 号码信息序列，对于只�
 
 参数名 | 类型 | 说明
 -- | -- | --
+id| string | meta号码id
+waba_id| string | meta waba id
+waba_name| string | meta waba name
 display_phone_number | string | 注册WhatsApp的号码
 quality_rating       | string | 号码质量枚举 枚举值: GREEN: 高质量；YELLOW:中质量；<br> RED:低质量 ；UNKNOW:质量未知
 verified_name        | string | 号码的显示名
@@ -75,31 +78,33 @@ waba_name | string | WABA名称
         "86xxx24": [
             {
                 "display_phone_number": "+86 xxx 24",
+                "waba_id": "xxx",
+                "waba_name": "xxx",
+                "id": "xxx",
                 "quality_rating": "GREEN",
                 "name_status": "APPROVED",
                 "verified_name": "GLORY JACK",
                 "code_verification_status": "VERIFIED",
                 "current_limit": "",
-                "status": "CONNECTED",
-                "waba_id": "11696xxxxx86404",
-                "waba_name": "GLORY TEST"
+                "status": "CONNECTED"
             }
         ],
         "1xxx99": [
             {
                 "display_phone_number": "+1 xxx99",
+                "waba_id": "xxx",
+                "waba_name": "xxx",
+                "id": "xxx",
                 "quality_rating": "GREEN",
                 "name_status": "APPROVED",
                 "verified_name": "Glory HK",
                 "code_verification_status": "NOT_VERIFIED",
                 "current_limit": "",
-                "status": "CONNECTED",
-                "waba_id": "11696xxxxx86404",
-                "waba_name": "GLORY TEST"
+                "status": "CONNECTED"
             }
         ]
     },
-    "message": "请求成功"
+    "message": "Request successful"
 }
 ```
 
