@@ -57,8 +57,6 @@ business_phones | array[business_phone object]| 号码信息序列，对于只�
 参数名 | 类型 | 说明
 -- | -- | --
 id| string | meta号码id
-waba_id| string | meta waba id
-waba_name| string | meta waba name
 display_phone_number | string | 注册WhatsApp的号码
 quality_rating       | string | 号码质量枚举 枚举值: GREEN: 高质量；YELLOW:中质量；<br> RED:低质量 ；UNKNOW:质量未知
 verified_name        | string | 号码的显示名
