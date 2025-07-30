@@ -2046,7 +2046,7 @@ emoji| String | 是 | - | 表情 例如:"❤️"
 }
 ```
 
-### A WhatsApp user resumes marketing messages.
+### 用户恢复接收营销消息
 ```json
 {
     "value": {
@@ -2069,10 +2069,11 @@ emoji| String | 是 | - | 表情 例如:"❤️"
                 "timestamp": 1753865209
             }
         ]
-    }
+    },
+    "field": "user_preferences"
 }
 ```
-### A WhatsApp user stops marketing messages.
+### 用户关闭接收营销消息
 ```json
 {
     "value": {
