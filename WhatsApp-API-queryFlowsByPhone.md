@@ -1,6 +1,6 @@
 # 根据whatsapp号码查询流列表
 根据流ID查询流信息
-- URL：`/v1/wa/m/flows/queryFlowsByPhone`
+- URL：`https://api2.nxcloud.com/v1/wa/m/flows/queryFlowsByPhone`
 - Method：`POST`
 - Content-Type：`application/json`
 - 需要鉴权：`是`
