@@ -1,6 +1,6 @@
 # 根据流ID查询流预览地址
 根据流ID查询流预览地址
-- URL：`/v1/wa/m/flows/getPreviewByFlowId`
+- URL：`https://api2.nxcloud.com/v1/wa/m/flows/getPreviewByFlowId`
 - Method：`POST`
 - Content-Type：`application/json`
 - 需要鉴权：`是`
