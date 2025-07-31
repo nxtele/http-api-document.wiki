@@ -1,6 +1,6 @@
 # 上传业务公钥
 上传业务公钥。
-- URL：`/v1/wa/m/flows/uploadPublicKey`
+- URL：`https://api2.nxcloud.com/v1/wa/m/flows/uploadPublicKey`
 - Method：`POST`
 - Content-Type：`application/json`
 - 需要鉴权：`是`
