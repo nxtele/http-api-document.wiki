@@ -840,6 +840,7 @@ body参数：
 | caption   | String | 图片的描述                       |
 | mime_type | String | 媒体文件的MiME类型               |
 | sha256    | String | 媒体文件的校验签名               |
+| link    | String | 媒体文件的url,有效期48小时               |
 
 ***
 
@@ -857,6 +858,7 @@ body参数：
 | caption   | String | 视频的描述                       |
 | mime_type | String | 媒体文件的MiME类型               |
 | sha256    | String | 媒体文件的校验签名               |
+| link    | String | 媒体文件的url,有效期48小时               |
 
 ***
 
@@ -873,6 +875,7 @@ body参数：
 | id        | String | 媒体存储的id，可用于获取媒体链接 |
 | mime_type | String | 媒体文件的MiME类型               |
 | sha256    | String | 媒体文件的校验签名               |
+| link    | String | 媒体文件的url,有效期48小时               |
 
 ***
 
@@ -889,6 +892,7 @@ body参数：
 | id        | String | 媒体存储的id，可用于获取媒体链接 |
 | mime_type | String | 媒体文件的MiME类型               |
 | sha256    | String | 媒体文件的校验签名               |
+| link    | String | 媒体文件的url,有效期48小时               |
 
 ***
 
@@ -937,6 +941,7 @@ body参数：
 | 参数名 | 类型   | 说明                             |
 | ------ | ------ | -------------------------------- |
 | id     | String | 媒体存储的id，可用于获取媒体链接 |
+| link    | String | 媒体文件的url,有效期48小时               |
 
 ***
 
@@ -1120,7 +1125,8 @@ emoji| String | 是 | - | 表情 例如:"❤️"
       "image": {
         "id": "2bc7102f-5491-40b1-a92f-338303eab9d3",
         "mime_type": "image/jpeg",
-        "sha256": "0ed3d9d4db83ed7751314af5f2e9bf008edc49a101bebb9054a97f824cf2136b"
+        "sha256": "0ed3d9d4db83ed7751314af5f2e9bf008edc49a101bebb9054a97f824cf2136b",
+        "link": "https://dd.xx"
       },
       "timestamp": "1663053029",
       "type": "image",
@@ -1160,7 +1166,8 @@ emoji| String | 是 | - | 表情 例如:"❤️"
       "video": {
         "id": "bfc0619d-995e-49da-9869-e911a34c43b9",
         "mime_type": "video/mp4",
-        "sha256": "e0ceec95f44fec6282ab02f947ee92dbe481dacf0478618a997580a822acc88b"
+        "sha256": "e0ceec95f44fec6282ab02f947ee92dbe481dacf0478618a997580a822acc88b",
+        "link": "https://dd.xx"
       },
       "cost": {
                 "currency": "USD",
@@ -1198,7 +1205,8 @@ emoji| String | 是 | - | 表情 例如:"❤️"
       "voice": {
         "id": "25fdf335-d846-4e6c-9aa8-35f25abc564c",
         "mime_type": "audio/ogg; codecs=opus",
-        "sha256": "f321ac774459c50e376048d6f2c02fc2c14f13be85c5e52a67ec16a358b34de7"
+        "sha256": "f321ac774459c50e376048d6f2c02fc2c14f13be85c5e52a67ec16a358b34de7",
+        "link": "https://dd.xx"
       },
       "cost": {
                 "currency": "USD",
@@ -1232,7 +1240,8 @@ emoji| String | 是 | - | 表情 例如:"❤️"
       "audio": {
         "id": "aab95384-fc19-4136-a330-97e1f8a4cb02",
         "mime_type": "audio/mpeg",
-        "sha256": "9a73ab6362694fba48a5027c8443ceb34838009601ce480d85f08c600cf520f1"
+        "sha256": "9a73ab6362694fba48a5027c8443ceb34838009601ce480d85f08c600cf520f1",
+        "link": "https://dd.xx"
       },
       "from": "852xxxx705",
       "id": "ABGHhhdgYFCBnwIQdSLi6R7UCDSsCqNkjrtczg",
@@ -1272,7 +1281,8 @@ emoji| String | 是 | - | 表情 例如:"❤️"
         "filename": "null.txt",
         "id": "806bb2f3-d8cc-4477-8b4d-d89df862f6c0",
         "mime_type": "text/plain",
-        "sha256": "90c7bd7c509aa1d68c09a67b9ba2d17022a6861681fbd75c8845ee48193e8646"
+        "sha256": "90c7bd7c509aa1d68c09a67b9ba2d17022a6861681fbd75c8845ee48193e8646",
+        "link": "https://dd.xx"
       },
       "from": "852xxxx705",
       "id": "ABGHhhdgYFCBnwIQGvyQjDNptdnjvjN0dkD90Q",
@@ -1360,7 +1370,8 @@ emoji| String | 是 | - | 表情 例如:"❤️"
           "sticker-pack-id": "whatsappcuppy"
         },
         "mime_type": "image/webp",
-        "sha256": "98267fedaeac67a4cc6b5e18a2444249fba5b6363a690115139675d53a63b0ff"
+        "sha256": "98267fedaeac67a4cc6b5e18a2444249fba5b6363a690115139675d53a63b0ff",
+        "link": "https://dd.xx"
       },
       "timestamp": "1663054803",
       "type": "sticker",
