@@ -1,6 +1,6 @@
 # 根据数据集ID上报CAPI广告数据
 根据数据集ID上报CAPI广告数据。
-- URL：`/v1/wa/m/ads/uploadenvent`
+- URL：`https://api2.nxcloud.com/v1/wa/m/ads/uploadenvent`
 - Method：`POST`
 - Content-Type：`application/json`
 - 需要鉴权：`是`
