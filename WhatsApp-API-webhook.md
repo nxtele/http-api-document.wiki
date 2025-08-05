@@ -1776,5 +1776,61 @@ emoji| String | 是 | - | 表情 例如:"❤️"
 
 ```
 
+### flows FLOW_STATUS_CHANGE
 
+```json
+{
+    "field": "flows",
+    "value": {
+        "business_phone": "xxx",
+        "event": "FLOW_STATUS_CHANGE",
+        "flow_id": "xxx",
+        "message": "Flow zelin2 changed status from DRAFT to PUBLISHED",
+        "new_status": "PUBLISHED",
+        "old_status": "DRAFT",
+        "time": 1754040220,
+        "wabaId": "xxx"
+    }
+}
+```
+
+
+
+### flows  ACTIVATED
+
+```json
+{
+    "field": "flows",
+    "value": {
+        "alert_state": "ACTIVATED",
+        "business_phone": "xxx",
+        "event": "ENDPOINT_AVAILABILITY",
+        "flow_id": "xxx",
+        "message": "Flow endpoint availability was below 90% threshold in the last 60 minutes. Users are unable to open or use the flow.",
+        "threshold": 90,
+        "time": 1754335811,
+        "wabaId": "xxx"
+    }
+}
+```
+
+
+
+### flows DEACTIVATED
+
+```json
+{
+    "field": "flows",
+    "value": {
+        "alert_state": "DEACTIVATED",
+        "business_phone": "xx",
+        "event": "ENDPOINT_AVAILABILITY",
+        "flow_id": "xxx",
+        "message": "Flow endpoint availability successfully recovered. Users will now be able to open and use the flow.",
+        "threshold": 90,
+        "time": 1754306033,
+        "wabaId": "xxx"
+    }
+}
+```
 
