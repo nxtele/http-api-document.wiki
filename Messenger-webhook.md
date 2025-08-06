@@ -31,6 +31,7 @@ id | String | 用户/页面ID
 text | String | 文本消息内容（文本消息时存在）
 url | String | 媒体文件URL（媒体消息时存在）
 type | String | 媒体类型（image/audio/video）
+mid | String | meta messenger id
 
 ### 消息回复示例
 
@@ -46,7 +47,8 @@ type | String | 媒体类型（image/audio/video）
 	"sendTime": 1736834239000,
 	"appkey": "xxkey",
 	"message": {
-		"text": "is a text"
+		"text": "is a text",
+		"mid": "m_fzDM6-WGcVzF6k0wbHqwe1vYi5PiKPn-nLiRzl42ugyUcgELy4wa_2okd27d5cr7iM4zgdemtNhMRsBwhosLmw"
 	}
 }
 ```
@@ -64,7 +66,8 @@ type | String | 媒体类型（image/audio/video）
 	"appkey": "xxkey",
 	"message": {
 		"url": "https://example.com/image",
-		"type": "image"
+		"type": "image",
+		"mid": "m_fzDM6-WGcVzF6k0wbHqwe1vYi5PiKPn-nLiRzl42ugyUcgELy4wa_2okd27d5cr7iM4zgdemtNhMRsBwhosLmw"
 	}
 }
 ```
@@ -82,7 +85,8 @@ type | String | 媒体类型（image/audio/video）
 	"appkey": "xxkey",
 	"message": {
 		"url": "https://example.com/audio",
-		"type": "audio"
+		"type": "audio",
+		"mid": "m_fzDM6-WGcVzF6k0wbHqwe1vYi5PiKPn-nLiRzl42ugyUcgELy4wa_2okd27d5cr7iM4zgdemtNhMRsBwhosLmw"
 	}
 }
 ```
@@ -100,7 +104,8 @@ type | String | 媒体类型（image/audio/video）
 	"appkey": "xxkey",
 	"message": {
 		"url": "https://example.com/video",
-		"type": "video"
+		"type": "video",
+		"mid": "m_fzDM6-WGcVzF6k0wbHqwe1vYi5PiKPn-nLiRzl42ugyUcgELy4wa_2okd27d5cr7iM4zgdemtNhMRsBwhosLmw"
 	}
 }
 ```
@@ -153,6 +158,6 @@ sendTime | String | 发送时间（格式：yyyy-MM-dd HH:mm:ss）
   "requestId": "metamid.xxx",
   "code": 16000,
   "message": "send error(api unavailable)",
-	"sendTime": "yyyy-MM-dd HH:mm:ss"
+  "sendTime": "yyyy-MM-dd HH:mm:ss"
 }
 ```
