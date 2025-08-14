@@ -144,22 +144,17 @@ code | message | 解决办法
 
 ```json
 {
+    "oa_id": "3524030020971237819",
+    "event_name": "user_click_response_button",
+    "msg_id": "e9ee30c5e6a949f110be",
     "message":
     {
-        "delivery_time": null,
-        "msg_id": null,
-        "tracking_id": "zalomid.18b357b1275d4e8bbc9b87fe2f59d4bc",
-        "button_type": "response",
         "data": "Giao lại - Không lý do",
-        "submit_time": "1754972537490"
+        "submit_time": "1754972537490",
+        "button_type": "response",
+        "tracking_id": "zalomid.18b357b1275d4e8bbc9b87fe2f59d4bc"
     },
-    "recipient": null,
-    "sender": null,
-    "timestamp": "1754972537492",
     "app_id": "3310195481645180048",
-    "event_name": "user_click_response_button",
-    "oa_id": "3524030020971237819",
-    "journey_id": null,
-    "msg_id": "e9ee30c5e6a949f110be"
+    "timestamp": "1754972537492"
 }
 ```
