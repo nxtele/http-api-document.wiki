@@ -1,5 +1,5 @@
 # 消息回调服务
-对提供的webhook地址，进行Zalo业务相关的推送信息（目前支持推送[消息回执](#消息回执)）
+对提供的webhook地址，进行Zalo业务相关的推送信息（目前支持推送[消息回执](#消息回执),[按钮回复事件](#按钮回复事件)）
 
 ## 消息回执
 下发Zalo消息后，对消息状态进行回执推送
@@ -139,3 +139,27 @@ code | message | 解决办法
 17004 | Zalo send error | Zalo官方发送失败错误信息
 17005 | Zalo engine api timeout | Zalo发送超时
 17006 | The journey begins to be charged | Zalo Journey Token 计费确认
+
+## 按钮回复事件
+
+```json
+{
+    "message":
+    {
+        "delivery_time": null,
+        "msg_id": null,
+        "tracking_id": "zalomid.18b357b1275d4e8bbc9b87fe2f59d4bc",
+        "button_type": "response",
+        "data": "Giao lại - Không lý do",
+        "submit_time": "1754972537490"
+    },
+    "recipient": null,
+    "sender": null,
+    "timestamp": "1754972537492",
+    "app_id": "3310195481645180048",
+    "event_name": "user_click_response_button",
+    "oa_id": "3524030020971237819",
+    "journey_id": null,
+    "msg_id": "e9ee30c5e6a949f110be"
+}
+```
