@@ -144,17 +144,17 @@ code | message | 解决办法
 
 ```json
 {
-    "oa_id": "3524030020971237819",
+    "oa_id": "352xxxx20971237819",
     "event_name": "user_click_response_button",
-    "msg_id": "e9ee30c5e6a949f110be",
+    "msg_id": "e9ee3xxxa949f110be",
     "message":
     {
         "data": "Giao lại - Không lý do",
         "submit_time": "1754972537490",
         "button_type": "response",
-        "tracking_id": "zalomid.18b357b1275d4e8bbc9b87fe2f59d4bc"
+        "tracking_id": "zalomid.18b357xxxxbc9b87fe2f59d4bc"
     },
-    "app_id": "3310195481645180048",
+    "app_id": "33xxxx481645180048",
     "timestamp": "1754972537492"
 }
 ```
