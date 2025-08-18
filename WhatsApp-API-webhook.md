@@ -1834,8 +1834,8 @@ emoji| String | 是 | - | 表情 例如:"❤️"
 }
 ```
 
-## calling回执
-- callings object参数：
+## call回执
+- calls object参数：
 
 | 参数名        | 类型   | 说明                                                         |
 | ------------- | ------ | ------------------------------------------------------------ |
@@ -1871,7 +1871,7 @@ emoji| String | 是 | - | 表情 例如:"❤️"
     "merchant_phone": "xxx",
     "messaging_product": "whatsapp",
     "wabaId": "xxx",
-    "callings": [
+    "calls": [
         {
             "call_id": "ae5b182f-f37b-123e-dcb0-42010a34f811",
             "from": "xxx",
