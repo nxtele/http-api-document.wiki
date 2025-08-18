@@ -1860,7 +1860,7 @@ emoji| String | 是 | - | 表情 例如:"❤️"
 | call_id    | String | call_id |
 | direction| Integer| 1-呼出 0-呼入                                          |
 | currency| String | 币种                                      |
-| price| Double| 币种对应的费用费用                                             |
+| price| Double| 币种对应的费用                                             |
 
 
 ```json
