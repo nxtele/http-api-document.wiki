@@ -1842,14 +1842,14 @@ emoji| String | 是 | - | 表情 例如:"❤️"
 | call_id    | String | call_id |
 | from| String | 拨打方号码                                          |
 | to| String | 接听方号码                                       |
-| costs| Objects| 费用                                             |
-| start_timestamp| String | 通话开始时间戳                      |
-| end_timestamp| String | 通话终止时间戳                                 |
+| costs| Objects| 费用信息                                             |
+| start_time| String | 通话开始时间戳                      |
+| end_time| String | 通话终止时间戳                                 |
 | record| String | 录音文件地址                                 |
 | call_duration| Integer | 通话时长                                |
 | fee_duration| Integer | 计费时长                     |
-| bill_type| String | 计费方式  1+1 ,30+30,60+60                                 |
-| end_direction| Integer| 挂断方：0主叫， 1被叫，2服务器                                |
+| bill_type| String | 计费方式60+60                                 |
+| end_direction| Integer| 挂断方：0主叫， 1被叫，2服务器,3 未知                                 |
 | end_reason| String | 终止原因                     |
 
 
@@ -1857,7 +1857,6 @@ emoji| String | 是 | - | 表情 例如:"❤️"
 
 | 参数名        | 类型   | 说明                                                         |
 | ------------- | ------ | ------------------------------------------------------------ |
-| call_id    | String | call_id |
 | direction| Integer| 1-呼出 0-呼入                                          |
 | currency| String | 币种                                      |
 | price| Double| 币种对应的费用                                             |
@@ -1883,9 +1882,9 @@ emoji| String | 是 | - | 表情 例如:"❤️"
                     "price": 1.2948
                 }
             ],
-            "start_timestamp": "1755153316",
-            "end_timestamp": "1755153319",
-            "record": "",
+            "start_time": "1755153316",
+            "end_time": "1755153319",
+            "record": "https://xxx",
             "call_duration": 55,
             "fee_duration": 60,
             "bill_type": "60+60",
