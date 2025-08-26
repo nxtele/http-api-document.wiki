@@ -620,9 +620,10 @@ body参数：
 | 参数名       | 类型       | 说明                                                         |
 | ------------ | ---------- | ------------------------------------------------------------ |
 | type         | String     | button_reply (按钮回复)<br> list_reply（列表回复）<br> nfm_reply（表单提交） |
-| button_reply | JsonObject | 当客户点击按钮时发送，具有该属性的对象。                     |
-| list_reply   | JsonObject | 当客户从列表中选择一个项目时发送，具有该属性的对象。         |
-| nfm_reply    | JsonObject |                                                              |
+| button_reply | JsonObject | 当用户点击按钮时发送，具有该属性的对象。                     |
+| list_reply   | JsonObject | 当用户从列表中选择一个项目时发送，具有该属性的对象。         |
+| nfm_reply    | JsonObject |          当用户表单提交，具有该属性的对象。                                                    |
+| call_permission_reply| JsonObject |      当用户点击通话权限申请反馈，具有该属性的对象。                                                        |
 
 - button_reply 或者 list_reply object参数：
 
@@ -640,6 +641,16 @@ body参数：
 | name          | String | 固定为 flow                                                  |
 | body          | String | 消息提交后的文案                                             |
 | response_json | String | flow的json数据. The structure is either defined in flow JSON ([see Complete action](https://developers.facebook.com/micro_site/url/?click_from_context_menu=true&country=CN&destination=https%3A%2F%2Fdevelopers.facebook.com%2Fdocs%2Fwhatsapp%2Fflows%2Freference%2Fflowjson%23complete-Action&event_type=click&last_nav_impression_id=0Sl2ZXP81bq5UuN4n&max_percent_page_viewed=100&max_viewport_height_px=866&max_viewport_width_px=1710&orig_http_referrer=https%3A%2F%2Fdevelopers.facebook.com%2Fdocs%2Fwhatsapp%2Fflows%2Freference%2Fresponsemsgwebhook&orig_request_uri=https%3A%2F%2Fdevelopers.facebook.com%2Fajax%2Fdocs%2Fnav%2F%3Fpath1%3Dwhatsapp%26path2%3Dflows%26path3%3Dreference%26path4%3Dresponsemsgwebhook&region=apac&scrolled=true&session_id=1sgjDqpSlEsseY0dC&site=developers)) or, if flow is using an endpoint, controlled by endpoint (see Final Response Payload in [Data Exchange Request](https://developers.facebook.com/micro_site/url/?click_from_context_menu=true&country=CN&destination=https%3A%2F%2Fdevelopers.facebook.com%2Fdocs%2Fwhatsapp%2Fflows%2Fguides%2Fimplementingyourflowendpoint%23data_exchange_request&event_type=click&last_nav_impression_id=0Sl2ZXP81bq5UuN4n&max_percent_page_viewed=100&max_viewport_height_px=866&max_viewport_width_px=1710&orig_http_referrer=https%3A%2F%2Fdevelopers.facebook.com%2Fdocs%2Fwhatsapp%2Fflows%2Freference%2Fresponsemsgwebhook&orig_request_uri=https%3A%2F%2Fdevelopers.facebook.com%2Fajax%2Fdocs%2Fnav%2F%3Fpath1%3Dwhatsapp%26path2%3Dflows%26path3%3Dreference%26path4%3Dresponsemsgwebhook&region=apac&scrolled=true&session_id=1sgjDqpSlEsseY0dC&site=developers)) |
+
+
+- call_permission_reply object参数：
+
+| 参数名      | 类型   | 说明                     |
+| ----------- | ------ | ------------------------ |
+| expiration_timestamp| Long| 通话权限过期时间戳                   |
+| response| String | accept/reject   接受/拒绝|
+| response_source| String | user_action/automatic  用户反馈/系统反馈|
+
 
 ***
 
@@ -1460,6 +1471,58 @@ emoji| String | 是 | - | 表情 例如:"❤️"
 }
 ```
 
+### 互动消息-通话权限申请反馈示例
+```json
+{
+    "app_id": "48",
+    "business_phone": "xxx",
+    "channel": 2,
+    "contacts": [
+        {
+            "profile": {
+                "name": "xxx"
+            },
+            "wa_id": "xxx"
+        }
+    ],
+    "merchant_phone": "xxx",
+    "messages": [
+        {
+            "context": {
+                "from": "xxx",
+                "id": "wamid.3a5d01a5b5ce49279f3dcb9c3bd6341a",
+                "meta_message_id": "wamid.HBgNODYxMzMyMDIzNzQ0NhUCABEYEkM3NUFFOUY4MDQ4Q0NCQUIzNQA="
+            },
+            "cost": {
+                "cdr_type": 1,
+                "currency": "USD",
+                "direction": 2,
+                "foreign_price": 0,
+                "message_id": "wamid.HBgNODYxMzMyMDIzNzQ0NhUCABIYFDNBNUNEQjFBQURBRTk4OTY3REE5AA==",
+                "price": 0
+            },
+            "from": "xxx",
+            "id": "wamid.HBgNODYxMzMyMDIzNzQ0NhUCABIYFDNBNUNEQjFBQURBRTk4OTY3REE5AA==",
+            "interactive": {
+                "call_permission_reply": {
+                    "expiration_timestamp": 1756452996,
+                    "response": "accept",
+                    "response_source": "user_action"
+                },
+                "type": "call_permission_reply"
+            },
+            "timestamp": "1755848199",
+            "type": "interactive"
+        }
+    ],
+    "messaging_product": "whatsapp",
+    "metadata": {
+        "display_phone_number": "xxx",
+        "phone_number_id": "xxx"
+    },
+    "wabaId": "xxx"
+}
+```
 
 
 ## 模板状态更新
