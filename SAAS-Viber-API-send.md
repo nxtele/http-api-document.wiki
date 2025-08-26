@@ -36,6 +36,7 @@
 | fileUrl          | String | 否   | -             | 媒体文件 url，仅消息包含图片时为必须<br>                   |
 | content          | String |  否   | -             | 仅消息包含文本时为必须<br>                   |
 | viber_video_button_info          | Object |  否   | -             | 仅消息包含按钮时为必须<br>                   |
+| tag_id          | Long |  否   | -             | 客户标签ID<br>                   |
 
 #### 消息类型
 - 1: 文本
