@@ -260,7 +260,7 @@ text | String | 是 | - | 文本
 | flow_id             | string           | 是      | WhatsApp提供的流程的唯一标识符。                      |
 | flow_cta            | string           | 是      | CTA按钮上的文本，例如“Signup”。<br>最大长度：20个字符（不含表情符号）。        |
 | flow_action         | string           | 可选     | 流程消息的可选项。使用navigate预定义<br>消息的第一个屏幕。对于第一个屏幕由<br>您的端点提供的高级用例，使用data_exchange。<br>默认：navigate。|
-| flow_action_payload | JsonObject           | 可选     | 仅当flow_action是navigate时需要。<br>对象可以包含以下参数：<br>screen（必须。流程的第一个屏幕的id。），<br>data_object（可选。第一个屏幕的输入数据。必须是一个非空对象。） |
+| flow_action_payload | JsonObject           | 可选     | 仅当flow_action是navigate时需要。<br>对象可以包含以下参数：<br>screen（必须。流程的第一个屏幕的id。），<br>data object（可选。第一个屏幕的输入数据。必须是一个非空对象。） |
 
 - section object参数：
 
