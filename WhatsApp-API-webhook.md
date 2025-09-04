@@ -1690,20 +1690,16 @@ emoji| String | 是 | - | 表情 例如:"❤️"
 
 ```json
 {
-	"value": {
-                "business_phone": "1669xxxx193",
-                "wabaId": "1049513xxxx7327",
-		"event": "DISABLED_UPDATE",
-		"ban_info": {
-			"waba_ban_state": [
-				"SCHEDULE_FOR_DISABLE",
-				"DISABLE",
-				"REINSTATE"
-			],
-			"waba_ban_date": "DATE"
-		}
-	},
-        "field": "account_update"
+    "value": {
+        "business_phone": "1669xxxx193",
+        "wabaId": "1049513xxxx7327",
+        "event": "DISABLED_UPDATE",
+        "ban_info": {
+            "waba_ban_state": "REINSTATE",
+            "waba_ban_date": "DATE"
+        }
+    },
+    "field": "account_update"
 }
 ```
 
