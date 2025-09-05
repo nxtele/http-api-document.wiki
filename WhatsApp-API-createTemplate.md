@@ -72,7 +72,6 @@ url| string | 必须/无 | 行动号召按钮上配置的网址，仅type=URL时
 phone_number| string | 必须/无 | 行动号召按钮上配置的电话，仅type= PHONE_NUMBER时为必须项
 example| array[string]| 必须/无 | 
 otp_type | string | 必须/无 | 验证码按钮类型  固定值  ONE_TAP 或者 COPY_CODE ,ZERO_TAP；ONE_TAP的含义是一键填充  COPY_CODE的含义是复制验证码 ZERO_TAP的含义是零触式验证码
-autofill_text | string | 必须/无 | 自动填充按钮文本，展示在按钮上的文案，
 supported_apps| array[string]| 必须/无 | 一个或者多个，最多支持5个
 flow_id| string | 必须/无 | 当type =Flow时有值, WhatsApp 提供的流程的唯一标识符。流程必须已发布
 flow_action| string | 必须/无 | 当type =Flow时有值, navigate 或 data_exchange 默认：navigate
@@ -346,8 +345,6 @@ body（application/json） 参数：
                 {
                     "type": "OTP",
                     "otp_type": "ONE_TAP",
-                    "text": "Copy Code",
-                    "autofill_text": "Autofill2",
                     "supported_apps": [
                         {
                             "package_name": "com.example.myapplication",
@@ -394,8 +391,6 @@ body（application/json） 参数：
                     "type": "OTP",
                     "otp_type": "ZERO_TAP",
                     "zero_tap_terms_accepted": true,
-                    "text": "Copy Code",
-                    "autofill_text": "Autofill",
                     "supported_apps": [
                         {
                             "package_name": "com.example.myapplication",
