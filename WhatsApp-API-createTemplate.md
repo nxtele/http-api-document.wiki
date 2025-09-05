@@ -67,7 +67,7 @@ body_text| array[array[string]]| 必须/无 |当BODY内容文本中配置了变�
 参数名 | 类型 | 是否必须|说明
 -- | --| -- | --
 type| string | 必须/无 | 按钮类型，包括QUICK_REPLY, URL , PHONE_NUMBER,COPY_CODE，FLOW . <br>1. QUICK_REPLY即快速回复按钮；<br>2. URL即行动号召url按钮;<br>3. PHONE_NUMBER即行动号召phone_number按钮;<br> 4. COPY_CODE 复制优化码 <br> 5. FLOW
-text| string | 必须 | 按钮的显示文字
+text| string | 必须/无 | 按钮的显示文字
 url| string | 必须/无 | 行动号召按钮上配置的网址，仅type=URL时为必须项。如果是动态url，则需带上后缀变量{{1}}。
 phone_number| string | 必须/无 | 行动号召按钮上配置的电话，仅type= PHONE_NUMBER时为必须项
 example| array[string]| 必须/无 | 
