@@ -313,8 +313,7 @@ body（application/json） 参数：
             "buttons": [
                 {
                     "type": "OTP",
-                    "otp_type": "COPY_CODE",
-                    "text": "Copy Code"
+                    "otp_type": "COPY_CODE"
                 }
             ]
         }
