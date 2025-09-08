@@ -144,6 +144,7 @@ WhatsApp
 * [ads-根据数据集ID上报CAPI广告数据](https://github.com/nxtele/http-api-document/wiki/WhatsApp-API-uploadenvent)
 * [封锁用户](https://github.com/nxtele/http-api-document/wiki/封锁用户)
 * [业务主页](https://github.com/nxtele/http-api-document/wiki/业务主页)
+* [查询消息记录](https://github.com/nxtele/http-api-document/wiki/WhatsApp-Cdr-query)
 
 Viber
 * [发送消息](https://github.com/nxtele/http-api-document/wiki/Viber-API-mt)
