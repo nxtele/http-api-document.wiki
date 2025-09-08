@@ -1607,16 +1607,16 @@ emoji| String | 是 | - | 表情 例如:"❤️"
 
 ```json
 {
-	"value": {
-                "business_phone": "1669xxxx193",
-                "wabaId": "1049513xxxx7327",
-		"event": "PENDING_DELETION",
-		"message_template_id": 1137,
-		"message_template_name": "<MY_TEMPLATE_NAME>",
-		"message_template_language": "en_US",
-		"reason": "NONE"
-	},
-	"field": "message_template_status_update"
+    "value": {
+        "business_phone": "1669xxxx193",
+        "wabaId": "1049513xxxx7327",
+        "event": "PENDING_DELETION",
+        "message_template_id": 1137,
+        "message_template_name": "<MY_TEMPLATE_NAME>",
+        "message_template_language": "en_US",
+        "reason": "NONE"
+    },
+    "field": "message_template_status_update"
 }
 ```
 
