@@ -2,7 +2,7 @@
 
 通过API查询WhatsApp消息发送记录
 
-- URL：`https://api2.nxcloud.com/api/wa/query
+- URL：https://api2.nxcloud.com/api/wa/query
 - Method：`POST`
 - Content-Type：`application/json`
 - 需要鉴权：`是`
