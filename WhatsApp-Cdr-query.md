@@ -54,6 +54,7 @@
 | recipient_id    | String        | 用户手机号                                   |
 | status          | String        | 回执状态. sent,delivered,read,failed,deleted |
 | send_time       | String        | 发送时间                                     |
+| template_name   | String        | 模板名称                                     |
 | costs           | Object[Array] | 费用信息                                     |
 
 - costs object参数：
@@ -90,6 +91,7 @@
         ],
         "recipient_id": "xxx",
         "status": "delivered",
+         "template_name": "template_ok",
         "send_time": "2025-09-05 07:46:27"
     },
     "traceId": "57f2486a20d8468691d4857e5f3c91ed"
@@ -110,6 +112,7 @@
         "cus_message_id": "wamid.07964ffe1e1e4c9a853480b38148e817",
         "meta_message_id": "",
         "wabaId": "xxx",
+        "template_name": "",
         "costs": [],
         "recipient_id": "xxx",
         "status": "failed",
