@@ -177,15 +177,15 @@ Note: If `holiday_schedule` is not passed in the request, then the existing `hol
 
 | 参数名 | 类型          | 示例值 | 说明        |
 | ------ | ------------- | ------ | ----------- |
-| sips   | Array[Object] |        | sip对接信息 |
+| sips   | Array[Object] |        | nx sip对接信息 |
 
 #### sips  Array[Object]
 
 | 参数名        | 类型   | 示例值  | 说明     |
 | ------------- | ------ | ------- | -------- |
 | sip_ip        | String |         | sip ip   |
-| outbound_port | String | Success | outbound |
-| inbound_port  | Object |         | inbound  |
+| outbound | String | Success | outbound |
+| inbound  | Object |         | inbound  |
 
 #### 响应示例1  
 
@@ -197,8 +197,8 @@ Note: If `holiday_schedule` is not passed in the request, then the existing `hol
         "sips": [
             {
                 "sip_ip": "34.92.233.134",
-                "outbound_port": "6030",
-                "inbound_port": "3080"
+                "outbound": "34.92.233.134:6030",
+                "inbound": "34.92.233.134:3080"
             }
         ],
         "business_phone": "xxx"
@@ -344,7 +344,15 @@ Note: If `holiday_schedule` is not passed in the request, then the existing `hol
 | hours_status      | Integer | 0            | 是否定制业务时间 1启用 0禁用                    |
 | hours_customize   | Object  |              | 定制业务时间                                    |
 | sip_servers       | String  | 4.4.4.4:8080 | SIP servers信息 ip:端口 多个通过逗号分隔        |
+| sips   | Array[Object]|  | nx sip对接信息        |
 
+#### sips  Array[Object]
+
+| 参数名        | 类型   | 示例值  | 说明     |
+| ------------- | ------ | ------- | -------- |
+| sip_ip        | String |         | sip ip   |
+| outbound | String | Success | outbound |
+| inbound  | Object |         | inbound  |
 #### 响应结果1
 
 ```JSON
@@ -378,8 +386,8 @@ Note: If `holiday_schedule` is not passed in the request, then the existing `hol
         "sips": [
             {
                 "sip_ip": "34.92.233.134",
-                "outbound_port": "6030",
-                "inbound_port": "3080"
+                "outbound": "34.92.233.134:6030",
+                "inbound": "34.92.233.134:3080"
             }
         ],
         "status": 1,
@@ -405,8 +413,8 @@ Note: If `holiday_schedule` is not passed in the request, then the existing `hol
         "sips": [
             {
                 "sip_ip": "34.92.233.134",
-                "outbound_port": "6030",
-                "inbound_port": "3080"
+                "outbound": "34.92.233.134:6030",
+                "inbound": "34.92.233.134:3080"
             }
         ],
         "status": 1,
