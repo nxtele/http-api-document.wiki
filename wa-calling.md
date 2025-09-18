@@ -489,8 +489,8 @@ Note: If `holiday_schedule` is not passed in the request, then the existing `hol
 | start_time    | String  |           | 通话开始时间戳                        |
 | end_time      | String  |           | 通话终止时间戳                        |
 | record        | String  |           | 录音文件地址                          |
-| call_duration | Integer | 20        | 通话时长                              |
-| fee_duration  | Integer | 24        | 计费时长                              |
+| call_duration | Integer | 20        | 通话时长/秒                              |
+| fee_duration  | Integer | 24        | 计费时长/秒                              |
 | bill_type     | String  | 6+6       | 计费方式6+6                           |
 | end_direction | Integer | 0         | 挂断方：0主叫， 1被叫，2服务器,3 未知 |
 | end_reason    | String  | Busy Here | 终止原因                              |
@@ -527,7 +527,7 @@ Note: If `holiday_schedule` is not passed in the request, then the existing `hol
                 ],
                 "start_time": "1757915478",
                 "end_time": "1757915509",
-                "record": "xxx",
+                "record": "https://hhd.xxx",
                 "call_duration": 31,
                 "fee_duration": 36,
                 "bill_type": "6+6",
