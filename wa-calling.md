@@ -184,12 +184,12 @@ Note: If `holiday_schedule` is not passed in the request, then the existing `hol
 | 参数名        | 类型   | 示例值  | 说明     |
 | ------------- | ------ | ------- | -------- |
 | sip_ip        | String |         | sip ip   |
-| outbound | String | Success | outbound |
-| inbound  | Object |         | inbound  |
+| outbound | String | | outbound |
+| inbound  | String |         | inbound  |
 
 #### 响应示例1  
 
-```
+```json
 {
     "code": 0,
     "message": "Success",
