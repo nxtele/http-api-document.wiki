@@ -145,6 +145,7 @@ WhatsApp
 * [封锁用户](https://github.com/nxtele/http-api-document/wiki/封锁用户)
 * [业务主页](https://github.com/nxtele/http-api-document/wiki/业务主页)
 * [查询消息记录](https://github.com/nxtele/http-api-document/wiki/WhatsApp-Cdr-query)
+* [wa-calling](https://github.com/nxtele/http-api-document/wiki/wa-calling)
 
 Viber
 * [发送消息](https://github.com/nxtele/http-api-document/wiki/Viber-API-mt)
