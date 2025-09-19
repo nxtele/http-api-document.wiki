@@ -863,5 +863,5 @@ code | message | 含义/解决办法
 10012 | Calling setting fail {0} | Calling配置出现异常
 10013 | Calling setting not exist | Calling配置不存在
 10014 | Calling cdr not exist | Calling cdr不存在
-10015 | {0} not in (0, 1) | |参数不正确
+10015 | {0} not in (0, 1) | 参数不正确
 10016 | {0} has error | 参数不合法
