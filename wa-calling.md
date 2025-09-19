@@ -336,7 +336,7 @@ Note: If `holiday_schedule` is not passed in the request, then the existing `hol
 
 | 参数名            | 类型    | 示例值       | 说明                                            |
 | ----------------- | ------- | ------------ | ----------------------------------------------- |
-| status            | Integer | 1            | 0=calling能力禁用  1=calling能力启用            |
+| status            | Integer | 1            | 0=calling能力禁用  1=calling能力启用    2=欠费中        |
 | business_phone    | String  | 86133xxx     | 商户的WhatsApp号码，需要带国码。如86158xxxx1795 |
 | icon_status       | Integer | 1            | 是否显示通话图标  1=显示   0=隐藏               |
 | permission_status | Integer | 1            | 是否提示呼叫权限请求    1启用,  0禁用           |
