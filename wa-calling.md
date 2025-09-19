@@ -841,7 +841,7 @@ webhook详细结构请参照[webhook](https://www.nxcloud.com/document/whats-app
 }
 ```
 
-## 响应码说明
+## calling涉及的响应码说明
 
 code | message | 含义/解决办法
 -- | -- | --
