@@ -7,7 +7,7 @@
 - 启用商户号码的calling能力     /api/wa/calling/enable
 - 禁用商户号码的calling能力     /api/wa/calling/disable
 - 查询商户号码的calling能力    /api/wa/calling/get
-- 查询calling的流水记录           /api/wa/calling/query
+- 查询calling的流水记录       /api/wa/calling/query
 
 
 
@@ -351,7 +351,7 @@ Note: If `holiday_schedule` is not passed in the request, then the existing `hol
 | 参数名        | 类型   | 示例值  | 说明     |
 | ------------- | ------ | ------- | -------- |
 | sip_ip        | String |         | sip ip   |
-| outbound | String | Success | outbound |
+| outbound | String | | outbound |
 | inbound  | Object |         | inbound  |
 #### 响应结果1
 
@@ -362,7 +362,7 @@ Note: If `holiday_schedule` is not passed in the request, then the existing `hol
     "data": {
         "sips": null,
         "status": 0,
-        "business_phone": "85238533867",
+        "business_phone": "xxx",
         "icon_status": null,
         "hours_status": null,
         "hours_customize": null,
