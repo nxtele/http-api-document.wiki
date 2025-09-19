@@ -843,7 +843,7 @@ webhook详细结构请参照[webhook](https://www.nxcloud.com/document/whats-app
 
 ## 响应码说明
 
-code | message | 解决办法
+code | message | 含义/解决办法
 -- | -- | --
 0 | Success | 
 -1 | Failure | 请联系技术人员排除问题
