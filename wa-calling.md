@@ -641,11 +641,11 @@ interactive.action.name=call_permission_request
 
 ```json
 {
-    "appkey": "h3xOXEVB",
-    "business_phone": "6287868572678",
+    "appkey": "xxx",
+    "business_phone": "xxx",
     "messaging_product": "whatsapp",
     "recipient_type": "individual",
-    "to": "85246771110",
+    "to": "xxx",
     "type": "interactive",
     "interactive": {
         "type": "call_permission_request",
