@@ -856,7 +856,12 @@ code | message | 解决办法
 9003 | Customer APP does not exist / Status is unavailable | 应用状态异常（不存在/禁用），联系业务人员处理云平台应用创建/禁用问题
 9004 | Customer APP does not have quotation | 应用没有对应国家报价，联系业务人员处理应用报价问题
 10003 | WhatsApp business phone is not bind app | 该whatsapp号码未绑定应用，请联系业务人员处理应用和手机号绑定操作
-10003 | WhatsApp business phone is not bind app | 该whatsapp号码未绑定应用，请联系业务人员处理应用和手机号绑定操作
-10003 | WhatsApp business phone is not bind app | 该whatsapp号码未绑定应用，请联系业务人员处理应用和手机号绑定操作
-10003 | WhatsApp business phone is not bind app | 该whatsapp号码未绑定应用，请联系业务人员处理应用和手机号绑定操作
-10003 | WhatsApp business phone is not bind app | 该whatsapp号码未绑定应用，请联系业务人员处理应用和手机号绑定操作
+10008 |Calling setting error | Calling配置出现异常
+10009 | Calling line setting not exist | calling线路配置出现异常
+10010 | Business phone no calling quotation | 商户号未配置calling报价
+10011 | Get business phone sip password fail | 获取商户号sip信息异常
+10012 | Calling setting fail {0} | Calling配置出现异常
+10013 | Calling setting not exist | Calling配置不存在
+10014 | Calling cdr not exist | Calling cdr不存在
+10015 | {0} not in (0, 1) | |参数不正确
+10016 | {0} has error | 参数不合法
