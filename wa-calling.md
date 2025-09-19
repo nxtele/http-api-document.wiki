@@ -854,9 +854,7 @@ code | message | 含义/解决办法
 9001 | System business error | 系统业务错误，请联系技术人员排除问题
 9002 | Phone number error | 非法号码，请检查号码正确性
 9003 | Customer APP does not exist / Status is unavailable | 应用状态异常（不存在/禁用），联系业务人员处理云平台应用创建/禁用问题
-9004 | Customer APP does not have quotation | 应用没有对应国家报价，联系业务人员处理应用报价问题
 10003 | WhatsApp business phone is not bind app | 该whatsapp号码未绑定应用，请联系业务人员处理应用和手机号绑定操作
-10008 |Calling setting error | Calling配置出现异常
 10009 | Calling line setting not exist | calling线路配置出现异常
 10010 | Business phone no calling quotation | 商户号未配置calling报价
 10011 | Get business phone sip password fail | 获取商户号sip信息异常
