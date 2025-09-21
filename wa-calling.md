@@ -343,6 +343,7 @@ Note: If `holiday_schedule` is not passed in the request, then the existing `hol
 | ----------------- | ------- | ------------ | ----------------------------------------------- |
 | status            | Integer | 1            | 0=calling能力禁用  1=calling能力启用    2=欠费中        |
 | business_phone    | String  | 86133xxx     | 商户的WhatsApp号码，需要带国码。如86158xxxx1795 |
+| line_tag| String| 是   | SINGAPORE            | 线路接入点标识                    |
 | icon_status       | Integer | 1            | 是否显示通话图标  1=显示   0=隐藏               |
 | permission_status | Integer | 1            | 是否提示呼叫权限请求    1启用,  0禁用           |
 | recording_status  | Integer | 0            | 是否启用录音  1启用, 0禁用                      |
@@ -366,6 +367,7 @@ Note: If `holiday_schedule` is not passed in the request, then the existing `hol
         "sips": null,
         "status": 0,
         "business_phone": "xxx",
+        "line_tag": "",
         "icon_status": null,
         "hours_status": null,
         "hours_customize": null,
@@ -399,6 +401,7 @@ Note: If `holiday_schedule` is not passed in the request, then the existing `hol
         ],
         "status": 1,
         "business_phone": "xxx",
+        "line_tag": "SINGAPORE",
         "icon_status": 1,
         "hours_status": 0,
         "hours_customize": null,
@@ -419,13 +422,18 @@ Note: If `holiday_schedule` is not passed in the request, then the existing `hol
     "data": {
         "sips": [
             {
-                "sip_ip": "34.92.233.134",
-                "outbound": "34.92.233.134:6030",
-                "inbound": "34.92.233.134:3080"
+                "outbound": "34.92.169.217:6030"
+            },
+            {
+                "outbound": "35.198.204.114:6030"
+            },
+            {
+                "outbound": "cli-ivp-cluster.nxcloud.com"
             }
         ],
         "status": 1,
         "business_phone": "xxx",
+        "line_tag": "SINGAPORE",
         "icon_status": 1,
         "hours_status": 1,
         "hours_customize": "{\"status\":\"ENABLED\",\"timezone_id\":\"Etc/GMT-8\",\"weekly_operating_hours\":[{\"day_of_week\":\"MONDAY\",\"open_time\":\"0400\",\"close_time\":\"1020\"},{\"day_of_week\":\"TUESDAY\",\"open_time\":\"0108\",\"close_time\":\"1020\"},{\"day_of_week\":\"THURSDAY\",\"open_time\":\"0108\",\"close_time\":\"1020\"}],\"holiday_schedule\":[{\"date\":\"2025-10-01\",\"start_time\":\"0000\",\"end_time\":\"0259\"},{\"date\":\"2025-10-01\",\"start_time\":\"0400\",\"end_time\":\"0559\"},{\"date\":\"2025-10-01\",\"start_time\":\"0800\",\"end_time\":\"1759\"},{\"date\":\"2025-10-01\",\"start_time\":\"2000\",\"end_time\":\"2359\"}]}",
