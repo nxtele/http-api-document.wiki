@@ -46,6 +46,7 @@
 | ----------------- | ------- | ---- | ------------ | ------------------------------------------------------- |
 | appkey            | String  | 是   | pem28kje     | 应用appkey                                              |
 | business_phone    | String  | 是   | 86133xxx     | 商户的WhatsApp号码，需要带国码。如86158xxxx1795         |
+| line_tag| String| 是   | SINGAPORE            | 线路接入点标识                    |
 | icon_status       | Integer | 是   | 1            | 是否显示通话图标  1=显示   0=隐藏                       |
 | permission_status | Integer | 是   | 1            | 是否提示呼叫权限请求    1启用,  0禁用                   |
 | recording_status  | Integer | 是   | 0            | 是否启用录音  1启用, 0禁用                              |
@@ -100,6 +101,7 @@ Note: If `holiday_schedule` is not passed in the request, then the existing `hol
 {
     "appkey": "xxx",
     "business_phone": "xxx",
+    "line_tag":"SINGAPORE",
     "icon_status": 1,
     "hours_status": 0,
     "permission_status": 0,
@@ -114,6 +116,7 @@ Note: If `holiday_schedule` is not passed in the request, then the existing `hol
 {
     "appkey": "XXX",
     "business_phone": "XXX",
+    "line_tag":"SINGAPORE",
     "icon_status": 1,
     "hours_status": 1,
     "hours_customize": {
@@ -183,9 +186,7 @@ Note: If `holiday_schedule` is not passed in the request, then the existing `hol
 
 | 参数名        | 类型   | 示例值  | 说明     |
 | ------------- | ------ | ------- | -------- |
-| sip_ip        | String |         | sip ip   |
 | outbound | String | | outbound |
-| inbound  | String |         | inbound  |
 
 #### 响应示例1  
 
@@ -196,9 +197,13 @@ Note: If `holiday_schedule` is not passed in the request, then the existing `hol
     "data": {
         "sips": [
             {
-                "sip_ip": "34.92.233.134",
-                "outbound": "34.92.233.134:6030",
-                "inbound": "34.92.233.134:3080"
+                "outbound": "34.92.169.217:6030"
+            },
+            {
+                "outbound": "35.198.204.114:6030"
+            },
+            {
+                "outbound": "cli-ivp-cluster.nxcloud.com"
             }
         ],
         "business_phone": "xxx"
@@ -350,9 +355,7 @@ Note: If `holiday_schedule` is not passed in the request, then the existing `hol
 
 | 参数名        | 类型   | 示例值  | 说明     |
 | ------------- | ------ | ------- | -------- |
-| sip_ip        | String |         | sip ip   |
 | outbound | String | | outbound |
-| inbound  | Object |         | inbound  |
 #### 响应结果1
 
 ```JSON
@@ -385,9 +388,13 @@ Note: If `holiday_schedule` is not passed in the request, then the existing `hol
     "data": {
         "sips": [
             {
-                "sip_ip": "34.92.233.134",
-                "outbound": "34.92.233.134:6030",
-                "inbound": "34.92.233.134:3080"
+                "outbound": "34.92.169.217:6030"
+            },
+            {
+                "outbound": "35.198.204.114:6030"
+            },
+            {
+                "outbound": "cli-ivp-cluster.nxcloud.com"
             }
         ],
         "status": 1,
