@@ -269,6 +269,5 @@ Note: If `holiday_schedule` is not passed in the request, then the existing `hol
 | 10011     | Get business phone sip password fail                | 获取商户号sip信息异常                                        |
 | 10012     | Calling setting fail {0}                            | Calling配置出现异常                                          |
 | 10013     | Calling setting not exist                           | Calling配置不存在                                            |
-| 10014     | Calling cdr not exist                               | Calling cdr不存在                                            |
 | 10015     | {0} not in (0, 1)                                   | 参数不正确                                                   |
 | 10016     | {0} has error                                       | 参数不合法                                                   |
