@@ -4,7 +4,7 @@
 
 ## 接口
 
-- URL：`https://api2.nxcloud.com/api/wa/calling/query
+- URL：`https://api2.nxcloud.com/api/wa/calling/query`
 - Method：`POST`
 - Content-Type：`application/json`
 - 需要鉴权：`是`
