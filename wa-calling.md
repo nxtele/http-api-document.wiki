@@ -4,7 +4,7 @@
 
 此API包含4个接口：
 
-- 启用商户号码的calling能力     /api/wa/calling/enable   
+- 启用商户号码的calling能力     /api/wa/calling/enable  (#hGhKK) 
 - 禁用商户号码的calling能力     /api/wa/calling/disable
 - 查询商户号码的calling能力    /api/wa/calling/get
 - 查询calling的流水记录       /api/wa/calling/query
@@ -23,12 +23,13 @@
 | ---------- | -------- | -------- | -------------------------------- | ------------------------------------------------------------ |
 | accessKey  | String   | 是       | fme2na3kdi3ki                    | 用户身份标识                                                 |
 | ts         | String   | 是       | 1655710885431                    | 当前请求的时间戳（单位是毫秒），牛信服务端允许用户端请求最大时间误差为60秒 |
-| bizType    | String   | 是       | 2                                | WhatsApp业务类型，取固定值"2"                             |
-| action     | String   | 是       | mt                               | WhatsApp业务操作，取固定值"mt"                               |
+| bizType    | String   | 是       | 2                                | WhatsApp业务类型，取固定值“2”                                |
+| action     | String   | 是       | mt                               | WhatsApp业务操作，取固定值“mt”                               |
 | sign       | String   | 是       | 6e9506557d1f289501d333ee2c365826 | API入参参数签名，[签名算法](https://github.com/nxtele/http-api-document/wiki/API接口调用约定) |
 
 
-### 启用商户号码的calling能力 
+<a name="hGhKK"></a>
+### 启用商户号码的calling能力
 
 使用此接口启用商户号码的calling能力。
 
@@ -45,15 +46,15 @@
 | ----------------- | ------------- | ---- | --------- | ------------------------------------------------------- |
 | appkey            | String        | 是   | pem28kje  | 应用appkey                                              |
 | business_phone    | String        | 是   | 86133xxx  | 商户的WhatsApp号码，需要带国码。如86158xxxx1795         |
-| line_tag          | String        | 是   | SINGAPORE | 线路接入点标识                                          |
+| region          | String        | 是   | SINGAPORE | 语音服务器的国家/地区                                          |
 | icon_status       | Integer       | 是   | 1         | 是否显示通话图标  1=显示   0=隐藏                       |
 | permission_status | Integer       | 是   | 1         | 是否提示呼叫权限请求    1启用,  0禁用                   |
 | recording_status  | Integer       | 是   | 0         | 是否启用录音  1启用, 0禁用                              |
 | hours_status      | Integer       | 是   | 0         | 是否定制业务时间 1启用 0禁用                            |
 | hours_customize   | Object        | 否   |           | 定制业务时间  hours_status=1的情况下 必须有值，结构如下 |
-| customer_sips     | Array[Object] | 是   | {"host":"34.56.78.90","port":8080,"type":1}          | 客户SIP servers信息                                     |
+| customer_sip_addr     | Array[Object] | 是   | {"host":"34.56.78.90","port":8080,"type":1}          | 客户SIP servers信息                                     |
 
-#### customer_sips       Array[Object]
+#### customer_sip_addr       Array[Object]
 
 | 参数名 | 类型    | 必选 | 示例值  | 说明                                      |
 | ------ | ------- | ---- | ------- | ----------------------------------------- |
@@ -108,12 +109,12 @@ Note: If `holiday_schedule` is not passed in the request, then the existing `hol
 {
   "appkey": "xxx",
   "business_phone": "xxx",
-  "line_tag": "SINGAPORE",
+  "region": "SINGAPORE",
   "icon_status": 1,
   "hours_status": 0,
   "permission_status": 0,
   "recording_status": 1,
-  "customer_sips": [
+  "customer_sip_addr": [
     {
       "host": "34.56.78.90",
       "port": 8080,
@@ -134,7 +135,7 @@ Note: If `holiday_schedule` is not passed in the request, then the existing `hol
 {
     "appkey": "XXX",
     "business_phone": "XXX",
-    "line_tag":"SINGAPORE",
+    "region":"SINGAPORE",
     "icon_status": 1,
     "hours_status": 1,
     "hours_customize": {
@@ -182,7 +183,7 @@ Note: If `holiday_schedule` is not passed in the request, then the existing `hol
     },
     "permission_status": 1,
     "recording_status": 1,
-    "customer_sips": [
+    "customer_sip_addr": [
     {
       "host": "34.56.78.90",
       "port": 8080,
@@ -209,13 +210,15 @@ Note: If `holiday_schedule` is not passed in the request, then the existing `hol
 
 | 参数名  | 类型          | 示例值 | 说明           |
 | ------- | ------------- | ------ | -------------- |
-| nx_sips | Array[Object] | {"outbound":"34.92.169.217:6030"}       | nx sip对接信息 |
+| nx_sip_addr | Array[Object] |        | nx sip对接信息 |
 
-#### nx_sips  Array[Object]
+#### nx_sip_addr  Array[Object]
 
 | 参数名   | 类型   | 示例值 | 说明     |
 | -------- | ------ | ------ | -------- |
-| outbound | String |  34.92.169.217:6030      | outbound |
+| ip_list | List |  [34.92.169.217:6030,34.92.169.218:6030]      | IP地址列表 |
+| fqdn | string |  ivp-cli-cluster.nxcloud.com      | FQDN |
+| region | string |  SINGAPORE      | 语音站点 |
 
 #### 响应示例1  
 
@@ -224,16 +227,8 @@ Note: If `holiday_schedule` is not passed in the request, then the existing `hol
     "code": 0,
     "message": "Success",
     "data": {
-        "nx_sips": [
-            {
-                "outbound": "34.92.169.217:6030"
-            },
-            {
-                "outbound": "35.198.204.114:6030"
-            },
-            {
-                "outbound": "cli-ivp-cluster.nxcloud.com"
-            }
+        "nx_sip_addr": [
+            {"region":"SINGAPORE","ip_list":["1.2.3.4:5060","2.2.3.4:5060"],"fqdn":"ivp-cli-cluster.nxcloud.com"},
         ],
         "business_phone": "xxx"
     },
@@ -372,16 +367,16 @@ Note: If `holiday_schedule` is not passed in the request, then the existing `hol
 | ----------------- | ------------- | --------- | ------------------------------------------------ |
 | status            | Integer       | 1         | 0=calling能力禁用  1=calling能力启用    2=欠费中 |
 | business_phone    | String        | 86133xxx  | 商户的WhatsApp号码，需要带国码。如86158xxxx1795  |
-| line_tag          | String        | SINGAPORE | 线路接入点标识                                   |
+| region          | String        | SINGAPORE | 语音服务器的国家/地区                                   |
 | icon_status       | Integer       | 1         | 是否显示通话图标  1=显示   0=隐藏                |
 | permission_status | Integer       | 1         | 是否提示呼叫权限请求    1启用,  0禁用            |
 | recording_status  | Integer       | 0         | 是否启用录音  1启用, 0禁用                       |
 | hours_status      | Integer       | 0         | 是否定制业务时间 1启用 0禁用                     |
 | hours_customize   | Object        |           | 定制业务时间                                     |
-| customer_sips     | Array[Object] | {"host":"34.56.78.90","port":8080,"type":1}          | 客户SIP servers信息                              |
-| nx_sips           | Array[Object] | {"outbound":"34.92.169.217:6030"}          | nx sip对接信息                                   |
+| customer_sip_addr     | Array[Object] | {"host":"34.56.78.90","port":8080,"type":1}          | 客户SIP servers信息                              |
+| nx_sip_addr           | Array[Object] |           | nx sip对接信息                                   |
 
-#### customer_sips       Array[Object]
+#### customer_sip_addr       Array[Object]
 
 | 参数名 | 类型    | 示例值  | 说明                         |
 | ------ | ------- | ------- | ---------------------------- |
@@ -389,11 +384,13 @@ Note: If `holiday_schedule` is not passed in the request, then the existing `hol
 | port   | String  | 8080    | ip地址时必须指明端口         |
 | type   | Integer | 1       | 1=呼入&呼出   2=呼入  3=呼出 |
 
-#### nx_sips  Array[Object]
+#### nx_sip_addr  Array[Object]
 
 | 参数名   | 类型   | 示例值 | 说明     |
 | -------- | ------ | ------ | -------- |
-| outbound | String | 34.92.169.217:6030       | outbound |
+| ip_list | List |  [34.92.169.217:6030,34.92.169.218:6030]      | IP地址列表 |
+| fqdn | string |  ivp-cli-cluster.nxcloud.com      | FQDN |
+| region | string |  SINGAPORE      | 语音站点 |
 
 #### 响应结果1
 
@@ -404,14 +401,14 @@ Note: If `holiday_schedule` is not passed in the request, then the existing `hol
     "data": {
         "status": 0,
         "business_phone": "xxx",
-        "line_tag": "",
+        "region": "",
         "icon_status": null,
         "hours_status": null,
         "hours_customize": null,
         "permission_status": null,
         "recording_status": null,
-        "customer_sips": null,
-        "nx_sips": null
+        "customer_sip_addr": null,
+        "nx_sip_addr": null
     },
     "traceId": "c05f8a2664e3484480e452b279d88d96"
 }
@@ -428,24 +425,16 @@ Note: If `holiday_schedule` is not passed in the request, then the existing `hol
   "data": {
     "status": 1,
     "business_phone": "xxx",
-    "line_tag": "SINGAPORE",
+    "region": "SINGAPORE",
     "icon_status": 1,
     "hours_status": 0,
     "hours_customize": null,
     "permission_status": 0,
     "recording_status": 1,
-    "nx_sips": [
-      {
-        "outbound": "34.92.169.217:6030"
-      },
-      {
-        "outbound": "35.198.204.114:6030"
-      },
-      {
-        "outbound": "cli-ivp-cluster.nxcloud.com"
-      }
+    "nx_sip_addr": [
+      {"region":"SINGAPORE","ip_list":["1.2.3.4:5060","2.2.3.4:5060"],"fqdn":"ivp-cli-cluster.nxcloud.com"},
     ],
-    "customer_sips": [
+    "customer_sip_addr": [
       {
         "host": "34.56.78.90",
         "port": 8080,
@@ -471,13 +460,13 @@ Note: If `holiday_schedule` is not passed in the request, then the existing `hol
   "data": {
     "status": 1,
     "business_phone": "xxx",
-    "line_tag": "SINGAPORE",
+    "region": "SINGAPORE",
     "icon_status": 1,
     "hours_status": 1,
     "hours_customize": "{\"status\":\"ENABLED\",\"timezone_id\":\"Etc/GMT-8\",\"weekly_operating_hours\":[{\"day_of_week\":\"MONDAY\",\"open_time\":\"0400\",\"close_time\":\"1020\"},{\"day_of_week\":\"TUESDAY\",\"open_time\":\"0108\",\"close_time\":\"1020\"},{\"day_of_week\":\"THURSDAY\",\"open_time\":\"0108\",\"close_time\":\"1020\"}],\"holiday_schedule\":[{\"date\":\"2025-10-01\",\"start_time\":\"0000\",\"end_time\":\"0259\"},{\"date\":\"2025-10-01\",\"start_time\":\"0400\",\"end_time\":\"0559\"},{\"date\":\"2025-10-01\",\"start_time\":\"0800\",\"end_time\":\"1759\"},{\"date\":\"2025-10-01\",\"start_time\":\"2000\",\"end_time\":\"2359\"}]}",
     "permission_status": 0,
     "recording_status": 1,
-    "customer_sips": [
+    "customer_sip_addr": [
       {
         "host": "34.56.78.90",
         "port": 8080,
@@ -489,17 +478,9 @@ Note: If `holiday_schedule` is not passed in the request, then the existing `hol
         "type": 2
       }
     ],
-    "nx_sips": [
-      {
-        "outbound": "34.92.169.217:6030"
-      },
-      {
-        "outbound": "35.198.204.114:6030"
-      },
-      {
-        "outbound": "cli-ivp-cluster.nxcloud.com"
-      }
-    ]
+    "nx_sip_addr": [
+       {"region":"SINGAPORE","ip_list":["1.2.3.4:5060","2.2.3.4:5060"],"fqdn":"ivp-cli-cluster.nxcloud.com"},
+    ],
   },
   "traceId": "4b46b48f4e4d4d49b2a171c128d69ed7"
 }
