@@ -4,7 +4,7 @@
 
 此API包含4个接口：
 
-- 启用商户号码的calling能力     /api/wa/calling/enable  (#hGhKK) 
+- 启用商户号码的calling能力     /api/wa/calling/enable    (#hGhKK) 
 - 禁用商户号码的calling能力     /api/wa/calling/disable
 - 查询商户号码的calling能力    /api/wa/calling/get
 - 查询calling的流水记录       /api/wa/calling/query
@@ -23,13 +23,12 @@
 | ---------- | -------- | -------- | -------------------------------- | ------------------------------------------------------------ |
 | accessKey  | String   | 是       | fme2na3kdi3ki                    | 用户身份标识                                                 |
 | ts         | String   | 是       | 1655710885431                    | 当前请求的时间戳（单位是毫秒），牛信服务端允许用户端请求最大时间误差为60秒 |
-| bizType    | String   | 是       | 2                                | WhatsApp业务类型，取固定值“2”                                |
-| action     | String   | 是       | mt                               | WhatsApp业务操作，取固定值“mt”                               |
+| bizType    | String   | 是       | 2                                | WhatsApp业务类型，取固定值"2"                             |
+| action     | String   | 是       | mt                               | WhatsApp业务操作，取固定值"mt"                               |
 | sign       | String   | 是       | 6e9506557d1f289501d333ee2c365826 | API入参参数签名，[签名算法](https://github.com/nxtele/http-api-document/wiki/API接口调用约定) |
 
 
-<a name="hGhKK"></a>
-### 启用商户号码的calling能力
+### 启用商户号码的calling能力 
 
 使用此接口启用商户号码的calling能力。
 
