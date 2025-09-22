@@ -61,7 +61,7 @@
 | wabaId         | String        | 1        | waba_id                                         |
 | calls          | Array[Object] |          | calls信息                                       |
 
-#### calls   Object[Array]
+#### calls   Array[Object]
 
 | 参数名        | 类型    | 示例值    | 说明                                  |
 | ------------- | ------- | --------- | ------------------------------------- |
