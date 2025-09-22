@@ -132,3 +132,19 @@
     "traceId": "7673af8320764892977efbb25e4077dc"
 }
 ```
+
+## 响应码说明
+
+| code      | message                                             | 含义/解决办法                                                |
+| --------- | --------------------------------------------------- | ------------------------------------------------------------ |
+| 0         | Success                                             |                                                              |
+| -1        | Failure                                             | 请联系技术人员排除问题                                       |
+| 1000~100X | Authentication failed                               | 详情查看API鉴权部分                                          |
+| 1100      | Customer does not exist / Status is unavailable     | 账号状态异常，联系业务人员处理账号问题                       |
+| 1102      | Insufficient balance                                | 账号余额不足，请联系业务人员充值                             |
+| 9000      | Request parameter error                             | 参数缺失，请检查必须的参数                                   |
+| 9001      | System business error                               | 系统业务错误，请联系技术人员排除问题                         |
+| 9002      | Phone number error                                  | 非法号码，请检查号码正确性                                   |
+| 9003      | Customer APP does not exist / Status is unavailable | 应用状态异常（不存在/禁用），联系业务人员处理云平台应用创建/禁用问题 |
+| 10003     | WhatsApp business phone is not bind app             | 该whatsapp号码未绑定应用，请联系业务人员处理应用和手机号绑定操作 |
+| 10014     | Calling cdr not exist                               | Calling cdr不存在                                            |
