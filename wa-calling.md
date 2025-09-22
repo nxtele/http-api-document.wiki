@@ -4,7 +4,7 @@
 
 此API包含4个接口：
 
-- 启用商户号码的calling能力     /api/wa/calling/enable  (#hGhKK) 
+- 启用商户号码的calling能力     /api/wa/calling/enable 
 - 禁用商户号码的calling能力     /api/wa/calling/disable
 - 查询商户号码的calling能力    /api/wa/calling/get
 - 查询calling的流水记录       /api/wa/calling/query
@@ -216,9 +216,9 @@ Note: If `holiday_schedule` is not passed in the request, then the existing `hol
 
 | 参数名   | 类型   | 示例值 | 说明     |
 | -------- | ------ | ------ | -------- |
-| ip_list | List |  [34.92.169.217:6030,34.92.169.218:6030]      | IP地址列表 |
-| fqdn | string |  ivp-cli-cluster.nxcloud.com      | FQDN |
-| region | string |  SINGAPORE      | 语音站点 |
+| ip_list | Array[String] |  ["34.92.169.217:6030","34.92.169.218:6030"]      | IP地址列表 |
+| fqdn | Array[String]|  ["ivp-cli-cluster.nxcloud.com"]      | FQDN列表 |
+| region | String |  SINGAPORE      | 语音站点 |
 
 #### 响应示例1  
 
@@ -228,7 +228,7 @@ Note: If `holiday_schedule` is not passed in the request, then the existing `hol
     "message": "Success",
     "data": {
         "nx_sip_addr": [
-            {"region":"SINGAPORE","ip_list":["1.2.3.4:5060","2.2.3.4:5060"],"fqdn":"ivp-cli-cluster.nxcloud.com"},
+            {"region":"SINGAPORE","ip_list":["34.92.169.217:6030","34.92.169.218:6030"],"fqdn":["ivp-cli-cluster.nxcloud.com"]}
         ],
         "business_phone": "xxx"
     },
@@ -388,9 +388,9 @@ Note: If `holiday_schedule` is not passed in the request, then the existing `hol
 
 | 参数名   | 类型   | 示例值 | 说明     |
 | -------- | ------ | ------ | -------- |
-| ip_list | List |  [34.92.169.217:6030,34.92.169.218:6030]      | IP地址列表 |
-| fqdn | string |  ivp-cli-cluster.nxcloud.com      | FQDN |
-| region | string |  SINGAPORE      | 语音站点 |
+| ip_list | Array[String] |  ["34.92.169.217:6030","34.92.169.218:6030"]      | IP地址列表 |
+| fqdn | Array[String]|  ["ivp-cli-cluster.nxcloud.com"]      | FQDN列表 |
+| region | String |  SINGAPORE      | 语音站点 |
 
 #### 响应结果1
 
@@ -432,7 +432,7 @@ Note: If `holiday_schedule` is not passed in the request, then the existing `hol
     "permission_status": 0,
     "recording_status": 1,
     "nx_sip_addr": [
-      {"region":"SINGAPORE","ip_list":["1.2.3.4:5060","2.2.3.4:5060"],"fqdn":"ivp-cli-cluster.nxcloud.com"},
+       {"region":"SINGAPORE","ip_list":["34.92.169.217:6030","34.92.169.218:6030"],"fqdn":["ivp-cli-cluster.nxcloud.com"]}
     ],
     "customer_sip_addr": [
       {
@@ -479,7 +479,7 @@ Note: If `holiday_schedule` is not passed in the request, then the existing `hol
       }
     ],
     "nx_sip_addr": [
-       {"region":"SINGAPORE","ip_list":["1.2.3.4:5060","2.2.3.4:5060"],"fqdn":"ivp-cli-cluster.nxcloud.com"},
+        {"region":"SINGAPORE","ip_list":["34.92.169.217:6030","34.92.169.218:6030"],"fqdn":["ivp-cli-cluster.nxcloud.com"]}
     ],
   },
   "traceId": "4b46b48f4e4d4d49b2a171c128d69ed7"
