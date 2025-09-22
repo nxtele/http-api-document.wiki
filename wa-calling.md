@@ -52,7 +52,7 @@
 | recording_status  | Integer       | 是   | 0         | 是否启用录音  1启用, 0禁用                              |
 | hours_status      | Integer       | 是   | 0         | 是否定制业务时间 1启用 0禁用                            |
 | hours_customize   | Object        | 否   |           | 定制业务时间  hours_status=1的情况下 必须有值，结构如下 |
-| customer_sips     | Array[Object] | 是   |           | 客户SIP servers信息                                     |
+| customer_sips     | Array[Object] | 是   | {"host":"34.56.78.90","port":8080,"type":1}          | 客户SIP servers信息                                     |
 
 #### customer_sips       Array[Object]
 
