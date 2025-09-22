@@ -213,11 +213,20 @@ Note: If `holiday_schedule` is not passed in the request, then the existing `hol
     "message": "Success",
     "data": {
         "nx_sip_addr": [
-            {"region":"SINGAPORE","ip_list":["34.92.169.217:6030","34.92.169.218:6030"],"fqdn":["ivp-cli-cluster.nxcloud.com"]}
+            {
+                "region": "SINGAPORE",
+                "fqdn": [
+                    "cli-ivp-cluster.nxcloud.com"
+                ],
+                "ip_list": [
+                    "34.92.169.217:6030",
+                    "35.198.204.114:6030"
+                ]
+            }
         ],
         "business_phone": "xxx"
     },
-    "traceId": "da42a443e13c4ce39bf14728180cd4cb"
+    "traceId": "a0b14631a417400fa2895547d3474779"
 }
 ```
 
