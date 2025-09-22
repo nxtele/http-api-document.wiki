@@ -42,24 +42,25 @@
 
 ### body参数：
 
-| 参数名            | 类型    | 必选 | 示例值       | 说明                                                    |
-| ----------------- | ------- | ---- | ------------ | ------------------------------------------------------- |
-| appkey            | String  | 是   | pem28kje     | 应用appkey                                              |
-| business_phone    | String  | 是   | 86133xxx     | 商户的WhatsApp号码，需要带国码。如86158xxxx1795         |
-| line_tag| String| 是   | SINGAPORE            | 线路接入点标识                    |
-| icon_status       | Integer | 是   | 1            | 是否显示通话图标  1=显示   0=隐藏                       |
-| permission_status | Integer | 是   | 1            | 是否提示呼叫权限请求    1启用,  0禁用                   |
-| recording_status  | Integer | 是   | 0            | 是否启用录音  1启用, 0禁用                              |
-| hours_status      | Integer | 是   | 0            | 是否定制业务时间 1启用 0禁用                            |
-| hours_customize   | Object  | 否   |              | 定制业务时间  hours_status=1的情况下 必须有值，结构如下 |
-| customer_sips       | Array[Object]| 是   |  | 客户SIP servers信息                 |
+| 参数名            | 类型          | 必选 | 示例值    | 说明                                                    |
+| ----------------- | ------------- | ---- | --------- | ------------------------------------------------------- |
+| appkey            | String        | 是   | pem28kje  | 应用appkey                                              |
+| business_phone    | String        | 是   | 86133xxx  | 商户的WhatsApp号码，需要带国码。如86158xxxx1795         |
+| line_tag          | String        | 是   | SINGAPORE | 线路接入点标识                                          |
+| icon_status       | Integer       | 是   | 1         | 是否显示通话图标  1=显示   0=隐藏                       |
+| permission_status | Integer       | 是   | 1         | 是否提示呼叫权限请求    1启用,  0禁用                   |
+| recording_status  | Integer       | 是   | 0         | 是否启用录音  1启用, 0禁用                              |
+| hours_status      | Integer       | 是   | 0         | 是否定制业务时间 1启用 0禁用                            |
+| hours_customize   | Object        | 否   |           | 定制业务时间  hours_status=1的情况下 必须有值，结构如下 |
+| customer_sips     | Array[Object] | 是   |           | 客户SIP servers信息                                     |
 
 #### customer_sips       Array[Object]
-| 参数名                 | 类型          | 必选 | 示例值    | 说明                                   |
-| ---------------------- | ------------- | ---- | --------- | -------------------------------------- |
-| host| String        | 是   | 4.4.4.4| 服务器ip地址/域名地址【目前只支持ip地址】 |
-| port| Integer        | 否   | 8080 | ip地址时必须指明端口                   |
-| type| Integer | 是   |           | 1=呼入&呼出  2=呼入 3=呼出           |
+
+| 参数名 | 类型    | 必选 | 示例值  | 说明                                      |
+| ------ | ------- | ---- | ------- | ----------------------------------------- |
+| host   | String  | 是   | 4.4.4.4 | 服务器ip地址/域名地址【目前只支持ip地址】 |
+| port   | Integer | 否   | 8080    | ip地址时必须指明端口                      |
+| type   | Integer | 是   |         | 1=呼入&呼出  2=呼入 3=呼出                |
 
 #### hours_customize   Object
 
@@ -207,15 +208,15 @@ Note: If `holiday_schedule` is not passed in the request, then the existing `hol
 
 #### data Object
 
-| 参数名 | 类型          | 示例值 | 说明        |
-| ------ | ------------- | ------ | ----------- |
-| nx_sips   | Array[Object] |        | nx sip对接信息 |
+| 参数名  | 类型          | 示例值 | 说明           |
+| ------- | ------------- | ------ | -------------- |
+| nx_sips | Array[Object] |        | nx sip对接信息 |
 
 #### nx_sips  Array[Object]
 
-| 参数名        | 类型   | 示例值  | 说明     |
-| ------------- | ------ | ------- | -------- |
-| outbound | String | | outbound |
+| 参数名   | 类型   | 示例值 | 说明     |
+| -------- | ------ | ------ | -------- |
+| outbound | String |        | outbound |
 
 #### 响应示例1  
 
@@ -368,31 +369,33 @@ Note: If `holiday_schedule` is not passed in the request, then the existing `hol
 
 #### data Object
 
-| 参数名            | 类型    | 示例值       | 说明                                            |
-| ----------------- | ------- | ------------ | ----------------------------------------------- |
-| status            | Integer | 1            | 0=calling能力禁用  1=calling能力启用    2=欠费中        |
-| business_phone    | String  | 86133xxx     | 商户的WhatsApp号码，需要带国码。如86158xxxx1795 |
-| line_tag| String|     SINGAPORE            | 线路接入点标识                    |
-| icon_status       | Integer | 1            | 是否显示通话图标  1=显示   0=隐藏               |
-| permission_status | Integer | 1            | 是否提示呼叫权限请求    1启用,  0禁用           |
-| recording_status  | Integer | 0            | 是否启用录音  1启用, 0禁用                      |
-| hours_status      | Integer | 0            | 是否定制业务时间 1启用 0禁用                    |
-| hours_customize   | Object  |              | 定制业务时间                                    |
-| customer_sips       | Array[Object]| 是   |  | 客户SIP servers信息                 |
-| nx_sips  | Array[Object]|  | nx sip对接信息        |
+| 参数名            | 类型          | 示例值    | 说明                                             |
+| ----------------- | ------------- | --------- | ------------------------------------------------ |
+| status            | Integer       | 1         | 0=calling能力禁用  1=calling能力启用    2=欠费中 |
+| business_phone    | String        | 86133xxx  | 商户的WhatsApp号码，需要带国码。如86158xxxx1795  |
+| line_tag          | String        | SINGAPORE | 线路接入点标识                                   |
+| icon_status       | Integer       | 1         | 是否显示通话图标  1=显示   0=隐藏                |
+| permission_status | Integer       | 1         | 是否提示呼叫权限请求    1启用,  0禁用            |
+| recording_status  | Integer       | 0         | 是否启用录音  1启用, 0禁用                       |
+| hours_status      | Integer       | 0         | 是否定制业务时间 1启用 0禁用                     |
+| hours_customize   | Object        |           | 定制业务时间                                     |
+| customer_sips     | Array[Object] |           | 客户SIP servers信息                              |
+| nx_sips           | Array[Object] |           | nx sip对接信息                                   |
 
 #### customer_sips       Array[Object]
-| 参数名                 | 类型          | 必选 | 示例值    | 说明                                   |
-| ---------------------- | ------------- | ---- | --------- | -------------------------------------- |
-| host| String        | 是   | 4.4.4.4| 服务器ip地址/域名地址 |
-| port| String        | 否   | 8080 | ip地址时必须指明端口                   |
-| type| Integer | 是   |           | 1=呼入&呼出  2=呼入 3=呼出           |
+
+| 参数名 | 类型    | 示例值  | 说明                         |
+| ------ | ------- | ------- | ---------------------------- |
+| host   | String  | 4.4.4.4 | 服务器ip地址/域名地址        |
+| port   | String  | 8080    | ip地址时必须指明端口         |
+| type   | Integer | 1       | 1=呼入&呼出   2=呼入  3=呼出 |
 
 #### nx_sips  Array[Object]
 
-| 参数名        | 类型   | 示例值  | 说明     |
-| ------------- | ------ | ------- | -------- |
-| outbound | String | | outbound |
+| 参数名   | 类型   | 示例值 | 说明     |
+| -------- | ------ | ------ | -------- |
+| outbound | String |        | outbound |
+
 #### 响应结果1
 
 ```JSON
@@ -562,8 +565,8 @@ Note: If `holiday_schedule` is not passed in the request, then the existing `hol
 | start_time    | String  |           | 通话开始时间戳                        |
 | end_time      | String  |           | 通话终止时间戳                        |
 | record        | String  |           | 录音文件地址                          |
-| call_duration | Integer | 20        | 通话时长/秒                              |
-| fee_duration  | Integer | 24        | 计费时长/秒                              |
+| call_duration | Integer | 20        | 通话时长/秒                           |
+| fee_duration  | Integer | 24        | 计费时长/秒                           |
 | bill_type     | String  | 6+6       | 计费方式6+6                           |
 | end_direction | Integer | 0         | 挂断方：0主叫， 1被叫，2服务器,3 未知 |
 | end_reason    | String  | Busy Here | 终止原因                              |
@@ -916,23 +919,23 @@ webhook详细结构请参照[webhook](https://www.nxcloud.com/document/whats-app
 
 ## calling涉及的响应码说明
 
-code | message | 含义/解决办法
--- | -- | --
-0 | Success | 
--1 | Failure | 请联系技术人员排除问题
-1000~100X | Authentication failed | 详情查看API鉴权部分
-1100 | Customer does not exist / Status is unavailable | 账号状态异常，联系业务人员处理账号问题
-1102 | Insufficient balance | 账号余额不足，请联系业务人员充值
-9000 | Request parameter error | 参数缺失，请检查必须的参数
-9001 | System business error | 系统业务错误，请联系技术人员排除问题
-9002 | Phone number error | 非法号码，请检查号码正确性
-9003 | Customer APP does not exist / Status is unavailable | 应用状态异常（不存在/禁用），联系业务人员处理云平台应用创建/禁用问题
-10003 | WhatsApp business phone is not bind app | 该whatsapp号码未绑定应用，请联系业务人员处理应用和手机号绑定操作
-10009 | Calling line setting not exist | calling线路配置出现异常
-10010 | Business phone no calling quotation | 商户号未配置calling报价
-10011 | Get business phone sip password fail | 获取商户号sip信息异常
-10012 | Calling setting fail {0} | Calling配置出现异常
-10013 | Calling setting not exist | Calling配置不存在
-10014 | Calling cdr not exist | Calling cdr不存在
-10015 | {0} not in (0, 1) | 参数不正确
-10016 | {0} has error | 参数不合法
+| code      | message                                             | 含义/解决办法                                                |
+| --------- | --------------------------------------------------- | ------------------------------------------------------------ |
+| 0         | Success                                             |                                                              |
+| -1        | Failure                                             | 请联系技术人员排除问题                                       |
+| 1000~100X | Authentication failed                               | 详情查看API鉴权部分                                          |
+| 1100      | Customer does not exist / Status is unavailable     | 账号状态异常，联系业务人员处理账号问题                       |
+| 1102      | Insufficient balance                                | 账号余额不足，请联系业务人员充值                             |
+| 9000      | Request parameter error                             | 参数缺失，请检查必须的参数                                   |
+| 9001      | System business error                               | 系统业务错误，请联系技术人员排除问题                         |
+| 9002      | Phone number error                                  | 非法号码，请检查号码正确性                                   |
+| 9003      | Customer APP does not exist / Status is unavailable | 应用状态异常（不存在/禁用），联系业务人员处理云平台应用创建/禁用问题 |
+| 10003     | WhatsApp business phone is not bind app             | 该whatsapp号码未绑定应用，请联系业务人员处理应用和手机号绑定操作 |
+| 10009     | Calling line setting not exist                      | calling线路配置出现异常                                      |
+| 10010     | Business phone no calling quotation                 | 商户号未配置calling报价                                      |
+| 10011     | Get business phone sip password fail                | 获取商户号sip信息异常                                        |
+| 10012     | Calling setting fail {0}                            | Calling配置出现异常                                          |
+| 10013     | Calling setting not exist                           | Calling配置不存在                                            |
+| 10014     | Calling cdr not exist                               | Calling cdr不存在                                            |
+| 10015     | {0} not in (0, 1)                                   | 参数不正确                                                   |
+| 10016     | {0} has error                                       | 参数不合法                                                   |
