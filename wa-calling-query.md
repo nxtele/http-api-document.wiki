@@ -78,7 +78,7 @@
 | end_direction | Integer | 0         | 挂断方：0主叫， 1被叫，2服务器,3 未知 |
 | end_reason    | String  | Busy Here | 终止原因                              |
 
-#### costs object
+#### costs Object
 
 | 参数名    | 类型    | 示例值 | 说明           |
 | --------- | ------- | ------ | -------------- |
