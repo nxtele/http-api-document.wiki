@@ -249,3 +249,26 @@ Note: If `holiday_schedule` is not passed in the request, then the existing `hol
     "traceId": "2527e891748e4ff694e700a4aed6f2fe"
 }
 ```
+
+## 响应码说明
+
+| code      | message                                             | 含义/解决办法                                                |
+| --------- | --------------------------------------------------- | ------------------------------------------------------------ |
+| 0         | Success                                             |                                                              |
+| -1        | Failure                                             | 请联系技术人员排除问题                                       |
+| 1000~100X | Authentication failed                               | 详情查看API鉴权部分                                          |
+| 1100      | Customer does not exist / Status is unavailable     | 账号状态异常，联系业务人员处理账号问题                       |
+| 1102      | Insufficient balance                                | 账号余额不足，请联系业务人员充值                             |
+| 9000      | Request parameter error                             | 参数缺失，请检查必须的参数                                   |
+| 9001      | System business error                               | 系统业务错误，请联系技术人员排除问题                         |
+| 9002      | Phone number error                                  | 非法号码，请检查号码正确性                                   |
+| 9003      | Customer APP does not exist / Status is unavailable | 应用状态异常（不存在/禁用），联系业务人员处理云平台应用创建/禁用问题 |
+| 10003     | WhatsApp business phone is not bind app             | 该whatsapp号码未绑定应用，请联系业务人员处理应用和手机号绑定操作 |
+| 10009     | Calling line setting not exist                      | calling线路配置出现异常                                      |
+| 10010     | Business phone no calling quotation                 | 商户号未配置calling报价                                      |
+| 10011     | Get business phone sip password fail                | 获取商户号sip信息异常                                        |
+| 10012     | Calling setting fail {0}                            | Calling配置出现异常                                          |
+| 10013     | Calling setting not exist                           | Calling配置不存在                                            |
+| 10014     | Calling cdr not exist                               | Calling cdr不存在                                            |
+| 10015     | {0} not in (0, 1)                                   | 参数不正确                                                   |
+| 10016     | {0} has error                                       | 参数不合法                                                   |
