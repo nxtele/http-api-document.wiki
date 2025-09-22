@@ -57,8 +57,8 @@
 #### customer_sips       Array[Object]
 | 参数名                 | 类型          | 必选 | 示例值    | 说明                                   |
 | ---------------------- | ------------- | ---- | --------- | -------------------------------------- |
-| ip| String        | 是   | 4.4.4.4| ip地址/域名地址【目前只支持ip地址】 |
-| port| String        | 否   | 8080 | ip地址时必须指明端口                   |
+| host| String        | 是   | 4.4.4.4| 服务器ip地址/域名地址【目前只支持ip地址】 |
+| port| Integer        | 否   | 8080 | ip地址时必须指明端口                   |
 | type| Integer | 是   |           | 1=呼入&呼出  2=呼入 3=呼出           |
 
 #### hours_customize   Object
@@ -115,12 +115,12 @@ Note: If `holiday_schedule` is not passed in the request, then the existing `hol
   "recording_status": 1,
   "customer_sips": [
     {
-      "ip": "34.56.78.90",
+      "host": "34.56.78.90",
       "port": 8080,
       "type": 1
     },
     {
-      "ip": "4.4.4.4",
+      "host": "4.4.4.4",
       "port": 3390,
       "type": 2
     }
@@ -184,12 +184,12 @@ Note: If `holiday_schedule` is not passed in the request, then the existing `hol
     "recording_status": 1,
     "customer_sips": [
     {
-      "ip": "34.56.78.90",
+      "host": "34.56.78.90",
       "port": 8080,
       "type": 1
     },
     {
-      "ip": "4.4.4.4",
+      "host": "4.4.4.4",
       "port": 3390,
       "type": 2
     }
@@ -384,7 +384,7 @@ Note: If `holiday_schedule` is not passed in the request, then the existing `hol
 #### customer_sips       Array[Object]
 | 参数名                 | 类型          | 必选 | 示例值    | 说明                                   |
 | ---------------------- | ------------- | ---- | --------- | -------------------------------------- |
-| ip| String        | 是   | 4.4.4.4| ip地址/域名地址【目前只支持ip地址】 |
+| host| String        | 是   | 4.4.4.4| 服务器ip地址/域名地址 |
 | port| String        | 否   | 8080 | ip地址时必须指明端口                   |
 | type| Integer | 是   |           | 1=呼入&呼出  2=呼入 3=呼出           |
 
@@ -445,12 +445,12 @@ Note: If `holiday_schedule` is not passed in the request, then the existing `hol
     ],
     "customer_sips": [
       {
-        "ip": "34.56.78.90",
+        "host": "34.56.78.90",
         "port": 8080,
         "type": 1
       },
       {
-        "ip": "4.4.4.4",
+        "host": "4.4.4.4",
         "port": 3390,
         "type": 2
       }
@@ -477,12 +477,12 @@ Note: If `holiday_schedule` is not passed in the request, then the existing `hol
     "recording_status": 1,
     "customer_sips": [
       {
-        "ip": "34.56.78.90",
+        "host": "34.56.78.90",
         "port": 8080,
         "type": 1
       },
       {
-        "ip": "4.4.4.4",
+        "host": "4.4.4.4",
         "port": 3390,
         "type": 2
       }
