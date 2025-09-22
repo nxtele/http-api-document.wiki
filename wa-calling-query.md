@@ -59,7 +59,7 @@
 | app_id         | Integer       | 282      | 应用id                                          |
 | business_phone | String        | 86133xxx | 商户的WhatsApp号码，需要带国码。如86158xxxx1795 |
 | wabaId         | String        | 1        | waba_id                                         |
-| calls          | Object[Array] |          | calls信息                                       |
+| calls          | Array[Object] |          | calls信息                                       |
 
 #### calls   Object[Array]
 
@@ -69,9 +69,9 @@
 | from          | String  | xxx       | 拨打方号码                            |
 | to            | String  | xxx       | 接听方号码                            |
 | costs         | Object  |           | 费用信息                              |
-| start_time    | String  |           | 通话开始时间戳                        |
-| end_time      | String  |           | 通话终止时间戳                        |
-| record        | String  |           | 录音文件地址                          |
+| start_time    | String  |  1757915478         | 通话开始时间戳                        |
+| end_time      | String  |   1757915479| 通话终止时间戳                        |
+| record        | String  |     https:xxx      | 录音文件地址                          |
 | call_duration | Integer | 20        | 通话时长/秒                           |
 | fee_duration  | Integer | 24        | 计费时长/秒                           |
 | bill_type     | String  | 6+6       | 计费方式6+6                           |
