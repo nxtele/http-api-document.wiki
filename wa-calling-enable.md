@@ -116,7 +116,7 @@ Note: If `holiday_schedule` is not passed in the request, then the existing `hol
 
 #### 请求示例2  定制业务时间
 
-```JSON
+```json
 {
     "appkey": "XXX",
     "business_phone": "XXX",
