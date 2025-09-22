@@ -23,7 +23,7 @@
 | ts         | String   | 是       | 1655710885431                    | 当前请求的时间戳（单位是毫秒），牛信服务端允许用户端请求最大时间误差为60秒 |
 | bizType    | String   | 是       | 2                                | WhatsApp业务类型，取固定值"2"                                |
 | action     | String   | 是       | mt                               | WhatsApp业务操作，取固定值"mt"                               |
-| sign       | String   | 是       | 6e9506557d1f289501d333ee2c365826 | API入参参数签名，[[签名算法](https://github.com/nxtele/http-api-document/wiki/API%E6%8E%A5%E5%8F%A3%E8%B0%83%E7%94%A8%E7%BA%A6%E5%AE%9A)](https://github.com/nxtele/http-api-document/wiki/API接口调用约定)                                |
+| sign       | String   | 是       | 6e9506557d1f289501d333ee2c365826 | API入参参数签名，[[签名算法](https://github.com/nxtele/http-api-document/wiki/API接口调用约定)                                |
 
 ### body参数：
 
@@ -37,7 +37,7 @@
 | recording_status  | Integer       | 是   | 0         | 是否启用录音  1启用, 0禁用                              |
 | hours_status      | Integer       | 是   | 0         | 是否定制业务时间 1启用 0禁用                            |
 | hours_customize   | Object        | 否   |           | 定制业务时间  hours_status=1的情况下 必须有值，结构如下 |
-| customer_sip_addr     | Array[Object] | 是   | {"host":"34.56.78.90","port":8080,"type":1}          | 客户SIP servers信息                                     |
+| customer_sip_addr     | Array[Object] | 是   | [{"host":"34.56.78.90","port":8080,"type":1}]          | 客户SIP servers信息                                     |
 
 #### customer_sip_addr       Array[Object]
 
@@ -55,7 +55,7 @@
 | ---------------------- | ------------- | ---- | --------- | -------------------------------------- |
 | status                 | String        | 是   | ENABLED   | 固定值   ENABLED(启用)  DISABLED(禁用) |
 | timezone_id            | String        | 是   | Etc/GMT-8 | meta文档中支持的时区                   |
-| weekly_operating_hours | Array[Object] | 是   | {"day_of_week":"MONDAY","open_time":"0400","close_time":"1020"}          | 自定义周一至周日可接听时间段           |
+| weekly_operating_hours | Array[Object] | 是   | [{"day_of_week":"MONDAY","open_time":"0400","close_time":"1020"}]          | 自定义周一至周日可接听时间段           |
 | holiday_schedule       | Array[Object] | 否   |           | 自定义假期不可接听时间段               |
 
 #### weekly_operating_hours   Array[Object]
