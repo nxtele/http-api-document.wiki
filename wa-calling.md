@@ -60,7 +60,7 @@
 | ------ | ------- | ---- | ------- | ----------------------------------------- |
 | host   | String  | 是   | 4.4.4.4 | 服务器ip地址/域名地址【目前只支持ip地址】 |
 | port   | Integer | 否   | 8080    | ip地址时必须指明端口                      |
-| type   | Integer | 是   |         | 1=呼入&呼出  2=呼入 3=呼出                |
+| type   | Integer | 是   |  1      | 1=呼入&呼出  2=呼入 3=呼出                |
 
 #### hours_customize   Object
 
@@ -70,7 +70,7 @@
 | ---------------------- | ------------- | ---- | --------- | -------------------------------------- |
 | status                 | String        | 是   | ENABLED   | 固定值   ENABLED(启用)  DISABLED(禁用) |
 | timezone_id            | String        | 是   | Etc/GMT-8 | meta文档中支持的时区                   |
-| weekly_operating_hours | Array[Object] | 是   |           | 自定义周一至周日可接听时间段           |
+| weekly_operating_hours | Array[Object] | 是   | {"day_of_week":"MONDAY","open_time":"0400","close_time":"1020"}          | 自定义周一至周日可接听时间段           |
 | holiday_schedule       | Array[Object] | 否   |           | 自定义假期不可接听时间段               |
 
 #### weekly_operating_hours   Array[Object]
@@ -83,9 +83,9 @@
 
 | 参数名      | 类型   | 必选 | 示例值 | 说明                                                         |
 | ----------- | ------ | ---- | ------ | ------------------------------------------------------------ |
-| day_of_week | String | 是   | MONDAY | The day of the week. Can take one of seven values: `"MONDAY"`, `“TUESDAY”`, `“WEDNESDAY”`, `“THURSDAY”`, `“FRIDAY”`, `“SATURDAY”`, `“SUNDAY”` |
-| open_time   | String | 是   | 0400   | Times represented in 24 hour format, e.g. `”1130”` = 11:30AM |
-| close_time  | String | 是   | 1020   | Times represented in 24 hour format, e.g. `”1130”` = 11:30AM |
+| day_of_week | String | 是   | MONDAY | The day of the week. Can take one of seven values: `"MONDAY"`, `"TUESDAY"`, `"WEDNESDAY"`, `"THURSDAY"`, `"FRIDAY"`, `"SATURDAY"`, `"SUNDAY"` |
+| open_time   | String | 是   | 0400   | Times represented in 24 hour format, e.g. `"1130"` = 11:30AM |
+| close_time  | String | 是   | 1020   | Times represented in 24 hour format, e.g. `"1130"` = 11:30AM |
 
 #### holiday_schedule  Array[Object]
 
@@ -100,8 +100,8 @@ Note: If `holiday_schedule` is not passed in the request, then the existing `hol
 | 参数名     | 类型   | 必选 | 示例值     | 说明                                                         |
 | ---------- | ------ | ---- | ---------- | ------------------------------------------------------------ |
 | date       | String | 是   | 2025-02-10 | Date for which you want to specify the override.YYYY-MM-DD format. |
-| start_time | String | 是   | 0400       | Times represented in 24 hour format, e.g. `”1130”` = 11:30AM |
-| end_time   | String | 是   | 1020       | Times represented in 24 hour format, e.g. `”1130”` = 11:30AM |
+| start_time | String | 是   | 0400       | Times represented in 24 hour format, e.g. `"1130"` = 11:30AM |
+| end_time   | String | 是   | 1020       | Times represented in 24 hour format, e.g. `"1130"` = 11:30AM |
 
 #### 请求示例1
 
@@ -210,13 +210,13 @@ Note: If `holiday_schedule` is not passed in the request, then the existing `hol
 
 | 参数名  | 类型          | 示例值 | 说明           |
 | ------- | ------------- | ------ | -------------- |
-| nx_sips | Array[Object] |        | nx sip对接信息 |
+| nx_sips | Array[Object] | {"outbound":"34.92.169.217:6030"}       | nx sip对接信息 |
 
 #### nx_sips  Array[Object]
 
 | 参数名   | 类型   | 示例值 | 说明     |
 | -------- | ------ | ------ | -------- |
-| outbound | String |        | outbound |
+| outbound | String |  34.92.169.217:6030      | outbound |
 
 #### 响应示例1  
 
@@ -304,7 +304,7 @@ Note: If `holiday_schedule` is not passed in the request, then the existing `hol
 | 参数名         | 类型    | 示例值 | 说明                         |
 | -------------- | ------- | ------ | ---------------------------- |
 | disabled       | Boolean | true   | true禁用成功/  false禁用失败 |
-| business_phone | String  |        | 商户号                       |
+| business_phone | String  |  xxx      | 商户号                       |
 
 #### 响应示例1  
 
@@ -348,7 +348,7 @@ Note: If `holiday_schedule` is not passed in the request, then the existing `hol
 | 参数名         | 类型   | 必选 | 示例值   | 说明                                            |
 | -------------- | ------ | ---- | -------- | ----------------------------------------------- |
 | appkey         | String | 是   | pem28kje | 应用appkey                                      |
-| business_phone | String | 是   | 86133xxx | 商户的WhatsApp号码，需要带国码。如86158xxxx1795 |
+| business_phone | String | 是   | xxx| 商户的WhatsApp号码，需要带国码。如86158xxxx1795 |
 
 #### 请求示例1
 
@@ -379,8 +379,8 @@ Note: If `holiday_schedule` is not passed in the request, then the existing `hol
 | recording_status  | Integer       | 0         | 是否启用录音  1启用, 0禁用                       |
 | hours_status      | Integer       | 0         | 是否定制业务时间 1启用 0禁用                     |
 | hours_customize   | Object        |           | 定制业务时间                                     |
-| customer_sips     | Array[Object] |           | 客户SIP servers信息                              |
-| nx_sips           | Array[Object] |           | nx sip对接信息                                   |
+| customer_sips     | Array[Object] | {"host":"34.56.78.90","port":8080,"type":1}          | 客户SIP servers信息                              |
+| nx_sips           | Array[Object] | {"outbound":"34.92.169.217:6030"}          | nx sip对接信息                                   |
 
 #### customer_sips       Array[Object]
 
@@ -394,7 +394,7 @@ Note: If `holiday_schedule` is not passed in the request, then the existing `hol
 
 | 参数名   | 类型   | 示例值 | 说明     |
 | -------- | ------ | ------ | -------- |
-| outbound | String |        | outbound |
+| outbound | String | 34.92.169.217:6030       | outbound |
 
 #### 响应结果1
 
