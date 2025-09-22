@@ -52,7 +52,14 @@
 | recording_status  | Integer | 是   | 0            | 是否启用录音  1启用, 0禁用                              |
 | hours_status      | Integer | 是   | 0            | 是否定制业务时间 1启用 0禁用                            |
 | hours_customize   | Object  | 否   |              | 定制业务时间  hours_status=1的情况下 必须有值，结构如下 |
-| sip_servers       | String  | 是   | 4.4.4.4:8080 | SIP servers信息 ip:端口 多个通过逗号分隔                |
+| customer_sips       | Array[Object]| 是   |  | 客户SIP servers信息                 |
+
+#### customer_sips       Array[Object]
+| 参数名                 | 类型          | 必选 | 示例值    | 说明                                   |
+| ---------------------- | ------------- | ---- | --------- | -------------------------------------- |
+| ip| String        | 是   | 4.4.4.4| ip地址/域名地址【目前只支持ip地址】 |
+| port| String        | 否   | 8080 | ip地址时必须指明端口                   |
+| type| Integer | 是   |           | 1=呼入&呼出  2=呼入 3=呼出           |
 
 #### hours_customize   Object
 
@@ -99,14 +106,25 @@ Note: If `holiday_schedule` is not passed in the request, then the existing `hol
 
 ```json
 {
-    "appkey": "xxx",
-    "business_phone": "xxx",
-    "line_tag":"SINGAPORE",
-    "icon_status": 1,
-    "hours_status": 0,
-    "permission_status": 0,
-    "recording_status": 1,
-    "sip_servers": "4.4.4.4:5060"
+  "appkey": "xxx",
+  "business_phone": "xxx",
+  "line_tag": "SINGAPORE",
+  "icon_status": 1,
+  "hours_status": 0,
+  "permission_status": 0,
+  "recording_status": 1,
+  "customer_sips": [
+    {
+      "ip": "34.56.78.90",
+      "port": 8080,
+      "type": 1
+    },
+    {
+      "ip": "4.4.4.4",
+      "port": 3390,
+      "type": 2
+    }
+  ]
 }
 ```
 
@@ -164,7 +182,18 @@ Note: If `holiday_schedule` is not passed in the request, then the existing `hol
     },
     "permission_status": 1,
     "recording_status": 1,
-    "sip_servers": "4.4.4.4:5060"
+    "customer_sips": [
+    {
+      "ip": "34.56.78.90",
+      "port": 8080,
+      "type": 1
+    },
+    {
+      "ip": "4.4.4.4",
+      "port": 3390,
+      "type": 2
+    }
+  ]
 }
 ```
 
@@ -180,9 +209,9 @@ Note: If `holiday_schedule` is not passed in the request, then the existing `hol
 
 | 参数名 | 类型          | 示例值 | 说明        |
 | ------ | ------------- | ------ | ----------- |
-| sips   | Array[Object] |        | nx sip对接信息 |
+| nx_sips   | Array[Object] |        | nx sip对接信息 |
 
-#### sips  Array[Object]
+#### nx_sips  Array[Object]
 
 | 参数名        | 类型   | 示例值  | 说明     |
 | ------------- | ------ | ------- | -------- |
@@ -195,7 +224,7 @@ Note: If `holiday_schedule` is not passed in the request, then the existing `hol
     "code": 0,
     "message": "Success",
     "data": {
-        "sips": [
+        "nx_sips": [
             {
                 "outbound": "34.92.169.217:6030"
             },
@@ -349,10 +378,17 @@ Note: If `holiday_schedule` is not passed in the request, then the existing `hol
 | recording_status  | Integer | 0            | 是否启用录音  1启用, 0禁用                      |
 | hours_status      | Integer | 0            | 是否定制业务时间 1启用 0禁用                    |
 | hours_customize   | Object  |              | 定制业务时间                                    |
-| sip_servers       | String  | 4.4.4.4:8080 | SIP servers信息 ip:端口 多个通过逗号分隔        |
-| sips   | Array[Object]|  | nx sip对接信息        |
+| customer_sips       | Array[Object]| 是   |  | 客户SIP servers信息                 |
+| nx_sips  | Array[Object]|  | nx sip对接信息        |
 
-#### sips  Array[Object]
+#### customer_sips       Array[Object]
+| 参数名                 | 类型          | 必选 | 示例值    | 说明                                   |
+| ---------------------- | ------------- | ---- | --------- | -------------------------------------- |
+| ip| String        | 是   | 4.4.4.4| ip地址/域名地址【目前只支持ip地址】 |
+| port| String        | 否   | 8080 | ip地址时必须指明端口                   |
+| type| Integer | 是   |           | 1=呼入&呼出  2=呼入 3=呼出           |
+
+#### nx_sips  Array[Object]
 
 | 参数名        | 类型   | 示例值  | 说明     |
 | ------------- | ------ | ------- | -------- |
@@ -364,7 +400,6 @@ Note: If `holiday_schedule` is not passed in the request, then the existing `hol
     "code": 0,
     "message": "Success",
     "data": {
-        "sips": null,
         "status": 0,
         "business_phone": "xxx",
         "line_tag": "",
@@ -373,7 +408,8 @@ Note: If `holiday_schedule` is not passed in the request, then the existing `hol
         "hours_customize": null,
         "permission_status": null,
         "recording_status": null,
-        "sip_servers": null
+        "customer_sips": null,
+        "nx_sips": null
     },
     "traceId": "c05f8a2664e3484480e452b279d88d96"
 }
@@ -385,31 +421,42 @@ Note: If `holiday_schedule` is not passed in the request, then the existing `hol
 
 ```json
 {
-    "code": 0,
-    "message": "Success",
-    "data": {
-        "sips": [
-            {
-                "outbound": "34.92.169.217:6030"
-            },
-            {
-                "outbound": "35.198.204.114:6030"
-            },
-            {
-                "outbound": "cli-ivp-cluster.nxcloud.com"
-            }
-        ],
-        "status": 1,
-        "business_phone": "xxx",
-        "line_tag": "SINGAPORE",
-        "icon_status": 1,
-        "hours_status": 0,
-        "hours_customize": null,
-        "permission_status": 0,
-        "recording_status": 1,
-        "sip_servers": "47.237.28.169:5060"
-    },
-    "traceId": "6ec91c2f05cd4e50b021594e98b31c32"
+  "code": 0,
+  "message": "Success",
+  "data": {
+    "status": 1,
+    "business_phone": "xxx",
+    "line_tag": "SINGAPORE",
+    "icon_status": 1,
+    "hours_status": 0,
+    "hours_customize": null,
+    "permission_status": 0,
+    "recording_status": 1,
+    "nx_sips": [
+      {
+        "outbound": "34.92.169.217:6030"
+      },
+      {
+        "outbound": "35.198.204.114:6030"
+      },
+      {
+        "outbound": "cli-ivp-cluster.nxcloud.com"
+      }
+    ],
+    "customer_sips": [
+      {
+        "ip": "34.56.78.90",
+        "port": 8080,
+        "type": 1
+      },
+      {
+        "ip": "4.4.4.4",
+        "port": 3390,
+        "type": 2
+      }
+    ]
+  },
+  "traceId": "6ec91c2f05cd4e50b021594e98b31c32"
 }
 ```
 
@@ -417,31 +464,42 @@ Note: If `holiday_schedule` is not passed in the request, then the existing `hol
 
 ```json
 {
-    "code": 0,
-    "message": "Success",
-    "data": {
-        "sips": [
-            {
-                "outbound": "34.92.169.217:6030"
-            },
-            {
-                "outbound": "35.198.204.114:6030"
-            },
-            {
-                "outbound": "cli-ivp-cluster.nxcloud.com"
-            }
-        ],
-        "status": 1,
-        "business_phone": "xxx",
-        "line_tag": "SINGAPORE",
-        "icon_status": 1,
-        "hours_status": 1,
-        "hours_customize": "{\"status\":\"ENABLED\",\"timezone_id\":\"Etc/GMT-8\",\"weekly_operating_hours\":[{\"day_of_week\":\"MONDAY\",\"open_time\":\"0400\",\"close_time\":\"1020\"},{\"day_of_week\":\"TUESDAY\",\"open_time\":\"0108\",\"close_time\":\"1020\"},{\"day_of_week\":\"THURSDAY\",\"open_time\":\"0108\",\"close_time\":\"1020\"}],\"holiday_schedule\":[{\"date\":\"2025-10-01\",\"start_time\":\"0000\",\"end_time\":\"0259\"},{\"date\":\"2025-10-01\",\"start_time\":\"0400\",\"end_time\":\"0559\"},{\"date\":\"2025-10-01\",\"start_time\":\"0800\",\"end_time\":\"1759\"},{\"date\":\"2025-10-01\",\"start_time\":\"2000\",\"end_time\":\"2359\"}]}",
-        "permission_status": 0,
-        "recording_status": 1,
-        "sip_servers": "47.237.28.169:5060"
-    },
-    "traceId": "4b46b48f4e4d4d49b2a171c128d69ed7"
+  "code": 0,
+  "message": "Success",
+  "data": {
+    "status": 1,
+    "business_phone": "xxx",
+    "line_tag": "SINGAPORE",
+    "icon_status": 1,
+    "hours_status": 1,
+    "hours_customize": "{\"status\":\"ENABLED\",\"timezone_id\":\"Etc/GMT-8\",\"weekly_operating_hours\":[{\"day_of_week\":\"MONDAY\",\"open_time\":\"0400\",\"close_time\":\"1020\"},{\"day_of_week\":\"TUESDAY\",\"open_time\":\"0108\",\"close_time\":\"1020\"},{\"day_of_week\":\"THURSDAY\",\"open_time\":\"0108\",\"close_time\":\"1020\"}],\"holiday_schedule\":[{\"date\":\"2025-10-01\",\"start_time\":\"0000\",\"end_time\":\"0259\"},{\"date\":\"2025-10-01\",\"start_time\":\"0400\",\"end_time\":\"0559\"},{\"date\":\"2025-10-01\",\"start_time\":\"0800\",\"end_time\":\"1759\"},{\"date\":\"2025-10-01\",\"start_time\":\"2000\",\"end_time\":\"2359\"}]}",
+    "permission_status": 0,
+    "recording_status": 1,
+    "customer_sips": [
+      {
+        "ip": "34.56.78.90",
+        "port": 8080,
+        "type": 1
+      },
+      {
+        "ip": "4.4.4.4",
+        "port": 3390,
+        "type": 2
+      }
+    ],
+    "nx_sips": [
+      {
+        "outbound": "34.92.169.217:6030"
+      },
+      {
+        "outbound": "35.198.204.114:6030"
+      },
+      {
+        "outbound": "cli-ivp-cluster.nxcloud.com"
+      }
+    ]
+  },
+  "traceId": "4b46b48f4e4d4d49b2a171c128d69ed7"
 }
 ```
 
