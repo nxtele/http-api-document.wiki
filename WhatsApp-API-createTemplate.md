@@ -38,7 +38,7 @@ components| array[component object]| 是 | | 模板组件
 
 参数名 | 类型 |是否必须| 说明
 -- | -- | -- | --
-type      | string |必须| 组件类型，取值包括：HEADER, BODY, FOOTER, BUTTONS,CAROUSEL
+type      | string |必须| 组件类型，取值包括：HEADER, BODY, FOOTER, BUTTONS,CAROUSEL,CALL_PERMISSION_REQUEST
 format    | string |必须/无| 仅type= HEADER时有此项且为必须项，type!=HEADER时，无此项。<br>描述HEADER里内容的类型。取值范围包括：TEXT，DOCUMENT，IMAGE， VIDEO
 text      | string | 必须/无| type= HEADER且format=text时，为必须项；type=BODY时，为必须项；<br>type=FOOTER时，为必须项；type=BUTTONS时，无此项。
 example   | object | 必须/无| 变量示例，当HEADER或者BODY内容中配置了变量时，为必须项。否则无此项。
@@ -412,6 +412,43 @@ body（application/json） 参数：
 
 ```
 
+- 创建通话权限申请-通知模板,对应发送API中的发送通话权限申请消息-模板消息示例
+```json
+{
+    "appkey": "xxx",
+    "messaging_product": "whatsapp",
+    "business_phone": "xxx",
+    "category": "MARKETING",
+    "name": "sample_calling_done_ok",
+    "language": "en_US",
+    "components": [
+        {
+            "format": "TEXT",
+            "text": "Please call me  in need",
+            "type": "HEADER"
+        },
+        {
+            "text": "We would like to call you to help support your query on Order No: {{1}} and so on",
+            "type": "BODY",
+            "example": {
+                "body_text": [
+                    [
+                        "ON-12345"
+                    ]
+                ]
+            }
+        },
+        {
+            "text": "Talk to you soon!",
+            "type": "FOOTER"
+        },
+        {
+            "type": "CALL_PERMISSION_REQUEST"
+        }
+    ]
+}
+
+```
 
 - 轮播模板示例，对应发送API中的轮播模板示例
 ```json
