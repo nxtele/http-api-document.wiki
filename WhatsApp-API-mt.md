@@ -600,6 +600,36 @@ body（application/json） 参数：
     }
 }
 ```
+- 发送通话权限申请消息-模板消息
+```json
+{
+    "appkey": "xxx",
+    "business_phone": "xxx",
+    "messaging_product": "whatsapp",
+    "recipient_type": "individual",
+    "to": "xxx",
+    "type": "template",
+    "template": {
+        "name": "sample_calling_done_ok",
+        "language": {
+            "policy": "deterministic",
+            "code": "en_US"
+        },
+        "components": [
+            {
+                "type": "body",
+                "parameters": [
+                    {
+                        "type": "text",
+                        "text": "DT00P4kL"
+                    }
+                ]
+            }
+        ]
+    }
+}
+
+```
 
 - MARKETING 模板消息（商品）
 
