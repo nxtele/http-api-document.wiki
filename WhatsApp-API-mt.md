@@ -214,7 +214,7 @@ interactive | JsonObject| 否 | [参照请求示例](#互动消息请求示例) 
 
 参数名 | 类型 | 必选 | 示例值 | 说明
 -- | -- | -- | -- | --
-type | String | 是 | - | 互动消息类型，可以是</br>button（快速回复）</br>list（列表）</br>catalog_message（目录）</br>product（商品）</br>product_list（商品列表）</br> cta_url (访问网址) </br> flow
+type | String | 是 | - | 互动消息类型，可以是</br>button（快速回复）</br>list（列表）</br>catalog_message（目录）</br>product（商品）</br>product_list（商品列表）</br> cta_url (访问网址) </br> flow(表单) </br>  call_permission_request(通话权限申请)
 header | JsonObject | 否 | - | 头部；type=product_list必填
 body | JsonObject | 否 | - | 主体
 footer | JsonObject | 否 | - | 尾部
@@ -998,6 +998,29 @@ body（application/json） 参数：
 }
 
 ```
+
+- 互动消息（call_permission_request 通话权限申请）
+
+```json
+{
+    "appkey": "xxx",
+    "business_phone": "xxx",
+    "messaging_product": "whatsapp",
+    "recipient_type": "individual",
+    "to": "xxx",
+    "type": "interactive",
+    "interactive": {
+        "type": "call_permission_request",
+        "action": {
+            "name": "call_permission_request"
+        },
+        "body": {
+            "text": "We would like to call you to help support your query on Order No: ON-12853."
+        }
+    }
+}
+```
+
  
 ### 心情消息请求示例
 body（application/json） 参数：
