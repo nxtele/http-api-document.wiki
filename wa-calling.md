@@ -116,7 +116,7 @@ Note: If `holiday_schedule` is not passed in the request, then the existing `hol
 }
 ```
 
-**示例1：定制业务时间**
+**示例2：定制业务时间**
 
 ```JSON
 {
