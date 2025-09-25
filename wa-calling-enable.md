@@ -31,7 +31,7 @@
 | ----------------- | ------------- | ---- | --------- | ------------------------------------------------------- |
 | appkey            | String        | 是   | pem28kje  | 应用appkey                                              |
 | business_phone    | String        | 是   | 86133xxx  | 商户的WhatsApp号码，需要带国码。如86158xxxx1795         |
-| region          | String        | 是   | SINGAPORE | 语音服务器的国家/地区 [sip region](https://github.com/nxtele/http-api-document/wiki/sip-region)                                         |
+| region          | String        | 是   | SG| 语音服务器的国家/地区 [sip region](https://github.com/nxtele/http-api-document/wiki/sip-region)                                         |
 | icon_status       | Integer       | 是   | 1         | 是否显示通话图标  1=显示   0=隐藏                       |
 | permission_status | Integer       | 是   | 1         | 是否提示呼叫权限请求    1启用,  0禁用                   |
 | recording_status  | Integer       | 是   | 0         | 是否启用录音  1启用, 0禁用                              |
@@ -94,7 +94,7 @@ Note: If `holiday_schedule` is not passed in the request, then the existing `hol
 {
   "appkey": "xxx",
   "business_phone": "xxx",
-  "region": "SINGAPORE",
+  "region": "SG",
   "icon_status": 1,
   "hours_status": 0,
   "permission_status": 0,
@@ -214,7 +214,7 @@ Note: If `holiday_schedule` is not passed in the request, then the existing `hol
     "data": {
         "nx_sip_addr": [
             {
-                "region": "SINGAPORE",
+                "region": "SG",
                 "fqdn": [
                     "cli-ivp-cluster.nxcloud.com"
                 ],
