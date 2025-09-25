@@ -239,12 +239,10 @@ Note: If `holiday_schedule` is not passed in the request, then the existing `hol
 
 使用此接口启用禁用号码的calling能力。
 
-### 接口
-
-- URL：`https://api2.nxcloud.com/api/wa/calling/disable`
-- Method：`POST`
-- Content-Type：`application/json`
-- 需要鉴权：`是`
+- **URL**：`https://api2.nxcloud.com/api/wa/calling/disable`
+- **Method**：`POST`
+- **Content-Type**：`application/json`
+- **需要鉴权**：`是`
 
 ### body参数：
 
@@ -253,7 +251,7 @@ Note: If `holiday_schedule` is not passed in the request, then the existing `hol
 | appkey         | String | 是   | pem28kje | 应用appkey                                      |
 | business_phone | String | 是   | 86133xxx | 商户的WhatsApp号码，需要带国码。如86158xxxx1795 |
 
-#### 请求示例1
+#### 请求示例
 
 ```json
 {
@@ -277,7 +275,7 @@ Note: If `holiday_schedule` is not passed in the request, then the existing `hol
 | disabled       | Boolean | true   | true禁用成功/  false禁用失败 |
 | business_phone | String  |  xxx      | 商户号                       |
 
-#### 响应示例1  
+#### 成功响应  
 
 ```json
 {
@@ -291,7 +289,7 @@ Note: If `holiday_schedule` is not passed in the request, then the existing `hol
 }
 ```
 
-#### 响应示例1  
+#### 失败响应  
 
 ```json
 {
@@ -307,12 +305,10 @@ Note: If `holiday_schedule` is not passed in the request, then the existing `hol
 
 使用此接口查询商户号码的calling能力。
 
-### 接口
-
-- URL：`https://api2.nxcloud.com/api/wa/calling/get`
-- Method：`POST`
-- Content-Type：`application/json`
-- 需要鉴权：`是`
+- **URL**：`https://api2.nxcloud.com/api/wa/calling/get`
+- **Method**：`POST`
+- **Content-Type**：`application/json`
+- **需要鉴权**：`是`
 
 ### body参数：
 
@@ -321,7 +317,7 @@ Note: If `holiday_schedule` is not passed in the request, then the existing `hol
 | appkey         | String | 是   | pem28kje | 应用appkey                                      |
 | business_phone | String | 是   | xxx| 商户的WhatsApp号码，需要带国码。如86158xxxx1795 |
 
-#### 请求示例1
+#### 请求示例
 
 ```json
 {
@@ -469,12 +465,10 @@ Note: If `holiday_schedule` is not passed in the request, then the existing `hol
 
 使用此接口查询calling的流水记录。
 
-### 接口
-
-- URL：`https://api2.nxcloud.com/api/wa/calling/query
-- Method：`POST`
-- Content-Type：`application/json`
-- 需要鉴权：`是`
+- **URL**：`https://api2.nxcloud.com/api/wa/calling/query
+- **Method**：`POST`
+- **Content-Type**：`application/json`
+- **需要鉴权**：`是`
 
 ### body参数：
 
@@ -484,7 +478,7 @@ Note: If `holiday_schedule` is not passed in the request, then the existing `hol
 | business_phone | String | 是   | 86133xxx | 商户的WhatsApp号码，需要带国码。如86158xxxx1795 |
 | call_id        | String | 是   |          | call_id                                         |
 
-#### 请求示例1
+#### 请求示例
 
 ```json
 {
@@ -536,7 +530,7 @@ Note: If `holiday_schedule` is not passed in the request, then the existing `hol
 | currency  | String  | USD    | 币种           |
 | price     | Double  | 0.33   | 币种对应的费用 |
 
-#### 响应结果1
+#### 成功响应
 
 ```json
 {
@@ -573,7 +567,7 @@ Note: If `holiday_schedule` is not passed in the request, then the existing `hol
 }
 ```
 
-#### 响应结果2
+#### 失败响应
 
 ```json
 {
