@@ -3,11 +3,10 @@
 ###  功能接口
 
 此API包含4个接口：
-
-- 启用商户号码的calling能力     /api/wa/calling/enable 
-- 禁用商户号码的calling能力     /api/wa/calling/disable
-- 查询商户号码的calling能力    /api/wa/calling/get
-- 查询calling的流水记录       /api/wa/calling/query
+-  [启用商户号码的calling能力](启用商户号码的calling能力)  ：    `/api/wa/calling/enable`
+-  [禁用商户号码的calling能力](禁用商户号码的calling能力) ：    `/api/wa/calling/disable`
+-  [查询商户号码的calling能力](查询商户号码的calling能力) ：   `/api/wa/calling/get`
+-  [查询calling的流水记录](查询calling的流水记录) ：  `/api/wa/calling/query`
 
 
 
