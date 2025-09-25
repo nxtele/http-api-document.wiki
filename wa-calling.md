@@ -207,7 +207,7 @@ Note: If `holiday_schedule` is not passed in the request, then the existing `hol
 | fqdn | Array[String]|  ["ivp-cli-cluster.nxcloud.com"]      | FQDN列表 |
 | region | String |  SINGAPORE      | 语音站点 |
 
-#### 响应示例1  
+#### 成功响应  
 
 ```json
 {
@@ -223,17 +223,7 @@ Note: If `holiday_schedule` is not passed in the request, then the existing `hol
 }
 ```
 
-#### 响应示例2   
-
-```json
-{
-    "code": 10015,
-    "message": "permission_status not in (0, 1)",
-    "traceId": "33904fce3e5744e8bc842906967c202b"
-}
-```
-
-#### 响应示例3   
+#### 失败响应   
 
 ```json
 {
