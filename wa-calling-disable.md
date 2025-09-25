@@ -57,7 +57,7 @@
 | disabled       | Boolean | true   | true禁用成功/  false禁用失败 |
 | business_phone | String  |  xxx      | 商户号                       |
 
-#### 响应示例1  
+#### 响应示例1  禁用配置成功
 
 ```json
 {
@@ -71,7 +71,7 @@
 }
 ```
 
-#### 响应示例1  
+#### 响应示例2  号码未绑定应用 
 
 ```json
 {
