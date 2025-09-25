@@ -26,18 +26,14 @@
 | action     | String   | 是       | mt                               | WhatsApp业务操作，取固定值“mt”                               |
 | sign       | String   | 是       | 6e9506557d1f289501d333ee2c365826 | API入参参数签名，[签名算法](https://github.com/nxtele/http-api-document/wiki/API接口调用约定) |
 
-
-<a name="hGhKK"></a>
 ### 启用商户号码的calling能力
 
 使用此接口启用商户号码的calling能力。
 
-### 接口
-
-- URL：`https://api2.nxcloud.com/api/wa/calling/enable`
-- Method：`POST`
-- Content-Type：`application/json`
-- 需要鉴权：`是`
+- **URL**：`https://api2.nxcloud.com/api/wa/calling/enable`
+- **Method**：`POST`
+- **Content-Type**：`application/json`
+- **需要鉴权**：`是`
 
 ### body参数：
 
@@ -69,8 +65,8 @@
 | ---------------------- | ------------- | ---- | --------- | -------------------------------------- |
 | status                 | String        | 是   | ENABLED   | 固定值   ENABLED(启用)  DISABLED(禁用) |
 | timezone_id            | String        | 是   | Etc/GMT-8 | meta文档中支持的时区                   |
-| weekly_operating_hours | Array[Object] | 是   | {"day_of_week":"MONDAY","open_time":"0400","close_time":"1020"}          | 自定义周一至周日可接听时间段           |
-| holiday_schedule       | Array[Object] | 否   |           | 自定义假期不可接听时间段               |
+| weekly_operating_hours | Array[Object] | 是   | [{"day_of_week":"MONDAY","open_time":"0400","close_time":"1020"}]          | 自定义周一至周日可接听时间段           |
+| holiday_schedule       | Array[Object] | 否   | [{"date":"2025-02-10","start_time":"0400","end_time":"1020"}]       | 自定义假期不可接听时间段               |
 
 #### weekly_operating_hours   Array[Object]
 
@@ -102,7 +98,7 @@ Note: If `holiday_schedule` is not passed in the request, then the existing `hol
 | start_time | String | 是   | 0400       | Times represented in 24 hour format, e.g. `"1130"` = 11:30AM |
 | end_time   | String | 是   | 1020       | Times represented in 24 hour format, e.g. `"1130"` = 11:30AM |
 
-#### 请求示例1
+**示例1：基础启用**
 
 ```json
 {
@@ -113,22 +109,14 @@ Note: If `holiday_schedule` is not passed in the request, then the existing `hol
   "hours_status": 0,
   "permission_status": 0,
   "recording_status": 1,
-  "customer_sip_addr": [
-    {
-      "host": "34.56.78.90",
-      "port": 8080,
-      "type": 1
-    },
-    {
-      "host": "4.4.4.4",
-      "port": 3390,
-      "type": 2
-    }
+  "customer_sips": [
+    {"host": "34.56.78.90", "port": 8080, "type": 1},
+    {"host": "4.4.4.4", "port": 3390, "type": 2}
   ]
 }
 ```
 
-#### 请求示例2  定制业务时间
+**示例1：定制业务时间**
 
 ```JSON
 {
