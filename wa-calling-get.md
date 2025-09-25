@@ -56,7 +56,7 @@
 | ----------------- | ------------- | --------- | ------------------------------------------------ |
 | status            | Integer       | 1         | 0=calling能力禁用  1=calling能力启用    2=欠费中 |
 | business_phone    | String        | 86133xxx  | 商户的WhatsApp号码，需要带国码。如86158xxxx1795  |
-| region          | String        | SINGAPORE | 语音服务器的国家/地区                                   |
+| region          | String        | SG| 语音服务器的国家/地区                                   |
 | icon_status       | Integer       | 1         | 是否显示通话图标  1=显示   0=隐藏                |
 | permission_status | Integer       | 1         | 是否提示呼叫权限请求    1启用,  0禁用            |
 | recording_status  | Integer       | 0         | 是否启用录音  1启用, 0禁用                       |
@@ -114,7 +114,7 @@
   "data": {
     "status": 1,
     "business_phone": "xxx",
-    "region": "SINGAPORE",
+    "region": "SG",
     "icon_status": 1,
     "hours_status": 0,
     "hours_customize": null,
@@ -149,7 +149,7 @@
   "data": {
     "status": 1,
     "business_phone": "xxx",
-    "region": "SINGAPORE",
+    "region": "SG",
     "icon_status": 1,
     "hours_status": 1,
     "hours_customize": "{\"status\":\"ENABLED\",\"timezone_id\":\"Etc/GMT-8\",\"weekly_operating_hours\":[{\"day_of_week\":\"MONDAY\",\"open_time\":\"0400\",\"close_time\":\"1020\"},{\"day_of_week\":\"TUESDAY\",\"open_time\":\"0108\",\"close_time\":\"1020\"},{\"day_of_week\":\"THURSDAY\",\"open_time\":\"0108\",\"close_time\":\"1020\"}],\"holiday_schedule\":[{\"date\":\"2025-10-01\",\"start_time\":\"0000\",\"end_time\":\"0259\"},{\"date\":\"2025-10-01\",\"start_time\":\"0400\",\"end_time\":\"0559\"},{\"date\":\"2025-10-01\",\"start_time\":\"0800\",\"end_time\":\"1759\"},{\"date\":\"2025-10-01\",\"start_time\":\"2000\",\"end_time\":\"2359\"}]}",
