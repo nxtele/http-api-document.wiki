@@ -63,7 +63,7 @@
 | hours_status      | Integer       | 0         | 是否定制业务时间 1启用 0禁用                     |
 | hours_customize   | Object        |           | 定制业务时间                                     |
 | customer_sip_addr     | Array[Object] | [{"host":"34.56.78.90","port":8080,"type":1}]          | 客户SIP servers信息                              |
-| nx_sip_addr           | Array[Object] | [{"region":"SINGAPORE","ip_list":["34.92.169.217:6030","34.92.169.218:6030"],"fqdn":["ivp-cli-cluster.nxcloud.com"]}]          | nx sip对接信息                                   |
+| nx_sip_addr           | Array[Object] | [{"region":"SG","ip_list":["34.92.169.217:6030","34.92.169.218:6030"],"fqdn":["ivp-cli-cluster.nxcloud.com"]}]          | nx sip对接信息                                   |
 
 #### customer_sip_addr       Array[Object]
 
@@ -79,7 +79,7 @@
 | -------- | ------ | ------ | -------- |
 | ip_list | Array[String] |  ["34.92.169.217:6030","34.92.169.218:6030"]      | IP地址列表 |
 | fqdn | Array[String]|  ["ivp-cli-cluster.nxcloud.com"]      | FQDN列表 |
-| region | String |  SINGAPORE      | 语音站点 |
+| region | String |  SG| 语音站点 |
 
 #### 响应示例1  禁用配置
 
@@ -121,7 +121,7 @@
     "permission_status": 0,
     "recording_status": 1,
     "nx_sip_addr": [
-       {"region":"SINGAPORE","ip_list":["34.92.169.217:6030","34.92.169.218:6030"],"fqdn":["ivp-cli-cluster.nxcloud.com"]}
+       {"region":"SG","ip_list":["34.92.169.217:6030","34.92.169.218:6030"],"fqdn":["ivp-cli-cluster.nxcloud.com"]}
     ],
     "customer_sip_addr": [
       {
@@ -168,7 +168,7 @@
       }
     ],
     "nx_sip_addr": [
-        {"region":"SINGAPORE","ip_list":["34.92.169.217:6030","34.92.169.218:6030"],"fqdn":["ivp-cli-cluster.nxcloud.com"]}
+        {"region":"SG","ip_list":["34.92.169.217:6030","34.92.169.218:6030"],"fqdn":["ivp-cli-cluster.nxcloud.com"]}
     ],
   },
   "traceId": "4b46b48f4e4d4d49b2a171c128d69ed7"
