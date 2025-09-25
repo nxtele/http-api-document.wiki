@@ -21,10 +21,4 @@
 | cli-ivp-cluster.nxcloud.com | UDP        |
 
 
-### HONG KONG  Gateways
-
-#### region指明为 HK
-
-| ip地址         | 端口 | 支持的协议 |
-| -------------- | ---- | ---------- |
-| 34.92.71.185  | 6030 | UDP        |
+后续将开放更多区域站点
