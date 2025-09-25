@@ -120,7 +120,7 @@ Note: If `holiday_schedule` is not passed in the request, then the existing `hol
 {
     "appkey": "XXX",
     "business_phone": "XXX",
-    "region":"SINGAPORE",
+    "region":"SG",
     "icon_status": 1,
     "hours_status": 1,
     "hours_customize": {
@@ -203,7 +203,7 @@ Note: If `holiday_schedule` is not passed in the request, then the existing `hol
 | -------- | ------ | ------ | -------- |
 | ip_list | Array[String] |  ["34.92.169.217:6030","34.92.169.218:6030"]      | IP地址列表 |
 | fqdn | Array[String]|  ["ivp-cli-cluster.nxcloud.com"]      | FQDN列表 |
-| region | String |  SINGAPORE      | 语音站点 |
+| region | String |  SG| 语音站点 |
 
 #### 响应示例1  启用配置成功
 
