@@ -88,7 +88,7 @@ Note: If `holiday_schedule` is not passed in the request, then the existing `hol
 | start_time | String | 是   | 0400       | Times represented in 24 hour format, e.g. `"1130"` = 11:30AM |
 | end_time   | String | 是   | 1020       | Times represented in 24 hour format, e.g. `"1130"` = 11:30AM |
 
-#### 请求示例1
+#### 请求示例1 未定制业务时间
 
 ```json
 {
@@ -205,7 +205,7 @@ Note: If `holiday_schedule` is not passed in the request, then the existing `hol
 | fqdn | Array[String]|  ["ivp-cli-cluster.nxcloud.com"]      | FQDN列表 |
 | region | String |  SINGAPORE      | 语音站点 |
 
-#### 响应示例1  
+#### 响应示例1  启用配置成功
 
 ```json
 {
@@ -230,7 +230,7 @@ Note: If `holiday_schedule` is not passed in the request, then the existing `hol
 }
 ```
 
-#### 响应示例2   
+#### 响应示例2   参数异常
 
 ```json
 {
@@ -240,7 +240,7 @@ Note: If `holiday_schedule` is not passed in the request, then the existing `hol
 }
 ```
 
-#### 响应示例3   
+#### 响应示例3   启用配置失败
 
 ```json
 {
