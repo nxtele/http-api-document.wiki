@@ -1532,7 +1532,6 @@ emoji| String | 是 | - | 表情 例如:"❤️"
 ```json
 {
 	"value": {
-		"business_phone": "1669xxxx193",
 		"wabaId": "1049513xxxx7327",
 		"event": "APPROVED",
 		"time": 1713313467,
@@ -1550,8 +1549,7 @@ emoji| String | 是 | - | 表情 例如:"❤️"
 ```json
 {
 	"value": {
-		"business_phone": "1669xxxx193",
-                "wabaId": "1049513xxxx7327",
+		"wabaId": "1049513xxxx7327",
 		"event": "REJECTED",
 		"time": 1713165587,
 		"message_template_id": "1084366229523542",
@@ -1569,7 +1567,6 @@ emoji| String | 是 | - | 表情 例如:"❤️"
 {
   "field": "message_template_status_update",
   "value": { 
-      "business_phone": "1669xxxx193",
       "wabaId": "1049513xxxx7327",
       "event": "FLAGGED",
       "message_template_id": "TEMPLATE-ID", 
@@ -1586,20 +1583,19 @@ emoji| String | 是 | - | 表情 例如:"❤️"
 
 ```json
 {
-	"value": {
-                "business_phone": "1669xxxx193",
-                "wabaId": "1049513xxxx7327",
-		"event": "PAUSED",
-		"message_template_id": 6048,
-		"message_template_name": "welcome",
-		"message_template_language": "en_US",
-		"reason": "NONE",
-		"other_info": {
-			"title": "SECOND_PAUSE",
-			"description": "Your WhatsApp message template has been paused for 6 hours until Aug 31 at 12:47 AM UTC because it continued to have issues."
-		}
-	},
-	"field": "message_template_status_update"
+    "value": {
+        "wabaId": "1049513xxxx7327",
+        "event": "PAUSED",
+        "message_template_id": 6048,
+        "message_template_name": "welcome",
+        "message_template_language": "en_US",
+        "reason": "NONE",
+        "other_info": {
+            "title": "SECOND_PAUSE",
+            "description": "Your WhatsApp message template has been paused for 6 hours until Aug 31 at 12:47 AM UTC because it continued to have issues."
+        }
+    },
+    "field": "message_template_status_update"
 }
 ```
 
@@ -1608,7 +1604,6 @@ emoji| String | 是 | - | 表情 例如:"❤️"
 ```json
 {
     "value": {
-        "business_phone": "1669xxxx193",
         "wabaId": "1049513xxxx7327",
         "event": "PENDING_DELETION",
         "message_template_id": 1137,
@@ -1625,7 +1620,6 @@ emoji| String | 是 | - | 表情 例如:"❤️"
 ```json
 {
     "value": {
-        "business_phone": "852xxxx3867",
         "time": 1730390145,
         "message_template_id": "301336xxxx511624",
         "message_template_name": "simon_def2",
@@ -1644,7 +1638,6 @@ emoji| String | 是 | - | 表情 例如:"❤️"
 {
 	"field": "template_category_update",
 	"value": {
-		"business_phone": "8523***859",
 		"message_template_id": "138641***878",
 		"message_template_language": "zh_CN",
 		"message_template_name": "test_service_1",
@@ -1658,7 +1651,6 @@ emoji| String | 是 | - | 表情 例如:"❤️"
 {
     "field": "template_category_update",
     "value": {
-        "business_phone": "8523****59",
         "message_template_id": "13864****7878",
         "message_template_language": "zh_CN",
         "message_template_name": "test_service_1",
@@ -1742,12 +1734,12 @@ emoji| String | 是 | - | 表情 例如:"❤️"
 
 ```json
 {
-	"value": {
-	   "business_phone": "1669xxxx193",
-           "wabaId": "1049513xxxx7327",
-	   "decision": "APPROVED"
-	},
-        "field": "account_review_update"
+    "value": {
+        "business_phone": "1669xxxx193",
+        "wabaId": "1049513xxxx7327",
+        "decision": "APPROVED"
+    },
+    "field": "account_review_update"
 }
 ```
 
@@ -1755,13 +1747,13 @@ emoji| String | 是 | - | 表情 例如:"❤️"
 
 ```json
 {
-	"value": {
-             "business_phone": "1669xxxx193",
-             "wabaId": "1049513xxxx7327",
-	     "phone_number": "1669xxxx193",
-	     "event": "ACCOUNT_DELETED"
-	},
-	"field": "account_update"
+    "value": {
+        "business_phone": "1669xxxx193",
+        "wabaId": "1049513xxxx7327",
+        "phone_number": "1669xxxx193",
+        "event": "ACCOUNT_DELETED"
+    },
+    "field": "account_update"
 }
 ```
 
@@ -1769,13 +1761,13 @@ emoji| String | 是 | - | 表情 例如:"❤️"
 
 ```json
 {
-	"value": {
-		"business_phone": "1669xxxx193",
-                "wabaId": "1049513xxxx7327",
-		"phone_number": "1669xxxx193",
-		"event": "PARTNER_REMOVED"
-	},
-	"field": "account_update"
+    "value": {
+        "business_phone": "1669xxxx193",
+        "wabaId": "1049513xxxx7327",
+        "phone_number": "1669xxxx193",
+        "event": "PARTNER_REMOVED"
+    },
+    "field": "account_update"
 }
 ```
 
