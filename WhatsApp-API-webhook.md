@@ -1668,13 +1668,13 @@ emoji| String | 是 | - | 表情 例如:"❤️"
 
 ```json
 {
-	"value": {
-	        "business_phone": "1669xxxx193",
-                "wabaId": "1049513xxxx7327",
-		"phone_number": "PHONE_NUMBER",
-		"event": "VERIFIED_ACCOUNT"
-	},
-        "field": "account_update"
+    "value": {
+        "business_phone": "1669xxxx193",
+        "wabaId": "1049513xxxx7327",
+        "phone_number": "PHONE_NUMBER",
+        "event": "VERIFIED_ACCOUNT"
+    },
+    "field": "account_update"
 }
 ```
 
@@ -1699,34 +1699,34 @@ emoji| String | 是 | - | 表情 例如:"❤️"
 
 ```json
 {
-	"value": {
-                "business_phone": "1669xxxx193",
-                "wabaId": "1049513xxxx7327",
-		"event": "ACCOUNT_VIOLATION",
-		"violation_info": {
-			"violation_type": "VIOLATION_TYPE"
-		}
-	},
-	"field": "account_update"
+    "value": {
+        "business_phone": "1669xxxx193",
+        "wabaId": "1049513xxxx7327",
+        "event": "ACCOUNT_VIOLATION",
+        "violation_info": {
+            "violation_type": "VIOLATION_TYPE"
+        }
+    },
+    "field": "account_update"
 }
 ```
 
 ### WhatsApp 企业帐户因违反政策而受到限制
-
+-restriction_type  "RESTRICTED_BIZ_INITIATED_MESSAGING" | "RESTRICTION_ON_ADD_PHONE_NUMBER_ACTION"| "RESTRICTED_CUSTOMER_INITIATED_MESSAGING"
 ```json
 {
-	"value": {
-	        "business_phone": "1669xxxx193",
-                "wabaId": "1049513xxxx7327",
-		"event": "ACCOUNT_RESTRICTION",
-		"restriction_info": [
-			{
-				"restriction_type": "RESTRICTED_BIZ_INITIATED_MESSAGING" | "RESTRICTION_ON_ADD_PHONE_NUMBER_ACTION"| "RESTRICTED_CUSTOMER_INITIATED_MESSAGING",
-				"expiration": "TIMESTAMP"
-			}
-		]
-	},
-	"field": "account_update"
+    "value": {
+        "business_phone": "1669xxxx193",
+        "wabaId": "1049513xxxx7327",
+        "event": "ACCOUNT_RESTRICTION",
+        "restriction_info": [
+            {
+                "restriction_type": "RESTRICTED_BIZ_INITIATED_MESSAGING",
+                "expiration": "TIMESTAMP"
+            }
+        ]
+    },
+    "field": "account_update"
 }
 ```
 
