@@ -165,3 +165,4 @@ code | message | 解决办法
 11002 | Viber message has seen | 消息已读
 11003 | Viber message has expired | 消息过期
 11004 | Viber engine api timeout | Viber发送超时
+11005 | Viber send error(The message did not match with the OTP template) | otp模板不匹配
