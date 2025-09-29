@@ -426,6 +426,44 @@ body（application/json） 参数：
     }
 }
 ```
+
+### 自定义命名参数
+body（application/json） 参数：
+```json
+{
+    "appkey": "xxx",
+    "business_phone": "xxx",
+    "messaging_product": "whatsapp",
+    "recipient_type": "individual",
+    "to": "xxx",
+    "type": "template",
+    "template": {
+        "name": "auth_param_next",
+        "language": {
+            "policy": "deterministic",
+            "code": "en"
+        },
+        "components": [
+            {
+                "type": "body",
+                "parameters": [
+                    {
+                        "type": "text",
+                        "parameter_name": "name",
+                        "text": "John"
+                    },
+                    {
+                        "type": "text",
+                        "parameter_name": "week",
+                        "text": "Thursday"
+                    }
+                ]
+            }
+        ]
+    }
+}
+```
+
 ### 模板消息请求示例
 - UTILITY 模板消息（通知类型）
 
