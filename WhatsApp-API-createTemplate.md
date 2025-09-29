@@ -206,7 +206,37 @@ body（application/json） 参数：
 	]
 }
 ```
+- 自定义命名参数
+```json
+{
+    "appkey": "xxx",
+    "messaging_product": "whatsapp",
+    "business_phone": "xxx",
+    "category": "UTILITY",
+    "name": "auth_param_next",
+    "language": "en",
+    "components": [
+        {
+            "text": "Hello,my homeie {{name}},nice to see you again,today is {{week}},how busy and happy",
+            "type": "BODY",
+            "example": {
+                "body_text_named_params": [
+                    {
+                        "param_name": "name",
+                        "example": "jack"
+                    },
+                    {
+                        "param_name": "week",
+                        "example": "Monday"
+                    }
+                ]
+            }
+        }
+    ]
+}
 
+
+```
 - 复制优化码
 ```json
 {
