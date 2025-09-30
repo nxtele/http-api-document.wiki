@@ -294,6 +294,29 @@ body（application/json） 参数：
 }
 ```
 
+- 位置标头模板
+位置标头会以通用地图的形式显示在模板顶部，可用于追踪订单、更新配送信息、叫车接送以及定位实体店等。当应用用户轻触位置标头时，系统会打开该用户的默认地图应用，并加载指定的位置。 发送模板消息，系统会指定位置。
+```json
+{
+    "appkey": "xxx",
+    "messaging_product": "whatsapp",
+    "business_phone": "xxx",
+    "category": "UTILITY",
+    "name": "location",
+    "language": "en",
+    "components": [
+        {
+            "text": "Hello,my homeie ,this is my postition",
+            "type": "BODY"
+        },
+        {
+            "type": "header",
+            "format": "location"
+        }
+    ]
+}
+```
+
 - 简单MARKETING模板
 body（application/json） 参数：
 ```json
