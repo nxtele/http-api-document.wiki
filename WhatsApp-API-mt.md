@@ -408,25 +408,6 @@ body（application/json） 参数：
 }
 ```
 
-### 位置消息请求示例
-body（application/json） 参数：
-```json
-{
-    "appkey": "f543ertg",
-    "business_phone": "185xxxx8399",
-    "messaging_product": "whatsapp",
-    "recipient_type": "individual",
-    "to": "86136xxxx9759",
-    "type": "location",
-    "location": {
-        "latitude": "22.550802897696343",
-        "longitude": "113.93844723701477",
-        "name": "广东深圳",
-        "address": "科兴科学园"
-    }
-}
-```
-
 ### 自定义命名参数
 body（application/json） 参数：
 ```json
@@ -1140,6 +1121,83 @@ body（application/json） 参数：
     }
 }
 
+```
+
+### 位置消息请求示例[非模板]
+body（application/json） 参数：
+```json
+{
+    "appkey": "xxx",
+    "business_phone": "xxx",
+    "messaging_product": "whatsapp",
+    "recipient_type": "individual",
+    "to": "xxx",
+    "type": "location",
+    "location": {
+        "latitude": "22.550802897696343",
+        "longitude": "113.93844723701477",
+        "name": "广东深圳",
+        "address": "科兴科学园"
+    }
+}
+```
+
+### 位置消息请求示例[模板]
+body（application/json） 参数：
+```json
+{
+    "appkey": "xxx",
+    "business_phone": "xxx",
+    "messaging_product": "whatsapp",
+    "recipient_type": "individual",
+    "to": "xxx",
+    "type": "template",
+    "template": {
+        "name": "location",
+        "language": {
+            "policy": "deterministic",
+            "code": "en"
+        },
+        "components": [
+            {
+                "type": "header",
+                "parameters": [
+                    {
+                        "type": "location",
+                        "location": {
+                            "latitude": "37.483307",
+                            "longitude": "122.148981",
+                            "name": "Pablo Morales",
+                            "address": "1 Hacker Way, Menlo Park, CA 94025"
+                        }
+                    }
+                ]
+            }
+        ]
+    }
+}
+```
+
+### 发送位置请求 [用户点击按钮可获取用户的定位]
+body（application/json） 参数：
+```json
+{
+    "appkey": "xxx",
+    "business_phone": "xxx",
+    "messaging_product": "whatsapp",
+    "recipient_type": "individual",
+    "to": "xxx",
+    "type": "interactive",
+    "interactive": {
+        "type": "location_request_message",
+        "body": {
+            "text": "sent location"
+        },
+        "action": {
+            "name": "send_location"
+        }
+    }
+}
 ```
 
 ### 轮播模板消息请求示例
