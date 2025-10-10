@@ -1523,7 +1523,20 @@ emoji| String | 是 | - | 表情 例如:"❤️"
     "wabaId": "xxx"
 }
 ```
-
+## 号码质量更新
+```json
+{
+    "field": "phone_number_quality_update",
+    "value": {
+        "business_phone": "xxx",
+        "current_limit": "TIER_1K",
+        "display_phone_number": "xxx",
+        "event": "ONBOARDING",
+        "time": 1760074010,
+        "wabaId": "xxx"
+    }
+}
+```
 
 ## 模板状态更新
 
