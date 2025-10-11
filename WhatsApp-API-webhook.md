@@ -1913,7 +1913,7 @@ emoji| String | 是 | - | 表情 例如:"❤️"
 | record| String | 录音文件地址                                 |
 | call_duration| Integer | 通话时长                                |
 | fee_duration| Integer | 计费时长                     |
-| bill_type| String | 计费方式60+60                                 |
+| bill_type| String | 计费方式6+6                                 |
 | end_direction| Integer| 挂断方：0主叫， 1被叫，2服务器,3 未知                                 |
 | end_reason| String | 终止原因                     |
 
@@ -1952,7 +1952,7 @@ emoji| String | 是 | - | 表情 例如:"❤️"
             "record": "https://xxx",
             "call_duration": 55,
             "fee_duration": 60,
-            "bill_type": "60+60",
+            "bill_type": "6+6",
             "end_direction": 1,
             "end_reason": "Busy Here"
         }
