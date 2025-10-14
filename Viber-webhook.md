@@ -108,7 +108,7 @@ appkey | String | 客户应用appkey
 traceRequestId | String | 消息回复，对应客户的消息请求标识
 message | JsonObject | 消息体内容
 sendTime | String | 发送时间
-requestId | String |  viber Unique ID of the message
+requestId | String | Viber Unique ID of the message
 - message 参数:
 
 参数名 | 类型 | 说明
