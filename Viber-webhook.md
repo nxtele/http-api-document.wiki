@@ -108,7 +108,7 @@ appkey | String | 客户应用appkey
 traceRequestId | String | 消息回复，对应客户的消息请求标识
 message | JsonObject | 消息体内容
 sendTime | String | 发送时间
-
+requestId | String |  viber Unique ID of the message
 - message 参数:
 
 参数名 | 类型 | 说明
@@ -125,6 +125,7 @@ fileName | String | 媒体名称
 {
     "phone":"791xxxxx30",
     "appkey":"TexxxP6",
+    "requestId":"5420791495801572569",
     "traceRequestId":"ae2c8ff7a4ee408398cf220e3fc1c199",
     "message":{
         "text":"text test"
@@ -138,6 +139,7 @@ fileName | String | 媒体名称
 {
     "phone":"791xxxxx30",
     "appkey":"TexxxP6",
+    "requestId":"5420791495801572569",
     "traceRequestId":"ae2c8ff7a4ee408398cf220e3fc1c199",
     "message":{
         "media":"https:media-link",
