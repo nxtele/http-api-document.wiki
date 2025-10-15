@@ -158,3 +158,15 @@ code | message | 解决办法
     "timestamp": "1754972537492"
 }
 ```
+
+## 模板质量变更事件
+
+```json
+{
+  "eventName": "change_template_quality",
+  "timestamp": "1602560967477",
+  "templateId": "403808",
+  "quality": "HIGH",
+  "oaId": "2352868362652028400"
+}
+```
