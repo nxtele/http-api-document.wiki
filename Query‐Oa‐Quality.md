@@ -34,7 +34,7 @@ appkey | String | 是 | pem28kje | 应用appkey
 body（application/json） 参数：
 ```json
 {
-  "appkey": "O5xAr10d"
+  "appkey": "O5XEr10d"
 }
 ```
 
