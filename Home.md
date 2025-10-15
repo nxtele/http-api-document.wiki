@@ -152,6 +152,7 @@ Zalo ZNS
 * [初始化Journey Token](https://github.com/nxtele/http-api-document/wiki/Init‐Journey‐Token)
 * [校验Journey Token](https://github.com/nxtele/http-api-document/wiki/Check‐Journey‐Token)
 * [webhook](https://github.com/nxtele/http-api-document/wiki/Zalo-webhook)
+* [查询Oa Quality](https://github.com/nxtele/http-api-document/wiki/Query-Oa-Quality)
 
 隐私号
 * [提交AB进行绑定](https://github.com/nxtele/http-api-document/wiki/PNS-API-bind)
