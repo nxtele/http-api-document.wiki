@@ -58,7 +58,7 @@
 | business_phone    | String        | 86133xxx  | 商户的WhatsApp号码，需要带国码。如86158xxxx1795  |
 | region          | String        | SG| 语音服务器的国家/地区                                   |
 | icon_status       | Integer       | 1         | 是否显示通话图标  1=显示   0=隐藏                |
-| permission_status | Integer       | 1         | 是否提示呼叫权限请求    1启用,  0禁用            |
+| permission_status | Integer       | 1         | 是否允许用户请求回电未接来电[如果你无法接听通话，可以让对方请求你回电]    1启用,  0禁用               |
 | recording_status  | Integer       | 0         | 是否启用录音  1启用, 0禁用                       |
 | hours_status      | Integer       | 0         | 是否定制业务时间 1启用 0禁用                     |
 | hours_customize   | Object        |           | 定制业务时间                                     |
