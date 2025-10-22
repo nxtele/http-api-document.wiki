@@ -76,8 +76,7 @@ body参数：
 | 参数名        | 类型    | 说明                                                         |
 | ------------- | ------- | ------------------------------------------------------------ |
 | currency      | String  | 币种                                                         |
-| price         | number  | 客户售价（本币CNY）                                          |
-| foreign_price | number  | 客户售价（外币）                                             |
+| foreign_price | number  | 客户售价                                             |
 | cdr_type      | Integer | cdr类型， 1（消息），4（营销会话），5（通知会话），6（验证会话），7（服务会话），8（免费会话），9（国际验证），10（MM Lite） |
 | message_id    | String  | wa消息id                                                     |
 | direction     | Integer | 方向，1（下行），2（上行）                                   |
@@ -112,8 +111,7 @@ body参数：
                     "currency": "CNY",
                     "direction": 1,
                     "foreign_price": 11,
-                    "message_id": "wamid.HBgNODYxMzMyMDIzNzQ0NhUCABEYEjA2RDk1OThCMkJGQ0FFRDJERQA=",
-                    "price": 1.5444
+                    "message_id": "wamid.HBgNODYxMzMyMDIzNzQ0NhUCABEYEjA2RDk1OThCMkJGQ0FFRDJERQA="
                 }
             ],
             "id": "wamid.b6caa84cad3c401090640edf0eff7fa3",
@@ -467,8 +465,7 @@ body参数：
 | 参数名        | 类型    | 说明                                                 |
 | ------------- | ------- | ---------------------------------------------------- |
 | currency      | String  | 币种                                                 |
-| price         | number  | 客户售价（本币CNY）                                  |
-| foreign_price | number  | 客户售价（外币）                                     |
+| foreign_price | number  | 客户售价                                     |
 | cdr_type      | Integer | cdr类型，4营销 5通知 6验证 7服务 8广告推广这五个类型 |
 | message_id    | String  | wa消息id                                             |
 | direction     | Integer | 方向，1（下行），2（上行）                           |
@@ -767,7 +764,6 @@ emoji| String | 是 | - | 表情 例如:"❤️"
       "type": "text",
       "cost": {
                 "currency": "USD",
-                "price": 0,
                 "foreign_price": 0,
                 "cdr_type": 4,
                 "message_id": "ABGHhhdgYFCBnwIQNkLO2ipL1_ZpZ41mwgMHEg",
@@ -806,7 +802,6 @@ emoji| String | 是 | - | 表情 例如:"❤️"
       "type": "image",
       "cost": {
                 "currency": "USD",
-                "price": 0,
                 "foreign_price": 0,
                 "cdr_type": 4,
                 "message_id": "ABGHhhdgYFCBnwIQk5kC-xMSoi3XpEwoF2ZkIg",
@@ -845,7 +840,6 @@ emoji| String | 是 | - | 表情 例如:"❤️"
       },
       "cost": {
                 "currency": "USD",
-                "price": 0,
                 "foreign_price": 0,
                 "cdr_type": 4,
                 "message_id": "ABGHhhdgYFCBnwIQysyxXFholwoQ-lCwUTTWfw",
@@ -884,7 +878,6 @@ emoji| String | 是 | - | 表情 例如:"❤️"
       },
       "cost": {
                 "currency": "USD",
-                "price": 0,
                 "foreign_price": 0,
                 "cdr_type": 4,
                 "message_id": "ABGHhhdgYFCBnwIQyrJn0a5IBKlmHZqf_uAuFw",
@@ -923,7 +916,6 @@ emoji| String | 是 | - | 表情 例如:"❤️"
       "type": "audio",
       "cost": {
                 "currency": "USD",
-                "price": 0,
                 "foreign_price": 0,
                 "cdr_type": 4,
                 "message_id": "ABGHhhdgYFCBnwIQdSLi6R7UCDSsCqNkjrtczg",
@@ -964,7 +956,6 @@ emoji| String | 是 | - | 表情 例如:"❤️"
       "type": "document",
       "cost": {
                 "currency": "USD",
-                "price": 0,
                 "foreign_price": 0,
                 "cdr_type": 4,
                 "message_id": "ABGHhhdgYFCBnwIQGvyQjDNptdnjvjN0dkD90Q",
@@ -1004,7 +995,6 @@ emoji| String | 是 | - | 表情 例如:"❤️"
       "type": "location",
       "cost": {
                 "currency": "USD",
-                "price": 0,
                 "foreign_price": 0,
                 "cdr_type": 4,
                 "message_id": "ABGHhhdgYFCBnwIQO8HTCPOtJUZLNLRo2dPufw",
@@ -1051,7 +1041,6 @@ emoji| String | 是 | - | 表情 例如:"❤️"
       "type": "sticker",
       "cost": {
                 "currency": "USD",
-                "price": 0,
                 "foreign_price": 0,
                 "cdr_type": 4,
                 "message_id": "ABGHhhdgYFCBnwIQ1kuKFSU5LfuDxSUPOjKIwA",
@@ -1095,7 +1084,6 @@ emoji| String | 是 | - | 表情 例如:"❤️"
             },
             "cost": {
                 "currency": "CNY",
-                "price": 0,
                 "foreign_price": 0,
                 "cdr_type": 1,
                 "message_id": "wamid.HBgLODUyNTUzMTE3MDUVAgASGBQzQTc1OEVGOEFBQ0U4QkIwNzFCOQA=",
@@ -1141,7 +1129,6 @@ emoji| String | 是 | - | 表情 例如:"❤️"
             },
             "cost": {
                 "currency": "CNY",
-                "price": 0,
                 "foreign_price": 0,
                 "cdr_type": 1,
                 "message_id": "wamid.HBgLODUyNTUzMTE3MDUVAgASGBQzQUVGMzA0MDM0QUZGRUJGOTRCMgA=",
@@ -1188,7 +1175,6 @@ emoji| String | 是 | - | 表情 例如:"❤️"
             },
             "cost": {
                 "currency": "CNY",
-                "price": 0,
                 "foreign_price": 0,
                 "cdr_type": 1,
                 "message_id": "wamid.HBgLODUyNTUzMTE3MDUVAgASGBQzQTQ0MEI2Rjc4MURCM0VFOTQwMwA=",
@@ -1241,7 +1227,6 @@ emoji| String | 是 | - | 表情 例如:"❤️"
             },
             "cost": {
                 "currency": "CNY",
-                "price": 0,
                 "foreign_price": 0,
                 "cdr_type": 1,
                 "message_id": "wamid.HBgLODUyNTUzMTE3MDUVAgASGBQzQTJEQ0M5MEM0OURFNjZDQjY0MQA=",
@@ -1288,7 +1273,6 @@ emoji| String | 是 | - | 表情 例如:"❤️"
             },
             "cost": {
                 "currency": "CNY",
-                "price": 0,
                 "foreign_price": 0,
                 "cdr_type": 1,
                 "message_id": "wamid.HBgLODUyNTUzMTE3MDUVAgASGBQzQTkxRUFCRTc2QjJBRTZBQ0ZEMwA=",
@@ -1331,7 +1315,6 @@ emoji| String | 是 | - | 表情 例如:"❤️"
       },
       "cost": {
         "currency": "USD",
-        "price": 0,
         "foreign_price": 0,
         "cdr_type": 1,
         "message_id": "wamid.HBgNODYxMzE2MzczMTQ2NxUCABIYIDM3REYzQUZEMzQ5MDY1RkYxQjg4NEY0NURBMjg3QUIxAA==",
@@ -1374,7 +1357,6 @@ emoji| String | 是 | - | 表情 例如:"❤️"
             },
             "cost": {
                 "currency": "CNY",
-                "price": 0,
                 "foreign_price": 0,
                 "cdr_type": 1,
                 "message_id": "wamid.HBgLODUyNTUzMTE3MDUVAgASGBQzQTkwNDhEMDQ0MEY2QzA1NDE4OAA=",
@@ -1414,7 +1396,6 @@ emoji| String | 是 | - | 表情 例如:"❤️"
             ],
             "cost": {
                 "currency": "CNY",
-                "price": 0,
                 "foreign_price": 0,
                 "cdr_type": 1,
                 "message_id": "wamid.HBgLODUyNTUzMTE3MDUVAgASGBQzQUY3OTA5Mzg5MDU2NDU5RDg4NgA=",
@@ -1452,7 +1433,6 @@ emoji| String | 是 | - | 表情 例如:"❤️"
             },
             "cost": {
                 "currency": "CNY",
-                "price": 0,
                 "foreign_price": 0,
                 "cdr_type": 1,
                 "message_id": "wamid.HBgNODYxNzYwNjA1MDgxORUCABISVASBMzBDMjVFNkIxRUFGMzAzNTREAA==",
@@ -1498,8 +1478,7 @@ emoji| String | 是 | - | 表情 例如:"❤️"
                 "currency": "USD",
                 "direction": 2,
                 "foreign_price": 0,
-                "message_id": "wamid.HBgNODYxMzMyMDIzNzQ0NhUCABIYFDNBNUNEQjFBQURBRTk4OTY3REE5AA==",
-                "price": 0
+                "message_id": "wamid.HBgNODYxMzMyMDIzNzQ0NhUCABIYFDNBNUNEQjFBQURBRTk4OTY3REE5AA=="
             },
             "from": "xxx",
             "id": "wamid.HBgNODYxMzMyMDIzNzQ0NhUCABIYFDNBNUNEQjFBQURBRTk4OTY3REE5AA==",
