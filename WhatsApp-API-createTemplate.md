@@ -206,7 +206,7 @@ body（application/json） 参数：
 	]
 }
 ```
-- 自定义命名参数
+- 自定义命名参数(body)
 ```json
 {
     "appkey": "xxx",
@@ -228,6 +228,48 @@ body（application/json） 参数：
                     {
                         "param_name": "week",
                         "example": "Monday"
+                    }
+                ]
+            }
+        }
+    ]
+}
+
+- 自定义命名参数(header & body)
+```json
+{
+    "appkey": "xxx",
+    "messaging_product": "whatsapp",
+    "business_phone": "xxx",
+    "category": "UTILITY",
+    "name": "xxx",
+    "language": "en",
+    "components": [
+        {
+            "text": "Hello,my homeie {{name}},nice to see you again,today is {{week}},how busy and happy",
+            "type": "BODY",
+            "example": {
+                "body_text_named_params": [
+                    {
+                        "param_name": "name",
+                        "example": "jack"
+                    },
+                    {
+                        "param_name": "week",
+                        "example": "Monday"
+                    }
+                ]
+            }
+        },
+        {
+            "type": "HEADER",
+            "format": "TEXT",
+            "text": "Our new sale starts {{sale_start_date}}! and next",
+            "example": {
+                "header_text_named_params": [
+                    {
+                        "param_name": "sale_start_date",
+                        "example": "December 1st"
                     }
                 ]
             }
