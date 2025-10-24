@@ -1,6 +1,9 @@
 # 消息webhook
 
-根据mt接口下发时提供的dr_webhook字段值 或者应用上配置的webhook值【需要订阅messages & message_status_update事件】
+根据mt接口下发时提供的dr_webhook字段值 或者应用上配置的webhook值【需要订阅以下事件】
+
+- mesages 消息事件
+- message_status_update 消息状态更新事件
 
 对提供的webhook地址，进行[状态回复](#状态回复)，[消息回复](#消息回复) 的推送信息
 
