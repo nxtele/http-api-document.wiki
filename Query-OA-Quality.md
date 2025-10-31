@@ -1,5 +1,5 @@
-# 查询 Oa Quality
-通过API校验Zalo Oa Quality
+# 查询 OA Quality
+通过API校验Zalo OA Quality
 - URL：`https://api.nxcloud.com/v1/zalo/oaQuality`
 - Method：`POST`
 - Content-Type：`application/json`
