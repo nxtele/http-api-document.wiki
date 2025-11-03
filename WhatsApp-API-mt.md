@@ -582,6 +582,86 @@ body（application/json） 参数：
 	}
 }
 ```
+ - 访问网址[动态网址] 模板消息
+```json
+{
+    "appkey": "xxx",
+    "business_phone": "xxx",
+    "messaging_product": "whatsapp",
+    "recipient_type": "individual",
+    "to": "xxx",
+    "type": "template",
+    "template": {
+        "name": "website_url_demo",
+        "language": {
+            "policy": "deterministic",
+            "code": "en"
+        },
+        "components": [
+            {
+                "type": "button",
+                "sub_type": "URL",
+                "parameters": [
+                    {
+                        "type": "text",
+                        "text": "login"
+                    }
+                ]
+            }
+        ]
+    }
+}
+```
+
+- 拨打电话 - 模板消息
+```json
+{
+    "appkey": "xxx",
+    "business_phone": "xxx",
+    "messaging_product": "whatsapp",
+    "recipient_type": "individual",
+    "to": "xxx",
+    "type": "template",
+    "template": {
+        "name": "call_demo",
+        "language": {
+            "policy": "deterministic",
+            "code": "en"
+        },
+        "components": []
+    }
+}
+```
+- 通过Whatsapp通话 -模板
+```json
+{
+    "appkey": "xxx",
+    "business_phone": "xxx",
+    "messaging_product": "whatsapp",
+    "recipient_type": "individual",
+    "to": "xxx",
+    "type": "template",
+    "template": {
+        "name": "whatsapp_phone",
+        "language": {
+            "policy": "deterministic",
+            "code": "en"
+        },
+        "components": [
+            {
+                "type": "button",
+                "sub_type": "voice_call",
+                "parameters": [
+                    {
+                        "type": "ttl_minutes",
+                        "ttl_minutes": 100
+                    }
+                ]
+            }
+        ]
+    }
+}
+```
 
 - MARKETING 模板消息（目录）
 
@@ -1047,29 +1127,6 @@ body（application/json） 参数：
 }
 
 ```
-
-- 互动消息（call_permission_request 通话权限申请）
-
-```json
-{
-    "appkey": "xxx",
-    "business_phone": "xxx",
-    "messaging_product": "whatsapp",
-    "recipient_type": "individual",
-    "to": "xxx",
-    "type": "interactive",
-    "interactive": {
-        "type": "call_permission_request",
-        "action": {
-            "name": "call_permission_request"
-        },
-        "body": {
-            "text": "We would like to call you to help support your query on Order No: ON-12853."
-        }
-    }
-}
-```
-
  
 ### 心情消息请求示例
 body（application/json） 参数：
@@ -1121,6 +1178,53 @@ body（application/json） 参数：
     }
 }
 
+```
+
+## 通过Whatsapp通话 -互动
+```json
+{
+    "appkey": "xxx",
+    "business_phone": "xxx",
+    "messaging_product": "whatsapp",
+    "recipient_type": "individual",
+    "to": "xxx",
+    "type": "interactive",
+    "interactive": {
+        "type": "voice_call",
+        "body": {
+            "text": "You can call us on WhatsApp now for faster service!"
+        },
+        "action": {
+            "name": "voice_call",
+            "parameters": {
+                "display_text": "Call on WhatsApp",
+                "ttl_minutes": 100,
+                "payload": "payload data"
+            }
+        }
+    }
+}
+```
+
+- 通话权限申请 - 互动消息
+```json
+{
+    "appkey": "h3xOXEVB",
+    "business_phone": "6287868572678",
+    "messaging_product": "whatsapp",
+    "recipient_type": "individual",
+    "to": "8613320237446",
+    "type": "interactive",
+    "interactive": {
+        "type": "call_permission_request",
+        "action": {
+            "name": "call_permission_request"
+        },
+        "body": {
+            "text": "We would like to call you to help support your query on Order No: ON-12853."
+        }
+    }
+}
 ```
 
 ### 位置消息请求示例[非模板]
