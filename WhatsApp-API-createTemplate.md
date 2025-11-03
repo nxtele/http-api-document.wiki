@@ -89,9 +89,9 @@ signature_hash| string | 必须/无 | 应用hash，
 body（application/json） 参数：
 ```json
 {
-    "appkey": "8eoxxxos",
+    "appkey": "xxx",
     "messaging_product": "whatsapp",
-    "business_phone": "185xxx99",
+    "business_phone": "xxx",
     "name": "normal_text",
     "category": "MARKETING",
     "language": "zh_CN",
@@ -108,9 +108,9 @@ body（application/json） 参数：
 body（application/json） 参数：
 ```json
 {
-    "appkey": "8exxxos",
+    "appkey": "xxx",
     "messaging_product": "whatsapp",
-    "business_phone": "185xxx99",
+    "business_phone": "xxx",
     "name": "normal_text3",
     "category": "MARKETING",
     "language": "en_US",
@@ -162,9 +162,9 @@ body（application/json） 参数：
 body（application/json） 参数：
 ```json
 {
-	"appkey": "8exxxos",
+	"appkey": "xxx",
 	"messaging_product": "whatsapp",
-	"business_phone": "185xxx99",
+	"business_phone": "xxx",
 	"name": "otp_1",
 	"category": "MARKETING",
 	"language": "en_US",
@@ -281,9 +281,9 @@ body（application/json） 参数：
 - 复制优化码
 ```json
 {
-    "appkey": "8exxxs",
+    "appkey": "xxx",
     "messaging_product": "whatsapp",
-    "business_phone": "185xxx99",
+    "business_phone": "xxx",
     "category": "MARKETING",
     "name": "mkt_cpoy_code",
     "language": "zh_CN",
@@ -308,9 +308,9 @@ body（application/json） 参数：
 - Flow
 ```json
 {
-    "appkey": "8exxxs",
+    "appkey": "xxx",
     "messaging_product": "whatsapp",
-    "business_phone": "185xxx99",
+    "business_phone": "xxx",
     "category": "MARKETING",
     "name": "mkt_flow",
     "language": "zh_CN",
@@ -362,9 +362,9 @@ body（application/json） 参数：
 body（application/json） 参数：
 ```json
 {
-	"appkey": "8exxxs",
+	"appkey": "xxx",
 	"messaging_product": "whatsapp",
-	"business_phone": "185xxx99",
+	"business_phone": "xxx",
 	"name": "otp_test",
 	"category": "MARKETING",
 	"language": "en",
@@ -387,9 +387,9 @@ body（application/json） 参数：
 - 身份验证-复制验证码
 ```json
 {
-    "appkey": "8exxxs",
+    "appkey": "xxx",
     "messaging_product": "whatsapp",
-    "business_phone": "185xxx99",
+    "business_phone": "xxx",
     "category": "AUTHENTICATION",
     "name": "otp_test_01",
     "language": "zh_CN",
@@ -417,9 +417,9 @@ body（application/json） 参数：
 - 身份验证-一键自动填写
 ```json
 {
-    "appkey": "8exxxs",
+    "appkey": "xxx",
     "messaging_product": "whatsapp",
-    "business_phone": "185xxx99",
+    "business_phone": "xxx",
     "category": "AUTHENTICATION",
     "name": "otp_test_02",
     "language": "zh_CN",
@@ -462,9 +462,9 @@ body（application/json） 参数：
 - 零触式验证模板
 ```json
 {
-    "appkey": "8exxxs",
+    "appkey": "xxx",
     "messaging_product": "whatsapp",
-    "business_phone": "185xxx99",
+    "business_phone": "xxx",
     "category": "AUTHENTICATION",
     "name": "otp_test_03",
     "language": "zh_CN",
@@ -506,50 +506,130 @@ body（application/json） 参数：
 
 ```
 
-- 创建通话权限申请-通知模板,对应发送API中的发送通话权限申请消息-模板消息示例
+- 创建动态网址
 ```json
 {
     "appkey": "xxx",
     "messaging_product": "whatsapp",
     "business_phone": "xxx",
-    "category": "MARKETING",
-    "name": "sample_calling_done_ok",
-    "language": "en_US",
+    "name": "website_url_demo",
+    "category": "UTILITY",
+    "language": "en",
     "components": [
         {
-            "format": "TEXT",
-            "text": "Please call me  in need",
-            "type": "HEADER"
+            "type": "body",
+            "text": "Hello, this is website url demo."
         },
         {
-            "text": "We would like to call you to help support your query on Order No: {{1}} and so on",
-            "type": "BODY",
-            "example": {
-                "body_text": [
-                    [
-                        "ON-12345"
+            "type": "buttons",
+            "buttons": [
+                {
+                    "type": "URL",
+                    "text": "Visit website to me",
+                    "url": "https://www.nxcloud.com/"
+                },
+                {
+                    "type": "URL",
+                    "text": "Visit website",
+                    "url": "https://www.nxcloud.com/{{1}}",
+                    "example": [
+                        "https://www.nxcloud.com/login"
                     ]
-                ]
-            }
+                }
+            ]
+        }
+    ]
+}
+```
+
+- 拨打电话 [唤起WhatsApp应用外通话软件]
+
+```json
+{
+    "appkey": "xxx",
+    "messaging_product": "whatsapp",
+    "business_phone": "xxx",
+    "name": "call_demo",
+    "category": "UTILITY",
+    "language": "en",
+    "components": [
+        {
+            "type": "body",
+            "text": "Hello, this is call me demo."
         },
         {
-            "text": "Talk to you soon!",
-            "type": "FOOTER"
+            "type": "buttons",
+            "buttons": [
+                {
+                    "type": "PHONE_NUMBER",
+                    "text": "call me",
+                    "phone_number": "13320xxx6"
+                }
+            ]
+        }
+    ]
+}
+```
+
+- 通过Whatsapp通话 [WhatsApp应用内通话]
+
+```json
+{
+    "appkey": "xxx",
+    "messaging_product": "whatsapp",
+    "business_phone": "xxx",
+    "name": "whatsapp_phone_ttl",
+    "category": "MARKETING",
+    "language": "en",
+    "components": [
+        {
+            "text": "Hello, this is call by whatsapp demo.",
+            "type": "BODY"
+        },
+        {
+            "buttons": [
+                {
+                    "text": "Call on WhatsApp",
+                    "type": "VOICE_CALL",
+                    "ttl_minutes": 14400
+                }
+            ],
+            "type": "BUTTONS"
+        }
+    ]
+}
+```
+
+## 通话权限申请
+
+```json
+{
+   "appkey": "xxx",
+    "messaging_product": "whatsapp",
+    "business_phone": "xxx",
+    "name": "call_permission",
+    "category": "MARKETING",
+    "language": "en",
+    "components": [
+        {
+            "text": "Would you like to receive a call from one of our representatives?",
+            "type": "BODY"
         },
         {
             "type": "CALL_PERMISSION_REQUEST"
         }
     ]
 }
-
 ```
+
+
 
 - 轮播模板示例，对应发送API中的轮播模板示例
 ```json
 {
-    "appkey": "8exxxs",
+    "appkey": "xxx",
     "messaging_product": "whatsapp",
-    "business_phone": "185xxx99",
+    "business_phone": "xxx",
     "name": "carousel_template_media_cards_v1",
     "language": "en_US",
     "category": "marketing",
