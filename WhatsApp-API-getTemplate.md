@@ -64,6 +64,7 @@ status  | string | 审核状态枚举 <br>枚举值: <br>APPROVED: 使用中 IN_
 rejected_reason| string | 拒绝原因
 quality_score| object| 模板质量
 components| array[component object] | 模板组件
+parameter_format|  string| 变量类型  POSITIONAL(数字)/NAMED(名称)
 
 - quality_score object参数:
 
@@ -172,6 +173,7 @@ after| string| 游标值(下一页)
                 "quality_score": {
                     "score": "UNKNOWN"
                 },
+                "parameter_format": "POSITIONAL",
                 "name": "normal_text3",
                 "language": "en_US",
                 "id": "15xxxx67",
