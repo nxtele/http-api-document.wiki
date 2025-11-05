@@ -590,8 +590,7 @@ body（application/json） 参数：
             "buttons": [
                 {
                     "text": "Call on WhatsApp",
-                    "type": "VOICE_CALL",
-                    "ttl_minutes": 14400
+                    "type": "VOICE_CALL"
                 }
             ],
             "type": "BUTTONS"
