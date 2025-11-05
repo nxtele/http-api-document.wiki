@@ -1502,6 +1502,63 @@ emoji| String | 是 | - | 表情 例如:"❤️"
     "wabaId": "xxx"
 }
 ```
+
+### ctwa_clid
+```
+{
+    "app_id": "1247",
+    "business_phone": "xxx",
+    "channel": 2,
+    "contacts": [
+        {
+            "profile": {
+                "name": "xx"
+            },
+            "wa_id": "xxx"
+        }
+    ],
+    "merchant_phone": "xxx",
+    "messages": [
+        {
+            "cost": {
+                "cdr_type": 1,
+                "currency": "CNY",
+                "direction": 2,
+                "foreign_price": 0,
+                "message_id": "wamid.HBgLODUyOTA1NjE2NDcVAgASGCBBQ0JGMUI5NzVBQkE5MzY4NkVEMDM3Q0I2QTQ4NTU0OQA=",
+                "price": 0
+            },
+            "from": "xxx",
+            "id": "wamid.HBgLODUyOTA1NjE2NDcVAgASGCBBQ0JGMUI5NzVBQkE5MzY4NkVEMDM3Q0I2QTQ4NTU0OQA=",
+            "referral": {
+                "source_url": "https://fb.me/xxx",
+                "source_id": "12023493xxx0049",
+                "source_type": "ad",
+                "body": "🔥",
+                "headline": "名額",
+                "media_type": "image",
+                "image_url": "https://xxx/xxx",
+                "ctwa_clid": "Afd-zemhsx0OacUuxxx",
+                "welcome_message": {
+                    "text": "您好"
+                }
+            },
+            "text": {
+                "body": "諮詢"
+            },
+            "timestamp": "1762334856",
+            "type": "text"
+        }
+    ],
+    "messaging_product": "whatsapp",
+    "metadata": {
+        "display_phone_number": "xxx",
+        "phone_number_id": "xxx"
+    },
+    "wabaId": "xxx"
+}
+```
+
 ## 号码质量更新
 ```json
 {
