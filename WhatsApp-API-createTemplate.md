@@ -33,6 +33,7 @@ language| String | 是 |zh_CN | 语言编码，例如zh_CN
 name| String | 是 | | 模板名称
 message_send_ttl_seconds| int | 否 | | 模板发送的过期时间.<br>针对身份验证模板，将该参数设为 30 到 900 秒(即 30秒 到 15 分钟)；<br>针对交易相关模板，将该参数设为 30 至 43200 秒(30 秒至 12 小时);<br>针对营销相关模板，将该参数设为 43200 至 2592000 秒(12 小时至 30 天) |
 components| array[component object]| 是 | | 模板组件
+parameter_format| String| 否 | | 变量类型 POSITIONAL(数字)/NAMED(名称)  为空则默认是POSITIONAL
 
 - component object参数:
 
@@ -215,6 +216,7 @@ body（application/json） 参数：
     "category": "UTILITY",
     "name": "auth_param_next",
     "language": "en",
+    "parameter_format": "NAMED",
     "components": [
         {
             "text": "Hello,my homeie {{name}},nice to see you again,today is {{week}},how busy and happy",
@@ -245,6 +247,7 @@ body（application/json） 参数：
     "category": "UTILITY",
     "name": "xxx",
     "language": "en",
+    "parameter_format": "NAMED",
     "components": [
         {
             "text": "Hello,my homeie {{name}},nice to see you again,today is {{week}},how busy and happy",
