@@ -650,13 +650,7 @@ body（application/json） 参数：
         "components": [
             {
                 "type": "button",
-                "sub_type": "voice_call",
-                "parameters": [
-                    {
-                        "type": "ttl_minutes",
-                        "ttl_minutes": 100
-                    }
-                ]
+                "sub_type": "voice_call"
             }
         ]
     }
@@ -1198,7 +1192,6 @@ body（application/json） 参数：
             "name": "voice_call",
             "parameters": {
                 "display_text": "Call on WhatsApp",
-                "ttl_minutes": 100,
                 "payload": "payload data"
             }
         }
