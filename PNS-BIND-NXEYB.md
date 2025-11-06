@@ -73,7 +73,6 @@ curl --location --request POST 'https://api.nxcloud.com/v1/pns/bind/nxeyb' \
 --header 'ts: 1728359394964' \
 --header 'sign: d73f48559784e6c8b8c54ec9aa85bc1b' \
 --data-raw '{
-    "phoneA": "85213215564",
     "phoneB": "85254648795",
     "bindExpireSecond": 300,
     "ext": "it is ext",
