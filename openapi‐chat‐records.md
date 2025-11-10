@@ -280,6 +280,7 @@ channel| integer| 是|渠道 | 2：WhatsApp 目前只支持2
       "customer_id": "1184532470154289152",
       "customer_name": "空格键",
       "user_id": "677",
+      "user_name": "Wendy****",
       "chat_type": 1,
       "message_type": "text",
       "message_id": "wamid.HBgLODUyOTI5MDQxMTUVAgASGBQzQU****RUU4MTY5MTUwOEQxMwA=",
