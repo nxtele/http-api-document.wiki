@@ -56,6 +56,7 @@ channel| integer| 是|渠道 | 2：WhatsApp 目前只支持2
 | message_type| String | 消息类型(text/image/video/audio/document/template等)      | 
 | content| String | 消息内容      | 
 | message_id| String | 消息ID      | 
+| status| String | 消息状态(sent/delivered/read/failed等)      | 
 | tenant_id| String | 租户ID      | 
 | filename| String | 文件名(媒体消息特有)      | 
 | media_link| String | 媒体文件链接(媒体消息特有)      | 
@@ -165,6 +166,7 @@ channel| integer| 是|渠道 | 2：WhatsApp 目前只支持2
       "channel": 2,
       "from": "155xxxx2740",
       "to": "852xxxx4115",
+      "status": "read",
       "tenant_id": "123",
       "user_channel_id": "155xxxx2740",
       "customer_id": "1184532470154289152",
@@ -209,6 +211,7 @@ channel| integer| 是|渠道 | 2：WhatsApp 目前只支持2
       "channel": 2,
       "from": "155xxxx2740",
       "to": "852xxxx4115",
+      "status": "delivered",
       "filename": "樱花.jpg",
       "user_channel_id": "155xxxx2740",
       "customer_id": "1184532470154289152",
