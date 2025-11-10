@@ -55,7 +55,7 @@ channel| integer| 是|渠道 | 2：WhatsApp 目前只支持2
 | chat_type| integer | 消息方向 0下行 1上行 2系统消息 | 
 | message_type| String | 消息类型(text/image/video/audio/document/template等)      | 
 | content| String | 消息内容      | 
-| message_id| String | WhatsApp消息ID      | 
+| message_id| String | 消息ID      | 
 | tenant_id| String | 租户ID      | 
 | filename| String | 文件名(媒体消息特有)      | 
 | media_link| String | 媒体文件链接(媒体消息特有)      | 
