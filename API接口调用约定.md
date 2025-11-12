@@ -35,6 +35,7 @@
 | 7          | Viber       |
 | 8          |voice语音业务       |
 | 9          |Zalo 通知服务业务       |
+| 10          |Messenger服务业务       |
 
 <a name="yFiqL"></a>
 
