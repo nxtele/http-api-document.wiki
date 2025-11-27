@@ -1504,7 +1504,7 @@ emoji| String | 是 | - | 表情 例如:"❤️"
 ```
 
 ### ctwa_clid
-```
+```json
 {
     "app_id": "1247",
     "business_phone": "xxx",
