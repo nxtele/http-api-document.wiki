@@ -624,6 +624,37 @@ body（application/json） 参数：
 }
 ```
 
+- Android 深度链接
+```json
+{
+    "components": [
+        {
+            "type": "BODY",
+            "text": "Test app id"
+        },
+        {
+            "buttons": [
+                {
+                    "type": "URL",
+                    "url": "https://xxx",
+                    "app_deep_link": {
+                        "android_deep_link": "website://xxx",
+                        "meta_app_id": "xxx"
+                    },
+                    "text": "Learn More"
+                }
+            ],
+            "type": "BUTTONS"
+        }
+    ],
+    "messaging_product": "whatsapp",
+    "language": "en",
+    "business_phone": "xxx",
+    "name": "tuuur",
+    "appkey": "xxx",
+    "category": "MARKETING"
+}
+```
 
 
 - 轮播模板示例，对应发送API中的轮播模板示例
