@@ -639,7 +639,7 @@ body（application/json） 参数：
                     "url": "https://xxx",
                     "app_deep_link": {
                         "android_deep_link": "website://xxx",
-                        "meta_app_id": "xxx"
+                        "meta_app_id": 12345678909234892
                     },
                     "text": "Learn More"
                 }
