@@ -332,3 +332,23 @@
 }
 ```
 
+#### 响应示例  FAIL [whatsapp_business_account_id和ctwa不匹配]
+```json
+{
+    "code": 0,
+    "data": {
+        "error": {
+            "error_user_title": "Messaging Event Mismatching WhatsApp Business Account ID And Ctwa Clid",
+            "code": 100.0,
+            "error_subcode": 2804117.0,
+            "message": "Invalid parameter",
+            "type": "OAuthException",
+            "is_transient": false,
+            "fbtrace_id": "AXtJFVozJGZ71OHxlgBvnw9",
+            "error_user_msg": "For CTWA events, the 'ctwa_clid' parameter should be generated using the Page associated with the 'whatsapp_business_account_id' parameter. Provide a matching 'whatsapp_business_account_id' and 'ctwa_clid' pair in user data."
+        }
+    },
+    "message": "请求成功"
+}
+```
+
