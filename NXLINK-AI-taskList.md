@@ -1,6 +1,6 @@
 查询外呼任务列表
 
-- URL：`https://api-westus.nxlink.ai/openapi/aiagent/task/list`
+- URL：`https://api-hk.nxlink.ai/openapi/aiagent/task/list`
 - Method：`POST`
 - Content-Type：`application/json`
 - 需要鉴权：`是`
