@@ -64,11 +64,6 @@ pageSize | integer | 是 | 10 | 每页大小，默认10，最大1000
 
 参数名 | 类型 | 说明
 -- | -- | --
-
-## 响应参数
-
-参数名 | 类型 | 说明
--- | -- | --
 code | Integer | 结果编码
 message | String | 请求结果说明
 traceId | String | 链路追踪ID
