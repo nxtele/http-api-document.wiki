@@ -86,6 +86,6 @@
 | 9000      | Request parameter error                         | 参数缺失，请检查必须的参数             |
 | 9001      | System business error                           | 系统业务错误，请联系技术人员排除问题   |
 | 9018      | Get balance error                               | 请联系技术人员排除问题                 |
-
+| 211      | Request frequency limited to once every 3 seconds                               | 超过频率限制1秒内最多3次请求                 |
 
 
