@@ -2,7 +2,7 @@
 
 通过API查询客户余额
 
-- URL：`https://api2.nxcloud.com/api/customer/getBalance
+- URL：`https://api2.nxcloud.com/api/customer/getBalance`
 - Method：`POST`
 - Content-Type：`application/json`
 - 需要鉴权：`是`
