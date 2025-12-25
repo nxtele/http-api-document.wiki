@@ -23,10 +23,17 @@
 -- | -- | -- | -- | --
 tenant_id | Long| 是 | 1| 租户ID
 appkey| String| 是 | pem2****kje | 应用appkey
+channel| integer| 是|渠道 | 2：WhatsApp 目前只支持2
 page_number| integer| 是 | 1| 页数
 page_size| integer| 是 | 10| 每页个数,最大100
-saas_conversation_id| String| 是|会话ID | 会话ID
-channel| integer| 是|渠道 | 2：WhatsApp 目前只支持2
+business_channel_id| String| 否|10086 | 商户通道ID
+customer_id| String| 否 | 1| 客户ID
+saas_conversation_id| String| 否|会话ID | 会话ID
+agent_account| String| 否|10086@qq.com |坐席账号
+start_time| String| 否|2025-01-01 00:00:00 | 开始时间，格式：yyyy-MM-dd HH:mm:ss
+end_time| String| 否|2025-01-01 23:59:59 | 结束时间，格式：yyyy-MM-dd HH:mm:ss
+order_by| String| 否|desc | 排序方式，asc:升序 desc:降序，不传默认降序
+
 
  **返回参数说明** 
 
@@ -50,8 +57,10 @@ channel| integer| 是|渠道 | 2：WhatsApp 目前只支持2
 | to| String | 接收方       | 
 | customer_id| String | 客户ID       | 
 | customer_name| String | 客户名称       | 
-| user_id| String | 坐席ID       | 
-| user_name| String | 坐席名称       | 
+| saas_conversation_id| String | 会话ID      | 
+| agent_id| String | 坐席ID，原user_id       | 
+| agent_name| String | 坐席名称，原user_name       | 
+| agent_account| String | 坐席账号（入参有值为入参的值，否则固定坐席邮箱）      | 
 | chat_type| integer | 消息方向 0下行 1上行 2系统消息 | 
 | message_type| String | 消息类型(text/image/video/audio/document/template等)      | 
 | content| String | 消息内容      | 
@@ -59,7 +68,7 @@ channel| integer| 是|渠道 | 2：WhatsApp 目前只支持2
 | status| String | 消息状态(sent/delivered/read/failed等)      | 
 | tenant_id| String | 租户ID      | 
 | filename| String | 文件名(媒体消息特有)      | 
-| media_link| String | 媒体文件链接(媒体消息特有)      | 
+| media_link| String | 媒体文件链接(媒体消息特有),有效期60分钟，记得下载保存     | 
 | mime_type| String | 媒体类型(媒体消息特有)      | 
 | template| Object | 模板信息对象(模板消息特有)      | 
 | user_emoji| String | 用户表情回复      | 
@@ -134,13 +143,14 @@ channel| integer| 是|渠道 | 2：WhatsApp 目前只支持2
     {
       "id": "1184532473820278785",
       "channel": 2,
+      "saas_conversation_id": "xxxxxxx111111",
       "user_channel_id": "155xxxx2740",
       "from": "852xxxx4115",
       "to": "155xxxx2740",
       "customer_id": "1184532470154289152",
       "customer_name": "空格键",
-      "user_id": "708",
-      "user_name": "Sandy****@nxcloud.com",
+      "agent_id": "708",
+      "agent_name": "Sandy****@nxcloud.com",
       "chat_type": 1,
       "message_type": "text",
       "content": "你好",
@@ -164,6 +174,7 @@ channel| integer| 是|渠道 | 2：WhatsApp 目前只支持2
     {
       "id": "1185539581697126400",
       "channel": 2,
+      "saas_conversation_id": "xxxxxxx111111",
       "from": "155xxxx2740",
       "to": "852xxxx4115",
       "status": "read",
@@ -171,8 +182,9 @@ channel| integer| 是|渠道 | 2：WhatsApp 目前只支持2
       "user_channel_id": "155xxxx2740",
       "customer_id": "1184532470154289152",
       "customer_name": "空格键",
-      "user_id": "677",
-      "user_name": "Wendy****",
+      "agent_id": "677",
+      "agent_name": "Wendy****",
+      "agent_account": "Wendy****",
       "chat_type": 0,
       "message_type": "template",
       "message_id": "wamid.HBgLODUyOTI5MDQxMTUVAgARGBI2NzYxQT****3k3NkMA",
@@ -209,6 +221,7 @@ channel| integer| 是|渠道 | 2：WhatsApp 目前只支持2
     {
       "id": "1185578765833007104",
       "channel": 2,
+      "saas_conversation_id": "xxxxxxx111111",
       "from": "155xxxx2740",
       "to": "852xxxx4115",
       "status": "delivered",
@@ -216,8 +229,9 @@ channel| integer| 是|渠道 | 2：WhatsApp 目前只支持2
       "user_channel_id": "155xxxx2740",
       "customer_id": "1184532470154289152",
       "customer_name": "空格键",
-      "user_id": "677",
-      "user_name": "Wendy****",
+      "agent_id": "677",
+      "agent_name": "Wendy****",
+      "agent_account": "Wendy****",
       "chat_type": 0,
       "message_type": "image",
       "media_link": "https://xxxxxxx.com/23?Expires=1760597396&",
@@ -242,6 +256,7 @@ channel| integer| 是|渠道 | 2：WhatsApp 目前只支持2
     {
       "id": "1185592273696833536",
       "channel": 2,
+      "saas_conversation_id": "xxxxxxx111111",
       "from": "852xxxx4115",
       "to": "155xxxx2740",
       "content": "好的",
@@ -249,7 +264,9 @@ channel| integer| 是|渠道 | 2：WhatsApp 目前只支持2
       "user_channel_id": "155xxxx2740",
       "customer_id": "1184532470154289152",
       "customer_name": "空格键",
-      "user_id": "677",
+      "agent_id": "677",
+      "agent_name": "Wendy****",
+      "agent_account": "Wendy****",
       "chat_type": 1,
       "message_type": "text",
       "message_id": "wamid.HBgLODUyOTI5MDQxMTUVAgASGBQzQU****MDgwMzFDNzhGRjczOAA=",
@@ -274,6 +291,7 @@ channel| integer| 是|渠道 | 2：WhatsApp 目前只支持2
     {
       "id": "1185593370125647872",
       "channel": 2,
+      "saas_conversation_id": "xxxxxxx111111",
       "from": "852xxxx4115",
       "to": "155xxxx2740",
       "content": "是的",
@@ -282,8 +300,9 @@ channel| integer| 是|渠道 | 2：WhatsApp 目前只支持2
       "user_channel_id": "155xxxx2740",
       "customer_id": "1184532470154289152",
       "customer_name": "空格键",
-      "user_id": "677",
-      "user_name": "Wendy****",
+      "agent_id": "677",
+      "agent_name": "Wendy****",
+      "agent_account": "Wendy****",
       "chat_type": 1,
       "message_type": "text",
       "message_id": "wamid.HBgLODUyOTI5MDQxMTUVAgASGBQzQU****RUU4MTY5MTUwOEQxMwA=",
