@@ -5,6 +5,16 @@
   -   Content-Type：`application/json`
   -   Required：`yes`
 
+## 🌐 服务接入点
+
+NXLink 在全球部署了多个服务区域，请根据您的业务所在地选择对应的服务接入点。不同区域的网站域名和API网关域名不同。
+
+| 代号      | 区域 | NXLink网站                        | API网关                  |
+| :-------- | :--- | :------------------------------ | :--------------------------- |
+| APAC      | 香港 | `https://app.nxlink.ai`         | `https://api-hk.nxlink.ai`     |
+| AMER      | 美洲 | `https://chl-nxlink.nxcloud.com` | `https://chl-api.nxlink.ai` |
+| APAC(IDN) | 印尼 | `https://idn.nxlink.ai`         |  `https://api-idn.nxlink.ai` |
+
 ## 鉴权机制
 
 鉴权规则请参考地址：[API 接口调用约定](https://github.com/nxtele/http-api-document/wiki/API%E6%8E%A5%E5%8F%A3%E8%B0%83%E7%94%A8%E7%BA%A6%E5%AE%9A)
