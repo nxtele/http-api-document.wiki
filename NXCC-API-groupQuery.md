@@ -2,12 +2,20 @@
 
 查询坐席组和坐席的绑定关系 
 
--   URL：`https://api2.nxcloud.com/saas/cc/openapi/agentGroup/page`
+-   URL：`https://api-hk.nxlink.ai/saas/cc/openapi/agentGroup/page`
 -   Method：`POST`
 -   Content-Type：`application/json`
 -   Required：`yes`
 
+## 🌐 服务接入点
 
+NXLink 在全球部署了多个服务区域，请根据您的业务所在地选择对应的服务接入点。不同区域的网站域名和API网关域名不同。
+
+| 代号      | 区域 | NXLink网站                        | API网关                  |
+| :-------- | :--- | :------------------------------ | :--------------------------- |
+| APAC      | 香港 | `https://app.nxlink.ai`         | `https://api-hk.nxlink.ai`     |
+| AMER      | 美洲 | `https://chl-nxlink.nxcloud.com` | `https://chl-api.nxlink.ai` |
+| APAC(IDN) | 印尼 | `https://idn.nxlink.ai`         |  `https://api-idn.nxlink.ai` |
 
 ## 鉴权机制
 
@@ -23,7 +31,7 @@
 | ts         | String   | Y        | 1655710885431                    | 当前请求的时间戳（单位是毫秒），牛信服务端允许用户端请求最大时间误差为 60 秒 |
 | bizType    | String   | Y        | 8                                | 业务类型，取固定值“8”                                        |
 | action     | String   | Y        | cc                               | 业务操作，取固定值“cc”                                       |
-| sign       | String   | Y        | 6e9506557d1f289501d333ee2c365826 | API 入参参数签名，[签名算法](https://github.com/nxtele/http-api-document/wiki/API) |
+| sign       | String   | Y        | 6e9506557d1f289501d333ee2c365826 | API 入参参数签名，[签名算法]( https://github.com/nxtele/http-api-document/wiki/API%E6%8E%A5%E5%8F%A3%E8%B0%83%E7%94%A8%E7%BA%A6%E5%AE%9A ) |
 
 ### body ：
 
