@@ -33,7 +33,7 @@
 | ts           | String       | 是           | 1655710885431                    | 当前请求的时间戳（单位是毫秒），牛信服务端允许用户端请求最大时间误差为60000毫秒 |
 | bizType      | String       | 是           | 8                                | [业务类型](https://github.com/nxtele/http-api-document/wiki/API接口调用约定#hGhKK) |
 | action       | String       | 是           | callback                         | API接口方法，参数值参照各API接口文档中的说明                 |
-| sign         | String       | 是           | 6e9506557d1f289501d333ee2c365826 | API入参参数签名，[签名算法](https://github.com/nxtele/http-api-document/wiki/API接口调用约定#yFiqL) |
+| sign         | String       | 是           | 6e9506557d1f289501d333ee2c365826 | API入参参数签名，[签名算法](https://github.com/nxtele/http-api-document/wiki/API%E6%8E%A5%E5%8F%A3%E8%B0%83%E7%94%A8%E7%BA%A6%E5%AE%9A) |
 | algorithm    | String       | 否           | md5                              | 签名哈希算法，可用md5，sha256（默认md5）                     |
 
 
