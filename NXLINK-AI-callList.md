@@ -1,6 +1,6 @@
 通话记录查询
 
-- URL：`https://api-westus.nxlink.ai/openapi/aiagent/call/list`
+- URL：`https://api-hk.nxlink.ai/openapi/aiagent/call/list`
 - Method：`POST`
 - Content-Type：`application/json`
 - 需要鉴权：`是`
