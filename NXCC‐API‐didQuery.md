@@ -2,12 +2,20 @@
 
 查询坐席组和坐席的绑定关系 
 
--   URL：`https://api2.nxcloud.com/saas/cc/openapi/did/myUsefulNumber`
+-   URL：`https://api-hk.nxlink.ai/saas/cc/openapi/did/myUsefulNumber`
 -   Method：`POST`
 -   Content-Type：`application/json`
 -   Required：`yes`
 
+## 🌐 服务接入点
 
+NXLink 在全球部署了多个服务区域，请根据您的业务所在地选择对应的服务接入点。不同区域的网站域名和API网关域名不同。
+
+| 代号      | 区域 | NXLink网站                        | API网关                  |
+| :-------- | :--- | :------------------------------ | :--------------------------- |
+| APAC      | 香港 | `https://app.nxlink.ai`         | `https://api-hk.nxlink.ai`     |
+| AMER      | 美洲 | `https://chl-nxlink.nxcloud.com` | `https://chl-api.nxlink.ai` |
+| APAC(IDN) | 印尼 | `https://idn.nxlink.ai`         |  `https://api-idn.nxlink.ai` |
 
 ## 鉴权机制
 
