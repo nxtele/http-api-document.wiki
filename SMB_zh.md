@@ -2,6 +2,9 @@
 
 您可以配置嵌入式注册，以允许业务客户使用现有的 WhatsApp Business 应用账户和电话号码接入。选择此选项后成功接入的客户将能够使用您的应用向其客户大规模发送消息，同时仍可通过 WhatsApp Business 应用一对一发送消息，且两个应用之间的消息记录保持同步。
 
+1. 个人号的历史联系人数据同步  smb_app_state_sync
+2. 个人号与联系人之间的历史聊天记录同步  history 
+3. 个人号通过WhatsApp设备发送的消息，消息镜像同步  smb_message_echoes
 
 ### smb_app_state_sync
 
