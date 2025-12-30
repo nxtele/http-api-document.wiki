@@ -1094,6 +1094,5 @@ Webhook 分为三个历史阶段，其中第 0 天表示商家接入云端 API �
 }
 ```
 
-### Sequence Diagram
-
+### 时序图
 <img width="635" height="787" alt="image" src="https://github.com/user-attachments/assets/61e8a101-4731-4943-917d-7b41d2c0003b" />
