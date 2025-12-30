@@ -2,7 +2,7 @@
 
 通过API查询客户余额
 
-- URL：`https://api2.nxcloud.com/api/customer/getBalance`
+- URL：`https://api.nxcloud.com/v1/customer/getBalance`
 - Method：`POST`
 - Content-Type：`application/json`
 - 需要鉴权：`是`
@@ -47,9 +47,6 @@
 | amount_cus | String | 客户币种余额     |
 | credit_cus | String | 客户币种信用额度 |
 
-
-
-
 ## 响应示例
 
 ### 成功示例   
@@ -67,8 +64,6 @@
 }
 ```
 
-
-
 ### 失败示例  鉴权失败
 
 ```json
@@ -77,8 +72,6 @@
     "message": "Authentication failed (invalid signature)"
 }
 ```
-
-
 
 ## 响应码说明
 
