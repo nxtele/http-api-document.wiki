@@ -44,8 +44,8 @@
 | 参数名     | 类型   | 说明             |
 | ---------- | ------ | ---------------- |
 | currency   | String | 客户币种         |
-| amount_cus | String | 客户币种余额     |
-| credit_cus | String | 客户币种信用额度 |
+| amount | String | 客户币种余额     |
+| credit | String | 客户币种信用额度 |
 
 ## 响应示例
 
@@ -57,8 +57,8 @@
     "message": "Success",
     "data": {
         "currency": "CNY",
-        "amount_cus": "111694.16",
-        "credit_cus": "500.00"
+        "amount": "111694.16",
+        "credit": "500.00"
     },
     "traceId": "ddef279c5462422ebda6047357fec249"
 }
