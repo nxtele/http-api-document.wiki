@@ -1,4 +1,4 @@
-# 发送消息
+# 发送Viber消息
 通过API发起Viber号码消息发送服务
 - URL：`https://api2.nxcloud.com/api/viber/mt`
 - Method：`POST`
