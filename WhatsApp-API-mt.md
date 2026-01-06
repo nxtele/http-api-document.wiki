@@ -1,4 +1,4 @@
-# 发送消息
+# 发送WhatsApp消息
 通过API发起WhatsApp号码消息发送服务
 - URL：`https://api2.nxcloud.com/api/wa/mt`
 - Method：`POST`
