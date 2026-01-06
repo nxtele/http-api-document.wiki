@@ -1,4 +1,4 @@
-# 对话分析接口
+# 对话分析
 通过API获取对话分析接口
 - URL：`https://api.nxcloud.com/saas/openapi/stat/query?page_number={page_number}&page_size={page_size}&start_date={start_date}&end_date={end_date}&tenant_id={tenant_id}&appkey={appkey}&dimension={dimension}&user_name={user_name}&user_group_name={user_group_name}&type={type}&response_type={response_type}`
 - Method：`GET`
