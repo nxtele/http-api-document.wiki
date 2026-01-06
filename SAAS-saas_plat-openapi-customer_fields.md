@@ -1,5 +1,5 @@
-# 查询客户字段接口
-查询客户字段接口
+# 查询客户字段
+查询客户字段
 - URL：`https://api.nxcloud.com/saas/cdp/openapi/customers/fields`
 - Method：`get`
 - Content-Type：`application/json`
