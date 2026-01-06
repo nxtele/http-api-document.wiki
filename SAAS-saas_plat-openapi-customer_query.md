@@ -1,4 +1,4 @@
-# 查询客户
+# 查询客户列表
 查询客户
 - URL：`https://api.nxcloud.com/saas/cdp/openapi/customers/query`
 - Method：`POST`
