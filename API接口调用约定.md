@@ -415,3 +415,4 @@ func calcSign(headers map[string]string, body string, accessSecret string) strin
 | 1003       | Invalid signature     | 检查sign值签名计算是否有问题。常见的几种错误原因：<br>1、请求方式错误，需要在请求头Header参数中设置正确的Content-Type（Content-Type参照各API接口文档说明）；<br>2、计算签名时取的body中的json字符串和实际发起请求时的body中的json串不一样（例如：实际请求时body中json串如果带有换行符，在计算签名拼接的body字符串也必须是带有换行符的）；<br>3、accessSecret错误；<br>4、签名计算错误，请参照[签名算法](#yFiqL)进行检查 |
 | 1004       | Timestamp has expired | Header中ts参数有误，这里传的时间戳单位为毫秒，牛信服务端允许用户端请求最大时间误差为60000毫秒 |
 | 1005       | Insufficient permissions     | accessKey错误或当前账号没有相应业务的权限                    |
+| 1006       | Authentication failed (IP not allowed)     | ip受限。核对ip黑白名单配置                    |
