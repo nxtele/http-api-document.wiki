@@ -150,6 +150,7 @@ WhatsApp
 * [查询calling通话记录](https://github.com/nxtele/http-api-document/wiki/wa-calling-query)
 * [禁用calling配置](https://github.com/nxtele/http-api-document/wiki/wa-calling-disable)
 * [启用calling配置](https://github.com/nxtele/http-api-document/wiki/wa-calling-enable)
+* [二维码管理](https://github.com/nxtele/http-api-document/wiki/QrCode)
 
 
 Viber
