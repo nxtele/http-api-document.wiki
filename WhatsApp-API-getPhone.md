@@ -66,6 +66,7 @@ current_limit        | string | 商户发起会话24小时限制等级枚举 <br
 code_verification_status | string | 号码验证状态枚举<br> 枚举值:<br> NOT_VERIFIED: 未验证 VERIFIED: 已验证 EXPIRED: 已过期
 waba_id| string |WABA唯一ID
 waba_name | string | WABA名称
+on_biz_app | boolean | true=是smb共存号码 false=不是sms共存号码
 
 ## 响应示例
 ### 成功示例
@@ -81,6 +82,7 @@ waba_name | string | WABA名称
                 "id": "xxx",
                 "quality_rating": "GREEN",
                 "name_status": "APPROVED",
+                "on_biz_app": false,
                 "verified_name": "GLORY JACK",
                 "code_verification_status": "VERIFIED",
                 "current_limit": "",
@@ -96,6 +98,7 @@ waba_name | string | WABA名称
                 "quality_rating": "GREEN",
                 "name_status": "APPROVED",
                 "verified_name": "Glory HK",
+                "on_biz_app": false,
                 "code_verification_status": "NOT_VERIFIED",
                 "current_limit": "",
                 "status": "CONNECTED"
