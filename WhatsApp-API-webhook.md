@@ -1805,18 +1805,39 @@ emoji| String | 是 | - | 表情 例如:"❤️"
     "field": "account_update"
 }
 ```
+### WhatsApp 企业帐户已从合作伙伴中添加
+
+```json
+{
+    "field": "account_update",
+    "value": {
+        "business_phone": "xxx",
+        "event": "PARTNER_ADDED",
+        "time": 1772521398,
+        "wabaId": "xxx",
+        "waba_info": {
+            "owner_business_id": "xxx",
+            "waba_id": "xxx"
+        }
+    }
+}
+```
 
 ### WhatsApp 企业帐户已从合作伙伴中删除
 
 ```json
 {
+    "field": "account_update",
     "value": {
-        "business_phone": "1669xxxx193",
-        "wabaId": "1049513xxxx7327",
-        "phone_number": "1669xxxx193",
-        "event": "PARTNER_REMOVED"
-    },
-    "field": "account_update"
+        "business_phone": "xxx",
+        "event": "PARTNER_REMOVED",
+        "time": 1772591308,
+        "wabaId": "xxx",
+        "waba_info": {
+            "owner_business_id": "xxx",
+            "waba_id": "xxx"
+        }
+    }
 }
 ```
 
