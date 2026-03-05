@@ -1,10 +1,11 @@
-## SMB
+​​​​## SMB
 
 您可以配置嵌入式注册，以允许业务客户使用现有的 WhatsApp Business 应用账户和电话号码接入。选择此选项后成功接入的客户将能够使用您的应用向其客户大规模发送消息，同时仍可通过 WhatsApp Business 应用一对一发送消息，且两个应用之间的消息记录保持同步。
 
 1. 个人号的历史联系人数据同步  smb_app_state_sync
 2. 个人号与联系人之间的历史聊天记录同步  history 
 3. 个人号通过WhatsApp设备发送的消息，消息镜像同步  smb_message_echoes
+
 
 ### smb_app_state_sync
 
@@ -990,6 +991,154 @@ Webhook 分为三个历史阶段，其中第 0 天表示商家接入云端 API �
 }
 ```
 
+以下 Webhook 示例描述了两个消息对话：(1) 一个包含发送给 WhatsApp 用户的文本消息和视频消息以及 WhatsApp 用户回复的对话；(2) 一个包含发送给另一个 WhatsApp 用户的文本消息（感谢该用户下单）的对话。
+请注意，第一条对话中的媒体消息内容未加以描述，而是触发第二个 Webhook，描述该媒体消息的内容。
+
+```json
+{
+    "field": "history",
+    "value": {
+        "business_phone": "15557522905",
+        "history": [
+            {
+                "metadata": {
+                    "phase": 0,
+                    "chunk_order": 1,
+                    "progress": 55
+                },
+                "threads": [
+                    {
+                        "id": "16505551234",
+                        "messages": [
+                            {
+                                "from": "xxx",
+                                "id": "wamid.HBgLMTY0NjcwNDM1OTUVAgARGBIyNDlBOEI5QUQ4NDc0N0FCNjMA",
+                                "timestamp": "1739230955",
+                                "type": "text",
+                                "text": {
+                                    "body": "Here's the info you requested! https://www.meta.com/quest/quest-3/"
+                                },
+                                "history_context": {
+                                    "status": "READ"
+                                }
+                            },
+                            {
+                                "from": "xxx",
+                                "id": "wamid.QyNUEHBgLMTY0NjcwNDM1OTUVAgARGBI1Rj3NEYxMzAzMzQ5MkEA",
+                                "timestamp": "1739230970",
+                                "type": "media_placeholder",
+                                "history_context": {
+                                    "status": "PLAYED"
+                                }
+                            },
+                            {
+                                "from": "xxx",
+                                "id": "wamid.N0FCNjMAHBgLMTY0NjcwNDM1OTUVAgARGBIyNDlBOEI5QUQ4NDc0",
+                                "timestamp": "1739230970",
+                                "type": "text",
+                                "text": {
+                                    "body": "Thanks!"
+                                },
+                                "history_context": {
+                                    "status": "READ"
+                                }
+                            }
+                        ]
+                    },
+                    {
+                        "id": "12125557890",
+                        "messages": [
+                            {
+                                "from": "xxx",
+                                "id": "wamid.BIyNDlBOEI5N0FCNjMAHBgLMTY0NjcwNDM1OTUVAgARGQUQ4NDc0",
+                                "timestamp": "1739230970",
+                                "type": "text",
+                                "text": {
+                                    "body": "Thanks for your order! As a thank you, use code THANKS30 to get 30% of your next order."
+                                },
+                                "history_context": {
+                                    "status": "DELIVERED"
+                                }
+                            }
+                        ]
+                    }
+                ]
+            }
+        ],
+        "messaging_product": "whatsapp",
+        "metadata": {
+            "display_phone_number": "xxx",
+            "phone_number_id": "xxx"
+        },
+        "wabaId": "xxx"
+    }
+}
+```
+
+以下 Webhook 示例描述了媒体消息的内容。
+
+```json
+{
+    "field": "history",
+    "value": {
+        "business_phone": "xxx",
+        "messages": [
+            {
+                "from": "xxx",
+                "id": "wamid.QyNUEHBgLMTY0NjcwNDM1OTUVAgARGBI1Rj3NEYxMzAzMzQ5MkEA",
+                "image": {
+                    "caption": "Black Prince echeveria",
+                    "id": "24230790383178626",
+                    "mime_type": "image/jpeg",
+                    "sha256": "3f9d94d399fa61c191bc1d4ca71375a035cd9b9f5b1128e1f0963a415c16b0cc"
+                },
+                "timestamp": "1738796547",
+                "type": "image"
+            }
+        ],
+        "messaging_product": "whatsapp",
+        "metadata": {
+            "display_phone_number": "xxx",
+            "phone_number_id": "xxx"
+        },
+        "wabaId": "xxx"
+    }
+}
+```
+
+
+
+#### 聊天记录共享已被拒绝
+
+```json
+{
+    "field": "history",
+    "value": {
+        "business_phone": "xxx",
+        "history": [
+            {
+                "errors": [
+                    {
+                        "code": 2593109,
+                        "title": "History sync is turned off by the business from the WhatsApp Business App",
+                        "message": "History sync is turned off by the business from the WhatsApp Business App",
+                        "error_data": {
+                            "details": "History sharing is turned off by the business."
+                        }
+                    }
+                ]
+            }
+        ],
+        "messaging_product": "whatsapp",
+        "metadata": {
+            "display_phone_number": "xxx",
+            "phone_number_id": "xxx"
+        },
+        "wabaId": "xxx"
+    }
+}
+```
+
 
 
 ### smb_message_echoes
@@ -1097,5 +1246,6 @@ Webhook 分为三个历史阶段，其中第 0 天表示商家接入云端 API �
 }
 ```
 
-### 时序图
+### Sequence Diagram
+
 <img width="635" height="787" alt="image" src="https://github.com/user-attachments/assets/61e8a101-4731-4943-917d-7b41d2c0003b" />
