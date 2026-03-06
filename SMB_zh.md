@@ -148,7 +148,7 @@ Webhook 分为三个历史阶段，其中第 0 天表示商家接入云端 API �
 | id *String*               | WhatsApp 消息编号。                                          | `wamid.HBgLMTY0NjcwNDM1OTUVAgARGBIyNDlBOEI5QUQ4NDc0N0FCNjMA` |
 | timestamp  *String*       | Unix 时间戳，表示收信人设备收到消息的时间。                  | `1738796547`                                                 |
 | type *String*             | 消息类型。请注意，此占位符在以上语法中出现了两次，因为它同时被用作 type 属性值及其匹配属性名称的占位符。请参阅下方的 Payload 示例，以查看包含各种消息类型的对话。<br/>如果此值设为 media_placeholder，则消息对象描述包含素材的消息。在这种情况下，消息内容将被忽略。取而代之，后续会发送一个单独的历史记录 Webhook，其中描述消息内容和素材编号，但仅针对查询前两周内发送的消息。请参阅下方描述媒体消息内容的 Payload 示例。 | `text`                                                       |
-| content *Object*          | 描述消息内容的对象。此值根据消息类型和消息内容而有所不同。例如，如果商家发送不带说明的 image 消息，该对象将不包含 caption 属性。 | `{"body":"Here's the info you requested! https://www.meta.com/quest/quest-3/"}` |
+| content *Object*          | 描述消息内容的对象。此值根据消息类型和消息内容而有所不同。例如，如果商家发送不带说明的 image 消息，该对象将不包含 caption 属性。 | `{"body":"Here's the info you requested! "}` |
 | status  *String*          | 表示消息的最新送达统计数据。值可以是：DELIVERED ,ERROR,PENDING,PLAYED,READ,SENT | `READ`                                                       |
 
 
@@ -1020,7 +1020,7 @@ Webhook 分为三个历史阶段，其中第 0 天表示商家接入云端 API �
                                 "timestamp": "1739230955",
                                 "type": "text",
                                 "text": {
-                                    "body": "Here's the info you requested! https://www.meta.com/quest/quest-3/"
+                                    "body": "Here's the info you requested!"
                                 },
                                 "history_context": {
                                     "status": "READ"
@@ -1165,7 +1165,7 @@ Webhook 分为三个历史阶段，其中第 0 天表示商家接入云端 API �
 | id  *String*             | WhatsApp 消息编号。                                          | `wamid.HBgLMTY0NjcwNDM1OTUVAgARGBIyNDlBOEI5QUQ4NDc0N0FCNjMA` |
 | timestamp  *String*      | Unix 时间戳，表示 Webhook 触发的时间。                       | `1738796547`                                                 |
 | type *String*            | 消息类型，请注意，此占位符在以上语法中出现了两次，因为它同时被用作 `type` 属性值及其匹配属性名称的占位符。 | `text`                                                       |
-| content Object           | 描述消息内容的对象。此值根据消息类型和消息内容而有所不同。例如，如果商家发送不带说明的 image 消息，该对象将不包含 caption 属性。 | {"body":"Here's the info you requested! https://www.meta.com/quest/quest-3/"} |
+| content Object           | 描述消息内容的对象。此值根据消息类型和消息内容而有所不同。例如，如果商家发送不带说明的 image 消息，该对象将不包含 caption 属性。 | {"body":"Here's the info you requested! "} |
 
 ``` json
 {
