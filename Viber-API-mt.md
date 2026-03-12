@@ -201,7 +201,6 @@ body（application/json） 参数：
     "functionType": "text",
     "messageData": {
         "rateType": "Transactional",
-        "rateType": "Transactional",
         "templateId": "0aac888f-2ee2-4112-xxx-xxx",
         "templateParams": {
             "pin": "011008"
