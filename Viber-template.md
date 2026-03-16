@@ -338,7 +338,7 @@
 | 参数名  | 类型    | 说明                              |
 | ------- | ------- | --------------------------------- |
 | code    | Integer | code=0 删除成功 其他值则失败      |
-| message | String  | 模板类型：`Otp` / `Transactional` |
+| message | String  | Success/具体失败原因 |
 | data    | Object  |                                   |
 
 ### 响应示例 
