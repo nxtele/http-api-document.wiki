@@ -387,7 +387,7 @@
 
 ## 附录：模板下发说明
 
-模板审核通过（`APPROVED`）后，可在 [发送 Viber 消息](./viber-mt.md) 接口中使用该模板：
+模板审核通过（`APPROVED`）后，可在 [发送 Viber 消息] 接口中使用该模板：
 
 - 将 `templateId`填入 `messageData.templateId`
 - 将模板变量的实际值填入 `messageData.templateParams`
