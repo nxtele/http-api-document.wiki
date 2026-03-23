@@ -30,10 +30,10 @@
 | functionType | String | 是 | 消息类型，text：文本，text_interactive：文本交互，media：媒体，card：单卡片，carousel：；轮播卡片 |
 | webhook | String | 否 | 本次消息单独指定回调地址；不传则使用应用默认 webhook，最大 256 字符 |
 | text | [Text](#Text对象) | 否 | `functionType=text` 时必填，[请求示例](#text消息示例) |
-| textInteractive | [TextInteractive](#TextInteractive对象) | 否 | `functionType=text_interactive` 时必填,[请求示例](#textInteractive消息示例) |
-| media | [Media](#Media对象) | 否 | `functionType=media` 时必填 |
-| card | [Card](#Card对象) | 否 | `functionType=card` 时必填 |
-| carousel | Array[[Card](#Card对象)] | 否 | `functionType=carousel` 时必填 |
+| textInteractive | [TextInteractive](#TextInteractive对象) | 否 | `functionType=text_interactive` 时必填，[请求示例](#textInteractive消息示例) |
+| media | [Media](#Media对象) | 否 | `functionType=media` 时必填，[请求示例](#media消息示例) |
+| card | [Card](#Card对象) | 否 | `functionType=card` 时必填，[请求示例](#card消息示例) |
+| carousel | Array[[Card](#Card对象)] | 否 | `functionType=carousel` 时必填，[请求示例](#carousel消息示例) |
 
 
 #### 消息体对象
@@ -93,7 +93,7 @@
 | description | String | 否 | 日历描述 |
 
 
-请求示例
+#### 请求示例
 ##### text消息示例
 body（application/json） 参数：
 
@@ -112,7 +112,7 @@ body（application/json） 参数：
 }
 ```
 
-###### textInteractive消息示例
+##### textInteractive消息示例
 body（application/json） 参数：
 ```json
 {
@@ -133,6 +133,93 @@ body（application/json） 参数：
         "text": "打开官网",
         "postback": "open_site",
         "url": "https://example.com"
+      }
+    ]
+  }
+}
+```
+
+##### media消息示例
+body（application/json） 参数：
+
+```json
+{
+  "appkey": "your-appkey",
+  "agentCode": "brand_agent_001",
+  "phone": "8613800138000",
+  "functionType": "media",
+  "media": {
+    "url": "https://example.com/file.jpg",
+    "thumbnailUrl": "https://example.com/file-thumb.jpg",
+    "suggestions": [
+      {
+        "type": "reply",
+        "text": "继续",
+        "postback": "continue"
+      }
+    ]
+  }
+}
+```
+
+##### card消息示例
+body（application/json） 参数：
+
+```json
+{
+  "appkey": "your-appkey",
+  "agentCode": "brand_agent_001",
+  "phone": "8613800138000",
+  "functionType": "card",
+  "card": {
+    "title": "新品推荐",
+    "description": "点击查看详情",
+    "url": "https://example.com/card.jpg",
+    "suggestions": [
+      {
+        "type": "reply",
+        "text": "购买",
+        "postback": "buy_now"
+      }
+    ]
+  }
+}
+```
+```
+
+##### carousel消息示例
+body（application/json） 参数：
+```json
+{
+  "appkey": "your-appkey",
+  "agentCode": "brand_agent_001",
+  "phone": "8613800138000",
+  "functionType": "carousel",
+  "carousel": {
+    "cards": [
+      {
+        "title": "卡片一",
+        "description": "描述一",
+        "url": "https://example.com/1.jpg",
+        "suggestions": [
+          {
+            "type": "reply",
+            "text": "查看1",
+            "postback": "view_1"
+          }
+        ]
+      },
+      {
+        "title": "卡片二",
+        "description": "描述二",
+        "url": "https://example.com/2.jpg",
+        "suggestions": [
+          {
+            "type": "reply",
+            "text": "查看2",
+            "postback": "view_2"
+          }
+        ]
       }
     ]
   }
