@@ -29,7 +29,7 @@
 | phone | String | 是 | 接收方手机号 |
 | functionType | String | 是 | 消息类型，text：文本，text_interactive：文本交互，media：媒体，card：单卡片，carousel：；轮播卡片 |
 | webhook | String | 否 | 本次消息单独指定回调地址；不传则使用应用默认 webhook，最大 256 字符 |
-| text | [Text](#text对象) | 条件必填 | `functionType=text` 时必填 |
+| text | [Text](#Text对象) | 条件必填 | `functionType=text` 时必填 |
 | textInteractive | TextInteractive | 条件必填 | `functionType=text_interactive` 时必填 |
 | media | Media | 条件必填 | `functionType=media` 时必填 |
 | card | Card | 条件必填 | `functionType=card` 时必填 |
@@ -49,7 +49,7 @@
 
 1. 文本消息
 
-####text对象:
+#### Text对象
 
 | 字段 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
