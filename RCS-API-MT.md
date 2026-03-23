@@ -29,8 +29,8 @@
 | phone | String | 是 | 接收方手机号 |
 | functionType | String | 是 | 消息类型，text：文本，text_interactive：文本交互，media：媒体，card：单卡片，carousel：；轮播卡片 |
 | webhook | String | 否 | 本次消息单独指定回调地址；不传则使用应用默认 webhook，最大 256 字符 |
-| text | [Text](#Text对象) | 否 | `functionType=text` 时必填 |
-| textInteractive | [TextInteractive](#TextInteractive对象) | 否 | `functionType=text_interactive` 时必填 |
+| text | [Text](#Text对象) | 否 | `functionType=text` 时必填，[请求示例](#text消息示例) |
+| textInteractive | [TextInteractive](#TextInteractive对象) | 否 | `functionType=text_interactive` 时必填,[请求示例](#textInteractive消息示例) |
 | media | [Media](#Media对象) | 否 | `functionType=media` 时必填 |
 | card | [Card](#Card对象) | 否 | `functionType=card` 时必填 |
 | carousel | Array[[Card](#Card对象)] | 否 | `functionType=carousel` 时必填 |
@@ -91,6 +91,50 @@
 | endTime | String | 否 | `type=calendar` 时必填，RFC3339 UTC 时间格式，且不得早于开始时间 |
 | title | String | 否 | 日历标题 |
 | description | String | 否 | 日历描述 |
+
+
+请求示例
+#text消息示例
+```json
+{
+  "cusMessageId": "rcs-demo-001",
+  "appkey": "your-appkey",
+  "agentCode": "brand_agent_001",
+  "phone": "8613800138000",
+  "functionType": "text",
+  "extData": "custom ext",
+  "webhook": "https://example.com/rcs/webhook",
+  "text": {
+    "content": "hello from rcs"
+  }
+}
+```
+
+#textInteractive消息示例
+```json
+{
+  "appkey": "your-appkey",
+  "agentCode": "brand_agent_001",
+  "phone": "8613800138000",
+  "functionType": "text_interactive",
+  "textInteractive": {
+    "content": "请选择一个操作",
+    "suggestions": [
+      {
+        "type": "reply",
+        "text": "查看详情",
+        "postback": "detail"
+      },
+      {
+        "type": "url",
+        "text": "打开官网",
+        "postback": "open_site",
+        "url": "https://example.com"
+      }
+    ]
+  }
+}
+```
 
 ## 6. 发送成功响应
 
