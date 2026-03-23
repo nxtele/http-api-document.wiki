@@ -221,5 +221,5 @@ AI Agent
 * [通话记录回调](https://github.com/nxtele/http-api-document/wiki/NXLINK-AI-callback)
 
 RCS
-* [消息发送](https://github.com/nxtele/http-api-document/wiki/Rcs-api-send)
+* [消息发送](https://github.com/nxtele/http-api-document/wiki/RCS-API-MT)
 * [webhook](https://github.com/nxtele/http-api-document/wiki/Nxphone-Android)
