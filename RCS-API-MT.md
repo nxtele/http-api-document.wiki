@@ -1,0 +1,150 @@
+通过API发起RCS消息发送服务
+- URL：`https://api2.nxcloud.com/api/rcs/mt`
+- Method：`POST`
+- Content-Type：`application/json`
+- 需要鉴权：`是`
+
+## 鉴权机制
+
+鉴权规则请参考地址：[API接口调用约定](https://github.com/nxtele/http-api-document/wiki/API%E6%8E%A5%E5%8F%A3%E8%B0%83%E7%94%A8%E7%BA%A6%E5%AE%9A)
+
+## 请求参数
+
+### header参数：
+
+| **参数名** | **类型** | **必选** | **示例值**               | **说明**                                                 |
+| ------------ | ------------ | ------------ | -------------------------------- | ------------------------------------------------------------ |
+| accessKey    | String       | 是           | fme2na3kdi3ki                    | 用户身份标识                                                 |
+| ts           | String       | 是           | 1655710885431                    | 当前请求的时间戳（单位是毫秒），牛信服务端允许用户端请求最大时间误差为60秒 |
+| bizType      | String       | 是           | 9                                | RCS业务类型，取固定值“9”                      |
+| action       | String       | 是           | mt                               | RCS业务操作，取固定值“mt”                     |
+| sign         | String       | 是           | 6e9506557d1f289501d333ee2c365826 | API入参参数签名，[签名算法](https://github.com/nxtele/http-api-document/wiki/API接口调用约定) |
+
+
+### body参数：
+| 字段 | 类型 | 必填 | 说明 |
+| --- | --- | --- | --- |
+| appkey | String | 是 | 客户应用标识 |
+| agentCode | String | 是 | RCS Agent 编码 |
+| phone | String | 是 | 接收方手机号 |
+| functionType | String | 是 | 消息类型，见下方支持值 |
+| webhook | String | 否 | 本次消息单独指定回调地址；不传则使用应用默认 webhook，最大 256 字符 |
+| text | Object | 条件必填 | `functionType=text` 时必填 |
+| textInteractive | Object | 条件必填 | `functionType=text_interactive` 时必填 |
+| media | Object | 条件必填 | `functionType=media` 时必填 |
+| card | Object | 条件必填 | `functionType=card` 时必填 |
+| carousel | Object | 条件必填 | `functionType=carousel` 时必填 |
+
+#### functionType 支持值
+
+| 值 | 说明 |
+| --- | --- |
+| text | 文本消息 |
+| text_interactive | 文本交互消息 |
+| media | 媒体消息 |
+| card | 单卡片消息 |
+| carousel | 轮播卡片消息 |
+
+#### 1. 文本消息 `text`
+
+- text 参数
+
+| 字段 | 类型 | 必填 | 说明 |
+| --- | --- | --- | --- |
+| text.content | String | 是 | 文本内容，最大 2500 字符 |
+
+
+### 2. 文本交互消息 `text_interactive`
+
+- textInteractive 参数
+
+| 字段 | 类型 | 必填 | 说明 |
+| --- | --- | --- | --- |
+| content | String | 是 | 文本内容，最大 2500 字符 |
+| suggestions | Array | 是 | 建议按钮列表，1 到 4 个 |
+
+### 4.3 媒体消息 `media`
+
+- media 参数
+
+
+| 字段 | 类型 | 必填 | 说明 |
+| --- | --- | --- | --- |
+| url | String | 是 | 媒体地址 |
+|thumbnailUrl | String | 否 | 缩略图地址 |
+|suggestions | Array | 否 | 建议按钮列表，最多 4 个 |
+
+### 4.4 单卡片消息 `card`
+
+- card 参数
+
+| 字段 | 类型 | 必填 | 说明 |
+| --- | --- | --- | --- |
+| title | String | 否 | 卡片标题，最大 200 字符 |
+| description | String | 否 | 卡片描述，最大 2000 字符 |
+| url | String | 否 | 卡片媒体地址 |
+| suggestions | Array | 否 | 建议按钮列表，最多 4 个 |
+
+### 4.5 轮播卡片消息 `carousel`
+
+- carousel 参数
+
+| 字段 | 类型 | 必填 | 说明 |
+| --- | --- | --- | --- |
+|cards | Array | 是 | 卡片数组，最少 2 个，最多 10 个，元素对象card  |
+
+- card 参数
+| 字段 | 类型 | 必填 | 说明 |
+| --- | --- | --- | --- |
+|title | String | 否 | 标题，最大 200 字符 |
+|description | String | 否 | 描述，最大 2000 字符 |
+|url | String | 否 | 卡片媒体地址 |
+|suggestions | Array | 否 | 每张卡片最多 4 个建议按钮 |
+
+- suggestion 参数
+
+当前支持的 suggestion.type：
+
+| type | 说明 | 附加必填字段 |
+| --- | --- | --- |
+| reply | 快捷回复 | 无额外字段 |
+| dial | 拨号 | `phoneNumber` |
+| url | 打开链接 | `url` |
+| calendar | 添加日历 | `startTime`、`endTime` |
+| location | 位置建议 | `latitude`、`longitude` |
+
+公共字段：
+
+| 字段 | 类型 | 必填 | 说明 |
+| --- | --- | --- | --- |
+| type | String | 是 | 建议类型 |
+| text | String | 是 | 按钮展示文本，最大 25 字符 |
+| postback | String | 是 | 用户点击后回调给客户的透传值 |
+
+扩展字段：
+
+| 字段 | 类型 | 必填 | 说明 |
+| --- | --- | --- | --- |
+| url | String | 条件必填 | `type=url` 时必填，最大 2048 字符 |
+| phoneNumber | String | 条件必填 | `type=dial` 时必填，且必须可解析为合法号码 |
+| latitude | BigDecimal | 条件必填 | `type=location` 时必填，范围 `-90.0 ~ +90.0` |
+| longitude | BigDecimal | 条件必填 | `type=location` 时必填，范围 `-180.0 ~ +180.0` |
+| startTime | String | 条件必填 | `type=calendar` 时必填，RFC3339 UTC 时间格式 |
+| endTime | String | 条件必填 | `type=calendar` 时必填，RFC3339 UTC 时间格式，且不得早于开始时间 |
+| title | String | 否 | 日历标题 |
+| description | String | 否 | 日历描述 |
+
+## 6. 发送成功响应
+
+成功示例：
+
+```json
+{
+  "code": 0,
+  "message": "Success",
+  "data": {
+    "sysMessageId": "rcs-demo-001"
+  },
+  "traceId": "202603231430001234567890"
+}
+```
