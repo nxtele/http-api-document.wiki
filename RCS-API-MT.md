@@ -225,10 +225,11 @@ body（application/json） 参数：
 }
 ```
 
-## 6. 发送成功响应
+***
+
+#### 响应示例
 
 成功示例：
-
 ```json
 {
   "code": 0,
@@ -239,3 +240,16 @@ body（application/json） 参数：
   "traceId": "202603231430001234567890"
 }
 ```
+
+失败示例：
+```json
+{
+    "code": -1,
+    "message": "Failure",
+    "traceId": "77f8709b545f4fee93fd7f098be9df04"
+}
+```
+***
+
+响应码说明
+
