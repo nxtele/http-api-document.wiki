@@ -219,3 +219,7 @@ AI Agent
 * [删除号码名单](https://github.com/nxtele/http-api-document/wiki/NXLINK-AI-deleteOrder)
 * [任务追加号码](https://github.com/nxtele/http-api-document/wiki/NXLINK-AI-callAppend)
 * [通话记录回调](https://github.com/nxtele/http-api-document/wiki/NXLINK-AI-callback)
+
+RCS
+* [消息发送](https://github.com/nxtele/http-api-document/wiki/NXPhone话机使用说明)
+* [webhook](https://github.com/nxtele/http-api-document/wiki/Nxphone-Android)
