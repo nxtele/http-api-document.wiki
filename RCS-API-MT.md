@@ -65,7 +65,7 @@
 
 ***
 
-##### card对象
+##### Card对象
 
 | 字段 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
@@ -76,7 +76,7 @@
 
 ***
 
-##### suggestion对象
+##### Suggestion对象
 
 | 字段 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
@@ -85,8 +85,8 @@
 | postback | String | 是 | 用户点击后回调给客户的透传值 |
 | url | String | 否 | `type=url` 时必填，最大 2048 字符 |
 | phoneNumber | String | 否 | `type=dial` 时必填，且必须可解析为合法号码 |
-| latitude | BigDecimal | 否 | `type=location` 时必填，范围 `-90.0 ~ +90.0` |
-| longitude | BigDecimal | 否 | `type=location` 时必填，范围 `-180.0 ~ +180.0` |
+| latitude | Number | 否 | `type=location` 时必填，范围 `-90.0 ~ +90.0` |
+| longitude | Number | 否 | `type=location` 时必填，范围 `-180.0 ~ +180.0` |
 | startTime | String | 否 | `type=calendar` 时必填，RFC3339 UTC 时间格式 |
 | endTime | String | 否 | `type=calendar` 时必填，RFC3339 UTC 时间格式，且不得早于开始时间 |
 | title | String | 否 | 日历标题 |
