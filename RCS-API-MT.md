@@ -30,26 +30,15 @@
 | functionType | String | 是 | 消息类型，text：文本，text_interactive：文本交互，media：媒体，card：单卡片，carousel：；轮播卡片 |
 | webhook | String | 否 | 本次消息单独指定回调地址；不传则使用应用默认 webhook，最大 256 字符 |
 | text | [Text](#Text对象) | 条件必填 | `functionType=text` 时必填 |
-| textInteractive | TextInteractive | 条件必填 | `functionType=text_interactive` 时必填 |
-| media | Media | 条件必填 | `functionType=media` 时必填 |
-| card | Card | 条件必填 | `functionType=card` 时必填 |
-| carousel | Array[Card] | 条件必填 | `functionType=carousel` 时必填 |
+| textInteractive | TextInteractive(#TextInteractive对象) | 条件必填 | `functionType=text_interactive` 时必填 |
+| media | Media(#Media对象) | 条件必填 | `functionType=media` 时必填 |
+| card | Card(#Card对象) | 条件必填 | `functionType=card` 时必填 |
+| carousel | Array[(#Card对象)] | 条件必填 | `functionType=carousel` 时必填 |
 
-#### functionType 支持值
 
-| 值 | 说明 |
-| --- | --- |
-| text | 文本消息 |
-| text_interactive | 文本交互消息 |
-| media | 媒体消息 |
-| card | 单卡片消息 |
-| carousel | 轮播卡片消息 |
+#### 消息体对象
 
-#### 消息类型
-
-1. 文本消息
-
-#### Text对象
+##### Text对象
 
 | 字段 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
@@ -57,9 +46,7 @@
 
 ***
 
-2. 文本交互消息
-
-- textInteractive 参数:
+##### TextInteractive对象
 
 | 字段 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
@@ -68,9 +55,7 @@
 
 ***
 
-3. 媒体消息
-
-- media 参数:
+##### Media对象
 
 | 字段 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
@@ -80,9 +65,7 @@
 
 ***
 
-4. 单卡片消息
-
-- card 参数:
+##### card对象
 
 | 字段 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
@@ -93,9 +76,7 @@
 
 ***
 
-5. 轮播卡片消息
-
-- carousel 参数:
+##### carousel对象
 
 | 字段 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
@@ -103,7 +84,7 @@
 
 ***
 
-- suggestion 参数:
+##### suggestion对象
 
 当前支持的 suggestion.type：
 
