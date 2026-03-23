@@ -9,12 +9,92 @@
 * Method：POST
 * Content-Type：application/json
 
+验签说明
+对于客户应用配置了回执加签算法，所有的回执请求服务端都会进行加签处理，客户端可自行对回执请求进行验签处理，验签算法请参照[签名算法](https://github.com/nxtele/http-api-document/wiki/API%E6%8E%A5%E5%8F%A3%E8%B0%83%E7%94%A8%E7%BA%A6%E5%AE%9A#yFiqL)
 
-说明：
 
-- webhook 地址优先取单次发送请求中的 `webhook` 字段
-- 若单次请求未传 `webhook`，则使用应用默认 webhook
-- webhook 由推送中心异步推送，客户侧建议按 `sysMessageId` 或业务键做幂等处理
+### 状态事件
+| 字段 | 类型 | 说明 |
+| --- | --- | --- |
+| sysMessageId | String | 平台消息 ID |
+| eventType | String | 固定为 `STATUS` |
+| sendTime | String | 原消息发送时间，格式 `yyyy-MM-dd hh:mm:ss` |
+| status | String | 状态值，当前支持 `FAILED`、`DELIVERED`、`READ` |
+| code | Integer | 失败时的错误码，成功时通常为空 |
+| description | String | 失败描述，成功时通常为空 |
+
+| status | 说明 |
+| --- | --- |
+| FAILED | 消息发送失败 |
+| DELIVERED | 消息已送达 |
+| READ | 消息已读 |
+
+### 用户触发事件
+
+| 字段 | 类型 | 说明 |
+| --- | --- | --- |
+| eventType | String | 固定为 `ACTION` |
+| sendTime | String | 回调时间，格式 `yyyy-MM-dd hh:mm:ss` |
+| agentCode | String | Agent 编码 |
+| phone | String | 终端用户手机号 |
+| postbackData | String | 按钮回传数据 |
+| postbackText | String | 按钮展示文本 |
+
+
+### 上行消息事件
+适用场景：
+
+- 用户主动给 RCS Agent 发送上行消息
+- 当前支持三种上行消息类型：
+  - 文本消息 `TEXT`
+  - 媒体消息 `MEDIA`
+  - 位置消息 `LOCATION`
+
+#### 文本上行回调
+
+字段说明：
+| 字段 | 类型 | 说明 |
+| --- | --- | --- |
+| sysMessageId | String | 平台为该条上行消息生成的消息 ID |
+| eventType | String | 固定为 `MESSAGE` |
+| sendTime | String | 回调时间，格式 `yyyy-MM-dd hh:mm:ss` |
+| messageType | String | 固定为 `TEXT` |
+| agentCode | String | Agent 编码 |
+| phone | String | 终端用户手机号 |
+| textMessage | String | 文本内容 |
+
+#### 2.3.2 媒体上行回调
+字段说明：
+
+| 字段 | 类型 | 说明 |
+| --- | --- | --- |
+| sysMessageId | String | 平台上行消息 ID |
+| eventType | String | 固定为 `MESSAGE` |
+| sendTime | String | 回调时间，格式 `yyyy-MM-dd hh:mm:ss` |
+| messageType | String | 固定为 `MEDIA` |
+| agentCode | String | Agent 编码 |
+| phone | String | 终端用户手机号 |
+| mediaName | String | 媒体文件名 |
+| mediaType | String | 媒体 MIME 类型 |
+| mediaSize | String | 文件大小 |
+| mediaUrl | String | 媒体地址 |
+
+#### 位置上行回调
+字段说明：
+
+| 字段 | 类型 | 说明 |
+| --- | --- | --- |
+| sysMessageId | String | 平台上行消息 ID |
+| eventType | String | 固定为 `MESSAGE` |
+| sendTime | String | 回调时间，格式 `yyyy-MM-dd hh:mm:ss` |
+| messageType | String | 固定为 `LOCATION` |
+| agentCode | String | Agent 编码 |
+| phone | String | 终端用户手机号 |
+| latitude | String | 纬度 |
+| longitude | String | 经度 |
+
+
+
 
 ## 2. Webhook 回调格式
 
