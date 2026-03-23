@@ -94,7 +94,9 @@
 
 
 请求示例
-#text消息示例
+##### text消息示例
+body（application/json） 参数：
+
 ```json
 {
   "cusMessageId": "rcs-demo-001",
@@ -110,7 +112,8 @@
 }
 ```
 
-#textInteractive消息示例
+###### textInteractive消息示例
+body（application/json） 参数：
 ```json
 {
   "appkey": "your-appkey",
