@@ -45,28 +45,32 @@
 | card | 单卡片消息 |
 | carousel | 轮播卡片消息 |
 
-#### 1. 文本消息 `text`
+#### 消息类型
 
-- text 参数
+1. 文本消息
+
+- text 参数:
 
 | 字段 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
-| text.content | String | 是 | 文本内容，最大 2500 字符 |
+| content | String | 是 | 文本内容，最大 2500 字符 |
 
+***
 
-### 2. 文本交互消息 `text_interactive`
+2. 文本交互消息
 
-- textInteractive 参数
+- textInteractive 参数:
 
 | 字段 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
 | content | String | 是 | 文本内容，最大 2500 字符 |
 | suggestions | Array | 是 | 建议按钮列表，1 到 4 个 |
 
-### 4.3 媒体消息 `media`
+***
 
-- media 参数
+3 媒体消息
 
+- media 参数:
 
 | 字段 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
@@ -74,9 +78,11 @@
 |thumbnailUrl | String | 否 | 缩略图地址 |
 |suggestions | Array | 否 | 建议按钮列表，最多 4 个 |
 
-### 4.4 单卡片消息 `card`
+***
 
-- card 参数
+4 单卡片消息
+
+- card 参数:
 
 | 字段 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
@@ -85,23 +91,19 @@
 | url | String | 否 | 卡片媒体地址 |
 | suggestions | Array | 否 | 建议按钮列表，最多 4 个 |
 
-### 4.5 轮播卡片消息 `carousel`
+***
 
-- carousel 参数
+5 轮播卡片消息
+
+- carousel 参数:
 
 | 字段 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
-|cards | Array | 是 | 卡片数组，最少 2 个，最多 10 个，元素对象card  |
+|cards | Array | 是 | 卡片数组，最少 2 个，最多 10 个，元素对象 card  |
 
-- card 参数
-| 字段 | 类型 | 必填 | 说明 |
-| --- | --- | --- | --- |
-|title | String | 否 | 标题，最大 200 字符 |
-|description | String | 否 | 描述，最大 2000 字符 |
-|url | String | 否 | 卡片媒体地址 |
-|suggestions | Array | 否 | 每张卡片最多 4 个建议按钮 |
 
-- suggestion 参数
+
+- suggestion 参数:
 
 当前支持的 suggestion.type：
 
@@ -113,18 +115,14 @@
 | calendar | 添加日历 | `startTime`、`endTime` |
 | location | 位置建议 | `latitude`、`longitude` |
 
-公共字段：
+
+扩展字段：
 
 | 字段 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
 | type | String | 是 | 建议类型 |
 | text | String | 是 | 按钮展示文本，最大 25 字符 |
 | postback | String | 是 | 用户点击后回调给客户的透传值 |
-
-扩展字段：
-
-| 字段 | 类型 | 必填 | 说明 |
-| --- | --- | --- | --- |
 | url | String | 条件必填 | `type=url` 时必填，最大 2048 字符 |
 | phoneNumber | String | 条件必填 | `type=dial` 时必填，且必须可解析为合法号码 |
 | latitude | BigDecimal | 条件必填 | `type=location` 时必填，范围 `-90.0 ~ +90.0` |
