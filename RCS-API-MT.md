@@ -27,13 +27,13 @@
 | appkey | String | 是 | 客户应用标识 |
 | agentCode | String | 是 | RCS Agent 编码 |
 | phone | String | 是 | 接收方手机号 |
-| functionType | String | 是 | 消息类型，见下方支持值 |
+| functionType | String | 是 | 消息类型，text：文本，text_interactive：文本交互，media：媒体，card：单卡片，carousel：；轮播卡片 |
 | webhook | String | 否 | 本次消息单独指定回调地址；不传则使用应用默认 webhook，最大 256 字符 |
-| text | Object | 条件必填 | `functionType=text` 时必填 |
-| textInteractive | Object | 条件必填 | `functionType=text_interactive` 时必填 |
-| media | Object | 条件必填 | `functionType=media` 时必填 |
-| card | Object | 条件必填 | `functionType=card` 时必填 |
-| carousel | Object | 条件必填 | `functionType=carousel` 时必填 |
+| text | [Text](#text对象) | 条件必填 | `functionType=text` 时必填 |
+| textInteractive | TextInteractive | 条件必填 | `functionType=text_interactive` 时必填 |
+| media | Media | 条件必填 | `functionType=media` 时必填 |
+| card | Card | 条件必填 | `functionType=card` 时必填 |
+| carousel | Array[Card] | 条件必填 | `functionType=carousel` 时必填 |
 
 #### functionType 支持值
 
@@ -49,7 +49,7 @@
 
 1. 文本消息
 
-- text 参数:
+- text对象:
 
 | 字段 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
