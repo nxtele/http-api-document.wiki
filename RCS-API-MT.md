@@ -185,7 +185,6 @@ body（application/json） 参数：
   }
 }
 ```
-```
 
 ##### carousel消息示例
 body（application/json） 参数：
