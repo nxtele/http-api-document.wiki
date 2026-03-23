@@ -29,11 +29,11 @@
 | phone | String | 是 | 接收方手机号 |
 | functionType | String | 是 | 消息类型，text：文本，text_interactive：文本交互，media：媒体，card：单卡片，carousel：；轮播卡片 |
 | webhook | String | 否 | 本次消息单独指定回调地址；不传则使用应用默认 webhook，最大 256 字符 |
-| text | [Text](#Text对象) | 条件必填 | `functionType=text` 时必填 |
-| textInteractive | [TextInteractive](#TextInteractive对象) | 条件必填 | `functionType=text_interactive` 时必填 |
-| media | [Media](#Media对象) | 条件必填 | `functionType=media` 时必填 |
-| card | [Card](#Card对象) | 条件必填 | `functionType=card` 时必填 |
-| carousel | Array[[Card](#Card对象)] | 条件必填 | `functionType=carousel` 时必填 |
+| text | [Text](#Text对象) | 否 | `functionType=text` 时必填 |
+| textInteractive | [TextInteractive](#TextInteractive对象) | 否 | `functionType=text_interactive` 时必填 |
+| media | [Media](#Media对象) | 否 | `functionType=media` 时必填 |
+| card | [Card](#Card对象) | 否 | `functionType=card` 时必填 |
+| carousel | Array[[Card](#Card对象)] | 否 | `functionType=carousel` 时必填 |
 
 
 #### 消息体对象
@@ -51,7 +51,7 @@
 | 字段 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
 | content | String | 是 | 文本内容，最大 2500 字符 |
-| suggestions | Array | 是 | 建议按钮列表，1 到 4 个 |
+| suggestions | Array[[Suggestion](#Suggestion对象)] | 是 | 建议按钮列表，1 到 4 个 |
 
 ***
 
@@ -61,7 +61,7 @@
 | --- | --- | --- | --- |
 | url | String | 是 | 媒体地址 |
 |thumbnailUrl | String | 否 | 缩略图地址 |
-|suggestions | Array | 否 | 建议按钮列表，最多 4 个 |
+|suggestions | Array[[Suggestion](#Suggestion对象)] | 否 | 建议按钮列表，最多 4 个 |
 
 ***
 
@@ -72,42 +72,23 @@
 | title | String | 否 | 卡片标题，最大 200 字符 |
 | description | String | 否 | 卡片描述，最大 2000 字符 |
 | url | String | 否 | 卡片媒体地址 |
-| suggestions | Array | 否 | 建议按钮列表，最多 4 个 |
-
-***
-
-##### carousel对象
-
-| 字段 | 类型 | 必填 | 说明 |
-| --- | --- | --- | --- |
-|cards | Array | 是 | 卡片数组，最少 2 个，最多 10 个，元素对象 card  |
+| suggestions | Array[[Suggestion](#Suggestion对象)] | 否 | 建议按钮列表，最多 4 个 |
 
 ***
 
 ##### suggestion对象
 
-当前支持的 suggestion.type：
-
-| type | 说明 | 附加必填字段 |
-| --- | --- | --- |
-| reply | 快捷回复 | 无额外字段 |
-| dial | 拨号 | `phoneNumber` |
-| url | 打开链接 | `url` |
-| calendar | 添加日历 | `startTime`、`endTime` |
-| location | 位置建议 | `latitude`、`longitude` |
-
-
 | 字段 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
-| type | String | 是 | 建议类型 |
+| type | String | 是 | 建议类型 reply：文本回复，dial：拨号，url：打开链接，calendar：添加日历，location：打开位置 |
 | text | String | 是 | 按钮展示文本，最大 25 字符 |
 | postback | String | 是 | 用户点击后回调给客户的透传值 |
-| url | String | 条件必填 | `type=url` 时必填，最大 2048 字符 |
-| phoneNumber | String | 条件必填 | `type=dial` 时必填，且必须可解析为合法号码 |
-| latitude | BigDecimal | 条件必填 | `type=location` 时必填，范围 `-90.0 ~ +90.0` |
-| longitude | BigDecimal | 条件必填 | `type=location` 时必填，范围 `-180.0 ~ +180.0` |
-| startTime | String | 条件必填 | `type=calendar` 时必填，RFC3339 UTC 时间格式 |
-| endTime | String | 条件必填 | `type=calendar` 时必填，RFC3339 UTC 时间格式，且不得早于开始时间 |
+| url | String | 否 | `type=url` 时必填，最大 2048 字符 |
+| phoneNumber | String | 否 | `type=dial` 时必填，且必须可解析为合法号码 |
+| latitude | BigDecimal | 否 | `type=location` 时必填，范围 `-90.0 ~ +90.0` |
+| longitude | BigDecimal | 否 | `type=location` 时必填，范围 `-180.0 ~ +180.0` |
+| startTime | String | 否 | `type=calendar` 时必填，RFC3339 UTC 时间格式 |
+| endTime | String | 否 | `type=calendar` 时必填，RFC3339 UTC 时间格式，且不得早于开始时间 |
 | title | String | 否 | 日历标题 |
 | description | String | 否 | 日历描述 |
 
