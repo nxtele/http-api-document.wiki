@@ -222,4 +222,4 @@ AI Agent
 
 RCS
 * [消息发送](https://github.com/nxtele/http-api-document/wiki/RCS-API-MT)
-* [webhook](https://github.com/nxtele/http-api-document/wiki/Nxphone-Android)
+* [webhook](https://github.com/nxtele/http-api-document/wiki/RCS-WEBHOOK)
