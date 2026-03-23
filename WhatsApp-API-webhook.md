@@ -2,6 +2,9 @@
 
 对提供的webhook地址，进行WhatsApp业务相关的推送信息（目前webhook支持推送[状态回复](#状态回复)，[消息回复](#消息回复)，[模板状态更新](#模板状态更新)，[WABA账号更新](#WABA账号更新)）
 
+收到HTTP 200 OK代表已接受NXCLOUD的回执推送，NXCLOUD将本次请求视为已完成。
+如果收到HTTP ERROR信息，NXCLOUD将在后续短时间内进行失败重试。最多重试10次。
+
 - URL：`webhook_url`
 - Method：`POST`
 - Content-Type：`application/json`
@@ -18,29 +21,32 @@
 
 body参数：
 
-| 参数名            | 类型                     | 说明                       |
-| ----------------- | ------------------------ | -------------------------- |
-| statuses          | array[status JsonObject] | 状态对象                   |
-| business_phone    | String                   | 商户电话                   |
-| messaging_product | String                   | 消息类型，固定值”whatsapp“ |
+| 参数名            | 类型                  | 说明                                                         |
+| ----------------- | --------------------- | ------------------------------------------------------------ |
+| statuses          | array[status Object]  | 状态对象                                                     |
+| contacts          | array[contact Object] | 仅针对“已发送”、“已送达”和“已读”状态消息返回。对于 `failed` 状态消息 Webhook，将被完全省略。 |
+| business_phone    | String                | 商户电话                                                     |
+| messaging_product | String                | 消息类型，固定值”whatsapp“                                   |
 
-- status object参数：
+- status Object参数：
 
-| 参数名          | 类型                    | 说明                                                         |
-| --------------- | ----------------------- | ------------------------------------------------------------ |
-| conversation    | JsonObject              | 会话信息                                                     |
-| errors          | array[error JsonObject] | 错误信息                                                     |
-| recipient_id    | String                  | 收件人WhatsApp_id                                            |
-| timestamp       | String                  | 回调时间戳                                                   |
-| status          | String                  | 消息的状态，[sent（已发送）](#消息已发送)，[delivered（已送达)](#消息已送达)，[read（已读）](#消息已读)，[failed（发送失败）](#消息发送失败) |
-| id              | String                  | 消息ID（发送消息时返回的ID）                                 |
-| costs           | array[cost object]      | 费用信息                                                     |
-| meta_message_id | String                  | meta原始消息ID, 该字段不一定存在；<br> 发送引用消息时可能用到该字段值，id与meta_message_id <br>并存时使用meta_message_id作为被引用的消息id，否则使用id |
-| biz_opaque_callback_data | String                  | 发送消息时携带的追踪参数|
-| pricing  |JsonObject              |计费模式|
+| 参数名                   | 类型                | 说明                                                         |
+| ------------------------ | ------------------- | ------------------------------------------------------------ |
+| conversation             | Object              | 会话信息                                                     |
+| errors                   | array[error Object] | 错误信息                                                     |
+| recipient_id             | String              | 用户的电话号码【用户采用匿名化后，该字段可能没有值】         |
+| recipient_user_id        | String              | 如果您将消息发送给用户的 BSUID 或父级 BSUID，此属性会被设为该用户的 BSUID 或父级 BSUID。否则，这会被省略。 |
+| parent_recipient_user_id | String              | 如果您已启用父级 BSUID，此属性会被设为用户的父级BSUID。否则，这会被完全省略。 |
+| timestamp                | String              | 回调时间戳                                                   |
+| status                   | String              | 消息的状态，[sent（已发送）](#消息已发送)，[delivered（已送达)](#消息已送达)，[read（已读）](#消息已读)，[failed（发送失败）](#消息发送失败) |
+| id                       | String              | 消息ID（发送消息时返回的ID）                                 |
+| costs                    | array[cost Object]  | 费用信息                                                     |
+| meta_message_id          | String              | meta原始消息ID, 该字段不一定存在；<br> 发送引用消息时可能用到该字段值，id与meta_message_id <br>并存时使用meta_message_id作为被引用的消息id，否则使用id |
+| biz_opaque_callback_data | String              | 发送消息时携带的追踪参数                                     |
+| pricing                  | Object              | 计费模式                                                     |
 
 
-- conversation object参数：
+- conversation Object参数：
 
 | 参数名               | 类型       | 说明           |
 | -------------------- | ---------- | -------------- |
@@ -48,22 +54,22 @@ body参数：
 | expiration_timestamp | String     | 会话过期时间戳 |
 | origin               | JsonObject | 会话类型信息   |
 
-- origin object参数：
+- origin Object参数：
 
 | 参数名 | 类型   | 说明                                                         |
 | ------ | ------ | ------------------------------------------------------------ |
 | type   | String | 会话类型，marketing（营销会话），utility（通知会话），authentication（验证会话），service（服务会话），referral_conversion（免费会话），marketing_lite（MM Lite API会话) |
 
-- pricing object参数:
+- pricing Object参数:
 
-| 参数名    | 类型    | 说明                                    |
-| --------- | ------- | --------------------------------------- |
-| billable| boolean| 指示给定消息或对话是否计费。值因定价模型而异。1. 如果对话是从自由入口点false发起的，则此标志设置为。从免费入口点发起的对话不计费2. 对于所有其他对话，它设置为true |
-| category| String  | authentication — 表示身份验证模板消息 authentication_international — 表示向具有身份验证国际价格的国家或地区境内的 WhatsApp 用户发送的身份验证模板消息。marketing — 表示营销模板消息utility — 表示交易相关模板消息service — 表示非模板消息 referral_conversion — 表示该消息是免费接入点对话的一部分 |                          
-| pricing_model| String  | CBP — 表示对话导向型定价适用 PMP — 表示单条消息定价适用                            |
-| type| String  | regular — 表示消息需要付费 free_customer_service — 表示消息免费，因为该消息是在客户服务时间窗内发送的交易相关模板消息或非模板消 free_entry_point — 表示消息免费，因为该消息是免费接入点对话的一部分                                |
+| 参数名        | 类型    | 说明                                                         |
+| ------------- | ------- | ------------------------------------------------------------ |
+| billable      | boolean | 指示给定消息或对话是否计费。值因定价模型而异。1. 如果对话是从自由入口点false发起的，则此标志设置为。从免费入口点发起的对话不计费2. 对于所有其他对话，它设置为true |
+| category      | String  | authentication — 表示身份验证模板消息 authentication_international — 表示向具有身份验证国际价格的国家或地区境内的 WhatsApp 用户发送的身份验证模板消息。marketing — 表示营销模板消息utility — 表示交易相关模板消息service — 表示非模板消息 referral_conversion — 表示该消息是免费接入点对话的一部分 |
+| pricing_model | String  | CBP — 表示对话导向型定价适用 PMP — 表示单条消息定价适用      |
+| type          | String  | regular — 表示消息需要付费 free_customer_service — 表示消息免费，因为该消息是在客户服务时间窗内发送的交易相关模板消息或非模板消 free_entry_point — 表示消息免费，因为该消息是免费接入点对话的一部分 |
 
-- error object参数：
+- error Object参数：
 
 | 参数名    | 类型    | 说明                                    |
 | --------- | ------- | --------------------------------------- |
@@ -71,19 +77,35 @@ body参数：
 | meta_code | Integer | meta错误码                              |
 | title     | String  | 错误信息                                |
 
-- cost object参数:
+- cost Object参数:
 
 | 参数名        | 类型    | 说明                                                         |
 | ------------- | ------- | ------------------------------------------------------------ |
 | currency      | String  | 币种                                                         |
-| foreign_price | number  | 客户售价                                             |
+| foreign_price | number  | 客户售价                                                     |
 | cdr_type      | Integer | cdr类型， 1（消息），4（营销会话），5（通知会话），6（验证会话），7（服务会话），8（免费会话），9（国际验证），10（MM Lite） |
 | message_id    | String  | wa消息id                                                     |
 | direction     | Integer | 方向，1（下行），2（上行）                                   |
 
+- contact Object参数:
+
+  | 参数名         | 类型   | 说明                                                         |
+  | -------------- | ------ | ------------------------------------------------------------ |
+  | profile        | Object |                                                              |
+  | wa_id          | String | 用户的电话号码【用户采用匿名化后，该字段可能没有值】         |
+  | user_id        | String | 将设置为 WhatsApp 用户的 BSUID。                             |
+  | parent_user_id | String | 果您已启用父级 BSUID，此属性会被设为用户的父级BSUID。否则，该属性会被完全省略。 |
+
+- profile Object参数：
+
+  | 参数名   | 类型   | 说明                                                         |
+  | -------- | ------ | ------------------------------------------------------------ |
+  | name     | String | 值将设为 WhatsApp 用户的显示名。                             |
+  | username | String | 如果用户已启用匿名化功能，将设置为 WhatsApp 用户的匿名账户。对于 `sent` 状态消息 Webhook 或用户未启用匿名化功能的情况，此属性将被完全省略。 |
+
 ### 响应示例
 
-#### 消息已发送
+#### 消息已发送[现有版本]
 
 ```json
 {
@@ -131,7 +153,11 @@ body参数：
 }
 ```
 
-#### 消息已送达
+#### 消息已发送[新版本] 
+
+场景1：用户未启用匿名化，能获得用户手机号
+
+场景2：用户虽启用匿名化，但能获得用户手机号
 
 ```json
 {
@@ -142,34 +168,118 @@ body参数：
     "messaging_product": "whatsapp",
     "metadata": {
         "display_phone_number": "xxx",
-        "phone_number_id": "661162737077678"
+        "phone_number_id": "xxx"
     },
+    "contacts": [
+        {
+            "profile": {
+                "name": "test user name"
+            },
+            "wa_id": "16315551111",
+            "user_id": "US.13491208655302741918",
+            "parent_user_id": "US.ENT.506847293015824"
+        }
+    ],
     "statuses": [
         {
             "conversation": {
-                "id": "e0eea618562a40f99211ea617241b784",
+                "expiration_timestamp": "1750644366",
+                "id": "f9df70c0f6ec5413e57ff99d51792e41",
                 "origin": {
                     "type": "marketing"
                 }
             },
-            "id": "wamid.b3316b3b6d7c4dfd8f1a077aa8787140",
-            "meta_message_id": "wamid.HBgNODYxMzMyMDIzNzQ0NhUCABEYEjgwQ0Q4NTk1Q0I4RkZDMjlEMAA=",
+            "costs": [
+                {
+                    "cdr_type": 4,
+                    "currency": "CNY",
+                    "direction": 1,
+                    "foreign_price": 11,
+                    "message_id": "wamid.HBgNODYxMzMyMDIzNzQ0NhUCABEYEjA2RDk1OThCMkJGQ0FFRDJERQA="
+                }
+            ],
+            "id": "wamid.b6caa84cad3c401090640edf0eff7fa3",
+            "meta_message_id": "wamid.HBgNODYxMzMyMDIzNzQ0NhUCABEYEjA2RDk1OThCMkJGQ0FFRDJERQA=",
             "pricing": {
                 "billable": true,
                 "category": "marketing",
                 "pricing_model": "PMP",
                 "type": "regular"
             },
-            "recipient_id": "xxx",
-            "status": "delivered",
-            "timestamp": "1750644491"
+            "recipient_id": "16315551111",
+            "recipient_user_id": "US.13491208655302741918",
+            "parent_recipient_user_id": "US.ENT.506847293015824",
+            "status": "sent",
+            "timestamp": "1750644366"
         }
     ],
     "wabaId": "xxx"
 }
 ```
 
-#### 消息已读
+#### 消息已发送[新版本] 
+
+场景3：用户启用匿名化，且不能获得用户手机号  则recipient_id 和 wa_id 省略
+
+```json
+{
+    "app_id": "48",
+    "business_phone": "xxx",
+    "channel": 2,
+    "merchant_phone": "xxx",
+    "messaging_product": "whatsapp",
+    "metadata": {
+        "display_phone_number": "xxx",
+        "phone_number_id": "xxx"
+    },
+    "contacts": [
+        {
+            "profile": {
+                "name": "test user name"
+            },
+            "user_id": "US.13491208655302741918",
+            "parent_user_id": "US.ENT.506847293015824"
+        }
+    ],
+    "statuses": [
+        {
+            "conversation": {
+                "expiration_timestamp": "1750644366",
+                "id": "f9df70c0f6ec5413e57ff99d51792e41",
+                "origin": {
+                    "type": "marketing"
+                }
+            },
+            "costs": [
+                {
+                    "cdr_type": 4,
+                    "currency": "CNY",
+                    "direction": 1,
+                    "foreign_price": 11,
+                    "message_id": "wamid.HBgNODYxMzMyMDIzNzQ0NhUCABEYEjA2RDk1OThCMkJGQ0FFRDJERQA="
+                }
+            ],
+            "id": "wamid.b6caa84cad3c401090640edf0eff7fa3",
+            "meta_message_id": "wamid.HBgNODYxMzMyMDIzNzQ0NhUCABEYEjA2RDk1OThCMkJGQ0FFRDJERQA=",
+            "pricing": {
+                "billable": true,
+                "category": "marketing",
+                "pricing_model": "PMP",
+                "type": "regular"
+            },
+            "recipient_user_id": "US.13491208655302741918",
+            "parent_recipient_user_id": "US.ENT.506847293015824",
+            "status": "sent",
+            "timestamp": "1750644366"
+        }
+    ],
+    "wabaId": "xxx"
+}
+```
+
+
+
+#### 消息已送达[现有版本]
 
 ```json
 {
@@ -207,6 +317,304 @@ body参数：
 }
 ```
 
+#### 消息已送达[新版本] 
+
+场景1：用户未启用匿名化，能获得用户手机号  【不会包含username】
+
+```json
+{
+    "app_id": "48",
+    "business_phone": "xxx",
+    "channel": 2,
+    "merchant_phone": "xxx",
+    "messaging_product": "whatsapp",
+    "metadata": {
+        "display_phone_number": "xxx",
+        "phone_number_id": "xxx"
+    },
+    "contacts": [
+        {
+            "profile": {
+                "name": "test user name"
+            },
+            "wa_id": "xxx",
+            "user_id": "US.13491208655302741918",
+            "parent_user_id": "US.ENT.506847293015824"
+        }
+    ],
+    "statuses": [
+        {
+            "conversation": {
+                "id": "e0eea618562a40f99211ea617241b784",
+                "origin": {
+                    "type": "marketing"
+                }
+            },
+            "id": "wamid.b3316b3b6d7c4dfd8f1a077aa8787140",
+            "meta_message_id": "wamid.HBgNODYxMzMyMDIzNzQ0NhUCABEYEjgwQ0Q4NTk1Q0I4RkZDMjlEMAA=",
+            "pricing": {
+                "billable": true,
+                "category": "marketing",
+                "pricing_model": "PMP",
+                "type": "regular"
+            },
+            "recipient_id": "xxx",
+            "recipient_user_id": "US.13491208655302741918",
+            "parent_recipient_user_id": "US.ENT.506847293015824",
+            "status": "delivered",
+            "timestamp": "1750644491"
+        }
+    ],
+    "wabaId": "xxx"
+}
+```
+
+场景2：用户虽启用匿名化，但能获得用户手机号【会包含username】
+
+```json
+{
+    "app_id": "48",
+    "business_phone": "xxx",
+    "channel": 2,
+    "merchant_phone": "xxx",
+    "messaging_product": "whatsapp",
+    "metadata": {
+        "display_phone_number": "xxx",
+        "phone_number_id": "661162737077678"
+    },
+    "contacts": [
+        {
+            "profile": {
+                "name": "test user name",
+                "username": "test user name"
+            },
+            "wa_id": "16315551111",
+            "user_id": "US.13491208655302741918",
+            "parent_user_id": "US.ENT.506847293015824"
+        }
+    ],
+    "statuses": [
+        {
+            "conversation": {
+                "id": "e0eea618562a40f99211ea617241b784",
+                "origin": {
+                    "type": "marketing"
+                }
+            },
+            "id": "wamid.b3316b3b6d7c4dfd8f1a077aa8787140",
+            "meta_message_id": "wamid.HBgNODYxMzMyMDIzNzQ0NhUCABEYEjgwQ0Q4NTk1Q0I4RkZDMjlEMAA=",
+            "pricing": {
+                "billable": true,
+                "category": "marketing",
+                "pricing_model": "PMP",
+                "type": "regular"
+            },
+            "recipient_id": "xxx",
+            "recipient_user_id": "US.13491208655302741918",
+            "parent_recipient_user_id": "US.ENT.506847293015824",
+            "status": "delivered",
+            "timestamp": "1750644491"
+        }
+    ],
+    "wabaId": "xxx"
+}
+```
+
+场景3：用户启用匿名化，且不能获得用户手机号  则recipient_id 和 wa_id 省略【会包含username】
+
+```json
+{
+    "app_id": "48",
+    "business_phone": "xxx",
+    "channel": 2,
+    "merchant_phone": "xxx",
+    "messaging_product": "whatsapp",
+    "metadata": {
+        "display_phone_number": "xxx",
+        "phone_number_id": "xxx"
+    },
+    "contacts": [
+        {
+            "profile": {
+                "name": "test user name",
+                "username": "test user name"
+            },
+            "user_id": "US.13491208655302741918",
+            "parent_user_id": "US.ENT.506847293015824"
+        }
+    ],
+    "statuses": [
+        {
+            "conversation": {
+                "id": "e0eea618562a40f99211ea617241b784",
+                "origin": {
+                    "type": "marketing"
+                }
+            },
+            "id": "wamid.b3316b3b6d7c4dfd8f1a077aa8787140",
+            "meta_message_id": "wamid.HBgNODYxMzMyMDIzNzQ0NhUCABEYEjgwQ0Q4NTk1Q0I4RkZDMjlEMAA=",
+            "pricing": {
+                "billable": true,
+                "category": "marketing",
+                "pricing_model": "PMP",
+                "type": "regular"
+            },
+            "recipient_user_id": "US.13491208655302741918",
+            "parent_recipient_user_id": "US.ENT.506847293015824",
+            "status": "delivered",
+            "timestamp": "1750644491"
+        }
+    ],
+    "wabaId": "xxx"
+}
+```
+
+
+
+#### 消息已读[现有版本]
+
+```json
+{
+    "app_id": "725",
+    "business_phone": "xxx",
+    "channel": 2,
+    "merchant_phone": "xxx",
+    "messaging_product": "whatsapp",
+    "metadata": {
+        "display_phone_number": "xxx",
+        "phone_number_id": "xxx"
+    },
+    "statuses": [
+        {
+            "id": "wamid.HBgMOTIzMzEwMTU3ODg0FQIAERgSMDhCOEYzRjA5MUYyRDBGQTY0AA==",
+            "meta_message_id": "wamid.HBgMOTIzMzEwMTU3ODg0FQIAERgSMDhCOEYzRjA5MUYyRDBGQTY0AA==",
+            "recipient_id": "xxx",
+            "status": "read",
+            "timestamp": "1773993327"
+        }
+    ],
+    "wabaId": "xxx"
+}
+```
+
+#### 消息已送[新版本] 
+
+场景1：用户未启用匿名化，能获得用户手机号  【不会包含username】
+
+```json
+{
+    "app_id": "725",
+    "business_phone": "xxx",
+    "channel": 2,
+    "merchant_phone": "xxx",
+    "messaging_product": "whatsapp",
+    "metadata": {
+        "display_phone_number": "xxx",
+        "phone_number_id": "xxx"
+    },
+    "contacts": [
+        {
+            "profile": {
+                "name": "test user name"
+            },
+            "wa_id": "xxx",
+            "user_id": "US.13491208655302741918",
+            "parent_user_id": "US.ENT.506847293015824"
+        }
+    ],
+    "statuses": [
+        {
+            "id": "wamid.HBgMOTIzMzEwMTU3ODg0FQIAERgSMDhCOEYzRjA5MUYyRDBGQTY0AA==",
+            "meta_message_id": "wamid.HBgMOTIzMzEwMTU3ODg0FQIAERgSMDhCOEYzRjA5MUYyRDBGQTY0AA==",
+            "recipient_id": "xxx",
+            "recipient_user_id": "US.13491208655302741918",
+            "parent_recipient_user_id": "US.ENT.506847293015824",
+            "status": "read",
+            "timestamp": "1773993327"
+        }
+    ],
+    "wabaId": "xxx"
+}
+```
+
+场景2：用户虽启用匿名化，但能获得用户手机号【会包含username】
+
+```json
+{
+    "app_id": "725",
+    "business_phone": "xxx",
+    "channel": 2,
+    "merchant_phone": "xxx",
+    "messaging_product": "whatsapp",
+    "metadata": {
+        "display_phone_number": "xxx",
+        "phone_number_id": "xxx"
+    },
+    "contacts": [
+        {
+            "profile": {
+                "name": "test user name",
+                "username": "@testusername"
+            },
+            "wa_id": "xxx",
+            "user_id": "US.13491208655302741918",
+            "parent_user_id": "US.ENT.506847293015824"
+        }
+    ],
+    "statuses": [
+        {
+            "id": "wamid.HBgMOTIzMzEwMTU3ODg0FQIAERgSMDhCOEYzRjA5MUYyRDBGQTY0AA==",
+            "meta_message_id": "wamid.HBgMOTIzMzEwMTU3ODg0FQIAERgSMDhCOEYzRjA5MUYyRDBGQTY0AA==",
+            "recipient_id": "xxx",
+            "recipient_user_id": "US.13491208655302741918",
+            "parent_recipient_user_id": "US.ENT.506847293015824",
+            "status": "read",
+            "timestamp": "1773993327"
+        }
+    ],
+    "wabaId": "xxx"
+}
+```
+
+场景3：用户启用匿名化，且不能获得用户手机号  则recipient_id 和 wa_id 省略【会包含username】
+
+```json
+{
+    "app_id": "725",
+    "business_phone": "xxx",
+    "channel": 2,
+    "merchant_phone": "xxx",
+    "messaging_product": "whatsapp",
+    "metadata": {
+        "display_phone_number": "xxx",
+        "phone_number_id": "xxx"
+    },
+    "contacts": [
+        {
+            "profile": {
+                "name": "test user name",
+                "username": "@testusername"
+            },
+            "user_id": "US.13491208655302741918",
+            "parent_user_id": "US.ENT.506847293015824"
+        }
+    ],
+    "statuses": [
+        {
+            "id": "wamid.HBgMOTIzMzEwMTU3ODg0FQIAERgSMDhCOEYzRjA5MUYyRDBGQTY0AA==",
+            "meta_message_id": "wamid.HBgMOTIzMzEwMTU3ODg0FQIAERgSMDhCOEYzRjA5MUYyRDBGQTY0AA==",
+            "recipient_user_id": "US.13491208655302741918",
+            "parent_recipient_user_id": "US.ENT.506847293015824",
+            "status": "read",
+            "timestamp": "1773993327"
+        }
+    ],
+    "wabaId": "xxx"
+}
+```
+
+
+
 #### 消息发送失败
 
 ##### 错误码说明
@@ -219,6 +627,7 @@ body参数：
 | 10002 | Wa Engine Send Message Timeout | WhatsApp-Engine发送超时，请联系相关人员排查    |
 
 ##### 消息发送失败[提交给meta同步返回的异常]
+
 ```json
 {
     "business_phone": "xxx",
@@ -234,6 +643,8 @@ body参数：
             ],
             "id": "wamid.e5d9f560d762417093b20632f959edaf",
             "recipient_id": "xxx",
+            "recipient_user_id": "US.13491208655302741918",
+            "parent_recipient_user_id": "US.ENT.506847293015824",
             "status": "failed",
             "timestamp": "1754379719"
         }
@@ -241,6 +652,7 @@ body参数：
     "wabaId": "xxx"
 }
 ```
+
 ```json
 {
     "business_phone": "xxx",
@@ -256,6 +668,8 @@ body参数：
             ],
             "id": "wamid.20250805065001002957",
             "recipient_id": "xxx",
+            "recipient_user_id": "US.13491208655302741918",
+            "parent_recipient_user_id": "US.ENT.506847293015824",
             "status": "failed",
             "timestamp": "1754347801"
         }
@@ -263,6 +677,7 @@ body参数：
     "wabaId": "xxx"
 }
 ```
+
 ```json
 {
     "business_phone": "xxx",
@@ -278,6 +693,8 @@ body参数：
             ],
             "id": "wamid.aee91da808384646801081988e407f26",
             "recipient_id": "xxx",
+            "recipient_user_id": "US.13491208655302741918",
+            "parent_recipient_user_id": "US.ENT.506847293015824",
             "status": "failed",
             "timestamp": "1754373435"
         }
@@ -285,6 +702,7 @@ body参数：
     "wabaId": "xxx"
 }
 ```
+
 ```json
 {
     "business_phone": "xxx",
@@ -300,6 +718,8 @@ body参数：
             ],
             "id": "wamid.519617086f75439885db384697910fb9",
             "recipient_id": "xxx",
+            "recipient_user_id": "US.13491208655302741918",
+            "parent_recipient_user_id": "US.ENT.506847293015824",
             "status": "failed",
             "timestamp": "1754379958"
         }
@@ -307,6 +727,7 @@ body参数：
     "wabaId": "xxx"
 }
 ```
+
 ```json
 {
     "business_phone": "xxx",
@@ -322,6 +743,8 @@ body参数：
             ],
             "id": "wamid.6d848cd539254caf94feeae5baf186c0",
             "recipient_id": "xxx",
+            "recipient_user_id": "US.13491208655302741918",
+            "parent_recipient_user_id": "US.ENT.506847293015824",
             "status": "failed",
             "timestamp": "1754379592"
         }
@@ -332,6 +755,7 @@ body参数：
 
 
 ##### Meta回调失败[提交给meta成功后异步返回的异常信息]
+
 ```json
 {
     "app_id": "1109",
@@ -354,6 +778,8 @@ body参数：
             "id": "wamid.9fd734dfdde54a14bcef35a907d36da5",
             "meta_message_id": "wamid.HBgNNjI4NTI1MDE2NTI1MxUCABEYEjFCNjQzNDc1NTA1NzY2QjVDMQA=",
             "recipient_id": "xxx",
+            "recipient_user_id": "US.13491208655302741918",
+            "parent_recipient_user_id": "US.ENT.506847293015824",
             "status": "failed",
             "timestamp": "1754380417"
         }
@@ -361,6 +787,7 @@ body参数：
     "wabaId": "xxx"
 }
 ```
+
 ```json
 {
     "app_id": "547",
@@ -383,6 +810,8 @@ body参数：
             "id": "wamid.40ab29af312f4f8b8ba96c231d55a96e",
             "meta_message_id": "wamid.HBgLNDg2Njk5Njk4ODUVAgARGBJDQUNDQkQ2QTg4NjA1MEQxRUEA",
             "recipient_id": "xxx",
+            "recipient_user_id": "US.13491208655302741918",
+            "parent_recipient_user_id": "US.ENT.506847293015824",
             "status": "failed",
             "timestamp": "1754379976"
         }
@@ -390,6 +819,7 @@ body参数：
     "wabaId": "xxx"
 }
 ```
+
 ```json
 {
     "app_id": "456",
@@ -413,6 +843,8 @@ body参数：
             "id": "wamid.084034bfd79e42d1b97dc387c4abbcd0",
             "meta_message_id": "wamid.HBgLNjAxOTg1NTg5OTMVAgARGBI4RDFFMTM0MEE0MkUwNDdFM0QA",
             "recipient_id": "xxx",
+            "recipient_user_id": "US.13491208655302741918",
+            "parent_recipient_user_id": "US.ENT.506847293015824",
             "status": "failed",
             "timestamp": "1754380547"
         }
@@ -429,43 +861,48 @@ body参数：
 
 body参数：
 
-| 参数名            | 类型                      | 说明                       |
-| ----------------- | ------------------------- | -------------------------- |
-| contacts          | array[contact JsonObject] | 提供联系人的信息           |
-| messages          | array[message JsonObject] | 入站消息                   |
-| business_phone    | String                    | 商户电话                   |
-| messaging_product | String                    | 消息类型，固定值”whatsapp“ |
+| 参数名            | 类型                  | 说明                       |
+| ----------------- | --------------------- | -------------------------- |
+| contacts          | array[contact Object] | 提供联系人的信息           |
+| messages          | array[message Object] | 入站消息                   |
+| business_phone    | String                | 商户电话                   |
+| messaging_product | String                | 消息类型，固定值”whatsapp“ |
 
 - contact object参数：
 
-| 参数名  | 类型       | 说明                 |
-| ------- | ---------- | -------------------- |
-| profile | JsonObject | 配置文件对象         |
-| wa_id   | String     | 联系人的 WhatsApp ID |
+| 参数名         | 类型   | 说明                                                         |
+| -------------- | ------ | ------------------------------------------------------------ |
+| profile        | Object | 配置文件对象                                                 |
+| wa_id          | String | 用户的电话号码【用户采用匿名化后，该字段可能没有值】         |
+| user_id        | String | 设置为用户的 BSUID。                                         |
+| parent_user_id | String | 如果您已启用父级 BSUID，会被设为用户的父级 BSUID。否则，这会被省略。 |
 
 - profile object参数：
 
-| 参数名 | 类型   | 说明                 |
-| ------ | ------ | -------------------- |
-| name   | String | 发件人的配置文件名称 |
+| 参数名   | 类型   | 说明                                                         |
+| -------- | ------ | ------------------------------------------------------------ |
+| name     | String | 值将设为 WhatsApp 用户的显示名。                             |
+| username | String | 如果用户已启用匿名化功能，将设置为 WhatsApp 用户的匿名账户。对于 `sent` 状态消息 Webhook 或用户未启用匿名化功能的情况，此属性将被完全省略。 |
 
 - message object参数：
 
-| 参数名    | 类型       | 说明                                                         |
-| --------- | ---------- | ------------------------------------------------------------ |
-| from      | String     | 发件人的 WhatsApp ID                                         |
-| id        | String     | 消息标识，此 ID 可用于将消息标记为已读                       |
-| timestamp | String     | 消息接收时间戳                                               |
-| type      | String     | 支持接收的消息类型<br>1. text 文本<br>2. image  图片<br>3. video  视频<br>4. voice  语音<br>5. audio  音频<br>6. document  文件<br>7. location 位置<br>8. sticker 贴图表情<br> 9. interactive 互动消息<br> 10. order 下单消息<br>11. referral 被广告引流来的客户消息<br>12. reaction 心情消息 |
-| context   | JsonObject | 仅在用户回复或与您的消息之一互动时存在                       |
-| cost      | JsonObject | 费用信息                                                     |
+| 参数名              | 类型   | 说明                                                         |
+| ------------------- | ------ | ------------------------------------------------------------ |
+| from                | String | 用户的电话号码【用户采用匿名化后，该字段可能没有值】         |
+| from_user_id        | String | 设置为用户的 BSUID                                           |
+| from_parent_user_id | String | 如果您已启用父级 BSUID，则设为用户的父级 BSUID。否则，这会被省略。 |
+| id                  | String | 消息标识，此 ID 可用于将消息标记为已读                       |
+| timestamp           | String | 消息接收时间戳                                               |
+| type                | String | 支持接收的消息类型<br>1. text 文本<br>2. image  图片<br>3. video  视频<br>4. voice  语音<br>5. audio  音频<br>6. document  文件<br>7. location 位置<br>8. sticker 贴图表情<br> 9. interactive 互动消息<br> 10. order 下单消息<br>11. referral 被广告引流来的客户消息<br>12. reaction 心情消息 |
+| context             | Object | 仅在用户回复或与您的消息之一互动时存在                       |
+| cost                | Object | 费用信息                                                     |
 
 - cost object参数:
 
 | 参数名        | 类型    | 说明                                                 |
 | ------------- | ------- | ---------------------------------------------------- |
 | currency      | String  | 币种                                                 |
-| foreign_price | number  | 客户售价                                     |
+| foreign_price | number  | 客户售价                                             |
 | cdr_type      | Integer | cdr类型，4营销 5通知 6验证 7服务 8广告推广这五个类型 |
 | message_id    | String  | wa消息id                                             |
 | direction     | Integer | 方向，1（下行），2（上行）                           |
@@ -474,9 +911,9 @@ body参数：
 
 1. 文本消息参数：
 
-| 参数名 | 类型       | 说明                                                         |
-| ------ | ---------- | ------------------------------------------------------------ |
-| text   | JsonObject | [参照响应示例](#文本消息响应示例) 文本消息内容，type=text时有值 |
+| 参数名 | 类型   | 说明                                                         |
+| ------ | ------ | ------------------------------------------------------------ |
+| text   | Object | [参照响应示例](#文本消息响应示例) 文本消息内容，type=text时有值 |
 
 - text object参数：
 
@@ -500,7 +937,7 @@ body参数：
 | caption   | String | 图片的描述                       |
 | mime_type | String | 媒体文件的MiME类型               |
 | sha256    | String | 媒体文件的校验签名               |
-| link    | String | 媒体文件的url,有效期48小时               |
+| link      | String | 媒体文件的url,有效期48小时       |
 
 ***
 
@@ -518,7 +955,7 @@ body参数：
 | caption   | String | 视频的描述                       |
 | mime_type | String | 媒体文件的MiME类型               |
 | sha256    | String | 媒体文件的校验签名               |
-| link    | String | 媒体文件的url,有效期48小时               |
+| link      | String | 媒体文件的url,有效期48小时       |
 
 ***
 
@@ -535,7 +972,7 @@ body参数：
 | id        | String | 媒体存储的id，可用于获取媒体链接 |
 | mime_type | String | 媒体文件的MiME类型               |
 | sha256    | String | 媒体文件的校验签名               |
-| link    | String | 媒体文件的url,有效期48小时               |
+| link      | String | 媒体文件的url,有效期48小时       |
 
 ***
 
@@ -552,7 +989,7 @@ body参数：
 | id        | String | 媒体存储的id，可用于获取媒体链接 |
 | mime_type | String | 媒体文件的MiME类型               |
 | sha256    | String | 媒体文件的校验签名               |
-| link    | String | 媒体文件的url,有效期48小时               |
+| link      | String | 媒体文件的url,有效期48小时       |
 
 ***
 
@@ -601,26 +1038,26 @@ body参数：
 | 参数名 | 类型   | 说明                             |
 | ------ | ------ | -------------------------------- |
 | id     | String | 媒体存储的id，可用于获取媒体链接 |
-| link    | String | 媒体文件的url,有效期48小时               |
+| link   | String | 媒体文件的url,有效期48小时       |
 
 ***
 
 
 9. 互动消息参数：
 
-| 参数名      | 类型       | 说明                                                         |
-| ----------- | ---------- | ------------------------------------------------------------ |
-| interactive | JsonObject | [参照响应示例1](#互动消息快速回复响应示例) <br>[参照响应示例2](#互动消息列表响应示例)<br>type=interactive时有值 |
+| 参数名      | 类型   | 说明                                                         |
+| ----------- | ------ | ------------------------------------------------------------ |
+| interactive | Object | [参照响应示例1](#互动消息快速回复响应示例) <br>[参照响应示例2](#互动消息列表响应示例)<br>type=interactive时有值 |
 
 - interactive object参数：
 
-| 参数名       | 类型       | 说明                                                         |
-| ------------ | ---------- | ------------------------------------------------------------ |
-| type         | String     | button_reply (按钮回复)<br> list_reply（列表回复）<br> nfm_reply（表单提交） |
-| button_reply | JsonObject | 当用户点击按钮时发送，具有该属性的对象。                     |
-| list_reply   | JsonObject | 当用户从列表中选择一个项目时发送，具有该属性的对象。         |
-| nfm_reply    | JsonObject |          当用户表单提交，具有该属性的对象。                                                    |
-| call_permission_reply| JsonObject |      当用户点击通话权限申请反馈，具有该属性的对象。                                                        |
+| 参数名                | 类型   | 说明                                                         |
+| --------------------- | ------ | ------------------------------------------------------------ |
+| type                  | String | button_reply (按钮回复)<br> list_reply（列表回复）<br> nfm_reply（表单提交） |
+| button_reply          | Object | 当用户点击按钮时发送，具有该属性的对象。                     |
+| list_reply            | Object | 当用户从列表中选择一个项目时发送，具有该属性的对象。         |
+| nfm_reply             | Object | 当用户表单提交，具有该属性的对象。                           |
+| call_permission_reply | Object | 当用户点击通话权限申请反馈，具有该属性的对象。               |
 
 - button_reply 或者 list_reply object参数：
 
@@ -642,11 +1079,11 @@ body参数：
 
 - call_permission_reply object参数：
 
-| 参数名      | 类型   | 说明                     |
-| ----------- | ------ | ------------------------ |
-| expiration_timestamp| Long| 通话权限过期时间戳                   |
-| response| String | accept/reject   接受/拒绝|
-| response_source| String | user_action/automatic  用户反馈/系统反馈|
+| 参数名               | 类型   | 说明                                     |
+| -------------------- | ------ | ---------------------------------------- |
+| expiration_timestamp | Long   | 通话权限过期时间戳                       |
+| response             | String | accept/reject   接受/拒绝                |
+| response_source      | String | user_action/automatic  用户反馈/系统反馈 |
 
 
 ***
@@ -654,17 +1091,17 @@ body参数：
 
 10. 下单消息参数：
 
-| 参数名 | 类型       | 说明                                                   |
-| ------ | ---------- | ------------------------------------------------------ |
-| order  | JsonObject | [参照响应示例](#下单消息响应示例) <br>type=order时有值 |
+| 参数名 | 类型   | 说明                                                   |
+| ------ | ------ | ------------------------------------------------------ |
+| order  | Object | [参照响应示例](#下单消息响应示例) <br>type=order时有值 |
 
 - order object参数：
 
-| 参数名        | 类型              | 说明                                                 |
-| ------------- | ----------------- | ---------------------------------------------------- |
-| catalog_id    | String            | 目录id                                               |
-| text          | String            | 当客户点击按钮时发送，具有该属性的对象。             |
-| product_items | Array[JsonObject] | 当客户从列表中选择一个项目时发送，具有该属性的对象。 |
+| 参数名        | 类型          | 说明                                                 |
+| ------------- | ------------- | ---------------------------------------------------- |
+| catalog_id    | String        | 目录id                                               |
+| text          | String        | 当客户点击按钮时发送，具有该属性的对象。             |
+| product_items | Array[Object] | 当客户从列表中选择一个项目时发送，具有该属性的对象。 |
 
 - product_items object参数：
 
@@ -679,20 +1116,20 @@ body参数：
 
 11. 引用消息参数：
 
-| 参数名  | 类型       | 说明                                                         |
-| ------- | ---------- | ------------------------------------------------------------ |
-| context | JsonObject | [商品消息响应示例](#商品消息响应示例) <br> [引用消息响应示例](#引用消息响应示例) <br>仅在用户回复或与您的消息之一互动时存在 |
+| 参数名  | 类型   | 说明                                                         |
+| ------- | ------ | ------------------------------------------------------------ |
+| context | Object | [商品消息响应示例](#商品消息响应示例) <br> [引用消息响应示例](#引用消息响应示例) <br>仅在用户回复或与您的消息之一互动时存在 |
 
 - context object参数：
 
-| 参数名               | 类型       | 说明                                                |
-| -------------------- | ---------- | --------------------------------------------------- |
-| from                 | String     | 被引用消息来源号码                                  |
-| id                   | String     | 消息id                                              |
-| meta_message_id      | String     | meta消息id(不一定存在)                              |
-| forwarded            | Boolean    | 如果商家收到的该消息已被转发，则设置为true          |
-| frequently_forwarded | Boolean    | 如果商家收到的该消息已被转发超过5次，则设置为true。 |
-| referred_product     | JsonObject | 引用回复商品消息时含有该对象                        |
+| 参数名               | 类型    | 说明                                                |
+| -------------------- | ------- | --------------------------------------------------- |
+| from                 | String  | 被引用消息来源号码                                  |
+| id                   | String  | 消息id                                              |
+| meta_message_id      | String  | meta消息id(不一定存在)                              |
+| forwarded            | Boolean | 如果商家收到的该消息已被转发，则设置为true          |
+| frequently_forwarded | Boolean | 如果商家收到的该消息已被转发超过5次，则设置为true。 |
+| referred_product     | Object  | 引用回复商品消息时含有该对象                        |
 
 - referred_product object参数：
 
@@ -705,9 +1142,9 @@ body参数：
 
 12. 广告引入客户的消息参数：
 
-| 参数名   | 类型       | 说明                                                         |
-| -------- | ---------- | ------------------------------------------------------------ |
-| referral | JsonObject | [消息响应示例](#广告引入客户的消息响应示例) <br> 当客户点击一个广告且该广告将他们重定向到WhatsApp时，<br> 此对象会包含在消息对象中 |
+| 参数名   | 类型   | 说明                                                         |
+| -------- | ------ | ------------------------------------------------------------ |
+| referral | Object | [消息响应示例](#广告引入客户的消息响应示例) <br> 当客户点击一个广告且该广告将他们重定向到WhatsApp时，<br> 此对象会包含在消息对象中 |
 
 - referral object参数：
 
@@ -726,36 +1163,80 @@ body参数：
 
 13. reaction消息参数：
 
-参数名 | 类型 | 必选 | 示例值 | 说明
--- | -- | -- | -- | --
-reaction| JsonObject| 否 | [参照请求示例](#心情消息示例) | 心情消息内容，type=reaction必填
+| 参数名   | 类型   | 必选 | 示例值                        | 说明                            |
+| -------- | ------ | ---- | ----------------------------- | ------------------------------- |
+| reaction | Object | 否   | [参照请求示例](#心情消息示例) | 心情消息内容，type=reaction必填 |
 
 - reaction object参数：
 
-参数名 | 类型 | 必选 | 示例值 | 说明
--- | -- | -- | -- | --
-meta_message_id | String     | 是|   -    | meta消息id
-message_id| String | 是 | - | 消息回复id,例如:wamid.HBgNODYxMzE2MzczMTQ2NxUCABIYEkVCQkE4NjdGRUE5RDgyQzg0RAA=
-emoji| String | 是 | - | 表情 例如:"❤️"
+| 参数名          | 类型   | 必选 | 示例值 | 说明                                                         |
+| --------------- | ------ | ---- | ------ | ------------------------------------------------------------ |
+| meta_message_id | String | 是   | -      | meta消息id                                                   |
+| message_id      | String | 是   | -      | 消息回复id,例如:wamid.HBgNODYxMzE2MzczMTQ2NxUCABIYEkVCQkE4NjdGRUE5RDgyQzg0RAA= |
+| emoji           | String | 是   | -      | 表情 例如:"❤️"                                                |
+
 ***
 
 ### 响应示例
 
-#### 文本消息响应示例
+#### 文本消息响应示例 【可获得用户手机号】
 
 ```json
 {
   "contacts": [
     {
       "profile": {
-        "name": "Jay"
+        "name": "Jay",
+        "username": "@realsheenanelson"
       },
-      "wa_id": "852xxxx705"
+      "wa_id": "852xxxx705",
+      "user_id": "uUS.13491208655302741918",
+      "parent_user_id": "US.11815799212886844830"
     }
   ],
   "messages": [
     {
       "from": "852xxxx705",
+      "from_user_id": "US.13491208655302741918",
+      "from_parent_user_id": "US.ENT.506847293015824",
+      "id": "ABGHhhdgYFCBnwIQNkLO2ipL1_ZpZ41mwgMHEg",
+      "text": {
+        "body": "你好"
+      },
+      "timestamp": "1663053831",
+      "type": "text",
+      "cost": {
+                "currency": "USD",
+                "foreign_price": 0,
+                "cdr_type": 4,
+                "message_id": "ABGHhhdgYFCBnwIQNkLO2ipL1_ZpZ41mwgMHEg",
+                "direction": 1
+            }
+    }
+  ],
+  "merchant_phone": "86176xxxx0819",
+  "messaging_product": "whatsapp"
+}
+```
+
+#### 文本消息响应示例 【不可获得用户手机号】
+
+```json
+{
+  "contacts": [
+    {
+      "profile": {
+        "name": "Jay",
+        "username": "@realsheenanelson"
+      },
+      "user_id": "uUS.13491208655302741918",
+      "parent_user_id": "US.11815799212886844830"
+    }
+  ],
+  "messages": [
+    {
+      "from_user_id": "US.13491208655302741918",
+      "from_parent_user_id": "US.ENT.506847293015824",
       "id": "ABGHhhdgYFCBnwIQNkLO2ipL1_ZpZ41mwgMHEg",
       "text": {
         "body": "你好"
@@ -783,14 +1264,19 @@ emoji| String | 是 | - | 表情 例如:"❤️"
   "contacts": [
     {
       "profile": {
-        "name": "Jay"
+        "name": "Jay",
+        "username": "@realsheenanelson"
       },
-      "wa_id": "852xxxx705"
+      "wa_id": "852xxxx705",
+      "user_id": "uUS.13491208655302741918",
+      "parent_user_id": "US.11815799212886844830"
     }
   ],
   "messages": [
     {
       "from": "852xxxx705",
+      "from_user_id": "US.13491208655302741918",
+      "from_parent_user_id": "US.ENT.506847293015824",
       "id": "ABGHhhdgYFCBnwIQk5kC-xMSoi3XpEwoF2ZkIg",
       "image": {
         "id": "2bc7102f-5491-40b1-a92f-338303eab9d3",
@@ -821,14 +1307,19 @@ emoji| String | 是 | - | 表情 例如:"❤️"
   "contacts": [
     {
       "profile": {
-        "name": "Jay"
+        "name": "Jay",
+        "username": "@realsheenanelson"
       },
-      "wa_id": "852xxxx705"
+      "wa_id": "852xxxx705",
+      "user_id": "uUS.13491208655302741918",
+      "parent_user_id": "US.11815799212886844830"
     }
   ],
   "messages": [
     {
       "from": "852xxxx705",
+      "from_user_id": "US.13491208655302741918",
+      "from_parent_user_id": "US.ENT.506847293015824",
       "id": "ABGHhhdgYFCBnwIQysyxXFholwoQ-lCwUTTWfw",
       "timestamp": "1663054466",
       "type": "video",
@@ -839,12 +1330,12 @@ emoji| String | 是 | - | 表情 例如:"❤️"
         "link": "https://dd.xx"
       },
       "cost": {
-                "currency": "USD",
-                "foreign_price": 0,
-                "cdr_type": 4,
-                "message_id": "ABGHhhdgYFCBnwIQysyxXFholwoQ-lCwUTTWfw",
-                "direction": 1
-            }
+        "currency": "USD",
+        "foreign_price": 0,
+        "cdr_type": 4,
+        "message_id": "ABGHhhdgYFCBnwIQysyxXFholwoQ-lCwUTTWfw",
+        "direction": 1
+      }
     }
   ],
   "merchant_phone": "86176xxxx0819",
@@ -859,14 +1350,19 @@ emoji| String | 是 | - | 表情 例如:"❤️"
   "contacts": [
     {
       "profile": {
-        "name": "Jay"
+        "name": "Jay",
+        "username": "@realsheenanelson"
       },
-      "wa_id": "852xxxx705"
+      "wa_id": "852xxxx705",
+      "user_id": "uUS.13491208655302741918",
+      "parent_user_id": "US.11815799212886844830"
     }
   ],
   "messages": [
     {
       "from": "852xxxx705",
+      "from_user_id": "US.13491208655302741918",
+      "from_parent_user_id": "US.ENT.506847293015824",
       "id": "ABGHhhdgYFCBnwIQyrJn0a5IBKlmHZqf_uAuFw",
       "timestamp": "1663055136",
       "type": "voice",
@@ -877,12 +1373,12 @@ emoji| String | 是 | - | 表情 例如:"❤️"
         "link": "https://dd.xx"
       },
       "cost": {
-                "currency": "USD",
-                "foreign_price": 0,
-                "cdr_type": 4,
-                "message_id": "ABGHhhdgYFCBnwIQyrJn0a5IBKlmHZqf_uAuFw",
-                "direction": 1
-            }
+        "currency": "USD",
+        "foreign_price": 0,
+        "cdr_type": 4,
+        "message_id": "ABGHhhdgYFCBnwIQyrJn0a5IBKlmHZqf_uAuFw",
+        "direction": 1
+      }
     }
   ],
   "merchant_phone": "86176xxxx0819",
@@ -897,9 +1393,12 @@ emoji| String | 是 | - | 表情 例如:"❤️"
   "contacts": [
     {
       "profile": {
-        "name": "Jay"
+        "name": "Jay",
+        "username": "@realsheenanelson"
       },
-      "wa_id": "852xxxx705"
+      "wa_id": "852xxxx705",
+      "user_id": "uUS.13491208655302741918",
+      "parent_user_id": "US.11815799212886844830"
     }
   ],
   "messages": [
@@ -911,16 +1410,18 @@ emoji| String | 是 | - | 表情 例如:"❤️"
         "link": "https://dd.xx"
       },
       "from": "852xxxx705",
+      "from_user_id": "US.13491208655302741918",
+      "from_parent_user_id": "US.ENT.506847293015824",
       "id": "ABGHhhdgYFCBnwIQdSLi6R7UCDSsCqNkjrtczg",
       "timestamp": "1663053098",
       "type": "audio",
       "cost": {
-                "currency": "USD",
-                "foreign_price": 0,
-                "cdr_type": 4,
-                "message_id": "ABGHhhdgYFCBnwIQdSLi6R7UCDSsCqNkjrtczg",
-                "direction": 1
-            }
+        "currency": "USD",
+        "foreign_price": 0,
+        "cdr_type": 4,
+        "message_id": "ABGHhhdgYFCBnwIQdSLi6R7UCDSsCqNkjrtczg",
+        "direction": 1
+      }
     }
   ],
   "merchant_phone": "86176xxxx819",
@@ -935,9 +1436,12 @@ emoji| String | 是 | - | 表情 例如:"❤️"
   "contacts": [
     {
       "profile": {
-        "name": "Jay"
+        "name": "Jay",
+        "username": "@realsheenanelson"
       },
-      "wa_id": "852xxxx705"
+      "wa_id": "852xxxx705",
+      "user_id": "uUS.13491208655302741918",
+      "parent_user_id": "US.11815799212886844830"
     }
   ],
   "messages": [
@@ -951,16 +1455,18 @@ emoji| String | 是 | - | 表情 例如:"❤️"
         "link": "https://dd.xx"
       },
       "from": "852xxxx705",
+      "from_user_id": "US.13491208655302741918",
+      "from_parent_user_id": "US.ENT.506847293015824",
       "id": "ABGHhhdgYFCBnwIQGvyQjDNptdnjvjN0dkD90Q",
       "timestamp": "1663052759",
       "type": "document",
       "cost": {
-                "currency": "USD",
-                "foreign_price": 0,
-                "cdr_type": 4,
-                "message_id": "ABGHhhdgYFCBnwIQGvyQjDNptdnjvjN0dkD90Q",
-                "direction": 1
-            }
+        "currency": "USD",
+        "foreign_price": 0,
+        "cdr_type": 4,
+        "message_id": "ABGHhhdgYFCBnwIQGvyQjDNptdnjvjN0dkD90Q",
+        "direction": 1
+      }
     }
   ],
   "merchant_phone": "86176xxxx0819",
@@ -975,14 +1481,19 @@ emoji| String | 是 | - | 表情 例如:"❤️"
   "contacts": [
     {
       "profile": {
-        "name": "Jay"
+        "name": "Jay",
+        "username": "@realsheenanelson"
       },
-      "wa_id": "852xxxx705"
+      "wa_id": "852xxxx705",
+      "user_id": "uUS.13491208655302741918",
+      "parent_user_id": "US.11815799212886844830"
     }
   ],
   "messages": [
     {
       "from": "852xxxx705",
+      "from_user_id": "US.13491208655302741918",
+      "from_parent_user_id": "US.ENT.506847293015824",
       "id": "ABGHhhdgYFCBnwIQO8HTCPOtJUZLNLRo2dPufw",
       "location": {
         "address": "深圳市, 广东",
@@ -994,12 +1505,12 @@ emoji| String | 是 | - | 表情 例如:"❤️"
       "timestamp": "1663053163",
       "type": "location",
       "cost": {
-                "currency": "USD",
-                "foreign_price": 0,
-                "cdr_type": 4,
-                "message_id": "ABGHhhdgYFCBnwIQO8HTCPOtJUZLNLRo2dPufw",
-                "direction": 1
-            }
+        "currency": "USD",
+        "foreign_price": 0,
+        "cdr_type": 4,
+        "message_id": "ABGHhhdgYFCBnwIQO8HTCPOtJUZLNLRo2dPufw",
+        "direction": 1
+      }
     }
   ],
   "merchant_phone": "86176xxxx0819",
@@ -1014,14 +1525,19 @@ emoji| String | 是 | - | 表情 例如:"❤️"
   "contacts": [
     {
       "profile": {
-        "name": "Jay"
+        "name": "Jay",
+        "username": "@realsheenanelson"
       },
-      "wa_id": "852xxxx705"
+      "wa_id": "852xxxx705",
+      "user_id": "uUS.13491208655302741918",
+      "parent_user_id": "US.11815799212886844830"
     }
   ],
   "messages": [
     {
       "from": "852xxxx705",
+      "from_user_id": "US.13491208655302741918",
+      "from_parent_user_id": "US.ENT.506847293015824",
       "id": "ABGHhhdgYFCBnwIQ1kuKFSU5LfuDxSUPOjKIwA",
       "sticker": {
         "id": "1b0a4c77-c5e7-44fa-b2a3-b69941ed3c64",
@@ -1040,12 +1556,12 @@ emoji| String | 是 | - | 表情 例如:"❤️"
       "timestamp": "1663054803",
       "type": "sticker",
       "cost": {
-                "currency": "USD",
-                "foreign_price": 0,
-                "cdr_type": 4,
-                "message_id": "ABGHhhdgYFCBnwIQ1kuKFSU5LfuDxSUPOjKIwA",
-                "direction": 1
-            }
+        "currency": "USD",
+        "foreign_price": 0,
+        "cdr_type": 4,
+        "message_id": "ABGHhhdgYFCBnwIQ1kuKFSU5LfuDxSUPOjKIwA",
+        "direction": 1
+      }
     }
   ],
   "merchant_phone": "86176xxxx0819",
@@ -1060,41 +1576,45 @@ emoji| String | 是 | - | 表情 例如:"❤️"
   "contacts": [
     {
       "profile": {
-        "name": "Jay"
+        "name": "Jay",
+        "username": "@realsheenanelson"
       },
-      "wa_id": "852xxxx705"
+      "wa_id": "852xxxx705",
+      "user_id": "uUS.13491208655302741918",
+      "parent_user_id": "US.11815799212886844830"
     }
   ],
-    "messages": [
-        {
-            "context": {
-                "from": "86176xxxx0819",
-                "id": "wamid.HBgLODUyNTUzMTE3MDUVAgARGBJDNDI1ODA3QzE0NkEwMUY1NjQA"
-            },
-            "from": "852xxxx705",
-            "id": "wamid.HBgLODUyNTUzMTE3MDUVAgASGBQzQTc1OEVGOEFBQ0U4QkIwNzFCOQA=",
-            "timestamp": "1701849537",
-            "type": "interactive",
-            "interactive": {
-                "type": "button_reply",
-                "button_reply": {
-                    "id": "2",
-                    "title": "不愿意"
-                }
-            },
-            "cost": {
-                "currency": "CNY",
-                "foreign_price": 0,
-                "cdr_type": 1,
-                "message_id": "wamid.HBgLODUyNTUzMTE3MDUVAgASGBQzQTc1OEVGOEFBQ0U4QkIwNzFCOQA=",
-                "direction": 2
-            }
+  "messages": [
+    {
+      "context": {
+        "from": "86176xxxx0819",
+        "id": "wamid.HBgLODUyNTUzMTE3MDUVAgARGBJDNDI1ODA3QzE0NkEwMUY1NjQA"
+      },
+      "from": "852xxxx705",
+      "from_user_id": "US.13491208655302741918",
+      "from_parent_user_id": "US.ENT.506847293015824",
+      "id": "wamid.HBgLODUyNTUzMTE3MDUVAgASGBQzQTc1OEVGOEFBQ0U4QkIwNzFCOQA=",
+      "timestamp": "1701849537",
+      "type": "interactive",
+      "interactive": {
+        "type": "button_reply",
+        "button_reply": {
+          "id": "2",
+          "title": "不愿意"
         }
-    ],
+      },
+      "cost": {
+        "currency": "CNY",
+        "foreign_price": 0,
+        "cdr_type": 1,
+        "message_id": "wamid.HBgLODUyNTUzMTE3MDUVAgASGBQzQTc1OEVGOEFBQ0U4QkIwNzFCOQA=",
+        "direction": 2
+      }
+    }
+  ],
   "merchant_phone": "86176xxxx0819",
   "messaging_product": "whatsapp"
 }
-
 ```
 
 #### 互动消息列表响应示例
@@ -1104,43 +1624,46 @@ emoji| String | 是 | - | 表情 例如:"❤️"
   "contacts": [
     {
       "profile": {
-        "name": "Jay"
+        "name": "Jay",
+        "username": "@realsheenanelson"
       },
-      "wa_id": "852xxxx705"
+      "wa_id": "852xxxx705",
+      "user_id": "uUS.13491208655302741918",
+      "parent_user_id": "US.11815799212886844830"
     }
   ],
-   "messages": [
-        {
-            "context": {
-                "from": "86176xxxx0819",
-                "id": "wamid.HBgLODUyNTUzMTE3MDUVAgARGBI2NDFBRDA4NzcyOUU3NUJDODIA"
-            },
-            "from": "852xxxx705",
-            "id": "wamid.HBgLODUyNTUzMTE3MDUVAgASGBQzQUVGMzA0MDM0QUZGRUJGOTRCMgA=",
-            "timestamp": "1701850329",
-            "type": "interactive",
-            "interactive": {
-                "type": "list_reply",
-                "list_reply": {
-                    "id": "2",
-                    "title": "牛肉面",
-                    "description": "红烧牛肉面"
-                }
-            },
-            "cost": {
-                "currency": "CNY",
-                "foreign_price": 0,
-                "cdr_type": 1,
-                "message_id": "wamid.HBgLODUyNTUzMTE3MDUVAgASGBQzQUVGMzA0MDM0QUZGRUJGOTRCMgA=",
-                "direction": 2
-            }
+  "messages": [
+    {
+      "context": {
+        "from": "86176xxxx0819",
+        "id": "wamid.HBgLODUyNTUzMTE3MDUVAgARGBI2NDFBRDA4NzcyOUU3NUJDODIA"
+      },
+      "from": "852xxxx705",
+      "from_user_id": "US.13491208655302741918",
+      "from_parent_user_id": "US.ENT.506847293015824",
+      "id": "wamid.HBgLODUyNTUzMTE3MDUVAgASGBQzQUVGMzA0MDM0QUZGRUJGOTRCMgA=",
+      "timestamp": "1701850329",
+      "type": "interactive",
+      "interactive": {
+        "type": "list_reply",
+        "list_reply": {
+          "id": "2",
+          "title": "牛肉面",
+          "description": "红烧牛肉面"
         }
-    ]
-,
+      },
+      "cost": {
+        "currency": "CNY",
+        "foreign_price": 0,
+        "cdr_type": 1,
+        "message_id": "wamid.HBgLODUyNTUzMTE3MDUVAgASGBQzQUVGMzA0MDM0QUZGRUJGOTRCMgA=",
+        "direction": 2
+      }
+    }
+  ],
   "merchant_phone": "86176xxxx0819",
   "messaging_product": "whatsapp"
 }
-
 ```
 
 
@@ -1151,41 +1674,45 @@ emoji| String | 是 | - | 表情 例如:"❤️"
   "contacts": [
     {
       "profile": {
-        "name": "Jay"
+        "name": "Jay",
+        "username": "@realsheenanelson"
       },
-      "wa_id": "852xxxx705"
+      "wa_id": "852xxxx705",
+      "user_id": "uUS.13491208655302741918",
+      "parent_user_id": "US.11815799212886844830"
     }
   ],
-    "messages": [
-        {
-            "context": {
-                "from": "86176xxxx0819",
-                "id": "wamid.HBgLODUyNTUzMTE3MDUVAgARGA9wcm9kdWN0X2lucXVpcnkA",
-                "referred_product": {
-                    "catalog_id": "310639698193384",
-                    "product_retailer_id": "qnp7xflxk9"
-                }
-            },
-            "from": "852xxxx705",
-            "id": "wamid.HBgLODUyNTUzMTE3MDUVAgASGBQzQTQ0MEI2Rjc4MURCM0VFOTQwMwA=",
-            "timestamp": "1701846846",
-            "type": "text",
-            "text": {
-                "body": "我想要"
-            },
-            "cost": {
-                "currency": "CNY",
-                "foreign_price": 0,
-                "cdr_type": 1,
-                "message_id": "wamid.HBgLODUyNTUzMTE3MDUVAgASGBQzQTQ0MEI2Rjc4MURCM0VFOTQwMwA=",
-                "direction": 2
-            }
+  "messages": [
+    {
+      "context": {
+        "from": "86176xxxx0819",
+        "id": "wamid.HBgLODUyNTUzMTE3MDUVAgARGA9wcm9kdWN0X2lucXVpcnkA",
+        "referred_product": {
+          "catalog_id": "310639698193384",
+          "product_retailer_id": "qnp7xflxk9"
         }
-    ],
+      },
+      "from": "852xxxx705",
+      "from_user_id": "US.13491208655302741918",
+      "from_parent_user_id": "US.ENT.506847293015824",
+      "id": "wamid.HBgLODUyNTUzMTE3MDUVAgASGBQzQTQ0MEI2Rjc4MURCM0VFOTQwMwA=",
+      "timestamp": "1701846846",
+      "type": "text",
+      "text": {
+        "body": "我想要"
+      },
+      "cost": {
+        "currency": "CNY",
+        "foreign_price": 0,
+        "cdr_type": 1,
+        "message_id": "wamid.HBgLODUyNTUzMTE3MDUVAgASGBQzQTQ0MEI2Rjc4MURCM0VFOTQwMwA=",
+        "direction": 2
+      }
+    }
+  ],
   "merchant_phone": "86176xxxx0819",
   "messaging_product": "whatsapp"
 }
-
 ```
 
 
@@ -1196,48 +1723,52 @@ emoji| String | 是 | - | 表情 例如:"❤️"
   "contacts": [
     {
       "profile": {
-        "name": "Jay"
+        "name": "Jay",
+        "username": "@realsheenanelson"
       },
-      "wa_id": "852xxxx705"
+      "wa_id": "852xxxx705",
+      "user_id": "uUS.13491208655302741918",
+      "parent_user_id": "US.11815799212886844830"
     }
   ],
-    "messages": [
-        {
-            "from": "852xxxx705",
-            "id": "wamid.HBgLODUyNTUzMTE3MDUVAgASGBQzQTJEQ0M5MEM0OURFNjZDQjY0MQA=",
-            "timestamp": "1701847162",
-            "type": "order",
-            "order": {
-                "catalog_id": "310639698193384",
-                "text": "",
-                "product_items": [
-                    {
-                        "product_retailer_id": "h0v6snwgg6",
-                        "quantity": 1.0,
-                        "item_price": 124.0,
-                        "currency": "CNY"
-                    },
-                    {
-                        "product_retailer_id": "qnp7xflxk9",
-                        "quantity": 1.0,
-                        "item_price": 1000.0,
-                        "currency": "CNY"
-                    }
-                ]
-            },
-            "cost": {
-                "currency": "CNY",
-                "foreign_price": 0,
-                "cdr_type": 1,
-                "message_id": "wamid.HBgLODUyNTUzMTE3MDUVAgASGBQzQTJEQ0M5MEM0OURFNjZDQjY0MQA=",
-                "direction": 2
-            }
-        }
-    ],
+  "messages": [
+    {
+      "from": "852xxxx705",
+      "from_user_id": "US.13491208655302741918",
+      "from_parent_user_id": "US.ENT.506847293015824",
+      "id": "wamid.HBgLODUyNTUzMTE3MDUVAgASGBQzQTJEQ0M5MEM0OURFNjZDQjY0MQA=",
+      "timestamp": "1701847162",
+      "type": "order",
+      "order": {
+        "catalog_id": "310639698193384",
+        "text": "",
+        "product_items": [
+          {
+            "product_retailer_id": "h0v6snwgg6",
+            "quantity": 1.0,
+            "item_price": 124.0,
+            "currency": "CNY"
+          },
+          {
+            "product_retailer_id": "qnp7xflxk9",
+            "quantity": 1.0,
+            "item_price": 1000.0,
+            "currency": "CNY"
+          }
+        ]
+      },
+      "cost": {
+        "currency": "CNY",
+        "foreign_price": 0,
+        "cdr_type": 1,
+        "message_id": "wamid.HBgLODUyNTUzMTE3MDUVAgASGBQzQTJEQ0M5MEM0OURFNjZDQjY0MQA=",
+        "direction": 2
+      }
+    }
+  ],
   "merchant_phone": "86176xxxx0819",
   "messaging_product": "whatsapp"
 }
-
 ```
 
 
@@ -1248,42 +1779,46 @@ emoji| String | 是 | - | 表情 例如:"❤️"
   "contacts": [
     {
       "profile": {
-        "name": "Jay"
+        "name": "Jay",
+        "username": "@realsheenanelson"
       },
-      "wa_id": "852xxxx705"
+      "wa_id": "852xxxx705",
+      "user_id": "uUS.13491208655302741918",
+      "parent_user_id": "US.11815799212886844830"
     }
   ],
-    "messages": [
-        {
-            "context": {
-                "from": "86176xxxx0819",
-                "id": "wamid.HBgLODUyNTUzMTE3MDUVAgARGBJFRjIzOTZGNDhBOTRCQTIzNjcA"
-            },
-            "from": "852xxxx705",
-            "id": "wamid.HBgLODUyNTUzMTE3MDUVAgASGBQzQTkxRUFCRTc2QjJBRTZBQ0ZEMwA=",
-            "timestamp": "1701847428",
-            "type": "interactive",
-            "interactive": {
-                "type": "nfm_reply",
-                "nfm_reply": {
-                    "response_json": "{\"screen_0_RadioButtonsGroup_0\":\"0_10分\",\"flow_token\":\"AQAAAAACS5FpgQ_cAAAAAD0QI3s\",\"screen_0_TextInput_1\":\"好评，满意\"}",
-                    "body": "已发送",
-                    "name": "flow"
-                }
-            },
-            "cost": {
-                "currency": "CNY",
-                "foreign_price": 0,
-                "cdr_type": 1,
-                "message_id": "wamid.HBgLODUyNTUzMTE3MDUVAgASGBQzQTkxRUFCRTc2QjJBRTZBQ0ZEMwA=",
-                "direction": 2
-            }
+  "messages": [
+    {
+      "context": {
+        "from": "86176xxxx0819",
+        "id": "wamid.HBgLODUyNTUzMTE3MDUVAgARGBJFRjIzOTZGNDhBOTRCQTIzNjcA"
+      },
+      "from": "852xxxx705",
+      "from_user_id": "US.13491208655302741918",
+      "from_parent_user_id": "US.ENT.506847293015824",
+      "id": "wamid.HBgLODUyNTUzMTE3MDUVAgASGBQzQTkxRUFCRTc2QjJBRTZBQ0ZEMwA=",
+      "timestamp": "1701847428",
+      "type": "interactive",
+      "interactive": {
+        "type": "nfm_reply",
+        "nfm_reply": {
+          "response_json": "{\"screen_0_RadioButtonsGroup_0\":\"0_10分\",\"flow_token\":\"AQAAAAACS5FpgQ_cAAAAAD0QI3s\",\"screen_0_TextInput_1\":\"好评，满意\"}",
+          "body": "已发送",
+          "name": "flow"
         }
-    ],
+      },
+      "cost": {
+        "currency": "CNY",
+        "foreign_price": 0,
+        "cdr_type": 1,
+        "message_id": "wamid.HBgLODUyNTUzMTE3MDUVAgASGBQzQTkxRUFCRTc2QjJBRTZBQ0ZEMwA=",
+        "direction": 2
+      }
+    }
+  ],
   "merchant_phone": "86176xxxx0819",
   "messaging_product": "whatsapp"
 }
-
 ```
 
 #### 广告引入客户的消息响应示例
@@ -1293,14 +1828,19 @@ emoji| String | 是 | - | 表情 例如:"❤️"
   "contacts": [
     {
       "profile": {
-        "name": "Jay"
+        "name": "Jay",
+        "username": "@realsheenanelson"
       },
-      "wa_id": "852xxxx705"
+      "wa_id": "852xxxx705",
+      "user_id": "uUS.13491208655302741918",
+      "parent_user_id": "US.11815799212886844830"
     }
   ],
   "messages": [
     {
       "from": "852xxxx705",
+      "from_user_id": "US.13491208655302741918",
+      "from_parent_user_id": "US.ENT.506847293015824",
       "id": "wamid.HBgNODYxMzE2MzczMTQ2NxUCABIYIDM3REYzQUZEMzQ5MDY1RkYxQjg4NEY0NURBMjg3QUIxAA==",
       "timestamp": "1700222189",
       "type": "text",
@@ -1325,7 +1865,6 @@ emoji| String | 是 | - | 表情 例如:"❤️"
   "merchant_phone": "86176xxxx0819",
   "messaging_product": "whatsapp"
 }
-
 ```
 
 
@@ -1336,38 +1875,42 @@ emoji| String | 是 | - | 表情 例如:"❤️"
   "contacts": [
     {
       "profile": {
-        "name": "Jay"
+        "name": "Jay",
+        "username": "@realsheenanelson"
       },
-      "wa_id": "852xxxx705"
+      "wa_id": "852xxxx705",
+      "user_id": "uUS.13491208655302741918",
+      "parent_user_id": "US.11815799212886844830"
     }
   ],
-    "messages": [
-        {
-            "context": {
-                "from": "86176xxxx0819",
-                "id": "wamid.d148508dce0149c9aca912ea6fb6035d",
-                "meta_message_id": "wamid.HBgLODUyNTUzMTE3MDUVAgARGBI3NEZGOTg5NDc5RkExRjg2RjUA"
-            },
-            "from": "85255311705",
-            "id": "wamid.HBgLODUyNTUzMTE3MDUVAgASGBQzQTkwNDhEMDQ0MEY2QzA1NDE4OAA=",
-            "timestamp": "1701856516",
-            "type": "text",
-            "text": {
-                "body": "OK you"
-            },
-            "cost": {
-                "currency": "CNY",
-                "foreign_price": 0,
-                "cdr_type": 1,
-                "message_id": "wamid.HBgLODUyNTUzMTE3MDUVAgASGBQzQTkwNDhEMDQ0MEY2QzA1NDE4OAA=",
-                "direction": 2
-            }
-        }
-    ],
+  "messages": [
+    {
+      "context": {
+        "from": "86176xxxx0819",
+        "id": "wamid.d148508dce0149c9aca912ea6fb6035d",
+        "meta_message_id": "wamid.HBgLODUyNTUzMTE3MDUVAgARGBI3NEZGOTg5NDc5RkExRjg2RjUA"
+      },
+      "from": "85255311705",
+      "from_user_id": "US.13491208655302741918",
+      "from_parent_user_id": "US.ENT.506847293015824",
+      "id": "wamid.HBgLODUyNTUzMTE3MDUVAgASGBQzQTkwNDhEMDQ0MEY2QzA1NDE4OAA=",
+      "timestamp": "1701856516",
+      "type": "text",
+      "text": {
+        "body": "OK you"
+      },
+      "cost": {
+        "currency": "CNY",
+        "foreign_price": 0,
+        "cdr_type": 1,
+        "message_id": "wamid.HBgLODUyNTUzMTE3MDUVAgASGBQzQTkwNDhEMDQ0MEY2QzA1NDE4OAA=",
+        "direction": 2
+      }
+    }
+  ],
   "merchant_phone": "86176xxxx0819",
   "messaging_product": "whatsapp"
 }
-
 ```
 
 #### WhatsAppBusinessAPI账号不支持的消息响应示例
@@ -1377,133 +1920,151 @@ emoji| String | 是 | - | 表情 例如:"❤️"
   "contacts": [
     {
       "profile": {
-        "name": "Jay"
+        "name": "Jay",
+        "username": "@realsheenanelson"
       },
-      "wa_id": "852xxxx705"
+      "wa_id": "852xxxx705",
+      "user_id": "uUS.13491208655302741918",
+      "parent_user_id": "US.11815799212886844830"
     }
   ],
-    "messages": [
+  "messages": [
+    {
+      "from": "852xxxx705",
+      "from_user_id": "US.13491208655302741918",
+      "from_parent_user_id": "US.ENT.506847293015824",
+      "id": "wamid.HBgLODUyNTUzMTE3MDUVAgASGBQzQUY3OTA5Mzg5MDU2NDU5RDg4NgA=",
+      "timestamp": "1701861490",
+      "type": "unsupported",
+      "errors": [
         {
-            "from": "852xxxx705",
-            "id": "wamid.HBgLODUyNTUzMTE3MDUVAgASGBQzQUY3OTA5Mzg5MDU2NDU5RDg4NgA=",
-            "timestamp": "1701861490",
-            "type": "unsupported",
-            "errors": [
-                {
-                    "code": 131051,
-                    "title": "Message type is currently not supported."
-                }
-            ],
-            "cost": {
-                "currency": "CNY",
-                "foreign_price": 0,
-                "cdr_type": 1,
-                "message_id": "wamid.HBgLODUyNTUzMTE3MDUVAgASGBQzQUY3OTA5Mzg5MDU2NDU5RDg4NgA=",
-                "direction": 2
-            }
+          "code": 131051,
+          "title": "Message type is currently not supported."
         }
-    ],
+      ],
+      "cost": {
+        "currency": "CNY",
+        "foreign_price": 0,
+        "cdr_type": 1,
+        "message_id": "wamid.HBgLODUyNTUzMTE3MDUVAgASGBQzQUY3OTA5Mzg5MDU2NDU5RDg4NgA=",
+        "direction": 2
+      }
+    }
+  ],
   "merchant_phone": "86176xxxx0819",
   "messaging_product": "whatsapp"
 }
 ```
 
-### 心情消息示例
+#### 心情消息示例
+
 ```json
 {
-    "messaging_product": "whatsapp",
-    "contacts": [
-        {
-            "wa_id": "8617xxxx50819",
-            "profile": {
-                "name": "Jay"
-            }
-        }
-    ],
-    "messages": [
-        {
-            "from": "8617xxxx50819",
-            "id": "wamid.HBgNODYxNzYwNjA1MDgxORUCABISVASBMzBDMjVFNkIxRUFGMzAzNTREAA==",
-            "timestamp": "1724118060",
-            "type": "reaction",
-            "reaction": {
-                "message_id": "wamid.4092fc1a7877448f8ec8c8d2216dfdd4",
-                "meta_message_id": "wamid.HBgNODYxNzYwNjA1MDgxORUCABISVASBMzBDMjVFNkIxRUFGMzAzNTREAA=",
-                "emoji": "👍"
-            },
-            "cost": {
-                "currency": "CNY",
-                "foreign_price": 0,
-                "cdr_type": 1,
-                "message_id": "wamid.HBgNODYxNzYwNjA1MDgxORUCABISVASBMzBDMjVFNkIxRUFGMzAzNTREAA==",
-                "direction": 2
-            }
-        }
-    ],
-    "metadata": {
-        "display_phone_number": "8523xxxx859",
-        "phone_number_id": "12487xxxxx14609"
-    },
-    "app_id": "48",
-    "business_phone": "8523xxxx859",
-    "merchant_phone": "8523xxxx859",
-    "channel": 2
+  "messaging_product": "whatsapp",
+  "contacts": [
+    {
+      "wa_id": "8617xxxx50819",
+      "profile": {
+        "name": "Jay",
+        "username": "@realsheenanelson"
+      },
+      "user_id": "uUS.13491208655302741918",
+      "parent_user_id": "US.11815799212886844830"
+    }
+  ],
+  "messages": [
+    {
+      "from": "8617xxxx50819",
+      "from_user_id": "US.13491208655302741918",
+      "from_parent_user_id": "US.ENT.506847293015824",
+      "id": "wamid.HBgNODYxNzYwNjA1MDgxORUCABISVASBMzBDMjVFNkIxRUFGMzAzNTREAA==",
+      "timestamp": "1724118060",
+      "type": "reaction",
+      "reaction": {
+        "message_id": "wamid.4092fc1a7877448f8ec8c8d2216dfdd4",
+        "meta_message_id": "wamid.HBgNODYxNzYwNjA1MDgxORUCABISVASBMzBDMjVFNkIxRUFGMzAzNTREAA=",
+        "emoji": "👍"
+      },
+      "cost": {
+        "currency": "CNY",
+        "foreign_price": 0,
+        "cdr_type": 1,
+        "message_id": "wamid.HBgNODYxNzYwNjA1MDgxORUCABISVASBMzBDMjVFNkIxRUFGMzAzNTREAA==",
+        "direction": 2
+      }
+    }
+  ],
+  "metadata": {
+    "display_phone_number": "8523xxxx859",
+    "phone_number_id": "12487xxxxx14609"
+  },
+  "app_id": "48",
+  "business_phone": "8523xxxx859",
+  "merchant_phone": "8523xxxx859",
+  "channel": 2
 }
 ```
 
-### 互动消息-通话权限申请反馈示例
+#### 互动消息-通话权限申请反馈示例
+
 ```json
 {
-    "app_id": "48",
-    "business_phone": "xxx",
-    "channel": 2,
-    "contacts": [
-        {
-            "profile": {
-                "name": "xxx"
-            },
-            "wa_id": "xxx"
-        }
-    ],
-    "merchant_phone": "xxx",
-    "messages": [
-        {
-            "context": {
-                "from": "xxx",
-                "id": "wamid.3a5d01a5b5ce49279f3dcb9c3bd6341a",
-                "meta_message_id": "wamid.HBgNODYxMzMyMDIzNzQ0NhUCABEYEkM3NUFFOUY4MDQ4Q0NCQUIzNQA="
-            },
-            "cost": {
-                "cdr_type": 1,
-                "currency": "USD",
-                "direction": 2,
-                "foreign_price": 0,
-                "message_id": "wamid.HBgNODYxMzMyMDIzNzQ0NhUCABIYFDNBNUNEQjFBQURBRTk4OTY3REE5AA=="
-            },
-            "from": "xxx",
-            "id": "wamid.HBgNODYxMzMyMDIzNzQ0NhUCABIYFDNBNUNEQjFBQURBRTk4OTY3REE5AA==",
-            "interactive": {
-                "call_permission_reply": {
-                    "expiration_timestamp": 1756452996,
-                    "response": "accept",
-                    "response_source": "user_action"
-                },
-                "type": "call_permission_reply"
-            },
-            "timestamp": "1755848199",
-            "type": "interactive"
-        }
-    ],
-    "messaging_product": "whatsapp",
-    "metadata": {
-        "display_phone_number": "xxx",
-        "phone_number_id": "xxx"
-    },
-    "wabaId": "xxx"
+  "app_id": "48",
+  "business_phone": "xxx",
+  "channel": 2,
+  "contacts": [
+    {
+      "profile": {
+        "name": "xxx",
+        "username": "@realsheenanelson"
+      },
+      "wa_id": "xxx",
+      "user_id": "uUS.13491208655302741918",
+      "parent_user_id": "US.11815799212886844830"
+    }
+  ],
+  "merchant_phone": "xxx",
+  "messages": [
+    {
+      "context": {
+        "from": "xxx",
+        "id": "wamid.3a5d01a5b5ce49279f3dcb9c3bd6341a",
+        "meta_message_id": "wamid.HBgNODYxMzMyMDIzNzQ0NhUCABEYEkM3NUFFOUY4MDQ4Q0NCQUIzNQA="
+      },
+      "cost": {
+        "cdr_type": 1,
+        "currency": "USD",
+        "direction": 2,
+        "foreign_price": 0,
+        "message_id": "wamid.HBgNODYxMzMyMDIzNzQ0NhUCABIYFDNBNUNEQjFBQURBRTk4OTY3REE5AA=="
+      },
+      "from": "xxx",
+      "from_user_id": "US.13491208655302741918",
+      "from_parent_user_id": "US.ENT.506847293015824",
+      "id": "wamid.HBgNODYxMzMyMDIzNzQ0NhUCABIYFDNBNUNEQjFBQURBRTk4OTY3REE5AA==",
+      "interactive": {
+        "call_permission_reply": {
+          "expiration_timestamp": 1756452996,
+          "response": "accept",
+          "response_source": "user_action"
+        },
+        "type": "call_permission_reply"
+      },
+      "timestamp": "1755848199",
+      "type": "interactive"
+    }
+  ],
+  "messaging_product": "whatsapp",
+  "metadata": {
+    "display_phone_number": "xxx",
+    "phone_number_id": "xxx"
+  },
+  "wabaId": "xxx"
 }
 ```
 
-### ctwa_clid
+#### ctwa_clid
+
 ```json
 {
     "app_id": "1247",
@@ -1560,6 +2121,7 @@ emoji| String | 是 | - | 表情 例如:"❤️"
 ```
 
 ## 号码质量更新
+
 ```json
 {
     "field": "phone_number_quality_update",
@@ -1615,17 +2177,18 @@ emoji| String | 是 | - | 表情 例如:"❤️"
 ```json
 {
   "field": "message_template_status_update",
-  "value": { 
-      "wabaId": "1049513xxxx7327",
-      "event": "FLAGGED",
-      "message_template_id": "TEMPLATE-ID", 
-      "message_template_name": "My message template",
-      "message_template_language": "en-US",
-      "reason": null,
-      "disable_info": {
-          "disable_date": "DATE",
-      }
- }
+  "value": {
+    "wabaId": "1049513xxxx7327",
+    "event": "FLAGGED",
+    "message_template_id": "TEMPLATE-ID",
+    "message_template_name": "My message template",
+    "message_template_language": "en-US",
+    "reason": null,
+    "disable_info": {
+      "disable_date": "DATE"
+    }
+  }
+}
 ```
 
 ### 模板已暂停
@@ -1682,8 +2245,8 @@ emoji| String | 是 | - | 表情 例如:"❤️"
 ```
 
 ### 模板类型变更 
-```json
 
+```json
 {
 	"field": "template_category_update",
 	"value": {
@@ -1696,6 +2259,7 @@ emoji| String | 是 | - | 表情 例如:"❤️"
 	}
 }
 ```
+
 ```json
 {
     "field": "template_category_update",
@@ -1761,7 +2325,9 @@ emoji| String | 是 | - | 表情 例如:"❤️"
 ```
 
 ### WhatsApp 企业帐户因违反政策而受到限制
+
 -restriction_type  "RESTRICTED_BIZ_INITIATED_MESSAGING" | "RESTRICTION_ON_ADD_PHONE_NUMBER_ACTION"| "RESTRICTED_CUSTOMER_INITIATED_MESSAGING"
+
 ```json
 {
     "value": {
@@ -1805,6 +2371,7 @@ emoji| String | 是 | - | 表情 例如:"❤️"
     "field": "account_update"
 }
 ```
+
 ### WhatsApp 企业帐户已从合作伙伴中添加
 
 ```json
@@ -1842,6 +2409,7 @@ emoji| String | 是 | - | 表情 例如:"❤️"
 ```
 
 ### 用户恢复接收营销消息
+
 ```json
 {
     "value": {
@@ -1868,7 +2436,9 @@ emoji| String | 是 | - | 表情 例如:"❤️"
     "field": "user_preferences"
 }
 ```
+
 ### 用户关闭接收营销消息
+
 ```json
 {
     "value": {
@@ -1898,6 +2468,7 @@ emoji| String | 是 | - | 表情 例如:"❤️"
 ```
 
 ## flows 
+
 ### FLOW_STATUS_CHANGE
 
 ```json
@@ -1957,31 +2528,32 @@ emoji| String | 是 | - | 表情 例如:"❤️"
 ```
 
 ## call回执
+
 - calls object参数：
 
-| 参数名        | 类型   | 说明                                                         |
-| ------------- | ------ | ------------------------------------------------------------ |
-| call_id    | String | call_id |
-| from| String | 拨打方号码                                          |
-| to| String | 接听方号码                                       |
-| costs| Objects| 费用信息                                             |
-| start_time| String | 通话开始时间戳                      |
-| end_time| String | 通话终止时间戳                                 |
-| record| String | 录音文件地址                                 |
-| call_duration| Integer | 通话时长                                |
-| fee_duration| Integer | 计费时长                     |
-| bill_type| String | 计费方式6+6                                 |
-| end_direction| Integer| 挂断方：0主叫， 1被叫，2服务器,3 未知                                 |
-| end_reason| String | 终止原因                     |
+| 参数名        | 类型    | 说明                                  |
+| ------------- | ------- | ------------------------------------- |
+| call_id       | String  | call_id                               |
+| from          | String  | 拨打方号码                            |
+| to            | String  | 接听方号码                            |
+| costs         | Objects | 费用信息                              |
+| start_time    | String  | 通话开始时间戳                        |
+| end_time      | String  | 通话终止时间戳                        |
+| record        | String  | 录音文件地址                          |
+| call_duration | Integer | 通话时长                              |
+| fee_duration  | Integer | 计费时长                              |
+| bill_type     | String  | 计费方式6+6                           |
+| end_direction | Integer | 挂断方：0主叫， 1被叫，2服务器,3 未知 |
+| end_reason    | String  | 终止原因                              |
 
 
 - costs object参数：
 
-| 参数名        | 类型   | 说明                                                         |
-| ------------- | ------ | ------------------------------------------------------------ |
-| direction| Integer| 1-呼出 0-呼入                                          |
-| currency| String | 币种                                      |
-| price| Double| 币种对应的费用                                             |
+| 参数名    | 类型    | 说明           |
+| --------- | ------- | -------------- |
+| direction | Integer | 1-呼出 0-呼入  |
+| currency  | String  | 币种           |
+| price     | Double  | 币种对应的费用 |
 
 
 ```json
@@ -2016,3 +2588,4 @@ emoji| String | 是 | - | 表情 例如:"❤️"
     ]
 }
 ```
+
