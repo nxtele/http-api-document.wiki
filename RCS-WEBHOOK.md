@@ -99,12 +99,5 @@ code | message | 解决办法
 9002 | Phone number error | 非法号码，请检查号码正确性
 9003 | Customer APP does not exist / Status is unavailable | 应用状态异常，联系业务人员处理云平台应用创建/禁用问题
 9004 | Customer APP does not have quotation | 应用报价缺失，联系业务人员处理应用报价问题
-9005 | Missing customer APP routes | 应用路由缺失，请联系技术人员排查路由
 9999 | Unknown error | 请联系技术人员排除问题
-11000 | Viber send error | Viber官方发送失败错误信息
-11001 | Viber message has delivered | 消息已送达
-11002 | Viber message has seen | 消息已读
-11003 | Viber message has expired | 消息过期
-11004 | Viber engine api timeout | Viber发送超时
-11005 | Viber send error(The message did not match with the OTP template) | otp模板不匹配
-11009 | Send blocked | 发送拦截
+19001 | Agent does not exist / Status is not approved / Agent unbind app | agent状态异常
