@@ -264,8 +264,7 @@ code | message | 解决办法
 9002 | Phone number error | 非法号码，请检查号码正确性
 9003 | Customer APP does not exist / Status is unavailable | 应用状态异常，联系业务人员处理云平台应用创建/禁用问题
 9004 | Customer APP does not have quotation | 应用报价缺失，联系业务人员处理应用报价问题
-9005 | Missing customer APP routes | 应用路由缺失，请联系技术人员排查路由
 9011 | Customer APP quotation currency error | 报价币种错误，请联系技术人员排查
 9999 | Unknown error | 请联系技术人员排除问题
 19001 | Agent does not exist / Status is not approved / Agent unbind app | agent状态异常，请联系技术人员排除问题
-19006 ｜ Rcs send error｜消息发送失败
+19006 | Rcs send error | 消息发送失败
