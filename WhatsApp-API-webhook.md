@@ -23,12 +23,12 @@ body参数：
 
 | 参数名            | 类型                  | 说明                                                         |
 | ----------------- | --------------------- | ------------------------------------------------------------ |
-| statuses          | array[status Object]  | 状态对象                                                     |
+| statuses          | array[statuses Object]  | 状态对象                                                     |
 | contacts          | array[contact Object] | 仅针对“已发送”、“已送达”和“已读”状态消息返回。对于 `failed` 状态消息 Webhook，将被完全省略。 |
 | business_phone    | String                | 商户电话                                                     |
 | messaging_product | String                | 消息类型，固定值”whatsapp“                                   |
 
-- status Object参数：
+- statuses Object参数：
 
 | 参数名                   | 类型                | 说明                                                         |
 | ------------------------ | ------------------- | ------------------------------------------------------------ |
@@ -94,7 +94,7 @@ body参数：
   | profile        | Object |                                                              |
   | wa_id          | String | 用户的电话号码【用户采用匿名化后，该字段可能没有值】         |
   | user_id        | String | 将设置为 WhatsApp 用户的 BSUID。                             |
-  | parent_user_id | String | 果您已启用父级 BSUID，此属性会被设为用户的父级BSUID。否则，该属性会被完全省略。 |
+  | parent_user_id | String | 如果您已启用父级 BSUID，此属性会被设为用户的父级BSUID。否则，该属性会被完全省略。 |
 
 - profile Object参数：
 
@@ -882,7 +882,7 @@ body参数：
 | 参数名   | 类型   | 说明                                                         |
 | -------- | ------ | ------------------------------------------------------------ |
 | name     | String | 值将设为 WhatsApp 用户的显示名。                             |
-| username | String | 如果用户已启用匿名化功能，将设置为 WhatsApp 用户的匿名账户。对于 `sent` 状态消息 Webhook 或用户未启用匿名化功能的情况，此属性将被完全省略。 |
+| username | String | 如果用户已启用匿名化功能，将设置为 WhatsApp 用户的匿名账户。用户未启用匿名化功能的情况，此属性将被完全省略 |
 
 - message object参数：
 
