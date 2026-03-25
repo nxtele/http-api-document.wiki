@@ -33,7 +33,7 @@
 | textInteractive | [TextInteractive](#TextInteractive对象) | 否 | `functionType=text_interactive` 时必填，[请求示例](#textInteractive消息示例) |
 | media | [Media](#Media对象) | 否 | `functionType=media` 时必填，[请求示例](#media消息示例) |
 | card | [Card](#Card对象) | 否 | `functionType=card` 时必填，[请求示例](#card消息示例) |
-| carousel | Array[[Card](#Card对象)] | 否 | `functionType=carousel` 时必填，[请求示例](#carousel消息示例) |
+| carousel | Carousel](#Carousel对象)] | 否 | `functionType=carousel` 时必填，[请求示例](#carousel消息示例) |
 
 
 #### 消息体对象
@@ -73,6 +73,14 @@
 | description | String | 否 | 卡片描述，最大 2000 字符 |
 | url | String | 否 | 卡片媒体地址 |
 | suggestions | Array[[Suggestion](#Suggestion对象)] | 否 | 建议按钮列表，最多 4 个 |
+
+***
+
+##### Carousel对象
+
+| 字段 | 类型 | 必填 | 说明 |
+| --- | --- | --- | --- |
+| cards | Array[[card](#Card对象)] | 是 | 卡片集合，集合长度2-10|
 
 ***
 
