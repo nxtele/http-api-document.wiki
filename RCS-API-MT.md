@@ -33,7 +33,7 @@
 | textInteractive | [TextInteractive](#TextInteractive对象) | 否 | `functionType=text_interactive` 时必填，[请求示例](#textInteractive消息示例) |
 | media | [Media](#Media对象) | 否 | `functionType=media` 时必填，[请求示例](#media消息示例) |
 | card | [Card](#Card对象) | 否 | `functionType=card` 时必填，[请求示例](#card消息示例) |
-| carousel | [Carousel](#Carousel对象)] | 否 | `functionType=carousel` 时必填，[请求示例](#carousel消息示例) |
+| carousel | [Carousel](#Carousel对象)| 否 | `functionType=carousel` 时必填，[请求示例](#carousel消息示例) |
 
 
 #### 消息体对象
