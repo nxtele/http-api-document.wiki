@@ -2420,12 +2420,19 @@ body参数：
         },
         "contacts": [
             {
-                "wa_id": "xxx"
+                "profile": {
+                    "name": "test user name"
+                },
+                "wa_id": "16315551111",
+                "user_id": "US.13491208655302741918",
+                "parent_user_id": "US.ENT.506847293015824"
             }
         ],
         "user_preferences": [
             {
                 "wa_id": "xxx",
+                "user_id": "US.13491208655302741918",
+                "parent_user_id": "US.ENT.506847293015824",
                 "detail": "User requested to resume marketing messages",
                 "category": "marketing_messages",
                 "value": "resume",
@@ -2449,12 +2456,19 @@ body参数：
         },
         "contacts": [
             {
-                "wa_id": "xxx"
+                "profile": {
+                    "name": "test user name"
+                },
+                "wa_id": "16315551111",
+                "user_id": "US.13491208655302741918",
+                "parent_user_id": "US.ENT.506847293015824"
             }
         ],
         "user_preferences": [
             {
                 "wa_id": "xxx",
+                "user_id": "US.13491208655302741918",
+                "parent_user_id": "US.ENT.506847293015824",
                 "detail": "User requested to stop marketing messages",
                 "category": "marketing_messages",
                 "value": "stop",
