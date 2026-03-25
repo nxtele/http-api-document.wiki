@@ -1,4 +1,4 @@
-​​​​## SMB
+## SMB
 
 您可以配置嵌入式注册，以允许业务客户使用现有的 WhatsApp Business 应用账户和电话号码接入。选择此选项后成功接入的客户将能够使用您的应用向其客户大规模发送消息，同时仍可通过 WhatsApp Business 应用一对一发送消息，且两个应用之间的消息记录保持同步。
 
@@ -16,17 +16,49 @@
 - 解决方案提供方同步某业务客户的 WhatsApp 联系人，该业务客户已通过 WhatsApp Business 应用电话号码完成接入
 - 由解决方案提供方接入、使用 WhatsApp Business 应用电话号码的业务客户添加、编辑或移除 WhatsApp 联系人
 
-#### Payload contents
+#### 响应参数
 
-| Placeholder               | Description                                                  | Example value     |
-| ------------------------- | ------------------------------------------------------------ | ----------------- |
-| wabaId *String*           | 业务客户的 WhatsApp Business 业务账户编号                    | `102290129340398` |
-| business_phone *String*   | 业务客户的公司电话号码。                                     | `15550783881`     |
-| phone_number_id  *String* | 业务客户的业务电话号码编号。                                 | `106540352242922` |
-| full_name  *String*       | 联系人的全名，与业务客户的 WhatsApp Business 应用电话号码通讯录中显示的全名一致。如果业务客户从其 WhatsApp Business 应用电话号码通讯录中移除了联系人，则不包含此字段。 | `Pablo Morales`   |
-| phone_number *String*     | 联系人的 WhatsApp 电话号码。                                 | `16505551234`     |
-| action  *String*          | 表示业务客户是否在其 WhatsApp Business 应用电话号码通讯录中添加、编辑或删除了联系人。值可以是：add — 商家添加或编辑了联系人。remove — 商家移除了联系人 | `add`             |
-| timestamp  *String*       | Unix 时间戳，表示添加、编辑或移除联系人的时间。              | `1738346006`      |
+| 参数名            | 类型                           | 说明                                                         |
+| ----------------- | ------------------------------ | ------------------------------------------------------------ |
+| field             | String                         | 事件固定值：`smb_app_state_sync`                            |
+| value             | Object                         | 事件主体                                                     |
+| business_phone    | String                         | 业务客户公司电话号码                                         |
+| messaging_product | String                         | 消息产品类型，固定值 `whatsapp`                             |
+| metadata          | **Metadata Object**            | 号码元信息                                                   |
+| state_sync        | array[**State Sync Object**]   | 联系人同步列表                                               |
+| wabaId            | String                         | 业务客户的 WhatsApp Business 业务账户编号                    |
+
+- Metadata Object参数：
+
+| 参数名               | 类型   | 说明                     |
+| -------------------- | ------ | ------------------------ |
+| display_phone_number | String | 展示的商家号码           |
+| phone_number_id      | String | 业务电话号码 ID          |
+
+- State Sync Object参数：
+
+| 参数名   | 类型                    | 说明                                                         |
+| -------- | ----------------------- | ------------------------------------------------------------ |
+| type     | String                  | 同步对象类型，当前为 `contact`                              |
+| contact  | **Contact Object**      | 联系人信息                                                   |
+| action   | String                  | 联系人动作：`add`（新增/编辑），`remove`（移除）            |
+| metadata | **State Metadata Object** | 同步事件元信息                                             |
+
+- Contact Object参数：
+
+| 参数名         | 类型   | 说明                                           |
+| -------------- | ------ | -------------------------------------------- |
+| full_name      | String | 联系人全名                                        |
+| phone_number   | String | 联系人手机号；匿名化场景可能缺失                             |
+| user_id        | String | 用户 BSUID                                     |
+| parent_user_id | String | 用户父 BSUID；未启用父 BSUID 时省略                     |
+| username       | String | 匿名化场景下的用户账号；非匿名化时可能省略                   |
+
+- State Metadata Object参数：
+
+| 参数名    | 类型   | 说明                                  |
+| --------- | ------ | ------------------------------------- |
+| timestamp | String | Unix 时间戳，表示联系人变更发生时间   |
 
 
 
@@ -58,7 +90,9 @@
                 "type": "contact",
                 "contact": {
                     "full_name": "xxx",
-                    "phone_number": "861332xxx7446"
+                    "username": "@testusername",
+                    "user_id": "US.13491208655302741918",
+                    "parent_user_id": "US.ENT.506847293015824"
                 },
                 "action": "add",
                 "metadata": {
@@ -69,7 +103,8 @@
                 "type": "contact",
                 "contact": {
                     "full_name": "\u202a+852xxx3859\u202c",
-                    "phone_number": "85238xxx859"
+                    "phone_number": "85238xxx859",
+                    "user_id": "US.13491208655302741918"
                 },
                 "action": "add",
                 "metadata": {
@@ -80,7 +115,9 @@
                 "type": "contact",
                 "contact": {
                     "full_name": "\u202a+551xxx65\u202c",
-                    "phone_number": "551xxxx2065"
+                    "phone_number": "551xxxx2065",
+                    "user_id": "US.13491208655302741918",
+                    "parent_user_id": "US.ENT.506847293015824"
                 },
                 "action": "add",
                 "metadata": {
@@ -135,23 +172,89 @@ Webhook 分为三个历史阶段，其中第 0 天表示商家接入云端 API �
 
 
 
-#### Payload contents
+#### 响应参数
 
-| Placeholder               | Description                                                  | Example value                                                |
-| ------------------------- | ------------------------------------------------------------ | ------------------------------------------------------------ |
-| wabaId *String*           | 业务客户的 WhatsApp Business 业务账户编号。                  | `102290129340398`                                            |
-| business_phone  *String*  | 业务客户的公司电话号码                                       | `15550783881`                                                |
-| phone_number_id  *String* | 业务客户的业务电话号码编号。                                 | `106540352242922`                                            |
-| phase *Integer*           | 表示历史记录阶段。值可以是：<br/>0 — 表示消息来自第 0 天（商家接入时间）到第 1 天<br/>1 — 表示消息来自第 1 天到第 90 天<br/>2 — 表示消息来自第 90 天到第 180 天 | `1`                                                          |
-| chunk_order  *Integer*    | 表示块编号，可用于对一系列 Webhook 进行排序。                | `1`                                                          |
-| progress  *Integer*       | 表示同步进度的总百分比。最小值为 0，最大值为 100。           | `55`                                                         |
-| id *String*               | WhatsApp 消息编号。                                          | `wamid.HBgLMTY0NjcwNDM1OTUVAgARGBIyNDlBOEI5QUQ4NDc0N0FCNjMA` |
-| timestamp  *String*       | Unix 时间戳，表示收信人设备收到消息的时间。                  | `1738796547`                                                 |
-| type *String*             | 消息类型。请注意，此占位符在以上语法中出现了两次，因为它同时被用作 type 属性值及其匹配属性名称的占位符。请参阅下方的 Payload 示例，以查看包含各种消息类型的对话。<br/>如果此值设为 media_placeholder，则消息对象描述包含素材的消息。在这种情况下，消息内容将被忽略。取而代之，后续会发送一个单独的历史记录 Webhook，其中描述消息内容和素材编号，但仅针对查询前两周内发送的消息。请参阅下方描述媒体消息内容的 Payload 示例。 | `text`                                                       |
-| content *Object*          | 描述消息内容的对象。此值根据消息类型和消息内容而有所不同。例如，如果商家发送不带说明的 image 消息，该对象将不包含 caption 属性。 | `{"body":"Here's the info you requested! "}` |
-| status  *String*          | 表示消息的最新送达统计数据。值可以是：DELIVERED ,ERROR,PENDING,PLAYED,READ,SENT | `READ`                                                       |
+| 参数名            | 类型                        | 说明                              |
+| ----------------- | --------------------------- | --------------------------------- |
+| field             | String                      | 事件固定值：`history`             |
+| value             | Object                      | 事件主体                          |
+| business_phone    | String                      | 业务客户公司电话号码              |
+| messaging_product | String                      | 消息产品类型，固定值 `whatsapp`   |
+| metadata          | **Metadata Object**         | 号码元信息                        |
+| history           | array[**History Object**]   | 历史同步块列表                    |
+| messages          | array[**Message Object**]   | 媒体占位补偿场景下的消息列表      |
+| wabaId            | String                      | 业务客户 WABA ID                  |
+
+- Metadata Object参数：
+
+| 参数名               | 类型   | 说明                     |
+| -------------------- | ------ | ------------------------ |
+| display_phone_number | String | 展示的商家号码           |
+| phone_number_id      | String | 业务电话号码 ID          |
+
+- History Object参数：
+
+| 参数名    | 类型                      | 说明                                                         |
+| --------- | ------------------------- | ------------------------------------------------------------ |
+| metadata  | **History Metadata Object** | 历史块元数据                                               |
+| threads   | array[**Thread Object**]  | 会话线程列表                                                 |
+| errors    | array[**Error Object**]   | 历史同步失败信息（例如商家拒绝共享历史）                    |
+
+- History Metadata Object参数：
+
+| 参数名      | 类型    | 说明                                                         |
+| ----------- | ------- | ------------------------------------------------------------ |
+| phase       | Integer | 同步阶段：`0`（第0-1天）、`1`（第1-90天）、`2`（第90-180天） |
+| chunk_order | Integer | 阶段内分块顺序号                                             |
+| progress    | Integer | 总体同步进度百分比（0-100）                                  |
+
+- Thread Object参数：
+
+| 参数名      | 类型                        | 说明               |
+|----------|---------------------------|------------------|
+| id       | String                    | 联系人手机号；匿名化场景可能缺失 |
+| messages | array[**Message Object**] | 该对话下的消息列表        |
+| context  | array[**Context Object**] | 上下文对象            |
 
 
+- Thread Message Object参数：
+
+| 参数名              | 类型                    | 说明                                                         |
+| ------------------- | ----------------------- | ------------------------------------------------------------ |
+| id                  | String                  | WhatsApp 消息 ID                                             |
+| timestamp           | String                  | Unix 时间戳                                                  |
+| type                | String                  | 消息类型，如 `text`、`interactive`、`image`、`errors`、`media_placeholder` |
+| from                | String                  | 发送方号码；匿名化场景可能缺失                              |
+| text/image/interactive/errors | Object/array   | 与 `type` 对应的消息体                                       |
+| history_context     | **History Context Object** | 历史上下文信息（方向与状态）                              |
+| context             | **Context Object**      | 引用消息上下文（存在时返回）                                 |
+| from_user_id        | String                  | 发送方 BSUID                                                 |
+| from_parent_user_id | String                  | 发送方父 BSUID                                               |
+
+- Thread Context Object 参数:
+
+| 参数名            | 类型                    | 说明                                                         |
+|----------------| ----------------------- | ------------------------------------------------------------ |
+| wa_id          | String                  | 联系人手机号；匿名化场景可能缺失                                                   |
+| user_id        | String                  | 用户 BSUID                                                   |
+| parent_user_id | String                  | 用户父 BSUID                                                 |
+| username       | String                  | 匿名化账号                                                   |
+
+- History Context Object参数：
+
+| 参数名  | 类型    | 说明                                                         |
+| ------- | ------- | ------------------------------------------------------------ |
+| status  | String  | 消息状态：`DELIVERED`、`ERROR`、`PENDING`、`PLAYED`、`READ`、`SENT` |
+| from_me | boolean | 是否由商家侧发送                                             |
+
+- Error Object参数：
+
+| 参数名     | 类型    | 说明                     |
+| ---------- | ------- | ------------------------ |
+| code       | Integer | 错误码                   |
+| title      | String  | 错误标题                 |
+| message    | String  | 错误信息                 |
+| error_data | Object  | 错误扩展信息（details）  |
 
 #### webhook
 
@@ -173,6 +276,8 @@ Webhook 分为三个历史阶段，其中第 0 天表示商家接入云端 API �
                         "messages": [
                             {
                                 "from": "447xxx736",
+                                "from_user_id": "US.13491208655302741918",
+                                "from_parent_user_id": "US.ENT.506847293015824",
                                 "id": "wamid.HBgMNDQ3NzEwMTczNzM2FQIAEhgSRDExQTYyMjc0RjVDNTlBOENBAA==",
                                 "timestamp": "1756977261",
                                 "errors": [
@@ -191,7 +296,8 @@ Webhook 分为三个历史阶段，其中第 0 天表示商家接入云端 API �
                                 }
                             },
                             {
-                                "from": "447xxx736",
+                                "from_user_id": "US.13491208655302741918",
+                                "from_parent_user_id": "US.ENT.506847293015824",
                                 "id": "wamid.HBgMNDQ3NzEwMTczNzM2FQIAEhgSMDMyNTU5RTlGQjY5NEIxQUI2AA==",
                                 "timestamp": "1756956364",
                                 "errors": [
@@ -210,7 +316,8 @@ Webhook 分为三个历史阶段，其中第 0 天表示商家接入云端 API �
                                 }
                             },
                             {
-                                "from": "447xxx736",
+                                "from_user_id": "US.13491208655302741918",
+                                "from_parent_user_id": "US.ENT.506847293015824",
                                 "id": "wamid.HBgMNDQ3NzEwMTczNzM2FQIAEhgSQTE4QTg0MTU2MkQ1QzlDQThEAA==",
                                 "timestamp": "1756889400",
                                 "errors": [
@@ -229,7 +336,8 @@ Webhook 分为三个历史阶段，其中第 0 天表示商家接入云端 API �
                                 }
                             },
                             {
-                                "from": "447xxx736",
+                                "from_user_id": "US.13491208655302741918",
+                                "from_parent_user_id": "US.ENT.506847293015824",
                                 "id": "wamid.HBgMNDQ3NzEwMTczNzM2FQIAEhgSNDY2MUE2RjdGQTYzMTAyMDI4AA==",
                                 "timestamp": "1756709184",
                                 "errors": [
@@ -249,6 +357,8 @@ Webhook 分为三个历史阶段，其中第 0 天表示商家接入云端 API �
                             },
                             {
                                 "from": "447xxx736",
+                                "from_user_id": "US.13491208655302741918",
+                                "from_parent_user_id": "US.ENT.506847293015824",
                                 "id": "wamid.HBgMNDQ3NzEwMTczNzM2FQIAEhgSRjk1QkJFREU4OURBMzlFMEFBAA==",
                                 "timestamp": "1756709077",
                                 "errors": [
@@ -268,6 +378,8 @@ Webhook 分为三个历史阶段，其中第 0 天表示商家接入云端 API �
                             },
                             {
                                 "from": "447xxx736",
+                                "from_user_id": "US.13491208655302741918",
+                                "from_parent_user_id": "US.ENT.506847293015824",
                                 "id": "wamid.HBgMNDQ3NzEwMTczNzM2FQIAEhgSNTQyMzRDNUZCMTNFNkQyM0Q1AA==",
                                 "timestamp": "1754298556",
                                 "errors": [
@@ -287,65 +399,10 @@ Webhook 分为三个历史阶段，其中第 0 天表示商家接入云端 API �
                             },
                             {
                                 "from": "447xxx736",
-                                "id": "wamid.HBgMNDQ3NzEwMTczNzM2FQIAEhgSRDMzMkM5RkIwNDI4QjQ5MjI5AA==",
-                                "timestamp": "1754298510",
-                                "errors": [
-                                    {
-                                        "code": 131051,
-                                        "title": "Message type unknown",
-                                        "message": "Message type unknown",
-                                        "error_data": {
-                                            "details": "Unsupported message received"
-                                        }
-                                    }
-                                ],
-                                "type": "errors",
-                                "history_context": {
-                                    "status": "pending"
-                                }
-                            },
-                            {
-                                "from": "447xxx736",
+                                "from_user_id": "US.13491208655302741918",
+                                "from_parent_user_id": "US.ENT.506847293015824",
                                 "id": "wamid.HBgMNDQ3NzEwMTczNzM2FQIAEhgSMjczNzMyM0ZEOUVFQkZDREE4AA==",
                                 "timestamp": "1754298423",
-                                "errors": [
-                                    {
-                                        "code": 131051,
-                                        "title": "Message type unknown",
-                                        "message": "Message type unknown",
-                                        "error_data": {
-                                            "details": "Unsupported message received"
-                                        }
-                                    }
-                                ],
-                                "type": "errors",
-                                "history_context": {
-                                    "status": "pending"
-                                }
-                            },
-                            {
-                                "from": "447xxx736",
-                                "id": "wamid.HBgMNDQ3NzEwMTczNzM2FQIAEhgSOTIyM0E5RjY0M0Y2REIzNkE0AA==",
-                                "timestamp": "1754297908",
-                                "errors": [
-                                    {
-                                        "code": 131051,
-                                        "title": "Message type unknown",
-                                        "message": "Message type unknown",
-                                        "error_data": {
-                                            "details": "Unsupported message received"
-                                        }
-                                    }
-                                ],
-                                "type": "errors",
-                                "history_context": {
-                                    "status": "pending"
-                                }
-                            },
-                            {
-                                "from": "447xxx736",
-                                "id": "wamid.HBgMNDQ3NzEwMTczNzM2FQIAEhgSOEQzNDQ1QjQxRTU2NjBENTI4AA==",
-                                "timestamp": "1754279571",
                                 "errors": [
                                     {
                                         "code": 131051,
@@ -364,10 +421,11 @@ Webhook 分为三个历史阶段，其中第 0 天表示商家接入云端 API �
                         ]
                     },
                     {
-                        "id": "86133xxx446",
                         "messages": [
                             {
                                 "from": "86133xxx446",
+                                "from_user_id": "US.13491208655302741918",
+                                "from_parent_user_id": "US.ENT.506847293015824",
                                 "id": "wamid.HBgNODYxMzMyMDIzNzQ0NhUCABIYFDNBNkIwNDdFRDNCRTNGODQyM0JDAA==",
                                 "timestamp": "1756958075",
                                 "text": {
@@ -380,6 +438,7 @@ Webhook 分为三个历史阶段，其中第 0 天表示商家接入云端 API �
                             },
                             {
                                 "from": "551xxx066",
+                                "from_user_id": "US.13491208655302741918",
                                 "id": "wamid.HBgNNTUxMjkyMDAyMjA2NhUCABEYEjlDQkQyMDgyNDRDM0VDQ0RGMgA=",
                                 "timestamp": "1756718044",
                                 "errors": [
@@ -400,6 +459,8 @@ Webhook 分为三个历史阶段，其中第 0 天表示商家接入云端 API �
                             },
                             {
                                 "from": "551xxx066",
+                                "from_user_id": "US.13491208655302741918",
+                                "from_parent_user_id": "US.ENT.506847293015824",
                                 "id": "wamid.HBgNNTUxMjkyMDAyMjA2NhUCABEYFjNFQjBBMEMwMDc3MDY2MTE3OTZBM0EA",
                                 "timestamp": "1756717440",
                                 "text": {
@@ -413,6 +474,8 @@ Webhook 分为三个历史阶段，其中第 0 天表示商家接入云端 API �
                             },
                             {
                                 "from": "8613xxx446",
+                                "from_user_id": "US.13491208655302741918",
+                                "from_parent_user_id": "US.ENT.506847293015824",
                                 "id": "wamid.HBgNODYxMzMyMDIzNzQ0NhUCABIYFDNBRTM4NDU0RDZFNDVERENFM0Y4AA==",
                                 "timestamp": "1756717325",
                                 "text": {
@@ -425,6 +488,8 @@ Webhook 分为三个历史阶段，其中第 0 天表示商家接入云端 API �
                             },
                             {
                                 "from": "5512xxx66",
+                                "from_user_id": "US.13491208655302741918",
+                                "from_parent_user_id": "US.ENT.506847293015824",
                                 "id": "wamid.HBgNNTUxMjkyMDAyMjA2NhUCABEYFDNBOUMyQURGMDk3Q0I1RTBFNzBDAA==",
                                 "timestamp": "1756716515",
                                 "text": {
@@ -437,7 +502,8 @@ Webhook 分为三个历史阶段，其中第 0 天表示商家接入云端 API �
                                 }
                             },
                             {
-                                "from": "8613xxx446",
+                                "from_user_id": "US.13491208655302741918",
+                                "from_parent_user_id": "US.ENT.506847293015824",
                                 "id": "wamid.HBgNODYxMzMyMDIzNzQ0NhUCABIYFDNBMThEOUZEQjFBOTkwMUE3MzhDAA==",
                                 "timestamp": "1756714179",
                                 "text": {
@@ -450,6 +516,8 @@ Webhook 分为三个历史阶段，其中第 0 天表示商家接入云端 API �
                             },
                             {
                                 "from": "5512xxx066",
+                                "from_user_id": "US.13491208655302741918",
+                                "from_parent_user_id": "US.ENT.506847293015824",
                                 "id": "wamid.HBgNNTUxMjkyMDAyMjA2NhUCABEYEjI1NUNFQTRBNkIwMkE4QkY3RQA=",
                                 "timestamp": "1756710767",
                                 "errors": [
@@ -469,26 +537,9 @@ Webhook 分为三个历史阶段，其中第 0 天表示商家接入云端 API �
                                 }
                             },
                             {
-                                "from": "8613xxx446",
-                                "id": "wamid.HBgNODYxMzMyMDIzNzQ0NhUCABIYIEQxRkJFRDVGMTA2QTlFNjYxRjdFNDgwQTJBMjgyNzY0AA==",
-                                "timestamp": "1756710061",
-                                "errors": [
-                                    {
-                                        "code": 131051,
-                                        "title": "Message type unknown",
-                                        "message": "Message type unknown",
-                                        "error_data": {
-                                            "details": "Unsupported message received"
-                                        }
-                                    }
-                                ],
-                                "type": "errors",
-                                "history_context": {
-                                    "status": "pending"
-                                }
-                            },
-                            {
                                 "from": "5512xxx066",
+                                "from_user_id": "US.13491208655302741918",
+                                "from_parent_user_id": "US.ENT.506847293015824",
                                 "id": "wamid.HBgNNTUxMjkyMDAyMjA2NhUCABEYFDNBQjAwNzI3QkVCOTFEOTUyMTVDAA==",
                                 "timestamp": "1756709332",
                                 "text": {
@@ -502,6 +553,8 @@ Webhook 分为三个历史阶段，其中第 0 天表示商家接入云端 API �
                             },
                             {
                                 "from": "5512xxx066",
+                                "from_user_id": "US.13491208655302741918",
+                                "from_parent_user_id": "US.ENT.506847293015824",
                                 "id": "wamid.HBgNNTUxMjkyMDAyMjA2NhUCABEYFDNBREI5MjY5RTgwNkQ1QTI2RThFAA==",
                                 "timestamp": "1752719536",
                                 "text": {
@@ -520,6 +573,8 @@ Webhook 分为三个历史阶段，其中第 0 天表示商家接入云端 API �
                         "messages": [
                             {
                                 "from": "5512xxx066",
+                                "from_user_id": "US.13491208655302741918",
+                                "from_parent_user_id": "US.ENT.506847293015824",
                                 "id": "wamid.HBgNNTUxMjkyMDAyMjA2NhUCABEYIEI2RDgyNUVENTcxMTExMjUyRUJDOUQ1NURFNjgzRjgxAA==",
                                 "timestamp": "1755764541",
                                 "errors": [
@@ -545,6 +600,8 @@ Webhook 分为三个历史阶段，其中第 0 天表示商家接入云端 API �
                         "messages": [
                             {
                                 "from": "5512xxx066",
+                                "from_user_id": "US.13491208655302741918",
+                                "from_parent_user_id": "US.ENT.506847293015824",
                                 "id": "wamid.HBgNNTUxMjkyMDAyMjA2NhUCABEYFDNBRTMxMTdBOTRFQTFERkEwNTE0AA==",
                                 "timestamp": "1752853979",
                                 "errors": [
@@ -570,6 +627,8 @@ Webhook 分为三个历史阶段，其中第 0 天表示商家接入云端 API �
                         "messages": [
                             {
                                 "from": "852xxx859",
+                                "from_user_id": "US.13491208655302741918",
+                                "from_parent_user_id": "US.ENT.506847293015824",
                                 "id": "wamid.HBgLODUyMzg1MzM4NTkVAgASGBIxNjQ4MUZFODZEMzhEMTcwRDkA",
                                 "timestamp": "1752719539",
                                 "text": {
@@ -615,6 +674,8 @@ Webhook 分为三个历史阶段，其中第 0 天表示商家接入云端 API �
                         "messages": [
                             {
                                 "from": "5512xxx066",
+                                "from_user_id": "US.13491208655302741918",
+                                "from_parent_user_id": "US.ENT.506847293015824",
                                 "id": "wamid.HBgNNTUxMjkyMDAyMjA2NhUCABEYIEJDM0RGMzQyMUU1NkE4Q0FEMEExNEU5OTU3NEIzRURCAA==",
                                 "timestamp": "1755764476",
                                 "errors": [
@@ -634,85 +695,9 @@ Webhook 分为三个历史阶段，其中第 0 天表示商家接入云端 API �
                                 }
                             },
                             {
-                                "from": "551xxx066",
-                                "id": "wamid.HBgNNTUxMjkyMDAyMjA2NhUCABEYIEVGRUY0MUIxRkM0NUVEMEYyNzQ0MjQ4Q0IxQTkxQkM2AA==",
-                                "timestamp": "1755761250",
-                                "errors": [
-                                    {
-                                        "code": 131051,
-                                        "title": "Message type unknown",
-                                        "message": "Message type unknown",
-                                        "error_data": {
-                                            "details": "Unsupported message received"
-                                        }
-                                    }
-                                ],
-                                "type": "errors",
-                                "history_context": {
-                                    "status": "pending",
-                                    "from_me": true
-                                }
-                            },
-                            {
                                 "from": "5512xxx066",
-                                "id": "wamid.HBgNNTUxMjkyMDAyMjA2NhUCABEYIEM1MjBGN0UyM0U3Qjg4OUUxNTg4M0E3NzdFRjMxMzgxAA==",
-                                "timestamp": "1755761214",
-                                "errors": [
-                                    {
-                                        "code": 131051,
-                                        "title": "Message type unknown",
-                                        "message": "Message type unknown",
-                                        "error_data": {
-                                            "details": "Unsupported message received"
-                                        }
-                                    }
-                                ],
-                                "type": "errors",
-                                "history_context": {
-                                    "status": "pending",
-                                    "from_me": true
-                                }
-                            },
-                            {
-                                "from": "6287xxx678",
-                                "id": "wamid.HBgNNjI4Nzg2ODU3MjY3OBUCABIYIDA4MDY1QkVEMDZDODY3NUYwNEZGM0ZEODVCMEQxMTNDAA==",
-                                "timestamp": "1755756176",
-                                "errors": [
-                                    {
-                                        "code": 131051,
-                                        "title": "Message type unknown",
-                                        "message": "Message type unknown",
-                                        "error_data": {
-                                            "details": "Unsupported message received"
-                                        }
-                                    }
-                                ],
-                                "type": "errors",
-                                "history_context": {
-                                    "status": "pending"
-                                }
-                            },
-                            {
-                                "from": "6287xxx78",
-                                "id": "wamid.HBgNNjI4Nzg2ODU3MjY3OBUCABIYIEUxRUUzNTFFNjg3M0FENjBDRDhFODRFRjIzRUM1ODMxAA==",
-                                "timestamp": "1755755684",
-                                "errors": [
-                                    {
-                                        "code": 131051,
-                                        "title": "Message type unknown",
-                                        "message": "Message type unknown",
-                                        "error_data": {
-                                            "details": "Unsupported message received"
-                                        }
-                                    }
-                                ],
-                                "type": "errors",
-                                "history_context": {
-                                    "status": "pending"
-                                }
-                            },
-                            {
-                                "from": "5512xxx066",
+                                "from_user_id": "US.13491208655302741918",
+                                "from_parent_user_id": "US.ENT.506847293015824",
                                 "id": "wamid.HBgNNTUxMjkyMDAyMjA2NhUCABEYIDNCQUQ4RDZFNzFCM0JGRTk2NEQ2NDgyQkNGN0MwRkIwAA==",
                                 "timestamp": "1755754947",
                                 "errors": [
@@ -737,6 +722,8 @@ Webhook 分为三个历史阶段，其中第 0 天表示商家接入云端 API �
                                     "id": "wamid.HBgNNTUxMjkyMDAyMjA2NhUCABIYEjBCMEExMjExMDY1MzQ3NkM0MgA="
                                 },
                                 "from": "5512xxx066",
+                                "from_user_id": "US.13491208655302741918",
+                                "from_parent_user_id": "US.ENT.506847293015824",
                                 "id": "wamid.HBgNNTUxMjkyMDAyMjA2NhUCABEYFDNBNDAyRjg2MzE0ODQ0QTY5MDA5AA==",
                                 "timestamp": "1755748593",
                                 "type": "interactive",
@@ -755,6 +742,8 @@ Webhook 分为三个历史阶段，其中第 0 天表示商家接入云端 API �
                             },
                             {
                                 "from": "6287xxx678",
+                                "from_user_id": "US.13491208655302741918",
+                                "from_parent_user_id": "US.ENT.506847293015824",
                                 "id": "wamid.HBgNNjI4Nzg2ODU3MjY3OBUCABIYEjBCMEExMjExMDY1MzQ3NkM0MgA=",
                                 "timestamp": "1755748586",
                                 "errors": [
@@ -774,6 +763,8 @@ Webhook 分为三个历史阶段，其中第 0 天表示商家接入云端 API �
                             },
                             {
                                 "from": "5512xxx066",
+                                "from_user_id": "US.13491208655302741918",
+                                "from_parent_user_id": "US.ENT.506847293015824",
                                 "id": "wamid.HBgNNTUxMjkyMDAyMjA2NhUCABEYFDNBQkU4NERGN0EwQTBERTVEQzc5AA==",
                                 "timestamp": "1755748580",
                                 "text": {
@@ -792,84 +783,10 @@ Webhook 分为三个历史阶段，其中第 0 天表示商家接入云端 API �
                         "messages": [
                             {
                                 "from": "5512xxx065",
+                                "from_user_id": "US.13491208655302741918",
+                                "from_parent_user_id": "US.ENT.506847293015824",
                                 "id": "wamid.HBgNNTUxMjkyMDAyMjA2NRUCABIYEjM2MTkzQ0MzRDMwMUI1NTJCNAA=",
                                 "timestamp": "1752830864",
-                                "errors": [
-                                    {
-                                        "code": 131051,
-                                        "title": "Message type unknown",
-                                        "message": "Message type unknown",
-                                        "error_data": {
-                                            "details": "Unsupported message received"
-                                        }
-                                    }
-                                ],
-                                "type": "errors",
-                                "history_context": {
-                                    "status": "pending"
-                                }
-                            },
-                            {
-                                "from": "5512xxx065",
-                                "id": "wamid.HBgNNTUxMjkyMDAyMjA2NRUCABIYEjJDODMyRUU4QzhEMTZGNUZGOAA=",
-                                "timestamp": "1752830695",
-                                "errors": [
-                                    {
-                                        "code": 131051,
-                                        "title": "Message type unknown",
-                                        "message": "Message type unknown",
-                                        "error_data": {
-                                            "details": "Unsupported message received"
-                                        }
-                                    }
-                                ],
-                                "type": "errors",
-                                "history_context": {
-                                    "status": "pending"
-                                }
-                            },
-                            {
-                                "from": "5512xxx065",
-                                "id": "wamid.HBgNNTUxMjkyMDAyMjA2NRUCABIYEjlFQTlGNjY0OTg2OENGOEQyOQA=",
-                                "timestamp": "1752817953",
-                                "errors": [
-                                    {
-                                        "code": 131051,
-                                        "title": "Message type unknown",
-                                        "message": "Message type unknown",
-                                        "error_data": {
-                                            "details": "Unsupported message received"
-                                        }
-                                    }
-                                ],
-                                "type": "errors",
-                                "history_context": {
-                                    "status": "pending"
-                                }
-                            },
-                            {
-                                "from": "5512xxx065",
-                                "id": "wamid.HBgNNTUxMjkyMDAyMjA2NRUCABIYEjBCODVFMDZCMzJDNTYyOEM5QQA=",
-                                "timestamp": "1752810227",
-                                "errors": [
-                                    {
-                                        "code": 131051,
-                                        "title": "Message type unknown",
-                                        "message": "Message type unknown",
-                                        "error_data": {
-                                            "details": "Unsupported message received"
-                                        }
-                                    }
-                                ],
-                                "type": "errors",
-                                "history_context": {
-                                    "status": "pending"
-                                }
-                            },
-                            {
-                                "from": "551xxx65",
-                                "id": "wamid.HBgNNTUxMjkyMDAyMjA2NRUCABIYEkIzOUFBQTJBNEU4RjUyQUZCRAA=",
-                                "timestamp": "1752809288",
                                 "errors": [
                                     {
                                         "code": 131051,
@@ -905,6 +822,8 @@ Webhook 分为三个历史阶段，其中第 0 天表示商家接入云端 API �
                         "messages": [
                             {
                                 "from": "8523xxx59",
+                                "from_user_id": "US.13491208655302741918",
+                                "from_parent_user_id": "US.ENT.506847293015824",
                                 "id": "wamid.HBgLODUyMzg1MzM4NTkVAgASGBJBMEU5NDlBQkE1NTJENjZGRDQA",
                                 "timestamp": "1752719505",
                                 "errors": [
@@ -923,26 +842,9 @@ Webhook 分为三个历史阶段，其中第 0 天表示商家接入云端 API �
                                 }
                             },
                             {
-                                "from": "8523xxx59",
-                                "id": "wamid.HBgLODUyMzg1MzM4NTkVAgASGBI4NkFBODM3NDQzRDhDOEM0MjgA",
-                                "timestamp": "1752719505",
-                                "errors": [
-                                    {
-                                        "code": 131051,
-                                        "title": "Message type unknown",
-                                        "message": "Message type unknown",
-                                        "error_data": {
-                                            "details": "Unsupported message received"
-                                        }
-                                    }
-                                ],
-                                "type": "errors",
-                                "history_context": {
-                                    "status": "pending"
-                                }
-                            },
-                            {
                                 "from": "551xxx066",
+                                "from_user_id": "US.13491208655302741918",
+                                "from_parent_user_id": "US.ENT.506847293015824",
                                 "id": "wamid.HBgNNTUxMjkyMDAyMjA2NhUCABEYFDNBNTVEQ0RBOTMwNDI5REYyRDIyAA==",
                                 "timestamp": "1752719502",
                                 "text": {
@@ -1016,6 +918,8 @@ Webhook 分为三个历史阶段，其中第 0 天表示商家接入云端 API �
                         "messages": [
                             {
                                 "from": "xxx",
+                                "from_user_id": "US.13491208655302741918",
+                                "from_parent_user_id": "US.ENT.506847293015824",
                                 "id": "wamid.HBgLMTY0NjcwNDM1OTUVAgARGBIyNDlBOEI5QUQ4NDc0N0FCNjMA",
                                 "timestamp": "1739230955",
                                 "type": "text",
@@ -1028,6 +932,8 @@ Webhook 分为三个历史阶段，其中第 0 天表示商家接入云端 API �
                             },
                             {
                                 "from": "xxx",
+                                "from_user_id": "US.13491208655302741918",
+                                "from_parent_user_id": "US.ENT.506847293015824",
                                 "id": "wamid.QyNUEHBgLMTY0NjcwNDM1OTUVAgARGBI1Rj3NEYxMzAzMzQ5MkEA",
                                 "timestamp": "1739230970",
                                 "type": "media_placeholder",
@@ -1037,6 +943,8 @@ Webhook 分为三个历史阶段，其中第 0 天表示商家接入云端 API �
                             },
                             {
                                 "from": "xxx",
+                                "from_user_id": "US.13491208655302741918",
+                                "from_parent_user_id": "US.ENT.506847293015824",
                                 "id": "wamid.N0FCNjMAHBgLMTY0NjcwNDM1OTUVAgARGBIyNDlBOEI5QUQ4NDc0",
                                 "timestamp": "1739230970",
                                 "type": "text",
@@ -1054,6 +962,8 @@ Webhook 分为三个历史阶段，其中第 0 天表示商家接入云端 API �
                         "messages": [
                             {
                                 "from": "xxx",
+                                "from_user_id": "US.13491208655302741918",
+                                "from_parent_user_id": "US.ENT.506847293015824",
                                 "id": "wamid.BIyNDlBOEI5N0FCNjMAHBgLMTY0NjcwNDM1OTUVAgARGQUQ4NDc0",
                                 "timestamp": "1739230970",
                                 "type": "text",
@@ -1089,6 +999,8 @@ Webhook 分为三个历史阶段，其中第 0 天表示商家接入云端 API �
         "messages": [
             {
                 "from": "xxx",
+                "from_user_id": "US.13491208655302741918",
+                "from_parent_user_id": "US.ENT.506847293015824",
                 "id": "wamid.QyNUEHBgLMTY0NjcwNDM1OTUVAgARGBI1Rj3NEYxMzAzMzQ5MkEA",
                 "image": {
                     "caption": "Black Prince echeveria",
@@ -1155,42 +1067,92 @@ Webhook 分为三个历史阶段，其中第 0 天表示商家接入云端 API �
 
 
 
-#### Payload contents
+#### 响应参数
 
-| Placeholder              | Description                                                  | Example value                                                |
-| ------------------------ | ------------------------------------------------------------ | ------------------------------------------------------------ |
-| wabaId *String*          | 业务客户的 WhatsApp Business 业务账户编号。                  | `102290129340398`                                            |
-| business_phone *String*  | 业务客户的公司电话号码。                                     | `15550783881`                                                |
-| phone_number_id *String* | 业务客户的业务电话号码编号。                                 | `106540352242922`                                            |
-| id  *String*             | WhatsApp 消息编号。                                          | `wamid.HBgLMTY0NjcwNDM1OTUVAgARGBIyNDlBOEI5QUQ4NDc0N0FCNjMA` |
-| timestamp  *String*      | Unix 时间戳，表示 Webhook 触发的时间。                       | `1738796547`                                                 |
-| type *String*            | 消息类型，请注意，此占位符在以上语法中出现了两次，因为它同时被用作 `type` 属性值及其匹配属性名称的占位符。 | `text`                                                       |
-| content Object           | 描述消息内容的对象。此值根据消息类型和消息内容而有所不同。例如，如果商家发送不带说明的 image 消息，该对象将不包含 caption 属性。 | {"body":"Here's the info you requested! "} |
+| 参数名            | 类型                             | 说明                         |
+| ----------------- |--------------------------------|----------------------------|
+| field             | String                         | 事件固定值：`smb_message_echoes` |
+| value             | Object                         | 事件主体                       |
+| business_phone    | String                         | 业务客户公司电话号码                 |
+| messaging_product | String                         | 消息产品类型，固定值 `whatsapp`      |
+| metadata          | **Metadata Object**            | 号码元信息                      |
+| message_echoes    | array[**Message Echo Object**] | 商家设备侧消息镜像列表                |
+| contacts    | array[**Contact Object**]      | 联系人数据                      |
+| wabaId            | String                         | 业务客户 WABA ID               |
 
-``` json
+- Metadata Object参数：
+
+| 参数名               | 类型   | 说明                     |
+| -------------------- | ------ | ------------------------ |
+| display_phone_number | String | 展示的商家号码           |
+| phone_number_id      | String | 业务电话号码 ID          |
+
+- Message Echo Object参数：
+
+| 参数名         | 类型                    | 说明                                    |
+| -------------- | ----------------------- |---------------------------------------|
+| from           | String                  | 商家发送方号码                               |
+| to             | String                  | 接收方号码；匿名化场景可能缺失                       |
+| to_user_id             | String                  | 用户 BSUID                              |
+| to_parent_user_id             | String                  | 用户父 BSUID                             |
+| id             | String                  | WhatsApp 消息 ID                        |
+| timestamp      | String                  | Unix 时间戳                              |
+| type           | String                  | 消息类型，如 `text`、`interactive`、`image` 等 |
+| text/image/interactive | Object          | 与 `type` 对应的消息体                       |
+
+- Contact object参数：
+
+| 参数名         | 类型   | 说明                                                         |
+| -------------- | ------ | ------------------------------------------------------------ |
+| profile        | Object | 配置文件对象                                                 |
+| wa_id          | String | 接收方号码；匿名化场景可能缺失         |
+| user_id        | String | 用户 BSUID                                          |
+| parent_user_id | String | 用户父 BSUID   |
+
+- profile object参数：
+
+| 参数名   | 类型   | 说明                                                        |
+| -------- | ------ | ----------------------------------------------------------- |
+| name     | String | 值将设为 WhatsApp 用户的显示名。                            |
+| username | String | 如果用户已启用匿名化功能，将设置为 WhatsApp 用户的匿名账户。 |
+
+```json
 {
-    "field": "smb_message_echoes",
-    "value": {
-        "business_phone": "xxx",
-        "message_echoes": [
-            {
-                "from": "xxx",
-                "to": "8613xxx446",
-                "id": "wamid.HBgNODYxMzMyMDIzNzQ0NhUCABEYFDNBQ0Q5Qjg3OUZBQkZERTQ4NDIxAA==",
-                "timestamp": "1756977414",
-                "text": {
-                    "body": "Testing test"
-                },
-                "type": "text"
-            }
-        ],
-        "messaging_product": "whatsapp",
-        "metadata": {
-            "display_phone_number": "xxx",
-            "phone_number_id": "xxx"
+  "field": "smb_message_echoes",
+  "value": {
+    "business_phone": "xxx",
+    "message_echoes": [
+      {
+        "from": "xxx",
+        "to": "8613xxx446",
+        "to_user_id": "uUS.13491208655302741918",
+        "to_parent_user_id": "US.11815799212886844830",
+        "id": "wamid.HBgNODYxMzMyMDIzNzQ0NhUCABEYFDNBQ0Q5Qjg3OUZBQkZERTQ4NDIxAA==",
+        "timestamp": "1756977414",
+        "text": {
+          "body": "Testing test"
         },
-        "wabaId": "xxx"
-    }
+        "type": "text"
+      }
+    ],
+    "contacts": [
+      {
+        "profile": {
+          "name": "Jay",
+          "username": "@realsheenanelson"
+        },
+        "wa_id": "852xxxx705",
+        "user_id": "uUS.13491208655302741918",
+        "parent_user_id": "US.11815799212886844830"
+      }
+    ],
+    "messaging_product": "whatsapp",
+    "metadata": {
+      "display_phone_number": "xxx",
+      "phone_number_id": "xxx"
+    },
+    "wabaId": "xxx"
+  }
 }
 ```
 
