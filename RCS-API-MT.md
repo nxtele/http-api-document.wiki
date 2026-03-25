@@ -27,7 +27,7 @@
 | appkey | String | 是 | 客户应用标识 |
 | agentCode | String | 是 | RCS Agent 编码 |
 | phone | String | 是 | 接收方手机号 |
-| functionType | String | 是 | 消息类型，text：文本，text_interactive：文本交互，media：媒体，card：单卡片，carousel：；轮播卡片 |
+| functionType | String | 是 | 消息类型，text：文本，text_interactive：文本交互，media：媒体，card：单卡片，carousel：轮播卡片 |
 | webhook | String | 否 | 本次消息单独指定回调地址；不传则使用应用默认 webhook，最大 256 字符 |
 | text | [Text](#Text对象) | 否 | `functionType=text` 时必填，[请求示例](#text消息示例) |
 | textInteractive | [TextInteractive](#TextInteractive对象) | 否 | `functionType=text_interactive` 时必填，[请求示例](#textInteractive消息示例) |
