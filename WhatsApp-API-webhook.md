@@ -103,6 +103,9 @@ body参数：
   | name     | String | 值将设为 WhatsApp 用户的显示名。                             |
   | username | String | 如果用户已启用匿名化功能，将设置为 WhatsApp 用户的匿名账户。对于 `sent` 状态消息 Webhook 或用户未启用匿名化功能的情况，此属性将被完全省略。 |
 
+### 匿名化相关字段补充说明
+<img width="875" height="332" alt="image" src="https://github.com/user-attachments/assets/c73ac662-5893-420d-a998-5b26f02e238e" />
+
 ### 响应示例
 
 #### 消息已发送[现有版本]
@@ -1074,7 +1077,7 @@ body参数：
 | ------------- | ------ | ------------------------------------------------------------ |
 | name          | String | 固定为 flow                                                  |
 | body          | String | 消息提交后的文案                                             |
-| response_json | String | flow的json数据. The structure is either defined in flow JSON ([see Complete action](https://developers.facebook.com/micro_site/url/?click_from_context_menu=true&country=CN&destination=https%3A%2F%2Fdevelopers.facebook.com%2Fdocs%2Fwhatsapp%2Fflows%2Freference%2Fflowjson%23complete-Action&event_type=click&last_nav_impression_id=0Sl2ZXP81bq5UuN4n&max_percent_page_viewed=100&max_viewport_height_px=866&max_viewport_width_px=1710&orig_http_referrer=https%3A%2F%2Fdevelopers.facebook.com%2Fdocs%2Fwhatsapp%2Fflows%2Freference%2Fresponsemsgwebhook&orig_request_uri=https%3A%2F%2Fdevelopers.facebook.com%2Fajax%2Fdocs%2Fnav%2F%3Fpath1%3Dwhatsapp%26path2%3Dflows%26path3%3Dreference%26path4%3Dresponsemsgwebhook&region=apac&scrolled=true&session_id=1sgjDqpSlEsseY0dC&site=developers)) or, if flow is using an endpoint, controlled by endpoint (see Final Response Payload in [Data Exchange Request](https://developers.facebook.com/micro_site/url/?click_from_context_menu=true&country=CN&destination=https%3A%2F%2Fdevelopers.facebook.com%2Fdocs%2Fwhatsapp%2Fflows%2Fguides%2Fimplementingyourflowendpoint%23data_exchange_request&event_type=click&last_nav_impression_id=0Sl2ZXP81bq5UuN4n&max_percent_page_viewed=100&max_viewport_height_px=866&max_viewport_width_px=1710&orig_http_referrer=https%3A%2F%2Fdevelopers.facebook.com%2Fdocs%2Fwhatsapp%2Fflows%2Freference%2Fresponsemsgwebhook&orig_request_uri=https%3A%2F%2Fdevelopers.facebook.com%2Fajax%2Fdocs%2Fnav%2F%3Fpath1%3Dwhatsapp%26path2%3Dflows%26path3%3Dreference%26path4%3Dresponsemsgwebhook&region=apac&scrolled=true&session_id=1sgjDqpSlEsseY0dC&site=developers)) |
+| response_json | String | flow的json数据. The structure is either defined in flow JSON ([see Complete action]|
 
 
 - call_permission_reply object参数：
@@ -1176,6 +1179,9 @@ body参数：
 | emoji           | String | 是   | -      | 表情 例如:"❤️"                                                |
 
 ***
+
+### 匿名化相关字段补充说明
+<img width="882" height="344" alt="image" src="https://github.com/user-attachments/assets/535df896-f61f-4fdb-ae31-8f9571393c6a" />
 
 ### 响应示例
 
