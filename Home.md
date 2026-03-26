@@ -171,7 +171,7 @@ Zalo ZNS
 * [余额查询](https://github.com/nxtele/http-api-document/wiki/Common-getbalance)
 * [余额查询-旧版本](https://github.com/nxtele/http-api-document/wiki/余额查询)
 
-NXLINK(HKH)
+NXLINK(HKG)
 * [发送WhatsApp消息](https://github.com/nxtele/http-api-document/wiki/SAAS-WhatsApp-API-send)
 * [webhook](https://github.com/nxtele/http-api-document/wiki/SAAS-WhatsApp-API-webhook)
 * [发送Viber消息](https://github.com/nxtele/http-api-document/wiki/SAAS-Viber-API-send)
