@@ -238,8 +238,12 @@ NXLINK(CHL)
 <!--* [呼叫状态回调推送接口(V1.0)](https://github.com/nxtele/http-api-document/wiki/呼叫状态回调推送接口(V1.0))-->
 
 AI Agent
+* [查询AI Agent列表](https://github.com/nxtele/http-api-document/wiki/NXLINK-AI-listFlow)
+* [查询呼叫路由列表](https://github.com/nxtele/http-api-document/wiki/NXLINK-AI-listRoute)
+* [创建外呼任务](https://github.com/nxtele/http-api-document/wiki/NXLINK-AI-taskCreate)
 * [查询外呼任务列表](https://github.com/nxtele/http-api-document/wiki/NXLINK-AI-taskList)
 * [查询外呼记录](https://github.com/nxtele/http-api-document/wiki/NXLINK-AI-callList)
 * [删除号码名单](https://github.com/nxtele/http-api-document/wiki/NXLINK-AI-deleteOrder)
 * [任务追加号码](https://github.com/nxtele/http-api-document/wiki/NXLINK-AI-callAppend)
+* [任务状态回调](https://github.com/nxtele/http-api-document/wiki/NXLINK-AI-taskCallback)
 * [通话记录回调](https://github.com/nxtele/http-api-document/wiki/NXLINK-AI-callback)

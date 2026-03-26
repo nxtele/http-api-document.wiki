@@ -1,6 +1,6 @@
 通话记录回调
 
-- URL：nxlink中在管理菜单中填写的ai agent通话记录回调地址
+- URL：优先回调到API创建任务或追加名单时传入的 `callCallbackUrl`；如果未传，则回调到nxlink管理菜单中配置的ai agent通话记录回调地址；如果页面也未配置，则不回调
 - 接口描述：接收通话记录的回调通知
 - 请求方式：POST
 - Content-Type：application/json
@@ -23,8 +23,10 @@
 Body参数
 参数名 | 类型 | 说明
 -- | -- | --
-taskId | String | 任务id
+taskId | String | 任务id，服务系统内部任务id
+userTaskId | String | 调用方任务id
 contactId| String | 名单id
+other | String | 创建任务或追加名单时传入的名单透传字段
 autoFlowId | Long | 机器人id
 orderHead | Integer | 标识，首通的标识，0:no,1:yes
 orderTail | Integer | 标识，最后一通的标识,0:no,1:yes
@@ -61,6 +63,10 @@ sipCode | String | sip code
 hangupReason | String | 挂断原因
 attributes | Array | 变量信息
 autoFlowName | String | ai agent 名称
+
+### 说明
+
+1. `taskId` 为服务系统内部任务id，`userTaskId` 为调用方任务id。
 
 
 ### 通话状态(callStatus)详细说明
@@ -124,7 +130,9 @@ autoFlowName | String | ai agent 名称
 ```json
           {
                 "taskId": "972e65ad-bfa5-4f35-845f-1867009b2c34",
+                "userTaskId": "EXT-TASK-202603250001",
                 "contactId": "fde45ccd-9902-43a4-8e2e-ca4dba5a93e0",
+                "other": "contact-ext-001",
                 "autoFlowId": 207,
                 "orderHead": 1,
                 "orderTail": 1,
@@ -194,10 +202,6 @@ autoFlowName | String | ai agent 名称
 
 
 ```
-
-
-
-
 
 
 
