@@ -2,7 +2,7 @@
 
 通过API发起Viber号码消息发送服务
 
-- URL：`https://api.nxcloud.com/saas/viber/send`
+- URL：`https://api-hk.nxlink.ai/saas/viber/send`
 - Method：`POST`
 - Content-Type：`application/json`
 - 需要鉴权：`是`

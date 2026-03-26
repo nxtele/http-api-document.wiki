@@ -2,7 +2,7 @@
 
 通过API发起line号码消息发送服务
 
-- URL：`https://api.nxcloud.com/saas/line/send`
+- URL：`https://api-hk.nxlink.ai/saas/line/send`
 - Method：`POST`
 - Content-Type：`application/json`
 - 需要鉴权：`是`

@@ -1,6 +1,6 @@
 # 发送消息
 通过API发起WhatsApp号码消息发送服务
-- URL：`https://api.nxcloud.com/saas/wa/send`
+- URL：`https://api-hk.nxlink.ai/saas/wa/send`
 - Method：`POST`
 - Content-Type：`application/json`
 - 需要鉴权：`是`

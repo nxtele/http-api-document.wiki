@@ -1,6 +1,6 @@
 # 查询客户字段
 查询客户字段
-- URL：`https://api.nxcloud.com/saas/cdp/openapi/customers/fields`
+- URL：`https://api-hk.nxlink.ai/saas/cdp/openapi/customers/fields`
 - Method：`get`
 - Content-Type：`application/json`
 - 需要鉴权：`是`
