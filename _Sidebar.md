@@ -194,7 +194,7 @@ PNS
 * [webhook](https://github.com/nxtele/http-api-document/wiki/PNS-BIND-WEBHOOK)
 
 
-NXLINK(HKH)
+NXLINK(HKG)
 * [发送WhatsApp消息](https://github.com/nxtele/http-api-document/wiki/SAAS-WhatsApp-API-send)
 * [webhook](https://github.com/nxtele/http-api-document/wiki/SAAS-WhatsApp-API-webhook)
 * [发送Viber消息](https://github.com/nxtele/http-api-document/wiki/SAAS-Viber-API-send)
