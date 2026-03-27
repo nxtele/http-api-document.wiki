@@ -1178,6 +1178,16 @@ body参数：
 | message_id      | String | 是   | -      | 消息回复id,例如:wamid.HBgNODYxMzE2MzczMTQ2NxUCABIYEkVCQkE4NjdGRUE5RDgyQzg0RAA= |
 | emoji           | String | 是   | -      | 表情 例如:"❤️"                                                |
 
+14. system
+| 参数名        | 类型   | 说明                                                         |
+| ------------- | ------ | ------------------------------------------------------------ |
+| body    | String | 如果用户更改了其业务电话号码，将设置为 User <WHATSAPP_USER_PROFILE_NAME> changed from <OLD_BSUID> to <NEW_BSUID> |
+| wa_id   | String | 用户的电话号码【用户采用匿名化后，该字段可能没有值】                                          |
+| user_id      | String | 将设置为 WhatsApp 用户的 BSUID。                                       |
+| parent_user_id          | String | 如果您已启用父级 BSUID，此属性会被设为用户的父级BSUID。否则，该属性会被完全省略                                            |
+| type    | String | 如果 WhatsApp 用户更改了其电话号码，此属性将设为 user_changed_user_id。                       |
+
+
 ***
 
 ### 匿名化相关字段补充说明
