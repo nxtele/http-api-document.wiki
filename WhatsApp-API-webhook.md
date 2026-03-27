@@ -896,7 +896,7 @@ body参数：
 | from_parent_user_id | String | 如果您已启用父级 BSUID，则设为用户的父级 BSUID。否则，这会被省略。 |
 | id                  | String | 消息标识，此 ID 可用于将消息标记为已读                       |
 | timestamp           | String | 消息接收时间戳                                               |
-| type                | String | 支持接收的消息类型<br>1. text 文本<br>2. image  图片<br>3. video  视频<br>4. voice  语音<br>5. audio  音频<br>6. document  文件<br>7. location 位置<br>8. sticker 贴图表情<br> 9. interactive 互动消息<br> 10. order 下单消息<br>11. referral 被广告引流来的客户消息<br>12. reaction 心情消息 <br>13. button 按钮|
+| type                | String | 支持接收的消息类型<br>1. text 文本<br>2. image  图片<br>3. video  视频<br>4. voice  语音<br>5. audio  音频<br>6. document  文件<br>7. location 位置<br>8. sticker 贴图表情<br> 9. interactive 互动消息<br> 10. order 下单消息<br>11. referral 被广告引流来的客户消息<br>12. reaction 心情消息 <br>13. button 按钮 <br> 14. 引用context  15. system 系统消息|
 | context             | Object | 仅在用户回复或与您的消息之一互动时存在                       |
 | cost                | Object | 费用信息                                                     |
 
