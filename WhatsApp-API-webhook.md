@@ -1184,7 +1184,7 @@ body参数：
 | ------------- | ------ | ------------------------------------------------------------ |
 | body    | String | 如果用户更改了其业务电话号码，将设置为 User <WHATSAPP_USER_PROFILE_NAME> changed from <OLD_BSUID> to <NEW_BSUID> |
 | wa_id   | String | 用户的电话号码【用户采用匿名化后，该字段可能没有值】                                          |
-| user_id      | String | 将设置为 WhatsApp 用户的 BSUID。                                       |
+| user_id      | String | 将设置为用户的新 BSUID。                                      |
 | parent_user_id   | String | 如果您已启用父级 BSUID，此属性会被设为用户的父级BSUID。否则，该属性会被完全省略  |
 | type    | String | 如果 WhatsApp 用户更改了其电话号码，此属性将设为 user_changed_user_id。        |
 
