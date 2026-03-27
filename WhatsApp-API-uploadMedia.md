@@ -1,5 +1,6 @@
 # 上传媒体文件
 通过API上传本地媒体文件到WhatsApp
+通过此端点发送的所有影音内容文件均会被加密处理，并会保留 30 天，除非提前删除文件。
 - URL：`https://api2.nxcloud.com/api/wa/uploadMedia`
 - Method：`POST`
 - Content-Type：`multipart/form-data`
