@@ -2125,6 +2125,44 @@ body参数：
     "wabaId": "xxx"
 }
 ```
+### 系统消息   如果用户更改了其业务电话号码，则将触发系统消息回执
+```json
+{
+    "app_id": "224",
+    "business_phone": "xxx",
+    "channel": 2,
+    "merchant_phone": "xxx",
+    "messages": [
+        {
+            "cost": {
+                "cdr_type": 1,
+                "currency": "USD",
+                "direction": 2,
+                "foreign_price": 0,
+                "message_id": "wamid.HBgLMTY1MDM4Nzk0MzkVAgASGBQzQUFERjg0NDEzNDdFODU3MUMxMAA=",
+                "price": 0
+            },
+            "from": "xxx",
+            "id": "wamid.HBgLMTY1MDM4Nzk0MzkVAgASGBQzQUFERjg0NDEzNDdFODU3MUMxMAA=",
+            "system": {
+                "body": "User Ooops changed from US.34534546553065465 to  US.13491208655302741918",
+                "parent_user_id": "US.ENT.13491208342343918",
+                "type": "user_changed_user_id",
+                "user_id": "US.13491208655302741918",
+                "wa_id": "xxx"
+            },
+            "timestamp": "1750030073",
+            "type": "system"
+        }
+    ],
+    "messaging_product": "whatsapp",
+    "metadata": {
+        "display_phone_number": "xxx",
+        "phone_number_id": "xxx"
+    },
+    "wabaId": "xxx"
+}
+```
 
 ## 号码质量更新
 
