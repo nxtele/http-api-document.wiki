@@ -1158,7 +1158,7 @@ Webhook 分为三个历史阶段，其中第 0 天表示商家接入云端 API �
 
 
 
-### delivered
+### 商户号app消息 >> 用户送达回执delivered 结构含义请参数状态回执webhook
 
 ```json
 {
@@ -1186,7 +1186,7 @@ Webhook 分为三个历史阶段，其中第 0 天表示商家接入云端 API �
 
 
 
-### read
+### 商户号app消息 >> 用户已读回执read  结构含义请参数状态回执webhook
 
 ```json
 {
