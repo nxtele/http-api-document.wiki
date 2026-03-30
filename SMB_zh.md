@@ -1158,7 +1158,7 @@ Webhook 分为三个历史阶段，其中第 0 天表示商家接入云端 API �
 
 
 
-### 商户号app消息 >> 用户送达回执delivered 结构含义请参数状态回执webhook
+### 商户号app消息>>用户 送达回执delivered 结构含义请参数状态回执webhook
 
 ```json
 {
@@ -1176,6 +1176,8 @@ Webhook 分为三个历史阶段，其中第 0 天表示商家接入云端 API �
             "id": "wamid.HBgNODYxMzMyMDIzNzQ0NhUCABEYFDNBQ0Q5Qjg3OUZBQkZERTQ4NDIxAA==",
             "meta_message_id": "wamid.HBgNODYxMzMyMDIzNzQ0NhUCABEYFDNBQ0Q5Qjg3OUZBQkZERTQ4NDIxAA==",
             "recipient_id": "8613xxx446",
+            "recipient_user_id": "US.13491208655302741918",
+            "parent_recipient_user_id": "US.ENT.506847293015824",
             "status": "delivered",
             "timestamp": "1756977415"
         }
@@ -1186,7 +1188,7 @@ Webhook 分为三个历史阶段，其中第 0 天表示商家接入云端 API �
 
 
 
-### 商户号app消息 >> 用户已读回执read  结构含义请参数状态回执webhook
+### 商户号app消息>>用户 已读回执read  结构含义请参数状态回执webhook
 
 ```json
 {
@@ -1204,6 +1206,8 @@ Webhook 分为三个历史阶段，其中第 0 天表示商家接入云端 API �
             "id": "wamid.HBgNODYxMzMyMDIzNzQ0NhUCABEYFDNBQ0Q5Qjg3OUZBQkZERTQ4NDIxAA==",
             "meta_message_id": "wamid.HBgNODYxMzMyMDIzNzQ0NhUCABEYFDNBQ0Q5Qjg3OUZBQkZERTQ4NDIxAA==",
             "recipient_id": "861xxx446",
+            "recipient_user_id": "US.13491208655302741918",
+            "parent_recipient_user_id": "US.ENT.506847293015824",
             "status": "read",
             "timestamp": "1756978757"
         }
