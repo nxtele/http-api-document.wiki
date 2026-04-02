@@ -45,7 +45,7 @@
 | 参数名     | 类型            | 必选 | 示例值        | 说明                                                         |
 | ---------- | --------------- | ---- | ------------- | ------------------------------------------------------------ |
 | appkey     | String          | 是   | pem28kje      | 应用 appkey，用于确定客户应用及供应商 service_id             |
-| category   | String          | 是   | Transactional | 模板类型：`Otp`（验证码）/ `Transactional`（事务性）         |
+| category   | String          | 是   | Transactional | 模板类型：`OTP`（验证码）/ `Transactional`（事务性）         |
 | params     | Array\<Object\> | 是   | 见下方        | 动态参数列表，静态模板（无变量）传空数组 `[]`，最多 5 个     |
 | locales    | Array\<Object\> | 是   | 见下方        | 语言与模板内容，当前仅支持 1 条                              |
 | varExample | Array\<Object\> | 是   | 见下方        | 变量示例列表，与 `params` 一一对应，静态模板传空数组 `[]`，最多 5 个 |
@@ -105,7 +105,7 @@
 ```json
 {
     "appkey": "rBzPWOjN",
-    "category": "Transactional",
+    "category": "OTP",
     "params": [
         {
             "name": "user_name",
@@ -157,7 +157,7 @@
 | 参数名     | 类型            | 说明                                                         |
 | ---------- | --------------- | ------------------------------------------------------------ |
 | templateId | String          | 模板唯一 ID，后续查询 / 删除 / 消息下发时使用                |
-| category   | String          | 模板类型：`Otp` / `Transactional`                            |
+| category   | String          | 模板类型：`OTP` / `Transactional`                            |
 | status     | String          | 模板状态：`PENDING`（审核中）/ `APPROVED`（通过）/ `DECLINED`（拒绝） |
 | params     | Array\<Object\> | 动态参数列表（`name`、`type`）                               |
 | locales    | Array\<Object\> | 语言与模板内容列表（`lang`、`template`）                     |
