@@ -244,25 +244,6 @@ NXLINK(CHL)
 * [查询聊天记录接口](https://github.com/nxtele/http-api-document/wiki/CHL-openapi‐chat‐records)
 * [查询客户列表](https://github.com/nxtele/http-api-document/wiki/CHL-SAAS-saas_plat-openapi-customer_query)
 
-
-坐席（旧版）
-* [NXphone PC 使用说明](https://github.com/nxtele/http-api-document/wiki/NXPhone话机使用说明)
-* [NXphone Android 使用说明](https://github.com/nxtele/http-api-document/wiki/Nxphone-Android)
-* [NXphone Android SDK 接入文档](https://github.com/nxtele/http-api-document/wiki/NXphone-Android-SDK功能说明文档)
-* [呼叫挂断原因解释](https://github.com/nxtele/http-api-document/wiki/呼叫挂断原因解释)
-* [话单CDR查询接口](https://github.com/nxtele/http-api-document/wiki/话单CDR查询接口)
-* [话单CDR回调接口说明(V1.0)](https://github.com/nxtele/http-api-document/wiki/话单CDR回调接口说明(V1.0))
-* [坐席API调用接口说明(V1.0)](https://github.com/nxtele/http-api-document/wiki/坐席API调用接口说明(V1.0))
-* [根据orderid查询话单CDR接口](https://github.com/nxtele/http-api-document/wiki/根据orderid查询话单CDR接口)
-* [坐席系统sip链接调用方式(推荐)](https://github.com/nxtele/http-api-document/wiki/坐席系统sip链接调用方式(推荐))
-* [号码脱敏处理](https://github.com/nxtele/http-api-document/wiki/号码脱敏处理)
-* [修改话机密码接口](https://github.com/nxtele/http-api-document/wiki/修改话机密码接口)
-* [查询审批单](https://github.com/nxtele/http-api-document/wiki/查询审批单)
-* [查询话机](https://github.com/nxtele/http-api-document/wiki/查询话机)
-* [WebRTC SDK使用说明](https://github.com/nxtele/http-api-document/wiki/WebCall-SDK-webrtc)
-<!--* [呼叫状态回调推送接口(V1.0)](https://github.com/nxtele/http-api-document/wiki/呼叫状态回调推送接口(V1.0))-->
-
-
 AI Agent
 * [查询AI Agent列表](https://github.com/nxtele/http-api-document/wiki/NXLINK-AI-listFlow)
 * [查询呼叫路由列表](https://github.com/nxtele/http-api-document/wiki/NXLINK-AI-listRoute)
