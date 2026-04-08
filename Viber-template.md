@@ -4,7 +4,7 @@
 
 ## 功能
 
-此 API 包含 3个接口：
+此 API 包含 4个接口：
 
 ```
 // Create template
@@ -15,6 +15,9 @@
 
 // Delete template
 /api/viber/template/delete
+
+// Get template language
+/api/viber/template/getLangList
 ```
 
 ## 鉴权机制
@@ -366,8 +369,181 @@
 
 ---
 
+## 4. 获取消息模板语言列表
 
+- **URL**：`https://api2.nxcloud.com/api/viber/template/getLangList`
+- **action**：`templateLang`
 
+### 请求参数
+
+{}
+
+### 请求示例
+
+```json
+{
+   
+}
+```
+
+### 响应参数
+
+| 参数名  | 类型    | 说明                              |
+| ------- | ------- | --------------------------------- |
+| code    | Integer | code=0 删除成功 其他值则失败      |
+| message | String  | Success/具体失败原因 |
+| data    | Object  |                                   |
+
+- data Object
+
+| 参数名  | 类型    | 说明                              |
+| ------- | ------- | --------------------------------- |
+| name    | String | 语言全称      |
+| lang | String  | 语言简称，创建模板和模板消息下发 使用该值 |
+
+### 响应示例
+
+```json
+{
+    "code": 0,
+    "message": "Success",
+    "data": [
+        {
+            "name": "English",
+            "lang": "en"
+        },
+        {
+            "name": "Arabic",
+            "lang": "ar"
+        },
+        {
+            "name": "Bulgarian",
+            "lang": "bg"
+        },
+        {
+            "name": "Croatian",
+            "lang": "hr"
+        },
+        {
+            "name": "Czech",
+            "lang": "cs"
+        },
+        {
+            "name": "Danish",
+            "lang": "da"
+        },
+        {
+            "name": "German",
+            "lang": "de"
+        },
+        {
+            "name": "Greek",
+            "lang": "el"
+        },
+        {
+            "name": "Spanish",
+            "lang": "es"
+        },
+        {
+            "name": "Finnish",
+            "lang": "fi"
+        },
+        {
+            "name": "French",
+            "lang": "fr"
+        },
+        {
+            "name": "Hebrew",
+            "lang": "he"
+        },
+        {
+            "name": "Burmese",
+            "lang": "my"
+        },
+        {
+            "name": "Hungarian",
+            "lang": "hu"
+        },
+        {
+            "name": "Indonesian",
+            "lang": "id"
+        },
+        {
+            "name": "Italian",
+            "lang": "it"
+        },
+        {
+            "name": "Norwegian",
+            "lang": "nb"
+        },
+        {
+            "name": "Dutch",
+            "lang": "nl"
+        },
+        {
+            "name": "Polish",
+            "lang": "pl"
+        },
+        {
+            "name": "Portuguese(Portugal)",
+            "lang": "pt"
+        },
+        {
+            "name": "Portuguese (Brazil)",
+            "lang": "br"
+        },
+        {
+            "name": "Romanian",
+            "lang": "ro"
+        },
+        {
+            "name": "Russian",
+            "lang": "ru"
+        },
+        {
+            "name": "Slovak",
+            "lang": "sk"
+        },
+        {
+            "name": "Serbian",
+            "lang": "sr"
+        },
+        {
+            "name": "Swedish",
+            "lang": "sv"
+        },
+        {
+            "name": "Thai",
+            "lang": "th"
+        },
+        {
+            "name": "Turkish",
+            "lang": "tr"
+        },
+        {
+            "name": "Ukrainian",
+            "lang": "uk"
+        },
+        {
+            "name": "Vietnamese",
+            "lang": "vi"
+        },
+        {
+            "name": "Persian",
+            "lang": "fa"
+        },
+        {
+            "name": "Belarusian",
+            "lang": "be"
+        },
+        {
+            "name": "Japanese",
+            "lang": "ja"
+        }
+    ],
+    "traceId": "9b626ba9de6045fcb47376e0ee9fa8d4"
+}
+```
 ## 响应码说明
 
 | code       | message                                             | 解决办法                                        |
