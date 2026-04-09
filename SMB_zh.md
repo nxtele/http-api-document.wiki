@@ -989,7 +989,13 @@ Webhook 分为三个历史阶段，其中第 0 天表示商家接入云端 API �
 }
 ```
 
-以下 Webhook 示例描述了媒体消息的内容。
+以下 Webhook 示例描述了媒体消息的内容(用户发送给商家)。
+用于区分消息方向：
+
+| 字段             | 方向                | 说明                                |
+| ---------------- | ------------------- | ----------------------------------- |
+| messages[]       | 入站（用户 → 商家） | 用户发送给商家的消息                |
+| message_echoes[] | 出站（商家 → 用户） | 商家通过 WA Business App 发送的消息 |
 
 ```json
 {
@@ -1021,7 +1027,35 @@ Webhook 分为三个历史阶段，其中第 0 天表示商家接入云端 API �
     }
 }
 ```
-
+以下 Webhook 示例描述了媒体消息的内容(商家发送给用户)。
+```json
+{
+    "field": "history",
+    "value": {
+        "business_phone": "xxx",
+        "message_echoes": [
+            {
+                "from": "xxx",
+                "to": "xxx",
+                "id": "wamid.HBgNODYxODk1NTQxMDc4NBUCABEYIEE1NzE3NTA2QTc1NTlFMTBCQUFDNDU3NThFRUU3QzQ5AA==",
+                "timestamp": "1775134736",
+                "type": "image",
+                "image": {
+                    "mime_type": "image/jpeg",
+                    "sha256": "KGwn+TefxWcXlTzpvwAFZSKs0SBnUVabAhSw5H9Z4ao=",
+                    "id": "1432671975257295"
+                }
+            }
+        ],
+        "messaging_product": "whatsapp",
+        "metadata": {
+            "display_phone_number": "xxx",
+            "phone_number_id": "xxx"
+        },
+        "wabaId": "xxx"
+    }
+}
+```
 
 
 #### 聊天记录共享已被拒绝
@@ -1215,6 +1249,21 @@ Webhook 分为三个历史阶段，其中第 0 天表示商家接入云端 API �
     "wabaId": "xxx"
 }
 ```
+### 附加说明：错误码 131051
+
+如果在历史同步过程中遇到错误码 131051，这是预期行为，表示历史同步 payload 中存在不支持的消息类型。
+
+**建议：**
+
+- 对该错误进行容错处理（记录日志并跳过），而不是作为失败处理。
+
+### 总结建议
+
+- **基于 wamid 去重**：在所有 webhook payload 中使用 wamid 作为唯一标识。
+- **不要依赖 webhook 顺序**：使用时间戳排序。
+- **媒体匹配**：通过 wamid 关联媒体与消息。
+- **联系人幂等处理**：使用手机号去重。
+- **处理 131051 错误**：记录并跳过不支持的消息类型。
 
 ### Sequence Diagram
 
