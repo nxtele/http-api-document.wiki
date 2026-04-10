@@ -989,8 +989,6 @@ Webhook 分为三个历史阶段，其中第 0 天表示商家接入云端 API �
 }
 ```
 
-以下 Webhook 示例描述了媒体消息的内容(用户发送给商家)。
-
 用于区分消息方向：
 
 | 字段             | 方向                | 说明                                |
@@ -998,6 +996,109 @@ Webhook 分为三个历史阶段，其中第 0 天表示商家接入云端 API �
 | messages[]       | 入站（用户 → 商家） | 用户发送给商家的消息                |
 | message_echoes[] | 出站（商家 → 用户） | 商家通过 WA Business App 发送的消息 |
 
+以下 Webhook 示例描述了messages[]和message_echoes[] 共存情况 。
+```json
+{
+    "field": "history",
+    "value": {
+        "business_phone": "15557522905",
+        "history": [
+            {
+                "metadata": {
+                    "phase": 0,
+                    "chunk_order": 1,
+                    "progress": 55
+                },
+                "threads": [
+                    {
+                        "id": "16505551234",
+                        "messages": [
+                            {
+                                "from": "xxx",
+                                "from_user_id": "US.13491208655302741918",
+                                "from_parent_user_id": "US.ENT.506847293015824",
+                                "id": "wamid.HBgLMTY0NjcwNDM1OTUVAgARGBIyNDlBOEI5QUQ4NDc0N0FCNjMA",
+                                "timestamp": "1739230955",
+                                "type": "text",
+                                "text": {
+                                    "body": "Here's the info you requested!"
+                                },
+                                "history_context": {
+                                    "status": "READ"
+                                }
+                            },
+                            {
+                                "from": "xxx",
+                                "from_user_id": "US.13491208655302741918",
+                                "from_parent_user_id": "US.ENT.506847293015824",
+                                "id": "wamid.QyNUEHBgLMTY0NjcwNDM1OTUVAgARGBI1Rj3NEYxMzAzMzQ5MkEA",
+                                "timestamp": "1739230970",
+                                "type": "media_placeholder",
+                                "history_context": {
+                                    "status": "PLAYED"
+                                }
+                            },
+                            {
+                                "from": "xxx",
+                                "from_user_id": "US.13491208655302741918",
+                                "from_parent_user_id": "US.ENT.506847293015824",
+                                "id": "wamid.N0FCNjMAHBgLMTY0NjcwNDM1OTUVAgARGBIyNDlBOEI5QUQ4NDc0",
+                                "timestamp": "1739230970",
+                                "type": "text",
+                                "text": {
+                                    "body": "Thanks!"
+                                },
+                                "history_context": {
+                                    "status": "READ"
+                                }
+                            }
+                        ],
+                        "message_echoes": [
+                            {
+                                "from": "xxx",
+                                "to": "xxx",
+                                "id": "wamid.HBgNODYxODk1NTQxMDc4NBUCABEYIEE1NzE3NTA2QTc1NTlFMTBCQUFDNDU3NThFRUU3QzQ5AA==",
+                                "timestamp": "1775134736",
+                                "type": "text",
+                                "text": {
+                                    "body": "Here's the info you requested!"
+                                }
+                            }
+                        ]
+                    },
+                    {
+                        "id": "12125557890",
+                        "messages": [
+                            {
+                                "from": "xxx",
+                                "from_user_id": "US.13491208655302741918",
+                                "from_parent_user_id": "US.ENT.506847293015824",
+                                "id": "wamid.BIyNDlBOEI5N0FCNjMAHBgLMTY0NjcwNDM1OTUVAgARGQUQ4NDc0",
+                                "timestamp": "1739230970",
+                                "type": "text",
+                                "text": {
+                                    "body": "Thanks for your order! As a thank you, use code THANKS30 to get 30% of your next order."
+                                },
+                                "history_context": {
+                                    "status": "DELIVERED"
+                                }
+                            }
+                        ]
+                    }
+                ]
+            }
+        ],
+        "messaging_product": "whatsapp",
+        "metadata": {
+            "display_phone_number": "xxx",
+            "phone_number_id": "xxx"
+        },
+        "wabaId": "xxx"
+    }
+}
+```
+
+以下 Webhook 示例描述了媒体消息的内容(用户发送给商家)。
 ```json
 {
     "field": "history",
@@ -1265,6 +1366,55 @@ Webhook 分为三个历史阶段，其中第 0 天表示商家接入云端 API �
 - **媒体匹配**：通过 wamid 关联媒体与消息。
 - **联系人幂等处理**：使用手机号去重。
 - **处理 131051 错误**：记录并跳过不支持的消息类型。
+
+
+## 问题和解答
+### 1. history webhook 中 messages[] 和 message_echoes[] 是否可能同时出现
+
+**答案：可以同时出现。**
+
+两者的区别基于**消息方向（direction）**，而不是是否为多媒体内容。
+
+**定义：**
+
+* `messages[]`：入站消息（消费者 → 商家）
+* `message_echoes[]`：出站消息（商家 → 消费者，通过 WhatsApp Business App 发送）
+
+**关键点：**
+
+* 无论是多媒体还是非多媒体，任意 history webhook payload 中都可能同时包含这两个字段。
+* 如果会话中既有入站消息也有出站消息，同一个 history chunk 中可能同时包含 `messages[]` 和 `message_echoes[]`。
+* 多媒体消息在这两个字段中都会以 `media_placeholder` 的形式出现，真实媒体内容会通过独立的 media webhook 发送。
+
+**建议：**
+
+* 在解析 history webhook 时，同时处理 `messages[]` 和 `message_echoes[]`。
+* 通过字段名称判断消息方向。
+* 使用 `wamid` 将 `media_placeholder` 与后续媒体 webhook 进行关联。
+
+---
+
+### 2. smb_message_echoes、history、smb_app_state_sync 的推送顺序
+
+**没有保证的推送顺序。**
+
+**关键点：**
+
+* `smb_message_echoes`、`history`、`smb_app_state_sync` 三类 webhook 是独立处理和投递的。
+* 不同 webhook 类型之间的到达顺序是**非确定性的**。
+* 在 history webhook 内部，可以通过以下字段还原顺序：
+
+  * `phase`（阶段）
+  * `chunk_order`（分片顺序）
+
+**建议：**
+
+* 使用 `timestamp` 和 `wamid` 进行全局时间排序。
+* 在 history 内部使用 `phase` + `chunk_order` 重建顺序。
+
+---
+
+
 
 ### Sequence Diagram
 
