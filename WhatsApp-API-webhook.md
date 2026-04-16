@@ -108,53 +108,6 @@ body参数：
 
 ### 响应示例
 
-#### 消息已发送[现有版本]
-
-```json
-{
-    "app_id": "48",
-    "business_phone": "xxx",
-    "channel": 2,
-    "merchant_phone": "xxx",
-    "messaging_product": "whatsapp",
-    "metadata": {
-        "display_phone_number": "xxx",
-        "phone_number_id": "xxx"
-    },
-    "statuses": [
-        {
-            "conversation": {
-                "expiration_timestamp": "1750644366",
-                "id": "f9df70c0f6ec5413e57ff99d51792e41",
-                "origin": {
-                    "type": "marketing"
-                }
-            },
-            "costs": [
-                {
-                    "cdr_type": 4,
-                    "currency": "CNY",
-                    "direction": 1,
-                    "foreign_price": 11,
-                    "message_id": "wamid.HBgNODYxMzMyMDIzNzQ0NhUCABEYEjA2RDk1OThCMkJGQ0FFRDJERQA="
-                }
-            ],
-            "id": "wamid.b6caa84cad3c401090640edf0eff7fa3",
-            "meta_message_id": "wamid.HBgNODYxMzMyMDIzNzQ0NhUCABEYEjA2RDk1OThCMkJGQ0FFRDJERQA=",
-            "pricing": {
-                "billable": true,
-                "category": "marketing",
-                "pricing_model": "PMP",
-                "type": "regular"
-            },
-            "recipient_id": "xxx",
-            "status": "sent",
-            "timestamp": "1750644366"
-        }
-    ],
-    "wabaId": "xxx"
-}
-```
 
 #### 消息已发送[新版本] 
 
@@ -285,40 +238,6 @@ body参数：
 #### 消息已送达[现有版本]
 
 ```json
-{
-    "app_id": "48",
-    "business_phone": "xxx",
-    "channel": 2,
-    "merchant_phone": "xxx",
-    "messaging_product": "whatsapp",
-    "metadata": {
-        "display_phone_number": "xxx",
-        "phone_number_id": "xxx"
-    },
-    "statuses": [
-        {
-            "conversation": {
-                "id": "e0eea618562a40f99211ea617241b784",
-                "origin": {
-                    "type": "marketing"
-                }
-            },
-            "id": "wamid.b3316b3b6d7c4dfd8f1a077aa8787140",
-            "meta_message_id": "wamid.HBgNODYxMzMyMDIzNzQ0NhUCABEYEjgwQ0Q4NTk1Q0I4RkZDMjlEMAA=",
-            "pricing": {
-                "billable": true,
-                "category": "marketing",
-                "pricing_model": "PMP",
-                "type": "regular"
-            },
-            "recipient_id": "xxx",
-            "status": "delivered",
-            "timestamp": "1750644491"
-        }
-    ],
-    "wabaId": "xxx"
-}
-```
 
 #### 消息已送达[新版本] 
 
@@ -472,33 +391,6 @@ body参数：
 }
 ```
 
-
-
-#### 消息已读[现有版本]
-
-```json
-{
-    "app_id": "725",
-    "business_phone": "xxx",
-    "channel": 2,
-    "merchant_phone": "xxx",
-    "messaging_product": "whatsapp",
-    "metadata": {
-        "display_phone_number": "xxx",
-        "phone_number_id": "xxx"
-    },
-    "statuses": [
-        {
-            "id": "wamid.HBgMOTIzMzEwMTU3ODg0FQIAERgSMDhCOEYzRjA5MUYyRDBGQTY0AA==",
-            "meta_message_id": "wamid.HBgMOTIzMzEwMTU3ODg0FQIAERgSMDhCOEYzRjA5MUYyRDBGQTY0AA==",
-            "recipient_id": "xxx",
-            "status": "read",
-            "timestamp": "1773993327"
-        }
-    ],
-    "wabaId": "xxx"
-}
-```
 
 #### 消息已送[新版本] 
 
@@ -896,7 +788,7 @@ body参数：
 | from_parent_user_id | String | 如果您已启用父级 BSUID，则设为用户的父级 BSUID。否则，这会被省略。 |
 | id                  | String | 消息标识，此 ID 可用于将消息标记为已读                       |
 | timestamp           | String | 消息接收时间戳                                               |
-| type                | String | 支持接收的消息类型<br>1. text 文本<br>2. image  图片<br>3. video  视频<br>4. voice  语音<br>5. audio  音频<br>6. document  文件<br>7. location 位置<br>8. sticker 贴图表情<br> 9. interactive 互动消息<br> 10. order 下单消息<br>11. referral 被广告引流来的客户消息<br>12. reaction 心情消息 <br>13. button 按钮 <br> 14. 引用context  15. system 系统消息|
+| type                | String | 支持接收的消息类型<br>1. text 文本<br>2. image  图片<br>3. video  视频<br>4. voice  语音<br>5. audio  音频<br>6. document  文件<br>7. location 位置<br>8. sticker 贴图表情<br> 9. interactive 互动消息<br> 10. order 下单消息<br>11. referral 被广告引流来的客户消息<br>12. reaction 心情消息 <br>13. button 按钮 <br> 14. 引用context  15. system 系统消息  16. edit 编辑消息 17. revoke 删除消息|
 | context             | Object | 仅在用户回复或与您的消息之一互动时存在                       |
 | cost                | Object | 费用信息                                                     |
 
@@ -2170,6 +2062,147 @@ body参数：
             },
             "timestamp": "1750030073",
             "type": "system"
+        }
+    ],
+    "messaging_product": "whatsapp",
+    "metadata": {
+        "display_phone_number": "xxx",
+        "phone_number_id": "xxx"
+    },
+    "wabaId": "xxx"
+}
+```
+
+### 删除消息
+```json
+{
+    "app_id": "3205",
+    "business_phone": "xxx",
+    "channel": 2,
+    "contacts": [
+        {
+            "profile": {
+                "name": "xxx"
+            },
+            "user_id": "CN.1163458429160977",
+            "wa_id": "xxx"
+        }
+    ],
+    "merchant_phone": "xxx",
+    "messages": [
+        {
+            "cost": {
+                "cdr_type": 1,
+                "currency": "EUR",
+                "direction": 2,
+                "foreign_price": 0,
+                "message_id": "wamid.HBgNODYxNTgwNjA0NjI1NBUCABIYIEFDQUM2REI2NjM5QUJCNjZCQ0IyQjBBNzM4OUM0QjBFAA==",
+                "price": 0
+            },
+            "from": "xxx",
+            "from_user_id": "CN.1163458429160977",
+            "id": "wamid.HBgNODYxNTgwNjA0NjI1NBUCABIYIEFDQUM2REI2NjM5QUJCNjZCQ0IyQjBBNzM4OUM0QjBFAA==",
+            "revoke": {
+                "original_message_id": "wamid.HBgNODYxNTgwNjA0NjI1NBUCABIYIEFDRDExNkEyNEIyQUVFRkNGRDUwNUU3RjU2ODQ1MjkxAA=="
+            },
+            "timestamp": "1776307550",
+            "type": "revoke"
+        }
+    ],
+    "messaging_product": "whatsapp",
+    "metadata": {
+        "display_phone_number": "xxx",
+        "phone_number_id": "xxx"
+    },
+    "wabaId": "xxx"
+}
+```
+
+### 编辑后的新消息
+```json
+{
+    "app_id": "3205",
+    "business_phone": "xxx",
+    "channel": 2,
+    "contacts": [
+        {
+            "profile": {
+                "name": "xxx"
+            },
+            "user_id": "CN.1163458429160977",
+            "wa_id": "xxx"
+        }
+    ],
+    "merchant_phone": "xxx",
+    "messages": [
+        {
+            "cost": {
+                "cdr_type": 1,
+                "currency": "EUR",
+                "direction": 2,
+                "foreign_price": 0,
+                "message_id": "wamid.HBgNODYxNTgwNjA0NjI1NBUCABIYIEFDNTkyQUFBREU2MTFBRjM4QTQ3RDRFMzhBNjA0QUQ4AA==",
+                "price": 0
+            },
+            "edit": {
+                "original_message_id": "wamid.HBgNODYxNTgwNjA0NjI1NBUCABIYIEFDRDcyOUIzNUY4NjM2MkNCNTE1NjBCNUVGNDcxNERCAA==",
+                "message": {
+                    "type": "text",
+                    "text": {
+                        "body": "Ruuu UU and"
+                    }
+                }
+            },
+            "from": "xxx",
+            "from_user_id": "CN.1163458429160977",
+            "id": "wamid.HBgNODYxNTgwNjA0NjI1NBUCABIYIEFDNTkyQUFBREU2MTFBRjM4QTQ3RDRFMzhBNjA0QUQ4AA==",
+            "timestamp": "1776307591",
+            "type": "edit"
+        }
+    ],
+    "messaging_product": "whatsapp",
+    "metadata": {
+        "display_phone_number": "xxx",
+        "phone_number_id": "xxx"
+    },
+    "wabaId": "xxx"
+}
+```
+
+### 编辑前的旧消息
+```json
+{
+    "app_id": "3205",
+    "business_phone": "xxx",
+    "channel": 2,
+    "contacts": [
+        {
+            "profile": {
+                "name": "xxx"
+            },
+            "user_id": "CN.1163458429160977",
+            "wa_id": "xxx"
+        }
+    ],
+    "merchant_phone": "xxx",
+    "messages": [
+        {
+            "cost": {
+                "cdr_type": 1,
+                "currency": "EUR",
+                "direction": 2,
+                "foreign_price": 0,
+                "message_id": "wamid.HBgNODYxNTgwNjA0NjI1NBUCABIYIEFDRDcyOUIzNUY4NjM2MkNCNTE1NjBCNUVGNDcxNERCAA==",
+                "price": 0
+            },
+            "from": "xxx",
+            "from_user_id": "CN.1163458429160977",
+            "id": "wamid.HBgNODYxNTgwNjA0NjI1NBUCABIYIEFDRDcyOUIzNUY4NjM2MkNCNTE1NjBCNUVGNDcxNERCAA==",
+            "text": {
+                "body": "Ruuu"
+            },
+            "timestamp": "1776307568",
+            "type": "text"
         }
     ],
     "messaging_product": "whatsapp",
