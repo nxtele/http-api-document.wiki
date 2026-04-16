@@ -52,7 +52,7 @@
 | meta_message_id | String        | meta消息id                                   |
 | wabaId          | String        | wabaId                                       |
 | recipient_id    | String        | 用户手机号                                   |
-| status          | String        | 回执状态. sent,delivered,read,failed,deleted |
+| status          | String        | 回执状态. sent,delivered,read,failed |
 | send_time       | String        | 发送时间                                     |
 | template_name   | String        | 模板名称                                     |
 | costs           | Object[Array] | 费用信息                                     |
