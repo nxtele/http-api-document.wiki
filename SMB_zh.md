@@ -1292,6 +1292,39 @@ Webhook 分为三个历史阶段，其中第 0 天表示商家接入云端 API �
 }
 ```
 
+### 商户号删除消息
+```json
+{
+  "field": "smb_message_echoes",
+  "value": {
+    "business_phone": "xxx",
+    "contacts": [
+      {
+        "user_id": "CN.1163458429160977",
+        "wa_id": "xxx"
+      }
+    ],
+    "message_echoes": [
+      {
+        "from": "xxx",
+        "to": "xxx",
+        "id": "wamid.HBgNODYxNTgwNjA0NjI1NBUCABEYFDJBMTM5ODk5MzhDMTA4NzNCMDlBAA==",
+        "timestamp": "1776306632",
+        "type": "revoke",
+        "revoke": {
+          "original_message_id": "wamid.HBgNODYxNTgwNjA0NjI1NBUCABEYFDJBQUMyRERCQzcxNDg5QzYzQzhGAA=="
+        }
+      }
+    ],
+    "messaging_product": "whatsapp",
+    "metadata": {
+      "display_phone_number": "xxx",
+      "phone_number_id": "xxx"
+    },
+    "wabaId": "xxx"
+  }
+}
+```
 
 
 ### 商户号app消息>>用户 送达回执delivered 结构含义请参数状态回执webhook
