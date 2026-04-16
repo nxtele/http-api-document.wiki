@@ -1233,7 +1233,7 @@ Webhook 分为三个历史阶段，其中第 0 天表示商家接入云端 API �
 | to_parent_user_id             | String                  | 用户父 BSUID                             |
 | id             | String                  | WhatsApp 消息 ID                        |
 | timestamp      | String                  | Unix 时间戳                              |
-| type           | String                  | 消息类型，如 `text`、`interactive`、`image` 等 |
+| type           | String                  | 消息类型，如 `text`、`interactive`、`image` , revoke,edit 等 |
 | text/image/interactive | Object          | 与 `type` 对应的消息体                       |
 
 - Contact object参数：
@@ -1325,7 +1325,78 @@ Webhook 分为三个历史阶段，其中第 0 天表示商家接入云端 API �
   }
 }
 ```
-
+### 商户号编辑消息
+```json
+{
+    "field": "smb_message_echoes",
+    "value": {
+        "business_phone": "xxx",
+        "contacts": [
+            {
+                "user_id": "CN.1163458429160977",
+                "wa_id": "xxx"
+            }
+        ],
+        "message_echoes": [
+            {
+                "from": "xxx",
+                "to": "xxx",
+                "id": "wamid.HBgNODYxNTgwNjA0NjI1NBUCABEYFDJBQjMyN0JBNTVCRTI5QUU1NURBAA==",
+                "timestamp": "1776307126",
+                "type": "edit",
+                "edit": {
+                    "original_message_id": "wamid.HBgNODYxNTgwNjA0NjI1NBUCABEYFDJBODQzOEREMjI5MDk1RjFGRThFAA==",
+                    "message": {
+                        "type": "text",
+                        "text": {
+                            "body": "Happy beginning"
+                        }
+                    }
+                }
+            }
+        ],
+        "messaging_product": "whatsapp",
+        "metadata": {
+            "display_phone_number": "xxx",
+            "phone_number_id": "xxx"
+        },
+        "wabaId": "xxx"
+    }
+}
+```
+### 商户号发送的原消息(原消息如上)
+```json
+{
+    "field": "smb_message_echoes",
+    "value": {
+        "business_phone": "xxx",
+        "contacts": [
+            {
+                "user_id": "CN.1163458429160977",
+                "wa_id": "xxx"
+            }
+        ],
+        "message_echoes": [
+            {
+                "from": "xxx",
+                "to": "xxx",
+                "id": "wamid.HBgNODYxNTgwNjA0NjI1NBUCABEYFDJBODQzOEREMjI5MDk1RjFGRThFAA==",
+                "timestamp": "1776307114",
+                "text": {
+                    "body": "Happy"
+                },
+                "type": "text"
+            }
+        ],
+        "messaging_product": "whatsapp",
+        "metadata": {
+            "display_phone_number": "xxx",
+            "phone_number_id": "xxx"
+        },
+        "wabaId": "xxx"
+    }
+}
+```
 
 ### 商户号app消息>>用户 送达回执delivered 结构含义请参数状态回执webhook
 
