@@ -223,7 +223,7 @@ Webhook 分为三个历史阶段，其中第 0 天表示商家接入云端 API �
 | ------------------- | ----------------------- | ------------------------------------------------------------ |
 | id                  | String                  | WhatsApp 消息 ID                                             |
 | timestamp           | String                  | Unix 时间戳                                                  |
-| type                | String                  | 消息类型，如 `text`、`interactive`、`image`、`errors`、`media_placeholder` |
+| type                | String                  | 消息类型<br>1. text 文本<br>2. image  图片<br>3. video  视频<br>4. voice  语音<br>5. audio  音频<br>6. document  文件<br>7. location 位置<br>8. sticker 贴图表情<br> 9. interactive 互动消息<br>10.context 引用消息<br> 11.reaction 心情消息 <br>12. button 按钮 <br>
 | from                | String                  | 发送方号码；匿名化场景可能缺失                              |
 | text/image/interactive/errors | Object/array   | 与 `type` 对应的消息体                                       |
 | history_context     | **History Context Object** | 历史上下文信息（方向与状态）                              |
@@ -255,6 +255,237 @@ Webhook 分为三个历史阶段，其中第 0 天表示商家接入云端 API �
 | title      | String  | 错误标题                 |
 | message    | String  | 错误信息                 |
 | error_data | Object  | 错误扩展信息（details）  |
+
+- 消息类型
+
+1. 文本消息参数：
+
+| 参数名 | 类型   | 说明                                                         |
+| ------ | ------ | ------------------------------------------------------------ |
+| text   | Object | [参照响应示例](#文本消息响应示例) 文本消息内容，type=text时有值 |
+
+- text object参数：
+
+| 参数名 | 类型   | 说明     |
+| ------ | ------ | -------- |
+| body   | String | 消息文本 |
+
+***
+
+2. 图片消息参数：
+
+| 参数名 | 类型       | 说明                                                         |
+| ------ | ---------- | ------------------------------------------------------------ |
+| image  | JsonObject | [参照响应示例](#图片消息响应示例) 图片消息内容，type=image时有值 |
+
+- image object参数：
+
+| 参数名    | 类型   | 说明                             |
+| --------- | ------ | -------------------------------- |
+| id        | String | 媒体存储的id，可用于获取媒体链接，Webhook 中的影音内容编号会在 7 天后过期。 |
+| caption   | String | 图片的描述                       |
+| mime_type | String | 媒体文件的MiME类型               |
+| sha256    | String | 媒体文件的校验签名               |
+
+***
+
+3. 视频消息参数：
+
+| 参数名 | 类型       | 说明                                                         |
+| ------ | ---------- | ------------------------------------------------------------ |
+| video  | JsonObject | [参照响应示例](#视频消息响应示例) 视频消息内容，type=video时有值 |
+
+- video object参数：
+
+| 参数名    | 类型   | 说明                             |
+| --------- | ------ | -------------------------------- |
+| id        | String | 媒体存储的id，可用于获取媒体链接，Webhook 中的影音内容编号会在 7 天后过期。 |
+| caption   | String | 视频的描述                       |
+| mime_type | String | 媒体文件的MiME类型               |
+| sha256    | String | 媒体文件的校验签名               |
+
+***
+
+4. 语音消息参数：
+
+| 参数名 | 类型       | 说明                                                         |
+| ------ | ---------- | ------------------------------------------------------------ |
+| voice  | JsonObject | [参照响应示例](#语音消息响应示例) 语音消息内容，type=voice时有值 |
+
+- voice object参数：
+
+| 参数名    | 类型   | 说明                             |
+| --------- | ------ | -------------------------------- |
+| id        | String | 媒体存储的id，可用于获取媒体链接，Webhook 中的影音内容编号会在 7 天后过期。 |
+| mime_type | String | 媒体文件的MiME类型               |
+| sha256    | String | 媒体文件的校验签名               |
+
+***
+
+5. 音频消息参数：
+
+| 参数名 | 类型       | 说明                                                         |
+| ------ | ---------- | ------------------------------------------------------------ |
+| audio  | JsonObject | [参照响应示例](#音频消息响应示例) 音频消息内容，type=audio时有值 |
+
+- audio object参数：
+
+| 参数名    | 类型   | 说明                             |
+| --------- | ------ | -------------------------------- |
+| id        | String | 媒体存储的id，可用于获取媒体链接，Webhook 中的影音内容编号会在 7 天后过期。 |
+| mime_type | String | 媒体文件的MiME类型               |
+| sha256    | String | 媒体文件的校验签名               |
+| link      | String | 媒体文件的url,有效期48小时       |
+
+***
+
+6. 文档消息参数：
+
+| 参数名   | 类型       | 说明                                                         |
+| -------- | ---------- | ------------------------------------------------------------ |
+| document | JsonObject | [参照响应示例](#文档消息响应示例) 文档消息内容，type=document时有值 |
+
+- document object参数：
+
+| 参数名    | 类型   | 说明                             |
+| --------- | ------ | -------------------------------- |
+| id        | String | 媒体存储的id，可用于获取媒体链接，Webhook 中的影音内容编号会在 7 天后过期。 |
+| mime_type | String | 媒体文件的MiME类型               |
+| sha256    | String | 媒体文件的校验签名               |
+| filename  | String | 文档文件名称                     |
+
+***
+
+7. 位置消息参数：
+
+| 参数名   | 类型       | 说明                                                         |
+| -------- | ---------- | ------------------------------------------------------------ |
+| location | JsonObject | [参照响应示例](#位置消息响应示例) 位置消息内容，type=location时有值 |
+
+- location object参数：
+
+| 参数名    | 类型   | 说明               |
+| --------- | ------ | ------------------ |
+| longitude | String | 位置的经度信息     |
+| latitude  | String | 位置的维度信息     |
+| name      | String | 位置的名称         |
+| address   | String | 位置的详细地址信息 |
+
+***
+
+8. 贴图表情消息参数：
+
+| 参数名  | 类型       | 说明                                                         |
+| ------- | ---------- | ------------------------------------------------------------ |
+| sticker | JsonObject | [参照响应示例](#贴图表情消息响应示例) 贴图表情消息内容，type=sticker时有值 |
+
+- sticker object参数：
+
+| 参数名 | 类型   | 说明                             |
+| ------ | ------ | -------------------------------- |
+| id     | String | 媒体存储的id，可用于获取媒体链接 |
+| link   | String | 媒体文件的url,有效期48小时       |
+
+***
+
+
+9. 互动消息参数：
+
+| 参数名      | 类型   | 说明                                                         |
+| ----------- | ------ | ------------------------------------------------------------ |
+| interactive | Object | [参照响应示例1](#互动消息快速回复响应示例) <br>[参照响应示例2](#互动消息列表响应示例)<br>type=interactive时有值 |
+
+- interactive object参数：
+
+| 参数名                | 类型   | 说明                                                         |
+| --------------------- | ------ | ------------------------------------------------------------ |
+| type                  | String | button_reply (按钮回复)<br> list_reply（列表回复）<br> nfm_reply（表单提交） |
+| button_reply          | Object | 当用户点击按钮时发送，具有该属性的对象。                     |
+| list_reply            | Object | 当用户从列表中选择一个项目时发送，具有该属性的对象。         |
+| nfm_reply             | Object | 当用户表单提交，具有该属性的对象。                           |
+| call_permission_reply | Object | 当用户点击通话权限申请反馈，具有该属性的对象。               |
+
+- button_reply 或者 list_reply object参数：
+
+| 参数名      | 类型   | 说明                     |
+| ----------- | ------ | ------------------------ |
+| id          | String | 按钮id                   |
+| title       | String | 标题                     |
+| description | String | 选项描述，list_reply才有 |
+
+
+- nfm_reply object参数：
+
+| 参数名        | 类型   | 说明                                                         |
+| ------------- | ------ | ------------------------------------------------------------ |
+| name          | String | 固定为 flow                                                  |
+| body          | String | 消息提交后的文案                                             |
+| response_json | String | flow的json数据. The structure is either defined in flow JSON ([see Complete action]|
+
+
+- call_permission_reply object参数：
+
+| 参数名               | 类型   | 说明                                     |
+| -------------------- | ------ | ---------------------------------------- |
+| expiration_timestamp | Long   | 通话权限过期时间戳                       |
+| response             | String | accept/reject   接受/拒绝                |
+| response_source      | String | user_action/automatic  用户反馈/系统反馈 |
+
+
+***
+
+
+
+***
+
+10. 引用消息参数：
+
+| 参数名  | 类型   | 说明                                                         |
+| ------- | ------ | ------------------------------------------------------------ |
+| context | Object | [商品消息响应示例](#商品消息响应示例) <br> [引用消息响应示例](#引用消息响应示例) <br>仅在用户回复或与您的消息之一互动时存在 |
+
+- context object参数：
+
+| 参数名               | 类型    | 说明                                                |
+| -------------------- | ------- | --------------------------------------------------- |
+| from                 | String  | 被引用消息来源号码                                  |
+| id                   | String  | 消息id                                              |
+| meta_message_id      | String  | meta消息id(不一定存在)                              |
+| forwarded            | Boolean | 如果商家收到的该消息已被转发，则设置为true          |
+| frequently_forwarded | Boolean | 如果商家收到的该消息已被转发超过5次，则设置为true。 |
+| referred_product     | Object  | 引用回复商品消息时含有该对象                        |
+
+- referred_product object参数：
+
+| 参数名              | 类型   | 说明                   |
+| ------------------- | ------ | ---------------------- |
+| catalog_id          | String | 目录id                 |
+| product_retailer_id | String | 目录中产品的唯一标识符 |
+
+***
+
+
+11. reaction消息参数：
+
+| 参数名   | 类型   | 必选 | 示例值                        | 说明                            |
+| -------- | ------ | ---- | ----------------------------- | ------------------------------- |
+| reaction | Object | 否   | [参照请求示例](#心情消息示例) | 心情消息内容，type=reaction必填 |
+
+- reaction object参数：
+
+| 参数名          | 类型   | 必选 | 示例值 | 说明                                                         |
+| --------------- | ------ | ---- | ------ | ------------------------------------------------------------ |
+| meta_message_id | String | 是   | -      | meta消息id                                                   |
+| message_id      | String | 是   | -      | 消息回复id,例如:wamid.HBgNODYxMzE2MzczMTQ2NxUCABIYEkVCQkE4NjdGRUE5RDgyQzg0RAA= |
+| emoji           | String | 是   | -      | 表情 例如:"❤️"                                                |
+
+
+12. button object 参数:
+
+| 参数名        | 类型   | 说明                                                         |
+| ------------- | ------ | ------------------------------------------------------------ |
+| text    | String | 按钮预设文本 |
+| payload   | String | 不可见特殊字符串                                          |
 
 #### webhook
 
