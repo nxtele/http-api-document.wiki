@@ -265,7 +265,7 @@
 | 参数名     | 类型            | 说明                                                         |
 | ---------- | --------------- | ------------------------------------------------------------ |
 | templateId | String          | 模板唯一 ID，后续查询 / 删除 / 消息下发时使用                |
-| category   | String          | 模板类型：`Otp` / `Transactional`                            |
+| category   | String          | 模板类型：`OTP` / `Transactional`                            |
 | status     | String          | 模板状态：`PENDING`（审核中）/ `APPROVED`（通过）/ `DECLINED`（拒绝） |
 | params     | Array\<Object\> | 动态参数列表（`name`、`type`）                               |
 | locales    | Array\<Object\> | 语言与模板内容列表（`lang`、`template`）                     |
@@ -556,8 +556,9 @@
 | 9003       | Customer APP does not exist / Status is unavailable | 应用状态异常，联系业务人员处理                  |
 | 11010      | Viber template auth error                           | 请联系技术人员检查配置                          |
 | 11011      | Viber template api error: {0}                       | 请联系技术人员                                  |
-| 11012      | Template category must be 'Otp' or 'Transactional'  | category 不合法，仅支持 `Otp` / `Transactional` |
+| 11012      | Template category must be 'OTP' or 'Transactional'  | category 不合法，仅支持 `OTP` / `Transactional` |
 | 11013      | Viber customer app config error                     | appkey 对应的应用配置有误                       |
+| 11014      | Do not support template maintenance                 | 不支持模板维护功能                       |
 
 ---
 
