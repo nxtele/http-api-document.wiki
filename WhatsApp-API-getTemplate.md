@@ -26,6 +26,7 @@ after| String | 否 | | 向后分页游标值
 before| String | 否 | | 向前分页游标值
 limit| integer| 否 | | 每页模板数量 (为空 limit则默认值为20)
 name| String | 否 | | 模板名称(会返回同名的不同语言模板)
+source| String | 否 | | 模板来源  source=AUTO_GENERATED 表示查询自动创建的模板，自动创建的模板不支持删除和编辑；source=MANUAL 手动创建的模板
 ####  同一名称下的多个不同语言版本，视为1个模板
 ## 请求示例
 body（application/json） 参数：
