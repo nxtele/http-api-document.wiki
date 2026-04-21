@@ -12,7 +12,7 @@ public boolean verifySign(Map<String, String> headers, String body, String acces
 
 参数说明：
 
-- `headers`：请求头键值（至少包含 `accessKey`、`action`、`bizType`、`ts`、`algorithm`、`sign`）
+- `headers`：请求头键值（至少包含 `accesskey`、`action`、`biztype`、`ts`、`algorithm`、`sign`）
 - `body`：回调请求体字符串（建议使用接收到的原始 JSON 字符串）
 - `accessSecret`：`accessKey` 对应的密钥
 
@@ -29,7 +29,7 @@ public boolean verifySign(Map<String, String> headers, String body, String acces
 
 - `headers` 不能为空
 - `accessSecret` 不能为空
-- 请求头字段 `accessKey/action/bizType/ts/algorithm/sign` 不能缺失或为空
+- 请求头字段 `accesskey/action/biztype/ts/algorithm/sign` 不能缺失或为空
 
 ### 3.2 算法选择
 
