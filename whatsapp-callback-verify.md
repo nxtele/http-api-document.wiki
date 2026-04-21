@@ -80,7 +80,7 @@ public class VerifySignUtil {
         if (CollectionUtils.isEmpty(headers) || StringUtils.isBlank(accessSecret)) {
             return false;
         }
-        if (StringUtils.isAnyBlank(headers.get("accessKey"), headers.get("action"), headers.get("bizType"),
+        if (StringUtils.isAnyBlank(headers.get("accesskey"), headers.get("action"), headers.get("biztype"),
                 headers.get("ts"), headers.get("algorithm"), headers.get("sign"))) {
             return false;
         }
@@ -103,9 +103,9 @@ public class VerifySignUtil {
         StringBuilder raw = new StringBuilder();
 
         // step1: 拼接 header 参数
-        raw.append("accessKey=").append(headers.get("accessKey"))
+        raw.append("accessKey=").append(headers.get("accesskey"))
                 .append("&action=").append(headers.get("action"))
-                .append("&bizType=").append(headers.get("bizType"))
+                .append("&bizType=").append(headers.get("biztype"))
                 .append("&ts=").append(headers.get("ts"));
 
         // step2: 拼接 body 参数
@@ -142,9 +142,9 @@ class VerifySignUtilTest {
         String body = "{\"message\":\"ok\"}";
         Map<String, String> headers = buildHeaders("md5");
 
-        String row = "accessKey=" + headers.get("accessKey")
+        String row = "accessKey=" + headers.get("accesskey")
                 + "&action=" + headers.get("action")
-                + "&bizType=" + headers.get("bizType")
+                + "&bizType=" + headers.get("biztype")
                 + "&ts=" + headers.get("ts")
                 + "&body=" + body
                 + "&accessSecret=" + accessSecret;
@@ -159,9 +159,9 @@ class VerifySignUtilTest {
         String body = "{\"status\":\"delivered\"}";
         Map<String, String> headers = buildHeaders("sha256");
 
-        String row = "accessKey=" + headers.get("accessKey")
+        String row = "accessKey=" + headers.get("accesskey")
                 + "&action=" + headers.get("action")
-                + "&bizType=" + headers.get("bizType")
+                + "&bizType=" + headers.get("biztype")
                 + "&ts=" + headers.get("ts")
                 + "&body=" + body
                 + "&accessSecret=" + accessSecret;
@@ -193,9 +193,9 @@ class VerifySignUtilTest {
 
     private Map<String, String> buildHeaders(String algorithm) {
         Map<String, String> headers = new HashMap<>(8);
-        headers.put("accessKey", "ak-demo");
+        headers.put("accesskey", "ak-demo");
         headers.put("action", "dr");
-        headers.put("bizType", "2");
+        headers.put("biztype", "2");
         headers.put("ts", "1710000000000");
         headers.put("algorithm", algorithm);
         return headers;
