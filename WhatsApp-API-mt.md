@@ -1475,6 +1475,76 @@ body（application/json） 参数：
 }
 ```
 
+### Direct send 【button多个快捷回复按钮】
+```json
+{
+    "appkey": "xxx",
+    "business_phone": "xxx",
+    "messaging_product": "whatsapp",
+    "recipient_type": "individual",
+    "category": "utility",
+    "to": "xxx",
+    "type": "interactive",
+    "interactive": {
+        "type": "button",
+        "body": {
+            "text": "如果让你重来人生你会愿意吗？"
+        },
+        "action": {
+            "buttons": [
+                {
+                    "type": "reply",
+                    "reply": {
+                        "id": "1",
+                        "title": "愿意"
+                    }
+                },
+                {
+                    "type": "reply",
+                    "reply": {
+                        "id": "2",
+                        "title": "不愿意"
+                    }
+                }
+            ]
+        }
+    }
+}
+```
+
+### Direct send 【cta_url】
+```json
+{
+    "appkey": "xxx",
+    "business_phone": "xxx",
+    "messaging_product": "whatsapp",
+    "recipient_type": "individual",
+    "category": "utility",
+    "to": "xxx",
+    "type": "interactive",
+    "interactive": {
+        "type": "cta_url",
+        "header": {
+            "type": "text",
+            "text": "header text nxcloud"
+        },
+        "body": {
+            "text": " Drive international success for your business through our trusted industry leading partners. "
+        },
+        "footer": {
+            "text": "nxcloud"
+        },
+        "action": {
+            "name": "cta_url",
+            "parameters": {
+                "display_text": "NXCloud",
+                "url": "https://www.nxcloud.com"
+            }
+        }
+    }
+}
+```
+
 ## 响应参数
 
 参数名 | 类型 | 说明
