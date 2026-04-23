@@ -32,8 +32,7 @@ NXLink 在全球部署了多个服务区域，请根据您的业务所在地选�
 请求参数
 参数名 | 类型 | 必选 | 示例值 | 说明
 -- | -- | -- | -- | --
-taskId | String | 否 | "52145b00-abc9-4a87-94c2-ed1e1e42ec1c" | 任务ID，服务系统内部任务id；与 `userTaskId` 二选一至少传一个；同时传时优先使用 `userTaskId`
-userTaskId | String | 否 | "EXT-TASK-202603250001" | 调用方任务id；建议优先传入；与 `taskId` 二选一至少传一个
+taskId | String | 是 | "52145b00-abc9-4a87-94c2-ed1e1e42ec1c" | 任务ID（从AI Agent外呼接口中返回的数据获取）
 startTs| Integer | 否 | 1736215928 | 开始时间戳（单位秒）
 endTs| Integer | 否 | 1746583929| 结束时间戳（单位秒）
 callId | String | 否 | "call_2023112501234" | 通话ID
@@ -50,7 +49,7 @@ maxElapsed | Long | 否 | 300 | 最大通话时长(秒)
  请求body：
 ```
 {
-  "userTaskId": "EXT-TASK-202603250001",
+  "taskId": "8bdf2a84-fc89-483e-ba1e-35a54285c7d0",
   "startTs": 1736238951,
   "endTs": 1746606952,
   "callId": "",
@@ -92,7 +91,6 @@ list | Array | 通话记录列表
 -- | -- | --
 id | Long | id
 taskId | String | 任务id
-userTaskId | String | 调用方任务id
 contactId| String | 名单id
 autoFlowId | Long | 机器人id
 orderHead | Integer | 标识，首通的标识，0:no,1:yes
@@ -126,6 +124,7 @@ agentId | String | 座机账号Id
 agentGroupName | String | 坐席组
 agentGroupId | String | 坐席组Id
 callCallbackUrl | String | 通话结束回调url
+orderCallbackUrl | String | 订单结束回调url
 sipAddr | String | 线路地址
 sipCode | String | sip code
 hangupReason | String | 挂断原因
@@ -140,11 +139,6 @@ autoFlowName | String | ai agent 名称
 name | String | 参数名称
 key | String | 参数键
 value | String | 参数值
-
-### 说明
-
-1. `taskId` 为服务系统内部任务id，`userTaskId` 为调用方任务id；如果同时传入两者，优先使用 `userTaskId` 定位任务。
-2. `taskId` 和 `userTaskId` 二选一至少传一个。
 
 ### 通话状态(callStatus)详细说明
 值 | 说明
@@ -222,7 +216,6 @@ value | String | 参数值
             {
                 "id": 125279,
                 "taskId": "972e65ad-bfa5-4f35-845f-1867009b2c34",
-                "userTaskId": "EXT-TASK-202603250001",
                 "contactId": "fde45ccd-9902-43a4-8e2e-ca4dba5a93e0",
                 "autoFlowId": 207,
                 "orderHead": 1,
@@ -256,6 +249,7 @@ value | String | 参数值
                 "agentGroupName": "",
                 "agentGroupId": "",
                 "callCallbackUrl": "",
+                "orderCallbackUrl": "",
                 "sipAddr": "xxxxx",
                 "sipCode": "200",
                 "hangupReason": "NORMAL_CLEARING",
@@ -291,6 +285,8 @@ value | String | 参数值
 1004 | Authentication failed (timestamp expired)
 1005 | Authentication failed (insufficient authority)
 20000| Business Error
+
+
 
 
 

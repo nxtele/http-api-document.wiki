@@ -79,7 +79,6 @@ list | Array | 任务列表
 id | Long | id
 taskId | String | 任务id
 userTaskId | String | 用户定义的任务id
-other | String | 创建任务时传入的任务透传字段
 autoFlowId | Long | 机器人id
 autoFlowName | String | 机器人名称
 taskStatus | Integer | 任务状态
@@ -146,7 +145,6 @@ avgManualDuration | Integer | 平均人工通话时长(秒) (转人工通话总�
             "taskId": "52145b00-abc9-4a87-94c2-ed1e1e42ec1c",
             "saasUserId": 203,
             "userTaskId": "",
-            "other": "task-batch-20260325",
             "autoFlowId": 158,
             "taskStatus": 5,
             "pauseReason": null,
@@ -205,6 +203,8 @@ avgManualDuration | Integer | 平均人工通话时长(秒) (转人工通话总�
 1004 | Authentication failed (timestamp expired)
 1005 | Authentication failed (insufficient authority)
 20000| Business Error
+
+
 
 
 

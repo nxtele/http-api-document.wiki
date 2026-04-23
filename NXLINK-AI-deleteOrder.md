@@ -33,16 +33,10 @@ NXLink 在全球部署了多个服务区域，请根据您的业务所在地选�
 
 参数名 | 类型 | 必选 | 示例值 | 说明
 -- | -- | -- | -- | --
-taskId | String | 否 | "52145b00-abc9-4a87-94c2-ed1e1e42ec1c" | 任务id，服务系统内部任务id；与 `userTaskId` 二选一至少传一个；同时传时优先使用 `userTaskId`
-userTaskId | String | 否 | "EXT-TASK-202603250001" | 调用方任务id；建议优先传入；与 `taskId` 二选一至少传一个
+taskId | String | 是 | "52145b00-abc9-4a87-94c2-ed1e1e42ec1c" | 任务id
 contactId | String | 是 | "52145b00-abc9-4a87-94c2-56hu4rfo" | 名单id
 
 注意：只能删除待开始类型的通话。
-
-### 说明
-
-1. `taskId` 为服务系统内部任务id，`userTaskId` 为调用方任务id；如果同时传入两者，优先使用 `userTaskId` 定位任务。
-2. `taskId` 和 `userTaskId` 二选一至少传一个。
 
 
 
@@ -50,7 +44,7 @@ contactId | String | 是 | "52145b00-abc9-4a87-94c2-56hu4rfo" | 名单id
 body（application/json） 参数：
 ```
 {
-  "userTaskId": "EXT-TASK-202603250001",
+  "taskId": "fe90a9af-e14c-4330-8faa-2631e761124a",
   "contactId": "52145b00-abc9-4a87-94c2-ed1e1e42ec1c"
 }
 
@@ -99,6 +93,7 @@ data元素
 1004 | Authentication failed (timestamp expired)
 1005 | Authentication failed (insufficient authority)
 20000| Business Error
+
 
 
 
