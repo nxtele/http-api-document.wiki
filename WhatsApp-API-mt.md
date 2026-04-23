@@ -1614,6 +1614,11 @@ code | message | 解决办法
 9017 | App sending frequency exceeded the threshold | 应用发送频率超出阈值
 10003 | WhatsApp business phone is not bind app | 该whatsapp号码未绑定应用，请联系业务人员处理应用和手机号绑定操作
 10005 | WhatsApp Template does not exist or low quality | WhatsApp 模板不存在或者质量低
+10017 | Direct Send category must be 'utility' | Direct Send category参数错误
+10018 | Direct Send only supports 'text' and 'interactive' message types | Direct Send消息类型不支持
+10019 | Direct Send ttl_seconds must be between 30 and 43200 | Direct Send TTL参数错误
+10020 | Direct Send text message not empty or does not support 'preview_url' field | Direct Send不支持preview_url
+10021 | Direct Send interactive only supports 'cta_url' and 'button' types | Direct Send interactive子类型不支持
 
 ## 模板语言
 
