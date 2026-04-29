@@ -1459,6 +1459,7 @@ body（application/json） 参数：
 ```
 
 ### Direct send 【text纯文本】
+不支持设置preview_url 参数
 ```json
 {
     "appkey": "xxx",
@@ -1476,6 +1477,7 @@ body（application/json） 参数：
 ```
 
 ### Direct send 【button多个快捷回复按钮】
+最多添加三个快捷回复按钮
 ```json
 {
     "appkey": "xxx",
