@@ -39,7 +39,7 @@ parameter_format| String| 否 | | 变量类型 POSITIONAL(数字)/NAMED(名称) 
 
 参数名 | 类型 |是否必须| 说明
 -- | -- | -- | --
-type      | string |必须| 组件类型，取值包括：HEADER, BODY, FOOTER, BUTTONS,CAROUSEL,CALL_PERMISSION_REQUEST
+type      | string |必须| 组件类型，取值包括：HEADER, BODY, FOOTER, BUTTONS,CAROUSEL,CALL_PERMISSION_REQUEST,REQUEST_CONTACT_INFO
 format    | string |必须/无| 仅type= HEADER时有此项且为必须项，type!=HEADER时，无此项。<br>描述HEADER里内容的类型。取值范围包括：TEXT，DOCUMENT，IMAGE， VIDEO
 text      | string | 必须/无| type= HEADER且format=text时，为必须项；type=BODY时，为必须项；<br>type=FOOTER时，为必须项；type=BUTTONS时，无此项。
 example   | object | 必须/无| 变量示例，当HEADER或者BODY内容中配置了变量时，为必须项。否则无此项。
@@ -86,6 +86,32 @@ package_name| string | 必须/无 | 安卓包名，
 signature_hash| string | 必须/无 | 应用hash，
 
 ## 请求示例
+- 请求用户提供电话号码 
+为了更方便地向 WhatsApp 用户请求电话号码，新增了一种按钮 REQUEST_CONTACT_INFO，可以添加到 utility 和 marketing 模板中。
+如果用户轻触此按钮，他们的虚拟联系人卡片和 WhatsApp 电话号码将在消息对话中共享，并将触发联系人 Webhook，其中包含用户的电话号码和虚拟联系人卡片 (vcard)。
+如果您使用通讯录功能，他们的电话号码还会自动添加到您的通讯录中
+“请求联系方式”按钮无法自定义，因此您在发送模板时无需添加其他任何参数值。
+body（application/json） 参数：
+```json
+{
+    "appkey": "xxx",
+    "messaging_product": "whatsapp",
+    "business_phone": "xxx",
+    "name": "normal_text",
+    "category": "MARKETING",
+    "language": "en",
+    "components": [
+        {
+            "type": "BODY",
+            "text": "May I have you phone?"
+        },
+        {
+            "type": "REQUEST_CONTACT_INFO"
+        }
+    ]
+}
+```
+
 - 普通文本模板
 body（application/json） 参数：
 ```json
