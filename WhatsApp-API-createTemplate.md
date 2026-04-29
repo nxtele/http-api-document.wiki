@@ -87,7 +87,7 @@ signature_hash| string | 必须/无 | 应用hash，
 
 ## 请求示例
 - 请求用户提供电话号码 
-为了更方便地向 WhatsApp 用户请求电话号码，新增了一种按钮 REQUEST_CONTACT_INFO，可以添加到 utility 和 marketing 模板中。
+- 为了更方便地向 WhatsApp 用户请求电话号码，新增了一种按钮 REQUEST_CONTACT_INFO，可以添加到 utility 和 marketing 模板中。
 如果用户轻触此按钮，他们的虚拟联系人卡片和 WhatsApp 电话号码将在消息对话中共享，并将触发联系人 Webhook，其中包含用户的电话号码和虚拟联系人卡片 (vcard)。
 如果您使用通讯录功能，他们的电话号码还会自动添加到您的通讯录中
 “请求联系方式”按钮无法自定义，因此您在发送模板时无需添加其他任何参数值。
