@@ -2228,6 +2228,22 @@ body参数：
 
 ## 模板状态更新
 
+模板状态事件event。值可以是：
+APPROVED — 表示模板已获批准，现可在模板消息中发送。
+ARCHIVED — 表示模板因不再使用而被归档。除非取消归档，否则已归档的模板预定将在 28 天后删除。
+UNARCHIVED — 表示模板已取消归档并恢复到之前的状态。
+DELETED — 表示模板已被删除。
+DISABLED — 表示模板因用户反馈而被禁用。
+FLAGGED — 表示模板收到了负面反馈，有被禁用的风险。
+IN_APPEAL — 表示模板处于申诉流程。
+LIMIT_EXCEEDED — 表示 WhatsApp Business 业务账户模板已达到其模板限制。
+LOCKED — 表示模板已被锁定，无法编辑。
+PAUSED — 表示模板已被暂停。
+PENDING — 表示模板正在接受模板审核。
+REINSTATED — 表示模板不再被标记或禁用，可以再次通过模板消息发送。
+PENDING_DELETION — 表示模板已通过 WhatsApp 管理工具被删除。
+REJECTED — 表示模板已被拒。您可以编辑模板以重新提交模板审核，或者针对未通过审核的模板提出申诉。
+
 ### 模板已批准
 
 ```json
