@@ -1477,8 +1477,8 @@ body（application/json） 参数：
 }
 ```
 
-### Direct send 【text纯文本】
-不支持设置preview_url 参数
+### Direct send 【text纯文本+link】
+但link不支持设置preview_url 参数
 ```json
 {
     "appkey": "xxx",
@@ -1488,7 +1488,7 @@ body（application/json） 参数：
     "to": "xxx",
     "type": "text",
     "text": {
-        "body": "Hello, this is your new package. Please kindly check and receive it."
+        "body": "Hello, this is your new package. Please kindly check and receive it.you can click https://xxx.com"
     },
     "category": "utility",
     "ttl_seconds": 600
