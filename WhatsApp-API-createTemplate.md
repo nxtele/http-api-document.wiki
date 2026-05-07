@@ -834,6 +834,21 @@ id| String| 模板id
 status  | String | 一般为APPROVED，REJECTED，PENDING<br>审核状态枚举枚举值: <br>APPROVED: 使用中 IN_APPEAL: 已提出上诉 <br>PENDING: 待处理 REJECTED: 已拒绝 <br>PENDING_DELETION: 待删除 DELETED: 已删除 <br>DISABLED: 不可用 PAUSED: 暂时停用 LIMIT_EXCEEDED: 超出限制
 category|String| 枚举值：MARKETING,UTILITY,AUTHENTICATION
 
+模板状态更新事件webhook.event。值可以是：
+APPROVED — 表示模板已获批准，现可在模板消息中发送。
+ARCHIVED — 表示模板因不再使用而被归档。除非取消归档，否则已归档的模板预定将在 28 天后删除。
+UNARCHIVED — 表示模板已取消归档并恢复到之前的状态。
+DELETED — 表示模板已被删除。
+DISABLED — 表示模板因用户反馈而被禁用。
+FLAGGED — 表示模板收到了负面反馈，有被禁用的风险。
+IN_APPEAL — 表示模板处于申诉流程。
+LIMIT_EXCEEDED — 表示 WhatsApp Business 业务账户模板已达到其模板限制。
+LOCKED — 表示模板已被锁定，无法编辑。
+PAUSED — 表示模板已被暂停。
+PENDING — 表示模板正在接受模板审核。
+REINSTATED — 表示模板不再被标记或禁用，可以再次通过模板消息发送。
+PENDING_DELETION — 表示模板已通过 WhatsApp 管理工具被删除。
+REJECTED — 表示模板已被拒。您可以编辑模板以重新提交模板审核，或者针对未通过审核的模板提出申诉。
 
 ## 响应示例
 ### 成功示例
