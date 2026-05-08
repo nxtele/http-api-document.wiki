@@ -112,6 +112,46 @@ body（application/json） 参数：
 }
 ```
 
+- 快捷回复+请求联系方式
+```json
+{
+    "appkey": "xxx",
+    "business_phone": "xxx",
+    "messaging_product": "whatsapp",
+    "category": "MARKETING",
+    "name": "quick_replay_request",
+    "language": "en",
+    "components": [
+        {
+            "type": "BODY",
+            "text": "what is you answer?"
+        },
+        {
+            "type": "HEADER",
+            "text": "this is my question",
+            "format": "TEXT"
+        },
+        {
+            "type": "FOOTER",
+            "text": "thank you faceback"
+        },
+        {
+            "type": "REQUEST_CONTACT_INFO"
+        },
+        {
+            "type": "BUTTONS",
+            "buttons": [
+                {
+                    "type": "QUICK_REPLY",
+                    "text": "happy answer"
+                }
+            ]
+        }
+    ]
+}
+
+```
+
 - 普通文本模板
 body（application/json） 参数：
 ```json
