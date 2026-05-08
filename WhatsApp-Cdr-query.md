@@ -52,6 +52,7 @@
 | meta_message_id | String        | meta消息id                                   |
 | wabaId          | String        | wabaId                                       |
 | recipient_id    | String        | 用户手机号                                   |
+| recipient_user_id    | String        | 用户BSUID                                   |
 | status          | String        | 回执状态. sent,delivered,read,failed |
 | send_time       | String        | 发送时间                                     |
 | template_name   | String        | 模板名称                                     |
@@ -90,6 +91,7 @@
             }
         ],
         "recipient_id": "xxx",
+        "recipient_user_id": "xxx",
         "status": "delivered",
          "template_name": "template_ok",
         "send_time": "2025-09-05 07:46:27"
@@ -115,6 +117,7 @@
         "template_name": "",
         "costs": [],
         "recipient_id": "xxx",
+        "recipient_user_id": "xxx",
         "status": "failed",
         "send_time": "2025-09-08 07:46:13"
     },
