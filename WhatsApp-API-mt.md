@@ -1640,6 +1640,7 @@ code | message | 解决办法
 10019 | Direct Send ttl_seconds must be between 30 and 43200 | Direct Send TTL参数错误
 10020 | Direct Send text message not empty or does not support 'preview_url' field | Direct Send不支持preview_url
 10021 | Direct Send interactive only supports 'cta_url' and 'button' types | Direct Send interactive子类型不支持
+10022 | to or recipient all is empty | 送达方信息缺失
 
 ## 模板语言
 
