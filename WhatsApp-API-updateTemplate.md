@@ -154,9 +154,9 @@ body（application/json） 参数：
     "messaging_product": "whatsapp",
     "appkey": "xxx",
     "business_phone": "xxx",
-    "template_id": "181923977xxx16403",
+    "template_id": "1819239772816403",
     "bid_spec": {
-        "bid_amount": 96000,
+        "bid_amount": 95000,
         "bid_strategy": "LOWEST_COST_WITH_BID_CAP"
     }
 }
