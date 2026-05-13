@@ -34,6 +34,9 @@ name| String | 是 | | 模板名称
 message_send_ttl_seconds| int | 否 | | 模板发送的过期时间.<br>针对身份验证模板，将该参数设为 30 到 900 秒(即 30秒 到 15 分钟)；<br>针对交易相关模板，将该参数设为 30 至 43200 秒(30 秒至 12 小时);<br>针对营销相关模板，将该参数设为 43200 至 2592000 秒(12 小时至 30 天) |
 components| array[component object]| 是 | | 模板组件
 parameter_format| String| 否 | | 变量类型 POSITIONAL(数字)/NAMED(名称)  为空则默认是POSITIONAL
+bid_spec | bid_spec Object| 否 | | 设置竞价消息的最高价格
+
+
 
 - component object参数:
 
@@ -84,6 +87,13 @@ navigate_screen| string | 必须/无 | 当type =Flow时有值, 仅在 flow_actio
 -- | --| -- | --
 package_name| string | 必须/无 | 安卓包名，
 signature_hash| string | 必须/无 | 应用hash，
+
+- bid_spec object参数: 
+
+参数名 | 类型 | 是否必须|说明
+-- | --| -- | --
+bid_amount | Integer | 必须 | 每 1,000 次消息送达的最高价格
+bid_strategy | string | 必须 | 固定值LOWEST_COST_WITH_BID_CAP
 
 ## 请求示例
 - 请求用户提供电话号码 
@@ -854,6 +864,50 @@ body（application/json） 参数：
             ]
         }
     ]
+}
+```
+
+- 竞价消息模板
+1. 在创建模板时设置最高出价（max-price）。  
+2. 在发送消息时，你还可以通过添加最高出价乘数（per_message_bid_multiplier，可选）进一步细化每条消息的最高出价。
+3. 移除最高出价：最高出价一旦设置后不可移除。若想按平台报价费率计费，请创建一个不带最高出价的新模板。
+body（application/json） 参数：
+```json
+{
+    "appkey": "xxx",
+    "business_phone": "xxx",
+    "messaging_product": "whatsapp",
+    "category": "MARKETING",
+    "name": "bid_spec",
+    "language": "en",
+    "components": [
+        {
+            "type": "BODY",
+            "text": "what is you answer?"
+        },
+        {
+            "type": "HEADER",
+            "text": "this is my question",
+            "format": "TEXT"
+        },
+        {
+            "type": "FOOTER",
+            "text": "thank you faceback"
+        },
+        {
+            "type": "BUTTONS",
+            "buttons": [
+                {
+                    "type": "QUICK_REPLY",
+                    "text": "happy answer"
+                }
+            ]
+        }
+    ],
+    "bid_spec": {
+        "bid_amount": 86000,
+        "bid_strategy": "LOWEST_COST_WITH_BID_CAP"
+    }
 }
 ```
 
