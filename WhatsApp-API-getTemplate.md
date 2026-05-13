@@ -27,7 +27,7 @@ before| String | 否 | | 向前分页游标值
 limit| integer| 否 | | 每页模板数量 (为空 limit则默认值为20)
 name| String | 否 | | 模板名称(会返回同名的不同语言模板)
 source| String | 否 | | 模板来源  source=AUTO_GENERATED 表示查询自动创建的模板，自动创建的模板不支持删除和编辑；source=MANUAL 手动创建的模板
-bid_spec| String | 否 | 1 | 如果想要获得竞价消息的竞价数据配置。则传入参数bid_spec=1,查询结果或返回竞价数据配置
+bid_spec| Integer | 否 | 1 | 如果想要获得竞价消息的竞价数据配置。则传入参数bid_spec=1,查询结果或返回竞价数据配置
 ####  同一名称下的多个不同语言版本，视为1个模板
 ## 请求示例
 body（application/json） 参数：
