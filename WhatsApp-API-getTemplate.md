@@ -27,6 +27,7 @@ before| String | 否 | | 向前分页游标值
 limit| integer| 否 | | 每页模板数量 (为空 limit则默认值为20)
 name| String | 否 | | 模板名称(会返回同名的不同语言模板)
 source| String | 否 | | 模板来源  source=AUTO_GENERATED 表示查询自动创建的模板，自动创建的模板不支持删除和编辑；source=MANUAL 手动创建的模板
+bid_spec| String | 否 | 1 | 如果想要获得竞价消息的竞价数据配置。则传入参数bid_spec=1,查询结果或返回竞价数据配置
 ####  同一名称下的多个不同语言版本，视为1个模板
 ## 请求示例
 body（application/json） 参数：
@@ -66,6 +67,7 @@ rejected_reason| string | 拒绝原因
 quality_score| object| 模板质量
 components| array[component object] | 模板组件
 parameter_format|  string| 变量类型  POSITIONAL(数字)/NAMED(名称)
+bid_spec|  Object| 竞价消息配置
 
 - quality_score object参数:
 
@@ -105,6 +107,12 @@ flow_id| string | 当type =Flow时有值, WhatsApp 提供的流程的唯一标�
 flow_action| string | 当type =Flow时有值, navigate 或 data_exchange 默认：navigate
 navigate_screen| string | 当type =Flow时有值, 仅在 flow_action 为 navigate 时，此为必要项。流程的第一个屏幕的.
 
+- bid_spec object参数: 
+
+参数名 | 类型 | 是否必须|说明
+-- | --| -- | --
+bid_amount | Integer | 必须 | 每 1,000 次消息送达的最高价格
+bid_strategy | string | 必须 | 固定值LOWEST_COST_WITH_BID_CAP
 
 - paging object参数:
 
@@ -191,6 +199,61 @@ after| string| 游标值(下一页)
         }
     },
     "message": "请求成功"
+}
+```
+
+### 竞价消息数据
+```json
+{
+    "code": 0,
+    "data": {
+        "data": [
+            {
+                "components": [
+                    {
+                        "format": "TEXT",
+                        "text": "this is my question",
+                        "type": "HEADER"
+                    },
+                    {
+                        "text": "what is you answer?",
+                        "type": "BODY"
+                    },
+                    {
+                        "text": "thank you faceback",
+                        "type": "FOOTER"
+                    },
+                    {
+                        "buttons": [
+                            {
+                                "text": "happy answer",
+                                "type": "QUICK_REPLY"
+                            }
+                        ],
+                        "type": "BUTTONS"
+                    }
+                ],
+                "rejected_reason": "NONE",
+                "parameter_format": "POSITIONAL",
+                "name": "bid_spec",
+                "language": "en",
+                "id": "1819239772816403",
+                "bid_spec": {
+                    "bid_amount": 95000.0,
+                    "bid_strategy": "LOWEST_COST_WITH_BID_CAP"
+                },
+                "category": "MARKETING",
+                "status": "APPROVED"
+            }
+        ],
+        "paging": {
+            "cursors": {
+                "before": "QVFIU0tsV3BNQS1Icmp5dTJ2T3pGaEQtWHlvQjV6dlZAyUUE4UWFqVm53ZADNVWGY1VDBlMkxRdGs2ZAGp5bkZAHeTdkQnd0ODBmaV80WVVNX2NhRDQ0azQyOENB",
+                "after": "QVFIU0tsV3BNQS1Icmp5dTJ2T3pGaEQtWHlvQjV6dlZAyUUE4UWFqVm53ZADNVWGY1VDBlMkxRdGs2ZAGp5bkZAHeTdkQnd0ODBmaV80WVVNX2NhRDQ0azQyOENB"
+            }
+        }
+    },
+    "message": "success"
 }
 ```
 
