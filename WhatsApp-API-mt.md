@@ -37,7 +37,7 @@ dr_webhook | String | 否 | https://test.com/webhook| 消息状态回调会优�
 biz_opaque_callback_data | String | 否 | | 有助于追踪的任意字符串。<br>例如，您可以在此字段中传递消息模板编号，以从您发送的第一条消息开始追踪客户体验历程。然后，您可以追踪不同消息模板类型的投资回报 (ROI)，以找出最有效的类型。<br> 此字符串包含在 Webhooks 负载的 statuses 对象中，因此任何已在 WhatsApp Business 商业帐号中订阅 messages Webhooks 字段的应用均可获取此字符串。<br> 此字段不会被处理，只会将其作为已发送/已送达/已读消息 Webhooks 的一部分返回。
 category | String | 否 | utility | Direct Send category: "utility" (仅支持text和interactive类型)用于触发Direct Send 
 ttl_seconds | Integer | 否 | 60 | Direct Send ttl_seconds设置。默认值 30天。可设定的最小值:30s 可设定的最大值43200s (12小时)
-
+bid_spec | Object | 否 | | 竞价消息在发送时应用乘数，以调整个别消息的模板级别最高价格。这样您就可以在不编辑模板的情况下提高或降低最高价格。
 
 
 #### 消息类型
@@ -290,6 +290,14 @@ emoji| String | 是 | - | 表情 例如:"❤️"
 11. 发送互动-支付类消息 
 
 [Brazil API](https://github.com/nxtele/nxcloud-doc-en/wiki/Send-order-payments-API-%E2%80%90-Brazil)
+
+12. 竞价消息
+- bid_spec object参数：
+
+参数名 | 类型 | 必选 | 示例值 | 说明
+-- | -- | -- | -- | --
+per_message_bid_multiplier | Double | 否 | 1.1 | 非必要。默认：1。应用于模板 bid_amount 的正乘数。例如，1.5 将最高价格提高 50%；0.5 将最高价格降低 50%；1（默认）使用模板原有的最高价格，不作任何调整。
+
 
 ## 请求示例
 
@@ -1565,6 +1573,31 @@ body（application/json） 参数：
     }
 }
 ```
+
+### 竞价消息【动态调整最高出价】
+在此示例中，1.5 的乘数将模板的 bid_amount 提高了 50%。bid_amount 为 2000，则此消息的有效最高价格为 3000。
+```json
+{
+    "appkey": "xxx",
+    "business_phone": "xxx",
+    "messaging_product": "whatsapp",
+    "recipient_type": "individual",
+    "to": "xxx",
+    "type": "template",
+    "template": {
+        "name": "bid_spec",
+        "language": {
+            "policy": "deterministic",
+            "code": "en"
+        },
+        "components": []
+    },
+    "bid_spec": {
+        "per_message_bid_multiplier": "1.5"
+    }
+}
+```
+
 
 ## 响应参数
 
