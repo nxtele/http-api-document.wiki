@@ -31,6 +31,7 @@ messaging_product | String | 是 | whatsapp | 发送消息的通道，应用于W
 category| String | 否 |MARKETING| 模板类型，模板被拒时可修改类型 <br>枚举值: <br>"MARKETING" : "包括促销或优惠、信息更新或邀请客户回应/采取行动的信息。任何不符合效用或身份验证用途均为营销",<br>"UTILITY" : "促成商定的某个具体请求或交易，或向客户提供与进行中的交易相关的最新信息，包括售后通知和定期账单",<br>"AUTHENTICATION" ："使商家可以使用一次性密码验证用户身份，可能会在登录过程的多个步骤中出现（如帐号认证、帐号找回、诚信挑战）"
 template_id| String | 是 | | 模板id
 components| array[component object]| 是 | | 模板组件
+bid_spec | bid_spec Object| 否 | | 设置竞价消息的最高价格
 
 - component object参数:
 
@@ -77,6 +78,12 @@ flow_id| string | 必须/无 | 当type =Flow时有值, WhatsApp 提供的流程�
 flow_action| string | 必须/无 | 当type =Flow时有值, navigate 或 data_exchange 默认：navigate
 navigate_screen| string | 必须/无 | 当type =Flow时有值, 仅在 flow_action 为 navigate 时，此为必要项。流程的第一个屏幕的.
 
+- bid_spec object参数: 
+
+参数名 | 类型 | 是否必须|说明
+-- | --| -- | --
+bid_amount | Integer | 必须 | 每 1,000 次消息送达的最高价格
+bid_strategy | string | 必须 | 固定值LOWEST_COST_WITH_BID_CAP
 
 ## 请求示例
 body（application/json） 参数：
@@ -100,6 +107,58 @@ body（application/json） 参数：
             }
         }
     ]
+}
+```
+
+- 更新模板 并更新竞价消息配置
+```json
+{
+    "messaging_product": "whatsapp",
+    "appkey": "xxx",
+    "business_phone": "xxx",
+    "template_id": "181923977xxx16403",
+    "components": [
+        {
+            "format": "TEXT",
+            "text": "this is my question",
+            "type": "HEADER"
+        },
+        {
+            "text": "what is you answer?",
+            "type": "BODY"
+        },
+        {
+            "text": "thank you faceback",
+            "type": "FOOTER"
+        },
+        {
+            "buttons": [
+                {
+                    "text": "happy answer",
+                    "type": "QUICK_REPLY"
+                }
+            ],
+            "type": "BUTTONS"
+        }
+    ],
+    "bid_spec": {
+        "bid_amount": 96000,
+        "bid_strategy": "LOWEST_COST_WITH_BID_CAP"
+    }
+}
+```
+
+- 更新模板 只更新竞价消息配置
+```json
+{
+    "messaging_product": "whatsapp",
+    "appkey": "xxx",
+    "business_phone": "xxx",
+    "template_id": "181923977xxx16403",
+    "bid_spec": {
+        "bid_amount": 96000,
+        "bid_strategy": "LOWEST_COST_WITH_BID_CAP"
+    }
 }
 ```
 
