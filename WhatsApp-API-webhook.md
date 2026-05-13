@@ -44,7 +44,8 @@ body参数：
 | meta_message_id          | String              | meta原始消息ID, 该字段不一定存在；<br> 发送引用消息时可能用到该字段值，id与meta_message_id <br>并存时使用meta_message_id作为被引用的消息id，否则使用id |
 | biz_opaque_callback_data | String              | 发送消息时携带的追踪参数                                     |
 | pricing                  | Object              | 计费模式                                                     |
-| template_id              | String              | 模板id，当使用Direct send特性，会返回实际使用的模板id                                           |
+| template_id              | String              | 模板id，当使用Direct send特性，会返回实际使用的模板id              |
+| is_bid_spec              | String              | 如果该回执属于竞价消息的状态回执(delivered/read)，则会包含该字段is_bid_spec=1              |
 
 
 - conversation Object参数：
