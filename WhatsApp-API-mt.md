@@ -319,6 +319,27 @@ body（application/json） 参数：
 }
 ```
 
+### 通过 recipient 发送请求联系方式 模板消息
+body（application/json） 参数：
+```json
+{
+    "appkey": "xxx",
+    "business_phone": "xxx",
+    "messaging_product": "whatsapp",
+    "recipient_type": "individual",
+    "recipient": "xxx",
+    "type": "template",
+    "template": {
+        "name": "provide_info",
+        "language": {
+            "policy": "deterministic",
+            "code": "en"
+        },
+        "components": []
+    }
+}
+```
+
 ### 文本消息请求示例
 body（application/json） 参数：
 ```json
