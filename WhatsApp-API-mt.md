@@ -1112,6 +1112,26 @@ body（application/json） 参数：
 
 ```
 
+- 互动消息（请求联系方式）
+```json
+{
+    "appkey": "xxx",
+    "business_phone": "xxx",
+    "messaging_product": "whatsapp",
+    "recipient_type": "individual",
+    "recipient": "CN.736657536200390",
+    "type": "interactive",
+    "interactive": {
+        "type": "request_contact_info",
+        "body": {
+            "text": "Please provide your phone number so we can continue our conversation."
+        },
+        "action": {
+            "name": "request_contact_info"
+        }
+    }
+}
+```
 
 - 互动消息（flow）
 
