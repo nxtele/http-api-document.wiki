@@ -101,65 +101,32 @@ bid_strategy | string | 必须 | 固定值LOWEST_COST_WITH_BID_CAP
 如果用户轻触此按钮，他们的虚拟联系人卡片和 WhatsApp 电话号码将在消息对话中共享，并将触发联系人 Webhook，其中包含用户的电话号码和虚拟联系人卡片 (vcard)。
 如果您使用通讯录功能，他们的电话号码还会自动添加到您的通讯录中
 “请求联系方式”按钮无法自定义，因此您在发送模板时无需添加其他任何参数值。
+该按钮不能和其他按钮混合使用，且buttons.text固定值=Share Contact Info
 body（application/json） 参数：
 ```json
 {
     "appkey": "xxx",
-    "messaging_product": "whatsapp",
     "business_phone": "xxx",
-    "name": "normal_text",
+    "messaging_product": "whatsapp",
     "category": "MARKETING",
+    "name": "provide_info",
     "language": "en",
     "components": [
         {
             "type": "BODY",
-            "text": "May I have you phone?"
-        },
-        {
-            "type": "REQUEST_CONTACT_INFO"
-        }
-    ]
-}
-```
-
-- 快捷回复+请求联系方式
-```json
-{
-    "appkey": "xxx",
-    "business_phone": "xxx",
-    "messaging_product": "whatsapp",
-    "category": "MARKETING",
-    "name": "quick_replay_request",
-    "language": "en",
-    "components": [
-        {
-            "type": "BODY",
-            "text": "what is you answer?"
-        },
-        {
-            "type": "HEADER",
-            "text": "this is my question",
-            "format": "TEXT"
-        },
-        {
-            "type": "FOOTER",
-            "text": "thank you faceback"
-        },
-        {
-            "type": "REQUEST_CONTACT_INFO"
+            "text": "Please provide your phone number so we can continue our conversation."
         },
         {
             "type": "BUTTONS",
             "buttons": [
                 {
-                    "type": "QUICK_REPLY",
-                    "text": "happy answer"
+                    "type": "REQUEST_CONTACT_INFO",
+                    "text": "Share Contact Info"
                 }
             ]
         }
     ]
 }
-
 ```
 
 - 普通文本模板
