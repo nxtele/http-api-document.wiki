@@ -785,7 +785,7 @@ body参数：
 | from_parent_user_id | String | 如果您已启用父级 BSUID，则设为用户的父级 BSUID。否则，这会被省略。 |
 | id                  | String | 消息标识，此 ID 可用于将消息标记为已读                       |
 | timestamp           | String | 消息接收时间戳                                               |
-| type                | String | 支持接收的消息类型<br>1. text 文本<br>2. image  图片<br>3. video  视频<br>4. voice  语音<br>5. audio  音频<br>6. document  文件<br>7. location 位置<br>8. sticker 贴图表情<br> 9. interactive 互动消息<br> 10. order 下单消息<br>11. referral 被广告引流来的客户消息<br>12. reaction 心情消息 <br>13. button 按钮 <br> 14. 引用context  15. system 系统消息  16. edit 编辑消息 17. revoke 删除消息|
+| type                | String | 支持接收的消息类型<br>1. text 文本<br>2. image  图片<br>3. video  视频<br>4. voice  语音<br>5. audio  音频<br>6. document  文件<br>7. location 位置<br>8. sticker 贴图表情<br> 9. interactive 互动消息<br> 10. order 下单消息<br>11. referral 被广告引流来的客户消息<br>12. reaction 心情消息 <br>13. button 按钮 <br> 14. 引用context <br> 15. system 系统消息 <br> 16. edit 编辑消息 <br> 17. revoke 删除消息 <br> 18. contacts 联系人|
 | context             | Object | 仅在用户回复或与您的消息之一互动时存在                       |
 | cost                | Object | 费用信息                                                     |
 
@@ -1006,7 +1006,52 @@ body参数：
 
 ***
 
-11. 引用消息参数：
+
+11. 广告引入客户的消息参数：
+
+| 参数名   | 类型   | 说明                                                         |
+| -------- | ------ | ------------------------------------------------------------ |
+| referral | Object | [消息响应示例](#广告引入客户的消息响应示例) <br> 当客户点击一个广告且该广告将他们重定向到WhatsApp时，<br> 此对象会包含在消息对象中 |
+
+- referral object参数：
+
+| 参数名        | 类型   | 说明                                                         |
+| ------------- | ------ | ------------------------------------------------------------ |
+| source_url    | String | 指向客户点击的广告或帖子的Meta URL。<br> 打开这个URL将会看到客户视角的广告 |
+| source_type   | String | 广告或帖子的Meta ID                                          |
+| headline      | String | 广告或帖子中使用的标题                                       |
+| body          | String | 广告或帖子的正文                                             |
+| media_type    | String | 广告或帖子中存在的媒体类型；图片或视频                       |
+| image_url     | String | 当媒体类型为图片时的图片URL                                  |
+| video_url     | String | 当媒体类型为视频时的视频URL                                  |
+| thumbnail_url | String | 当媒体类型为视频时的缩略图URL                                |
+| ctwa_clid     | String | 由Meta为点击至WhatsApp的广告生成的点击ID                     |
+
+
+12. reaction消息参数：
+
+| 参数名   | 类型   | 必选 | 示例值                        | 说明                            |
+| -------- | ------ | ---- | ----------------------------- | ------------------------------- |
+| reaction | Object | 否   | [参照请求示例](#心情消息示例) | 心情消息内容，type=reaction必填 |
+
+- reaction object参数：
+
+| 参数名          | 类型   | 必选 | 示例值 | 说明                                                         |
+| --------------- | ------ | ---- | ------ | ------------------------------------------------------------ |
+| meta_message_id | String | 是   | -      | meta消息id                                                   |
+| message_id      | String | 是   | -      | 消息回复id,例如:wamid.HBgNODYxMzE2MzczMTQ2NxUCABIYEkVCQkE4NjdGRUE5RDgyQzg0RAA= |
+| emoji           | String | 是   | -      | 表情 例如:"❤️"                                                |
+
+13. button object 参数:
+
+| 参数名        | 类型   | 说明                                                         |
+| ------------- | ------ | ------------------------------------------------------------ |
+| text    | String | 按钮预设文本 |
+| payload   | String | 不可见特殊字符串                                          |
+
+***
+
+14. context 引用消息参数：
 
 | 参数名  | 类型   | 说明                                                         |
 | ------- | ------ | ------------------------------------------------------------ |
@@ -1032,42 +1077,7 @@ body参数：
 
 ***
 
-12. 广告引入客户的消息参数：
-
-| 参数名   | 类型   | 说明                                                         |
-| -------- | ------ | ------------------------------------------------------------ |
-| referral | Object | [消息响应示例](#广告引入客户的消息响应示例) <br> 当客户点击一个广告且该广告将他们重定向到WhatsApp时，<br> 此对象会包含在消息对象中 |
-
-- referral object参数：
-
-| 参数名        | 类型   | 说明                                                         |
-| ------------- | ------ | ------------------------------------------------------------ |
-| source_url    | String | 指向客户点击的广告或帖子的Meta URL。<br> 打开这个URL将会看到客户视角的广告 |
-| source_type   | String | 广告或帖子的Meta ID                                          |
-| headline      | String | 广告或帖子中使用的标题                                       |
-| body          | String | 广告或帖子的正文                                             |
-| media_type    | String | 广告或帖子中存在的媒体类型；图片或视频                       |
-| image_url     | String | 当媒体类型为图片时的图片URL                                  |
-| video_url     | String | 当媒体类型为视频时的视频URL                                  |
-| thumbnail_url | String | 当媒体类型为视频时的缩略图URL                                |
-| ctwa_clid     | String | 由Meta为点击至WhatsApp的广告生成的点击ID                     |
-
-
-13. reaction消息参数：
-
-| 参数名   | 类型   | 必选 | 示例值                        | 说明                            |
-| -------- | ------ | ---- | ----------------------------- | ------------------------------- |
-| reaction | Object | 否   | [参照请求示例](#心情消息示例) | 心情消息内容，type=reaction必填 |
-
-- reaction object参数：
-
-| 参数名          | 类型   | 必选 | 示例值 | 说明                                                         |
-| --------------- | ------ | ---- | ------ | ------------------------------------------------------------ |
-| meta_message_id | String | 是   | -      | meta消息id                                                   |
-| message_id      | String | 是   | -      | 消息回复id,例如:wamid.HBgNODYxMzE2MzczMTQ2NxUCABIYEkVCQkE4NjdGRUE5RDgyQzg0RAA= |
-| emoji           | String | 是   | -      | 表情 例如:"❤️"                                                |
-
-14. system object参数：
+15. system object参数：
 
 | 参数名        | 类型   | 说明                                                         |
 | ------------- | ------ | ------------------------------------------------------------ |
@@ -1077,14 +1087,30 @@ body参数：
 | parent_user_id   | String | 如果您已启用父级 BSUID，此属性会被设为用户的父级BSUID。否则，该属性会被完全省略  |
 | type    | String | 如果 WhatsApp 用户更改了其电话号码，此属性将设为 user_changed_user_id。        |
 
-15. button object 参数:
-
+18. contacts Object参数:
 | 参数名        | 类型   | 说明                                                         |
 | ------------- | ------ | ------------------------------------------------------------ |
-| text    | String | 按钮预设文本 |
-| payload   | String | 不可见特殊字符串                                          |
+| name    | Object | 联系人名称信息 |
+| origin   | String | 来源 contact_request — 用户通过轻触 REQUEST_CONTACT_INFO 按钮分享了联系方式。
+other — 用户直接在聊天中（而非通过 REQUEST_CONTACT_INFO 按钮）分享联系方式。                                          |
+| phones      | Array[Object] | 联系人号码信息                                      |
 
-***
+
+name Object
+| 参数名        | 类型   | 说明                                                         |
+| ------------- | ------ | ------------------------------------------------------------ |
+| first_name    | String | 联系人首部名称 |
+| formatted_name   | String | 联系人完整名称                                         |
+| last_name   | String | 联系人尾部名称                                         |
+| middle_name   | String | 联系人中部名称                                         |
+
+phones Arrary[Object] 参数:
+| 参数名        | 类型   | 说明                                                         |
+| ------------- | ------ | ------------------------------------------------------------ |
+| phone    | String | 格式化号码 |
+| type   | String | 号码类型  cell, mobile, main, iPhone, home, work等                                       |
+| wa_id   | String | 号码                                         |
+
 
 ### 匿名化相关字段补充说明
 <img width="882" height="344" alt="image" src="https://github.com/user-attachments/assets/535df896-f61f-4fdb-ae31-8f9571393c6a" />
@@ -2210,6 +2236,131 @@ body参数：
     "wabaId": "xxx"
 }
 ```
+
+### 分享联系方式
+- 当用户分享其联系方式（通过轻触 REQUEST_CONTACT_INFO 按钮或直接在聊天中分享联系方式）时，将触发联系人 Webhook。
+- origin — 新属性。表示联系方式的分享方式。值可以是：
+- contact_request — 用户通过轻触 REQUEST_CONTACT_INFO 按钮分享了联系方式。
+- other — 用户直接在聊天中（而非通过 REQUEST_CONTACT_INFO 按钮）分享联系方式。
+- vcard — 用户的虚拟联系人卡片，采用 vCard 格式。如果 origin 为 other，此属性将设置为用户的 vCard。如果 origin 是 contact_request，则将被省略。
+
+#### 用户通过轻触 REQUEST_CONTACT_INFO 按钮分享了联系方式。
+```json
+{
+    "app_id": "547",
+    "business_phone": "xxx",
+    "channel": 2,
+    "contacts": [
+        {
+            "profile": {
+                "name": "xxx xxx",
+                "username": "xxx"
+            },
+            "user_id": "GB.3560462274116992",
+            "wa_id": "xxx"
+        }
+    ],
+    "merchant_phone": "xxx",
+    "messages": [
+        {
+            "contacts": [
+                {
+                    "name": {
+                        "formatted_name": "Oranxxx"
+                    },
+                    "origin": "contact_request",
+                    "phones": [
+                        {
+                            "phone": "+62 895-xxx-xxx",
+                            "type": "MOBILE",
+                            "wa_id": "xxx"
+                        }
+                    ]
+                }
+            ],
+            "cost": {
+                "cdr_type": 1,
+                "currency": "USD",
+                "direction": 2,
+                "foreign_price": 0,
+                "message_id": "wamid.HBgMNDQ3MzQ5MzIwNDk3FQIAEhggQUM5QzMzQUUxQTdEOEYwOEVENkI4OUM1MjZEQTM1NkQA",
+                "price": 0
+            },
+            "from": "xxx",
+            "from_user_id": "GB.3560462274116992",
+            "id": "wamid.HBgMNDQ3MzQ5MzIwNDk3FQIAEhggQUM5QzMzQUUxQTdEOEYwOEVENkI4OUM1MjZEQTM1NkQA",
+            "timestamp": "1779264041",
+            "type": "contacts"
+        }
+    ],
+    "messaging_product": "whatsapp",
+    "metadata": {
+        "display_phone_number": "xxx",
+        "phone_number_id": "xxxx"
+    },
+    "wabaId": "xxx"
+}
+```
+
+
+#### 用户直接在聊天中（而非通过 REQUEST_CONTACT_INFO 按钮）分享联系方式。
+```json
+{
+    "app_id": "547",
+    "business_phone": "xxx",
+    "channel": 2,
+    "contacts": [
+        {
+            "profile": {
+                "name": "Mohxxx xxx"
+            },
+            "user_id": "GB.3560462274116992",
+            "wa_id": "xxx"
+        }
+    ],
+    "merchant_phone": "xxx",
+    "messages": [
+        {
+            "contacts": [
+                {
+                    "name": {
+                        "formatted_name": "Oranxxx"
+                    },
+                    "origin": "other",
+                    "phones": [
+                        {
+                            "phone": "+62 895-xxx-xxx",
+                            "type": "MOBILE",
+                            "wa_id": "xxx"
+                        }
+                    ],
+                    "vcard": "QkVHSU46VkNBUkQKVkVSU0lPTjozLjAKTjxxxxx"
+                }
+            ],
+            "cost": {
+                "cdr_type": 1,
+                "currency": "USD",
+                "direction": 2,
+                "foreign_price": 0,
+                "message_id": "wamid.HBgMNDQ3MzQ5MzIwNDk3FQIAEhggQUM5QzMzQUUxQTdEOEYwOEVENkI4OUM1MjZEQTM1NkQA",
+                "price": 0
+            },
+            "from": "xxx",
+            "from_user_id": "GB.3560462274116992",
+            "id": "wamid.HBgMNDQ3MzQ5MzIwNDk3FQIAEhggQUM5QzMzQUUxQTdEOEYwOEVENkI4OUM1MjZEQTM1NkQA",
+            "timestamp": "1779264041",
+            "type": "contacts"
+        }
+    ],
+    "messaging_product": "whatsapp",
+    "metadata": {
+        "display_phone_number": "xxx",
+        "phone_number_id": "xxxx"
+    },
+    "wabaId": "xxx"
+}
+```
+
 
 ## 号码质量更新
 
