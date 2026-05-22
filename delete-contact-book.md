@@ -74,7 +74,7 @@
 {
   "code": 0,
   "data": {
-    "deleted": false,
+    "deleted": true,
     "success": true,
     "messaging_product": "whatsapp"
   },
