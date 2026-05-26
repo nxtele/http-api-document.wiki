@@ -1,5 +1,5 @@
 通过API发起RCS消息发送服务
-- URL：`https://api2.nxcloud.com/api/rcs/mt`
+- URL：`https://api.nxcloud.com/v1/rcs/mt`
 - Method：`POST`
 - Content-Type：`application/json`
 - 需要鉴权：`是`
