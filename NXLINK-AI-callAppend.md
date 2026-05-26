@@ -33,8 +33,10 @@ NXLink 在全球部署了多个服务区域，请根据您的业务所在地选�
 
 参数名 | 类型 | 必选 | 示例值 | 说明
 -- | -- | -- | -- | --
-taskId | String | 是 | "52145b00-abc9-4a87-94c2-ed1e1e42ec1c" | 任务id
+taskId | String | 否 | "52145b00-abc9-4a87-94c2-ed1e1e42ec1c" | 任务id，服务系统内部任务id；与 `userTaskId` 二选一至少传一个；同时传时优先使用 `userTaskId`
+userTaskId | String | 否 | "EXT-TASK-202603250001" | 调用方任务id；建议优先传入；与 `taskId` 二选一至少传一个
 countryCode| String | 否 | "86" |国码
+callCallbackUrl | String | 否 | "https://example.com/webhook/call" | 通话结束回调地址
 list | Array | 是 | | 追加号码用户信息
 
 
@@ -43,6 +45,7 @@ list | Array | 是 | | 追加号码用户信息
 参数名 | 类型 | 必选 | 示例值 | 说明
 -- | -- | -- | -- | --
 contactId| String | 是 |  "52145b00-abc9-4a87-94c2-ed1e1e42x4rfvmh" |名单id(全局唯一)
+other | String | 否 | "contact-ext-001" | 名单透传字段，会在通话记录回调中原样返回
 name| String | 是 |  "Jones" |用户名称
 phoneNumber| String | 是 |  "86130XXXX" |用户号码
 params | Array | 否 | | 变量信息
@@ -56,18 +59,24 @@ params | Array | 否 | | 变量信息
 name | String | 是 |  "key1" |变量名称(必须和流程中已存在的变量名称一致)
 value| object| 否 |  "value1" |变量值
 
+### 说明
 
+1. `callCallbackUrl` 优先使用本次API请求传入的值；如果未传，则使用页面配置；如果页面也未配置，则不回调。
+2. `taskId` 为服务系统内部任务id，`userTaskId` 为调用方任务id；如果同时传入两者，优先使用 `userTaskId` 定位任务。
+3. `taskId` 和 `userTaskId` 二选一至少传一个。
 
 
 ### 请求示例
 body参数：
 ```
 {
-    "taskId": "52145b00-abc9-4a87-94c2-ed1e1e42ec1c",
+    "userTaskId": "EXT-TASK-202603250001",
     "countryCode": "86",
+    "callCallbackUrl": "https://example.com/webhook/call",
     "list": [
         {
             "contactId": "52145b00-abc9-4a87-94c2-ed1e1e42xki093",
+            "other": "contact-ext-001",
             "name": "name1",
             "phoneNumber": "86130XXXXX",
             "params": [
@@ -103,8 +112,10 @@ totalCount | Integer | 总共处理的记录数量
 errList元素
 参数名 | 类型 | 说明
 -- | -- | --
+contactId | String | 导入失败的名单id，作为错误记录的唯一标识
+name | String | 用户名称
 phoneNumber | String | 导入失败的电话号码
-reason | String | 失败原因
+errMsg | String | 失败原因
 
 
 ## 响应示例
@@ -117,8 +128,9 @@ reason | String | 失败原因
     "data": {
         "errList": [
             {
-                "userName": "lucy",
-                "userPhone": "1312895-xxx",
+                "contactId": "52145b00-abc9-4a87-94c2-ed1e1e42xki093",
+                "name": "lucy",
+                "phoneNumber": "1312895-xxx",
                 "errMsg": "Illegal phone number format:1312895-xxx"
             }
         ],
@@ -151,11 +163,6 @@ reason | String | 失败原因
 1004 | Authentication failed (timestamp expired)
 1005 | Authentication failed (insufficient authority)
 20000| Business Error
-
-
-
-
-
 
 
 
