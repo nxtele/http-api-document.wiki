@@ -181,15 +181,16 @@
 | appkey            | String        | 是   | pem28kje                    | 应用appkey                                                   |
 | messaging_product | String        | 是   | whatsapp                    | 值必须为“whatsapp”                                           |
 | business_phone    | String        | 是   | 86133xxx                    | 商户的WhatsApp号码，需要带国码。如86158xxxx1795              |
-| template_name     | Array[String] | 是   | ["marketing_en_w"]          | 模板名称数组，支持多个最多支持10个                           |
-| language          | String        | 否   | en_US                       | 模板语言，如果存在同名模板，可以通过模板语言精确查询         |
+| template_name     | Array[String] | 否   | ["marketing_en_w"]          | 模板名称数组，支持多个最多支持10个  和模板id数组不能同时为空                         |
+| template_id     | Array[String] | 否   | ["1669083294368225"]          | 模板id数组，支持多个最多支持10个 和模板名称数组不能同时为空，模板id值来源于创建模板返回的id    |
+| language          | String        | 否   | en_US                       | 模板语言，根据板名称数组查询时，如果存在同名模板，可以通过模板语言精确查询         |
 | start             | String        | 是   | 2025-12-21                  | 检索分析数据时所依日期范围的开始时间。可以表示为YYYY-MM-DD 格式的日期字符串。由于模板分析数据在 UTC 时区是以每日的精细程度提供，未对应 0:00 UTC 的开始时间 Unix 时间戳将调整回当前日期的 00:00 UTC。 |
 | end               | String        | 是   | 2025-12-23                  | 检索分析数据时所依日期范围的结束时间。可以表示为YYYY-MM-DD 格式的日期字符串。由于模板分析数据在 UTC 时区是以每日的精细程度提供，未对应 0:00 UTC 的结束时间 Unix 时间戳将调整回当前日期的 00:00 UTC。 |
 | product_type      | String        | 否   | marketing_messages_lite_api | 如果此参数省略，系统将仅返回marketing_messages_lite_api 的分析数据。 `cloud_api`：验证和通知模板设置该值。`marketing_messages_lite_api`：营销模板设置该值 |
 
 ### 请求示例  
 
-- marketing_messages_lite_api
+- marketing_messages_lite_api  by template_name
 
 ```json
 {
@@ -197,6 +198,20 @@
     "business_phone": "xxx",
     "messaging_product": "whatsapp",
     "template_name": ["marketing_en_w"],
+    "start": "2025-12-21",
+    "end": "2025-12-23",
+    "product_type": "marketing_messages_lite_api"
+}
+```
+
+- marketing_messages_lite_api  by template_id
+
+```json
+{
+    "appkey": "xxx",
+    "business_phone": "xxx",
+    "messaging_product": "whatsapp",
+    "template_id": ["1669083294368225","7857384534079"],
     "start": "2025-12-21",
     "end": "2025-12-23",
     "product_type": "marketing_messages_lite_api"
