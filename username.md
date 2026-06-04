@@ -356,3 +356,27 @@
    - `code == 0`
    - 且 `data.error` 不存在。
 4. `code == 0` 仅表示网关/服务请求成功，不代表下游业务一定成功，需检查 `data.error`。
+
+
+## 附录 webhook
+应用webhook监听事件 business_username_updates
+
+### 当业务账号状态更改时，会触发此 Webhook。
+- username — 状态发生变更的账号。如果 status 设置为 deleted，则省略。
+- status — 值可以是：
+1. approved — 表示账号已通过审核并对 WhatsApp 用户可见。当账号的状态从 reserved 更改为 approved，或账号通过 WhatsApp Business 应用进行更改时触发。
+2. deleted — 表示账号已通过 WhatsApp Business 应用被删除。
+3. reserved — 表示账号是为业务电话号码预留的，但对 WhatsApp 用户不可见。账号功能对所有人开放后，该账号就会变为可见。
+```json
+{
+    "field": "business_username_updates",
+    "value": {
+        "business_phone": "xxx",
+        "display_phone_number": "xxx",
+        "status": "approved",
+        "time": 1780275371,
+        "username": "xxx",
+        "wabaId": "xxx"
+    }
+}
+```
