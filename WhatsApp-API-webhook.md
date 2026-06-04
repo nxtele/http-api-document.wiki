@@ -2648,15 +2648,30 @@ REJECTED — 表示模板已被拒。您可以编辑模板以重新提交模板�
 }
 ```
 
-### WhatsApp 企业帐户已从合作伙伴中删除
-
+### WhatsApp 企业帐户已从合作伙伴中删除 [USER主动解除关联]
+- disconnection_info object  指明断连是由您的客户端还是系统发起的。仅当存在 disconnection_info 时，才会包含在 PARTNER_REMOVED 事件中。
+- initiated_by 值可以是：
+1. SYSTEM — 断连由系统发起（例如，由于设备处于非活跃状态或强制断开）。
+2. USER — 断连由客户发起（例如，更改了电话号码、在新设备上重新注册、删除了 WhatsApp 账户或使用消费者 WhatsApp 应用注册了业务电话号码）。
+- reason 断连的原因。仅在商家同时使用 WhatsApp Business 应用和云端 API 时，才会包含在 PARTNER_REMOVED 事件中。[即共存方式注册]
+值可以是：
+1. ACCOUNT_DISCONNECTED — 由于系统强制执行或明确删除了其 WhatsApp 账户，账户已解除关联。可由 USER 或 SYSTEM 发起。
+2. BUSINESS_DOWNGRADE — 已通过消费者 WhatsApp 应用注册其业务电话号码。
+3. CHANGE_NUMBER — 更改了其电话号码。
+4. COMPANION_INACTIVITY — 配套设备约 30 天处于非活跃状态。
+5. PRIMARY_INACTIVITY — 主要设备约 14 天处于非活跃状态。
+6. USER_RE_REGISTERED — 在新设备上重新注册。
 ```json
 {
     "field": "account_update",
     "value": {
         "business_phone": "xxx",
+        "disconnection_info": {
+            "reason": "ACCOUNT_DISCONNECTED",
+            "initiated_by": "USER"
+        },
         "event": "PARTNER_REMOVED",
-        "time": 1772591308,
+        "time": 1779853772,
         "wabaId": "xxx",
         "waba_info": {
             "owner_business_id": "xxx",
@@ -2665,6 +2680,94 @@ REJECTED — 表示模板已被拒。您可以编辑模板以重新提交模板�
     }
 }
 ```
+
+### WhatsApp 企业帐户已从合作伙伴中删除[已通过消费者 WhatsApp 应用注册其业务电话号码。]
+```json
+{
+    "field": "account_update",
+    "value": {
+        "business_phone": "xxx",
+        "disconnection_info": {
+            "reason": "BUSINESS_DOWNGRADE",
+            "initiated_by": "USER"
+        },
+        "event": "PARTNER_REMOVED",
+        "time": 1779981862,
+        "wabaId": "xxx",
+        "waba_info": {
+            "owner_business_id": "xxx",
+            "waba_id": "xxx"
+        }
+    }
+}
+```
+### WhatsApp 企业帐户已从合作伙伴中删除[主要设备约 14 天处于非活跃状态。]
+```json
+{
+    "field": "account_update",
+    "value": {
+        "business_phone": "xxx",
+        "disconnection_info": {
+            "reason": "PRIMARY_INACTIVITY",
+            "initiated_by": "SYSTEM"
+        },
+        "event": "PARTNER_REMOVED",
+        "time": 1779839797,
+        "wabaId": "xxx",
+        "waba_info": {
+            "owner_business_id": "xxx",
+            "waba_id": "xxx"
+        }
+    }
+}
+```
+
+### 账户已移除  当 WhatsApp Business 业务账户因设备更换或电话号码重新注册而停用时发送。
+```json
+{
+    "field": "account_update",
+    "value": {
+        "business_phone": "xxx",
+        "event": "ACCOUNT_OFFBOARDED",
+        "time": 1779776412,
+        "wabaId": "xxx"
+    }
+}
+```
+
+### 当业务账号状态更改时，会触发此 Webhook。
+- username — 状态发生变更的账号。如果 status 设置为 deleted，则省略。
+- status — 值可以是：
+1. approved — 表示账号已通过审核并对 WhatsApp 用户可见。当账号的状态从 reserved 更改为 approved，或账号通过 WhatsApp Business 应用进行更改时触发。
+2. deleted — 表示账号已通过 WhatsApp Business 应用被删除。
+3. reserved — 表示账号是为业务电话号码预留的，但对 WhatsApp 用户不可见。账号功能对所有人开放后，该账号就会变为可见。
+```json
+{
+    "field": "business_username_updates",
+    "value": {
+        "business_phone": "xxx",
+        "display_phone_number": "xxx",
+        "status": "approved",
+        "time": 1780275371,
+        "username": "xxx",
+        "wabaId": "xxx"
+    }
+}
+```
+
+### 账户已重新关联  在更换设备或重新注册电话号码后重新关联 WhatsApp Business 业务账户时发送。
+```json
+{
+    "field": "account_update",
+    "value": {
+        "business_phone": "xxx",
+        "event": "ACCOUNT_RECONNECTED",
+        "time": 1779776471,
+        "wabaId": "xxx"
+    }
+}
+```
+
 
 ### 用户恢复接收营销消息
 
