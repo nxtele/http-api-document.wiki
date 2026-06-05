@@ -83,8 +83,8 @@
 
 | 参数名                       | 类型     | 必选 | 示例值               | 说明 |
 | ---------------------------- | -------- | ---- | -------------------- | ---- |
-| appkey                       | String   | 是   | dNlvPvoR             | 应用 appkey |
-| business_phone               | String   | 是   | 15557522905          | 商户 WhatsApp 号码（需带国码） |
+| appkey                       | String   | 是   | xxx             | 应用 appkey |
+| business_phone               | String   | 是   | xxx          | 商户 WhatsApp 号码（需带国码） |
 | messaging_product            | String   | 是   | whatsapp             | 固定值 `whatsapp` |
 | prompts                      | String[] | 否   | `["Book a flight","plan a vacation"]` | 开场白列表，最多 `4` 条，每条最长 `80` 个字符 |
 | commands                     | Object[] | 否   | 见请求示例           | 快捷命令列表，最多 `30` 条 |
@@ -100,9 +100,9 @@
 #### 设置开场白和快捷命令
 ```json
 {
-  "appkey": "dNlvPvoR",
+  "appkey": "xxx",
   "messaging_product": "whatsapp",
-  "business_phone": "15557522905",
+  "business_phone": "xxx",
   "prompts": [
     "Book a flight",
     "plan a vacation"
@@ -123,9 +123,9 @@
 #### 设置开场白
 ```json
 {
-  "appkey": "dNlvPvoR",
+  "appkey": "xxx",
   "messaging_product": "whatsapp",
-  "business_phone": "15557522905",
+  "business_phone": "xxx",
   "prompts": [
     "Book a flight",
     "plan a vacation"
@@ -136,9 +136,9 @@
 #### 清空开场白和快捷命令
 ```json
 {
-  "appkey": "dNlvPvoR",
+  "appkey": "xxx",
   "messaging_product": "whatsapp",
-  "business_phone": "15557522905",
+  "business_phone": "xxx",
   "prompts": [
   ],
   "commands": [
@@ -209,17 +209,17 @@
 
 | 参数名            | 类型   | 必选 | 示例值       | 说明 |
 | ----------------- | ------ | ---- | ------------ | ---- |
-| appkey            | String | 是   | dNlvPvoR     | 应用 appkey |
-| business_phone    | String | 是   | 15557522905  | 商户 WhatsApp 号码（需带国码） |
+| appkey            | String | 是   | xxx     | 应用 appkey |
+| business_phone    | String | 是   | xxx  | 商户 WhatsApp 号码（需带国码） |
 | messaging_product | String | 是   | whatsapp     | 固定值 `whatsapp` |
 
 ### 请求示例
 
 ```json
 {
-  "appkey": "dNlvPvoR",
+  "appkey": "xxx",
   "messaging_product": "whatsapp",
-  "business_phone": "15557522905"
+  "business_phone": "xxx"
 }
 ```
 
@@ -252,7 +252,7 @@
 | command_description | String  | 命令描述                        |
 
 ### 响应示例
-
+#### 配置过对话组件
 ```json
 {
   "code": 0,
@@ -280,7 +280,16 @@
   "message": "success"
 }
 ```
-
+#### 未配置对话组件
+```json
+{
+    "code": 0,
+    "data": {
+        "id": "107327795550855"
+    },
+    "message": "success"
+}
+```
 ## 对接注意事项
 
 1. `messaging_product` 固定传 `whatsapp`。
