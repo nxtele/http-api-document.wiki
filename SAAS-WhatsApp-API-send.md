@@ -26,7 +26,8 @@ appkey | String | 是 | pem28kje | 应用appkey
 business_phone | String | 是 | 86158xxxx1795 | 消息发送方的WhatsApp号码，需要带国码。如86158xxxx1795
 messaging_product | String | 是 | whatsapp | 发送消息的通道，应用于WhatsApp消息的发送时，值必须为“whatsapp”
 recipient_type | String | 是 | individual | 消息接收方类型，应用于WhatsApp消息的发送时，值必须为“individual”
-to | String | 是 | 86158xxxx1795 | 消息接收方的WhatsApp号码，需要带国码。如86158xxxx1795
+to | String | 否 | 86158xxxx1795 | 消息接收方的WhatsApp号码，需要带国码。如86158xxxx1795。可以在请求中加入 to（电话号码）或 recipient（BSUID 或父级 BSUID）。如果同时包含，则 to（电话号码）优先。
+recipient | String | 否 | HK.73374xxxx5265 | 消息接收方的BSUID，如HK.73374xxxx5265。可以在请求中加入 to（电话号码）或 recipient（BSUID 或父级 BSUID）。如果同时包含，则 to（电话号码）优先。
 type | String | 是 | template | 支持以下消息类型的发送：<br> template 模板<br>
 template | JsonObject | 是 | - | 仅type= template时为必须，模板消息内容<br>
 
