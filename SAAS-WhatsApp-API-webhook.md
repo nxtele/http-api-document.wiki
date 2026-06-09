@@ -13,53 +13,109 @@
 ### 响应参数
 body参数：
 
-参数名 | 类型 | 说明
--- | -- | --
-statuses | array[status JsonObject] | 结果编码
-business_phone | String | 商户电话
-messaging_product | String | 消息类型，固定值”whatsapp“
+| 参数名 | 类型 | 说明 |
+| -- | -- | -- |
+| app_id | String | 应用ID |
+| business_phone | String | 商户电话 |
+| channel | Integer | 通道类型，WhatsApp 固定值为 2 |
+| contacts | array[contact Object] | 联系人信息。状态回调中可能返回；用户采用匿名化后，手机号相关字段可能没有值。 |
+| merchant_phone | String | 商户电话 |
+| messaging_product | String | 消息类型，固定值”whatsapp“ |
+| metadata | Object | 商户号码元信息 |
+| statuses | array[status Object] | 状态对象 |
+| wabaId | String | WABA ID |
 
-- status object参数：
+- metadata Object参数：
 
-参数名 | 类型 | 说明
--- | -- | --
-conversation | JsonObject | 会话信息
-errors | array[error JsonObject] | 错误信息
-recipient_id | String | 收件人WhatsApp_id
-timestamp | String | 回调时间戳
-status | String | 消息的状态，[sent（已发送）](#xxyfs)，[delivered（已送达)](#xxysd)，[read（已读）](#xxyd)，[failed（发送失败）](#xxfssb)，[deleted（已删除）](#xxysc)
-id | String | 消息ID
+| 参数名 | 类型 | 说明 |
+| -- | -- | -- |
+| display_phone_number | String | 商户展示号码 |
+| phone_number_id | String | 商户号码ID |
 
-- conversation object参数：
+- contact Object参数：
 
-参数名 | 类型 | 说明
--- | -- | --
-id | String | 会话ID
-expiration_timestamp | String | 会话过期时间戳
-origin | JsonObject | 会话类型信息
+| 参数名 | 类型 | 说明 |
+| -- | -- | -- |
+| profile | Object | 用户信息，该字段不一定存在 |
+| wa_id | String | 用户的电话号码【用户采用匿名化后，该字段可能没有值】 |
+| user_id | String | 将设置为 WhatsApp 用户的 BSUID。未返回 BSUID 时，该字段可能省略。 |
+| parent_user_id | String | 如果您已启用父级 BSUID，此属性会被设为用户的父级 BSUID。否则，该属性会被完全省略。 |
 
-- origin object参数：
+- profile Object参数：
 
-参数名 | 类型 | 说明
--- | -- | --
-type| String | 会话类型
+| 参数名 | 类型 | 说明 |
+| -- | -- | -- |
+| name | String | 值将设为 WhatsApp 用户的显示名。 |
+| username | String | 如果用户已启用匿名化功能，将设置为 WhatsApp 用户的匿名账户。对于 `sent` 状态消息 Webhook 或用户未启用匿名化功能的情况，此属性将被完全省略。 |
 
-- cost object参数:
+- status Object参数：
 
-| 参数名        | 类型    | 说明                                                         |
-| ------------- | ------- | ------------------------------------------------------------ |
-| currency      | String  | 币种                                                         |
-| foreign_price | number  | 客户售价（客户币种费用）                                             |
-| cdr_type      | Integer | cdr类型， 1（消息），4（营销会话），5（通知会话），6（验证会话），7（服务会话），8（免费会话），9（国际验证），10（MM Lite Api） |
-| message_id    | String  | wa消息id                                                     |
-| direction     | Integer | 方向，1（下行），2（上行）                                   |
+| 参数名 | 类型 | 说明 |
+| -- | -- | -- |
+| biz_opaque_callback_data | String | 发送消息时携带的追踪参数，该字段不一定存在 |
+| conversation | Object | 会话信息，`failed` 状态可能不返回 |
+| errors | array[error Object] | 错误信息，仅失败场景返回 |
+| id | String | 消息ID（发送消息时返回的ID） |
+| meta_message_id | String | Meta 原始消息ID，该字段不一定存在；发送引用消息时可能用到该字段值，`id` 与 `meta_message_id` 并存时使用 `meta_message_id` 作为被引用的消息ID，否则使用 `id` |
+| pricing | Object | 计费模式，`failed` 状态可能不返回 |
+| recipient_id | String | 用户的电话号码【用户采用匿名化后，该字段可能没有值】 |
+| recipient_user_id | String | 如果您将消息发送给用户的 BSUID 或父级 BSUID，此属性会被设为该用户的 BSUID 或父级 BSUID。否则，这会被省略。 |
+| parent_recipient_user_id | String | 如果您已启用父级 BSUID，此属性会被设为用户的父级 BSUID。否则，这会被完全省略。 |
+| timestamp | String | 回调时间戳 |
+| status | String | 消息的状态，[sent（已发送）](#xxyfs)，[delivered（已送达)](#xxysd)，[read（已读）](#xxyd)，[failed（发送失败）](#xxfssb)，[deleted（已删除）](#xxysc) |
+| costs | array[cost Object] | 费用信息，通常在 `sent` 状态返回 |
 
-- error object参数：
+- conversation Object参数：
 
-参数名 | 类型 | 说明
--- | -- | --
-code| Integer | 错误码
-title| String | 错误信息
+| 参数名 | 类型 | 说明 |
+| -- | -- | -- |
+| id | String | 会话ID |
+| expiration_timestamp | String | 会话过期时间戳，通常在 `sent` 状态返回 |
+| origin | Object | 会话类型信息 |
+
+- origin Object参数：
+
+| 参数名 | 类型 | 说明 |
+| -- | -- | -- |
+| type | String | 会话类型，例如 utility（通知会话）、marketing（营销会话）、authentication（验证会话）、service（服务会话）、referral_conversion（免费会话）、marketing_lite（MM Lite API会话） |
+
+- pricing Object参数：
+
+| 参数名 | 类型 | 说明 |
+| -- | -- | -- |
+| billable | boolean | 指示给定消息或对话是否计费 |
+| category | String | 计费类别，例如 utility、marketing、authentication、service、referral_conversion、marketing_lite |
+| pricing_model | String | 计费模型，例如 PMP、CBP |
+| type | String | 计费类型，例如 regular、free_customer_service、free_entry_point |
+
+- cost Object参数：
+
+| 参数名 | 类型 | 说明 |
+| -- | -- | -- |
+| cdr_type | Integer | cdr类型，1（消息），4（营销会话），5（通知会话），6（验证会话），7（服务会话），8（免费会话），9（国际验证），10（MM Lite Api） |
+| currency | String | 币种 |
+| direction | Integer | 方向，1（下行），2（上行） |
+| foreign_price | number | 客户售价（客户币种费用） |
+| message_id | String | WA 消息ID |
+| price | number | 平台结算价格，该字段不一定存在 |
+
+- error Object参数：
+
+| 参数名 | 类型 | 说明 |
+| -- | -- | -- |
+| code | Integer | 错误码 |
+| meta_code | Integer | Meta 错误码，该字段不一定存在 |
+| title | String | 错误信息 |
+
+### 匿名化相关字段补充说明
+
+当用户启用匿名化时，状态回调中的手机号字段可能不会返回：
+
+- `recipient_id`：用户的电话号码，匿名化后可能没有值。
+- `contacts[].wa_id`：用户的电话号码，匿名化后可能没有值。
+- `recipient_user_id` / `contacts[].user_id`：用户的 BSUID；如果发送时使用 BSUID 或父级 BSUID，回调会返回对应值。
+- `parent_recipient_user_id` / `contacts[].parent_user_id`：父级 BSUID；仅在启用父级 BSUID 时返回。
+- `contacts[].profile.username`：匿名账户；对于 `sent` 状态消息或用户未启用匿名化时会省略。
 
 ### 响应示例
 <a name="xxyfs"></a>
@@ -67,29 +123,56 @@ title| String | 错误信息
 
 ```json
 {
+  "app_id": "547",
+  "business_phone": "62895303xxxx",
+  "channel": 2,
+  "contacts": [
+    {
+      "user_id": "US.36196856xxxx4656",
+      "wa_id": "1859967xxxx"
+    }
+  ],
+  "merchant_phone": "62895303xxxx",
+  "messaging_product": "whatsapp",
+  "metadata": {
+    "display_phone_number": "62895303xxxx",
+    "phone_number_id": "1034730xxxxx9406"
+  },
   "statuses": [
     {
-      "id": "wamid.edcf691d49c04b939c8e3331f07f9cd1",
-      "status": "sent",
-      "timestamp": "1660019986",
-      "recipient_id": "86176xxxx0819",
+      "biz_opaque_callback_data": "NX_AI_SOURCE",
       "conversation": {
-        "id": "72569257438b471cae074da84bed1b83",
-        "expiration_timestamp": "1660106400",
+        "expiration_timestamp": "1780904196",
+        "id": "3776abb4f63181b0ba423a556f6xxxx",
         "origin": {
-          "type": "business_initiated"
+          "type": "utility"
         }
       },
       "costs": [
         {
           "cdr_type": 5,
-          "currency": "CNY",
+          "currency": "USD",
           "direction": 1,
-          "foreign_price": 0.1713
+          "foreign_price": 0.0000,
+          "message_id": "wamid.HBgLMTg1OTk2Nzk3OTQVAgARGBI2RDd...",
+          "price": 0.0000
         }
-      ]
+      ],
+      "id": "NX_AI_SOURCE-1cfaf78ac39041d58e14d80fxxxx",
+      "meta_message_id": "wamid.HBgLMTg1OTk2Nzk3OTQVAgARGBI2RDd...",
+      "pricing": {
+        "billable": true,
+        "category": "utility",
+        "pricing_model": "PMP",
+        "type": "regular"
+      },
+      "recipient_id": "1859967xxxx",
+      "recipient_user_id": "US.36196856xxxx4656",
+      "status": "sent",
+      "timestamp": "1780904196"
     }
-  ]
+  ],
+  "wabaId": "1007605xxxxx6973"
 }
 ```
 <a name="xxysd"></a>
@@ -97,20 +180,45 @@ title| String | 错误信息
 
 ```json
 {
+  "app_id": "547",
+  "business_phone": "62895303xxxx",
+  "channel": 2,
+  "contacts": [
+    {
+      "user_id": "DE.36196866xxxx4557",
+      "wa_id": "4917766xxxx"
+    }
+  ],
+  "merchant_phone": "62895303xxxx",
+  "messaging_product": "whatsapp",
+  "metadata": {
+    "display_phone_number": "62895303xxxx",
+    "phone_number_id": "1034730xxxxx9406"
+  },
   "statuses": [
     {
-      "id": "wamid.edcf691d49c04b939c8e3331f07f9cd1",
-      "status": "delivered",
-      "timestamp": "1660019987",
-      "recipient_id": "86176xxxx0819",
+      "biz_opaque_callback_data": "NX_AI_SOURCE",
       "conversation": {
-        "id": "72569257438b471cae074da84bed1b83",
+        "id": "d826cad84c494a0922d709751dxxxx",
         "origin": {
-          "type": "business_initiated"
+          "type": "utility"
         }
-      }
+      },
+      "id": "NX_AI_SOURCE-0b67fa1a357a4193a6ce1d25xxxx",
+      "meta_message_id": "wamid.HBgMNDkxNzc2Njk4NTM2FQIAERgSNkUw...",
+      "pricing": {
+        "billable": true,
+        "category": "utility",
+        "pricing_model": "PMP",
+        "type": "regular"
+      },
+      "recipient_id": "4917766xxxx",
+      "recipient_user_id": "DE.36196866xxxx4557",
+      "status": "delivered",
+      "timestamp": "1780904268"
     }
-  ]
+  ],
+  "wabaId": "1007605xxxxx6973"
 }
 ```
 <a name="xxyd"></a>
@@ -118,14 +226,45 @@ title| String | 错误信息
 
 ```json
 {
+  "app_id": "433",
+  "business_phone": "9665356xxxx",
+  "channel": 2,
+  "contacts": [
+    {
+      "user_id": "SA.13082051xxxx8477",
+      "wa_id": "9665984xxxx"
+    }
+  ],
+  "merchant_phone": "9665356xxxx",
+  "messaging_product": "whatsapp",
+  "metadata": {
+    "display_phone_number": "9665356xxxx",
+    "phone_number_id": "2159038xxxxx0007"
+  },
   "statuses": [
     {
-      "id": "wamid.edcf691d49c04b939c8e3331f07f9cd1",
+      "biz_opaque_callback_data": "NX_AI_SOURCE",
+      "conversation": {
+        "id": "683b09b74d09aed49ad8b02ac4xxxx",
+        "origin": {
+          "type": "utility"
+        }
+      },
+      "id": "NX_AI_SOURCE-7af1311983974721b8854d72xxxx",
+      "meta_message_id": "wamid.HBgMOTY2NTk4NDk5NzUyFQIAERgSNUM0...",
+      "pricing": {
+        "billable": true,
+        "category": "utility",
+        "pricing_model": "PMP",
+        "type": "regular"
+      },
+      "recipient_id": "9665984xxxx",
+      "recipient_user_id": "SA.13082051xxxx8477",
       "status": "read",
-      "timestamp": "1660019990",
-      "recipient_id": "86176xxxx0819"
+      "timestamp": "1780904326"
     }
-  ]
+  ],
+  "wabaId": "2574232xxxxx9503"
 }
 ```
 <a name="xxfssb"></a>
@@ -133,24 +272,43 @@ title| String | 错误信息
 
 ```json
 {
+  "app_id": "547",
+  "business_phone": "62895303xxxx",
+  "channel": 2,
+  "contacts": [
+    {
+      "wa_id": "1775391xxxx"
+    }
+  ],
+  "merchant_phone": "62895303xxxx",
+  "messaging_product": "whatsapp",
+  "metadata": {
+    "display_phone_number": "62895303xxxx",
+    "phone_number_id": "1034730xxxxx9406"
+  },
   "statuses": [
     {
+      "biz_opaque_callback_data": "NX_AI_SOURCE",
       "errors": [
         {
-          "code": 470,
-          "title": "Failed to send message because you are outside the support window for freeform messages to this user. Please use a valid HSM notification or reconsider."
+          "code": 131026,
+          "title": "Message undeliverable"
         }
       ],
-      "id": "ID",
-      "recipient_id": "WHATSAPP_ID",
+      "id": "NX_AI_SOURCE-c0c971b05dbc448b94ccb77dxxxx",
+      "meta_message_id": "wamid.HBgLMTc3NTM5MTczNzgVAgARGBI0OEY...",
+      "recipient_id": "1775391xxxx",
       "status": "failed",
-      "timestamp": "TIMESTAMP"
+      "timestamp": "1780904362"
     }
-  ]
+  ],
+  "wabaId": "1007605xxxxx6973"
 }
 ```
 <a name="xxysc"></a>
 #### 消息已删除
+
+`deleted` 状态保留历史兼容格式，实际字段以回调返回为准。
 
 ```json
 {
@@ -168,6 +326,7 @@ title| String | 错误信息
   ]
 }
 ```
+
 <a name="mbandj"></a>
 ## 模板按钮点击回调
 
