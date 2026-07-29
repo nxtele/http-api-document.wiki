@@ -101,3 +101,18 @@ code | message | 解决办法
 9004 | Customer APP does not have quotation | 应用报价缺失，联系业务人员处理应用报价问题
 9999 | Unknown error | 请联系技术人员排除问题
 19001 | Agent does not exist / Status is not approved / Agent unbind app | agent状态异常
+19002 | Rcs service configuration error| Rcs服务异常，联系技术人员排查问题
+19011 | Rcs message has sent | 消息发送中
+19012 | Rcs message has expired | 消息已过期
+19013 | Rcs message has delivered | 消息已送达
+19014 | Rcs message has read | 消息已读
+19015 | Phone number/device does not support RCS | 手机或设备不支持RCS服务
+19016 | Phone number is not a mobile number or has invalid format | 手机号码格式错误，检查手机号码是否有误
+19017 | Agent is not launched on the phone number's operator| Agent没有在该手机号码的运营商发布，请联系运营人员排查
+19018 | Operator delivery failed | 运营商消息未送达，请联系技术人员排查
+19019 | Delivery failed due to other reasons | 因为其他原因送达失败，请联系技术人员排查
+19020 | User has unsubscribed from receiving messages from the agent| 该Agent已被用户退订
+19021 | Rcs message sending rate limit exceeded| 运营商消息发送频率被限制
+19022 | Rcs message content or url is invalid| Rcs消息内容非法或携带的url失效，请检查消息体
+19023 | Rcs service or channel is not enabled| Rcs服务或通道不可达，请联系技术人员排查
+19024 | Rcs message was blocked by spam or quality control| RCS消息因垃圾消息或质量风控被拦截，请控制消息质量
