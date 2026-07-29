@@ -89,7 +89,7 @@ body参数：
 
 ***
 
-##错误码说明
+## 错误码说明
 code | message | 解决办法
 -- | -- | --
 1100 | Customer does not exist / Status is unavailable | 账号状态异常，联系业务人员处理账号问题
