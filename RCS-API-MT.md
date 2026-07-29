@@ -275,4 +275,4 @@ code | message | 解决办法
 9011 | Customer APP quotation currency error | 报价币种错误，请联系技术人员排查
 9999 | Unknown error | 请联系技术人员排除问题
 19001 | Agent does not exist / Status is not approved / Agent unbind app | agent状态异常，请联系技术人员排除问题
-19006 | Rcs send error | 消息发送失败
+19002 | Rcs service configuration error| Rcs服务配置异常
