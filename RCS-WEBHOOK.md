@@ -70,7 +70,7 @@ body参数：
 | agentCode | String | Agent 编码 |
 | phone | String | 终端用户手机号 |
 | fileName | String | 文件名 |
-| fileType | String | 文件类型 |
+| fileType | String | 文件类型([文件类型说明](#文件类型说明)) |
 | fileSize | String | 文件大小 |
 | fileUrl | String | 文件地址 |
 
@@ -88,6 +88,15 @@ body参数：
 | longitude | String | 经度 |
 
 ***
+
+### 文件类型说明
+ 类型 | 说明 |
+| --- | --- | 
+| image | 图片 |
+| video | 视频 |
+| audio | 音频 | 
+| document | 文档 | 
+| file | 文件/识别不到类型 |
 
 ## 错误码说明
 code | message | 解决办法
