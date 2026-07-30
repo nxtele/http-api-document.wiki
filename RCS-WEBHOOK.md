@@ -115,4 +115,4 @@ code | message | 解决办法
 19021 | Rcs message sending rate limit exceeded| 运营商消息发送频率被限制
 19022 | Rcs message content or url is invalid| Rcs消息内容非法或携带的url失效，请检查消息体
 19023 | Rcs service or channel is not enabled| Rcs服务或通道不可达，请联系技术人员排查
-19024 | Rcs message was blocked by spam or quality control| RCS消息因垃圾消息或质量风控被拦截，请控制消息质量
+19024 | Rcs message was blocked by spam or quality control| Rcs消息因垃圾消息或发送频繁被举报或质量风控被拦截，请控制消息质量
