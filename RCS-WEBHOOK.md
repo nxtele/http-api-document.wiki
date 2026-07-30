@@ -44,7 +44,7 @@
 - 用户主动给 RCS Agent 发送上行消息
 - 当前支持三种上行消息类型：
   - 文本消息 `TEXT`
-  - 媒体消息 `MEDIA`
+  - 媒体消息 `FILE`
   - 位置消息 `LOCATION`
 
 文本上行回调
@@ -66,13 +66,13 @@ body参数：
 | sysMessageId | String | 平台上行消息 ID |
 | eventType | String | 固定为 `MESSAGE` |
 | sendTime | String | 回调时间，格式 `yyyy-MM-dd hh:mm:ss` |
-| messageType | String | 固定为 `MEDIA` |
+| messageType | String | 固定为 `FILE` |
 | agentCode | String | Agent 编码 |
 | phone | String | 终端用户手机号 |
-| mediaName | String | 媒体文件名 |
-| mediaType | String | 媒体 MIME 类型 |
-| mediaSize | String | 文件大小 |
-| mediaUrl | String | 媒体地址 |
+| fileName | String | 文件名 |
+| fileType | String | 文件类型 |
+| fileSize | String | 文件大小 |
+| fileUrl | String | 文件地址 |
 
 位置上行回调
 body参数：
