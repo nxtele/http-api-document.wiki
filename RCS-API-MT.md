@@ -210,6 +210,22 @@ body（application/json） 参数：
 
 ***
 
+## 响应参数
+## 响应参数
+
+参数名 | 类型 | 说明
+-- | -- | --
+code | Integer | 错误码
+data | [Suggestion](#Data对象) | 请求结果
+message | String | 错误码说明
+traceId | String | 链路追踪ID
+
+##### Data对象：
+
+参数名 | 类型 | 说明
+-- | -- | --
+sysMessageId | String | 消息ID
+
 #### 响应示例
 
 成功示例：
@@ -234,7 +250,7 @@ body（application/json） 参数：
 ```
 ***
 
-响应码说明
+#### 响应码说明
 code | message | 解决办法
 -- | -- | --
 0 | Success | 
