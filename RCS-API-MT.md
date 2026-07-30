@@ -216,7 +216,7 @@ body（application/json） 参数：
 参数名 | 类型 | 说明
 -- | -- | --
 code | Integer | 错误码
-data | [Suggestion](#Data对象) | 请求结果
+data | [Data](#Data对象) | 请求结果
 message | String | 错误码说明
 traceId | String | 链路追踪ID
 
