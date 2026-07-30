@@ -16,8 +16,8 @@
 | ------------ | ------------ | ------------ | -------------------------------- | ------------------------------------------------------------ |
 | accessKey    | String       | 是           | fme2na3kdi3ki                    | 用户身份标识                                                 |
 | ts           | String       | 是           | 1655710885431                    | 当前请求的时间戳（单位是毫秒），牛信服务端允许用户端请求最大时间误差为60秒 |
-| bizType      | String       | 是           | 9                                | RCS业务类型，取固定值“11”                      |
-| action       | String       | 是           | mt                               | RCS业务操作，取固定值“mt”                     |
+| bizType      | String       | 是           | 11                                | RCS业务类型，取固定值“11”                      |
+| action       | String       | 是           | send                               | RCS业务操作，取固定值“send”                     |
 | sign         | String       | 是           | 6e9506557d1f289501d333ee2c365826 | API入参参数签名，[签名算法](https://github.com/nxtele/http-api-document/wiki/API接口调用约定) |
 
 
@@ -42,6 +42,7 @@
 | 字段 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
 | content | String | 是 | 文本内容，最大 2500 字符 |
+|suggestions | Array[[Suggestion](#Suggestion对象)] | 否 | 建议按钮列表，最多 4 个 |
 
 ***
 
@@ -61,7 +62,7 @@
 | --- | --- | --- | --- |
 | title | String | 否 | 卡片标题，最大 200 字符 |
 | description | String | 否 | 卡片描述，最大 2000 字符 |
-| url | String | 否 | 卡片媒体地址 |
+| url | String | 否 | 卡片媒体地址（公开可访问的文件或媒体url地址） |
 | suggestions | Array[[Suggestion](#Suggestion对象)] | 否 | 建议按钮列表，最多 4 个 |
 
 ***
@@ -97,12 +98,10 @@ body（application/json） 参数：
 
 ```json
 {
-  "cusMessageId": "rcs-demo-001",
   "appkey": "your-appkey",
   "agentCode": "brand_agent_001",
   "phone": "8613800138000",
   "functionType": "text",
-  "extData": "custom ext",
   "webhook": "https://example.com/rcs/webhook",
   "text": {
     "content": "hello from rcs",
@@ -131,7 +130,7 @@ body（application/json） 参数：
   "appkey": "your-appkey",
   "agentCode": "brand_agent_001",
   "phone": "8613800138000",
-  "functionType": "media",
+  "functionType": "file",
   "file": {
     "url": "https://example.com/file.jpg",
     "thumbnailUrl": "https://example.com/file-thumb.jpg",
