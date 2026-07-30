@@ -16,7 +16,7 @@
 | ------------ | ------------ | ------------ | -------------------------------- | ------------------------------------------------------------ |
 | accessKey    | String       | 是           | fme2na3kdi3ki                    | 用户身份标识                                                 |
 | ts           | String       | 是           | 1655710885431                    | 当前请求的时间戳（单位是毫秒），牛信服务端允许用户端请求最大时间误差为60秒 |
-| bizType      | String       | 是           | 9                                | RCS业务类型，取固定值“9”                      |
+| bizType      | String       | 是           | 9                                | RCS业务类型，取固定值“11”                      |
 | action       | String       | 是           | mt                               | RCS业务操作，取固定值“mt”                     |
 | sign         | String       | 是           | 6e9506557d1f289501d333ee2c365826 | API入参参数签名，[签名算法](https://github.com/nxtele/http-api-document/wiki/API接口调用约定) |
 
@@ -27,11 +27,10 @@
 | appkey | String | 是 | 客户应用标识 |
 | agentCode | String | 是 | RCS Agent 编码 |
 | phone | String | 是 | 接收方手机号 |
-| functionType | String | 是 | 消息类型，text：文本，text_interactive：文本交互，media：媒体，card：单卡片，carousel：轮播卡片 |
+| functionType | String | 是 | 消息类型，text：文本，file：文件，card：单卡片，carousel：轮播卡片 |
 | webhook | String | 否 | 本次消息单独指定回调地址；不传则使用应用默认 webhook，最大 256 字符 |
 | text | [Text](#Text对象) | 否 | `functionType=text` 时必填，[请求示例](#text消息示例) |
-| textInteractive | [TextInteractive](#TextInteractive对象) | 否 | `functionType=text_interactive` 时必填，[请求示例](#textInteractive消息示例) |
-| media | [Media](#Media对象) | 否 | `functionType=media` 时必填，[请求示例](#media消息示例) |
+| file | [File](#File对象) | 否 | `functionType=file` 时必填，[请求示例](#file消息示例) |
 | card | [Card](#Card对象) | 否 | `functionType=card` 时必填，[请求示例](#card消息示例) |
 | carousel | [Carousel](#Carousel对象)| 否 | `functionType=carousel` 时必填，[请求示例](#carousel消息示例) |
 
@@ -46,20 +45,11 @@
 
 ***
 
-##### TextInteractive对象
+##### File对象
 
 | 字段 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
-| content | String | 是 | 文本内容，最大 2500 字符 |
-| suggestions | Array[[Suggestion](#Suggestion对象)] | 是 | 建议按钮列表，1 到 4 个 |
-
-***
-
-##### Media对象
-
-| 字段 | 类型 | 必填 | 说明 |
-| --- | --- | --- | --- |
-| url | String | 是 | 媒体地址 |
+| url | String | 是 | 文件地址 |
 |thumbnailUrl | String | 否 | 缩略图地址 |
 |suggestions | Array[[Suggestion](#Suggestion对象)] | 否 | 建议按钮列表，最多 4 个 |
 
@@ -115,21 +105,7 @@ body（application/json） 参数：
   "extData": "custom ext",
   "webhook": "https://example.com/rcs/webhook",
   "text": {
-    "content": "hello from rcs"
-  }
-}
-```
-
-##### textInteractive消息示例
-body（application/json） 参数：
-```json
-{
-  "appkey": "your-appkey",
-  "agentCode": "brand_agent_001",
-  "phone": "8613800138000",
-  "functionType": "text_interactive",
-  "textInteractive": {
-    "content": "请选择一个操作",
+    "content": "hello from rcs",
     "suggestions": [
       {
         "type": "reply",
@@ -142,12 +118,12 @@ body（application/json） 参数：
         "postback": "open_site",
         "url": "https://example.com"
       }
-    ]
+     ]
   }
 }
 ```
 
-##### media消息示例
+##### file消息示例
 body（application/json） 参数：
 
 ```json
@@ -156,7 +132,7 @@ body（application/json） 参数：
   "agentCode": "brand_agent_001",
   "phone": "8613800138000",
   "functionType": "media",
-  "media": {
+  "file": {
     "url": "https://example.com/file.jpg",
     "thumbnailUrl": "https://example.com/file-thumb.jpg",
     "suggestions": [
