@@ -1,6 +1,6 @@
 对提供的webhook地址，进行RCS业务相关的推送信息.
 当前支持的 webhook 事件有：
-- 消息状态回调：`STATUS`
+- 消息状态回调：[`STATUS`](#状态事件)
 - 用户动作回调：`ACTION`
 - 上行消息回调：`MESSAGE`
 
