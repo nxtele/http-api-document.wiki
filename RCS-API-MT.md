@@ -91,6 +91,52 @@
 | title | String | 否 | 日历标题，最大 100个字符|
 | description | String | 否 | 日历描述 最大500个字符 |
 
+###### 各种类型suggestion
+
+###### reply
+| 字段 | 类型 | 必填 | 说明 |
+| --- | --- | --- | --- |
+| type | String | 是 | 固定`reply`|
+| text | String | 是 | 按钮展示文本，最大 25 字符 |
+| postback | String | 是 | 用户点击后回调给客户的透传值，最大2048个字符 |
+
+###### dial
+| 字段 | 类型 | 必填 | 说明 |
+| --- | --- | --- | --- |
+| type | String | 是 | 固定`dial`|
+| text | String | 是 | 按钮展示文本，最大 25 字符 |
+| postback | String | 是 | 用户点击后回调给客户的透传值，最大2048个字符 |
+| phoneNumber | String | 是 | 必须可解析为合法号码 |
+
+###### url
+| 字段 | 类型 | 必填 | 说明 |
+| --- | --- | --- | --- |
+| type | String | 是 | 固定`url`|
+| text | String | 是 | 按钮展示文本，最大 25 字符 |
+| postback | String | 是 | 用户点击后回调给客户的透传值，最大2048个字符 |
+| url | String | 否 | 最大 2048 字符 |
+
+###### calendar
+| 字段 | 类型 | 必填 | 说明 |
+| --- | --- | --- | --- |
+| type | String | 是 | 固定`calendar`|
+| text | String | 是 | 按钮展示文本，最大 25 字符 |
+| postback | String | 是 | 用户点击后回调给客户的透传值，最大2048个字符 |
+| startTime | String | 是 | RFC3339 UTC 时间格式 |
+| endTime | String | 是 | RFC3339 UTC 时间格式，且不得早于开始时间 |
+| title | String | 是| 日历标题，最大 100个字符|
+| description | String | 是| 日历描述 最大500个字符 |
+
+###### location
+| 字段 | 类型 | 必填 | 说明 |
+| --- | --- | --- | --- |
+| type | String | 是 | 固定`location`|
+| text | String | 是 | 按钮展示文本，最大 25 字符 |
+| postback | String | 是 | 用户点击后回调给客户的透传值，最大2048个字符 |
+| latitude | Number | 是 | 范围 `-90.0 ~ +90.0` |
+| longitude | Number | 是| 范围 `-180.0 ~ +180.0` |
+
+
 
 #### 请求示例
 ##### text消息示例
