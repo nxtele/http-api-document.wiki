@@ -50,7 +50,7 @@
 
 | 字段 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
-| url | String | 是 | 文件地址，最大 2048个字符 |
+| url | String | 是 | 文件媒体地址(公开可访问的文件或媒体url地址)，最大 2048个字符，文件大小最大100mb |
 |thumbnailUrl | String | 否 | 缩略图地址，最大 2048个字符 |
 |suggestions | Array[[Suggestion](#Suggestion对象)] | 否 | 建议按钮列表，最多 4 个 |
 
@@ -62,7 +62,7 @@
 | --- | --- | --- | --- |
 | title | String | 否 | 卡片标题，最大 200 字符 |
 | description | String | 否 | 卡片描述，最大 2000 字符 |
-| url | String | 否 | 卡片媒体地址（公开可访问的文件或媒体url地址），最大 2048个字符 |
+| url | String | 否 | 卡片媒体地址（公开可访问的文件或媒体url地址），最大 2048个字符,文件大小最大 100mb |
 | suggestions | Array[[Suggestion](#Suggestion对象)] | 否 | 建议按钮列表，最多 4 个 |
 
 ***
