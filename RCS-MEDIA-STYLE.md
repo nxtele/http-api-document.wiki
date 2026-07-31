@@ -40,7 +40,7 @@
 
 示例：
 
-<img src="https://github.com/nxtele/http-api-document/blob/main/rcs/file-message.png" title="文件消息示例">
+<img src="https://github.com/nxtele/http-api-document/blob/main/rcs/file-message.png" title="文件消息示例" width="350">
 
 ## 图文卡片 `Card`
 
@@ -69,7 +69,7 @@
 
 示例：
 
-<img src="https://github.com/nxtele/http-api-document/blob/main/rcs/card-message.png" title="图片卡片消息示例" width="600">
+<img src="https://github.com/nxtele/http-api-document/blob/main/rcs/card-message.png" title="图片卡片消息示例" width="350">
 
 ## 轮播卡片 `Carousel`
 
@@ -96,7 +96,7 @@
 
 示例：
 
-<img src="https://github.com/nxtele/http-api-document/blob/main/rcs/carousel-message.png" title="图片轮播卡片消息示例" width="600">
+<img src="https://github.com/nxtele/http-api-document/blob/main/rcs/carousel-message.png" title="图片轮播卡片消息示例" width="350">
 
 ## 快捷按钮 `Suggestion`
 
