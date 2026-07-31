@@ -24,7 +24,7 @@
 | 编码格式 | `UTF-8`、`US-ASCII`，不支持 `UTF-16` |
 
 示例：
-<img src="https://github.com/nxtele/http-api-document/blob/main/rcs/apexcomm-text.png" title="文本消息示例" width="600">
+<img src="https://github.com/nxtele/http-api-document/blob/main/rcs/apexcomm-text.png" title="文本消息示例">
 
 ## 媒体文件 `Media`
 
