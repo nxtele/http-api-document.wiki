@@ -24,7 +24,7 @@
 | 编码格式 | `UTF-8`、`US-ASCII`，不支持 `UTF-16` |
 
 示例：
-
+<img src="https://github.com/nxtele/http-api-document/blob/main/ax_process.png" title="AX模式流程" width="600">
 ![文本消息示例](https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/oJGq750eL4r32lAK/img/d0cc81f2-8af4-47ab-9e45-db802f7bcf40.png)
 
 ## 媒体文件 `Media`
