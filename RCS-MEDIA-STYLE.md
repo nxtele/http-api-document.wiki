@@ -24,8 +24,7 @@
 | 编码格式 | `UTF-8`、`US-ASCII`，不支持 `UTF-16` |
 
 示例：
-<img src="https://github.com/nxtele/http-api-document/blob/main/ax_process.png" title="AX模式流程" width="600">
-![文本消息示例](https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/oJGq750eL4r32lAK/img/d0cc81f2-8af4-47ab-9e45-db802f7bcf40.png)
+<img src="https://github.com/nxtele/http-api-document/blob/main/rcs/apexcomm-text.png" title="文本消息示例" width="600">
 
 ## 媒体文件 `Media`
 
@@ -40,7 +39,7 @@
 
 示例：
 
-![媒体文件示例](https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/oJGq750eL4r32lAK/img/4371754e-c564-48a2-ba4d-503ddb4d5de1.png)
+<img src="https://github.com/nxtele/http-api-document/blob/main/rcs/file-message.png" title="文件消息示例" width="600">
 
 ## 图文卡片 `Card`
 
@@ -69,7 +68,7 @@
 
 示例：
 
-![图文卡片示例](https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/oJGq750eL4r32lAK/img/ac9f12e5-663d-4d43-80f2-7e6465e83dda.png)
+<img src="https://github.com/nxtele/http-api-document/blob/main/rcs/card-message.png" title="图片卡片消息示例" width="600">
 
 ## 轮播卡片 `Carousel`
 
@@ -96,7 +95,7 @@
 
 示例：
 
-![轮播卡片示例](https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/oJGq750eL4r32lAK/img/e325bcf8-6275-4078-ad05-4e3d0e326ee6.png)
+<img src="https://github.com/nxtele/http-api-document/blob/main/rcs/carousel-message.png" title="图片轮播卡片消息示例" width="600">
 
 ## 快捷按钮 `Suggestion`
 
