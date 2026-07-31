@@ -88,8 +88,8 @@
 | longitude | Number | 否 | `type=location` 时必填，范围 `-180.0 ~ +180.0` |
 | startTime | String | 否 | `type=calendar` 时必填，RFC3339 UTC 时间格式 |
 | endTime | String | 否 | `type=calendar` 时必填，RFC3339 UTC 时间格式，且不得早于开始时间 |
-| title | String | 否 | 日历标题，最大 100个字符|
-| description | String | 否 | 日历描述 最大500个字符 |
+| title | String | 否 |`type=calendar` 时必填， 日历标题，最大 100个字符|
+| description | String | 否 | `type=calendar` 时必填，日历描述 最大500个字符 |
 
 ###### 各种类型suggestion
 
@@ -114,7 +114,7 @@
 | type | String | 是 | 固定`url`|
 | text | String | 是 | 按钮展示文本，最大 25 字符 |
 | postback | String | 是 | 用户点击后回调给客户的透传值，最大2048个字符 |
-| url | String | 否 | 最大 2048 字符 |
+| url | String | 是 | 最大 2048 字符 |
 
 ###### calendar
 | 字段 | 类型 | 必填 | 说明 |
