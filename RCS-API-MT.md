@@ -50,8 +50,8 @@
 
 | 字段 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
-| url | String | 是 | 文件地址 |
-|thumbnailUrl | String | 否 | 缩略图地址 |
+| url | String | 是 | 文件地址，最大 2048个字符 |
+|thumbnailUrl | String | 否 | 缩略图地址，最大 2048个字符 |
 |suggestions | Array[[Suggestion](#Suggestion对象)] | 否 | 建议按钮列表，最多 4 个 |
 
 ***
@@ -62,7 +62,7 @@
 | --- | --- | --- | --- |
 | title | String | 否 | 卡片标题，最大 200 字符 |
 | description | String | 否 | 卡片描述，最大 2000 字符 |
-| url | String | 否 | 卡片媒体地址（公开可访问的文件或媒体url地址） |
+| url | String | 否 | 卡片媒体地址（公开可访问的文件或媒体url地址），最大 2048个字符 |
 | suggestions | Array[[Suggestion](#Suggestion对象)] | 否 | 建议按钮列表，最多 4 个 |
 
 ***
@@ -81,15 +81,15 @@
 | --- | --- | --- | --- |
 | type | String | 是 | 建议类型 reply：文本回复，dial：拨号，url：打开链接，calendar：添加日历，location：打开位置 |
 | text | String | 是 | 按钮展示文本，最大 25 字符 |
-| postback | String | 是 | 用户点击后回调给客户的透传值 |
+| postback | String | 是 | 用户点击后回调给客户的透传值，最大2048个字符 |
 | url | String | 否 | `type=url` 时必填，最大 2048 字符 |
 | phoneNumber | String | 否 | `type=dial` 时必填，且必须可解析为合法号码 |
 | latitude | Number | 否 | `type=location` 时必填，范围 `-90.0 ~ +90.0` |
 | longitude | Number | 否 | `type=location` 时必填，范围 `-180.0 ~ +180.0` |
 | startTime | String | 否 | `type=calendar` 时必填，RFC3339 UTC 时间格式 |
 | endTime | String | 否 | `type=calendar` 时必填，RFC3339 UTC 时间格式，且不得早于开始时间 |
-| title | String | 否 | 日历标题 |
-| description | String | 否 | 日历描述 |
+| title | String | 否 | 日历标题，最大 100个字符|
+| description | String | 否 | 日历描述 最大500个字符 |
 
 
 #### 请求示例
