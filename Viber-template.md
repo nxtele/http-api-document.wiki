@@ -56,7 +56,7 @@
 
 ### 创建规则
 
-- `category` 仅支持 `OTP` 和 `Transactional`，建议按枚举值大小写传入。
+- `category` 仅支持 `OTP` 和 `Transactional`，区分大小写。传入 `otp`、`transactional` 等其他形式将返回错误码 `11012`。
 - `locales` 当前仅支持提交 1 条语言内容。如需多语言模板，请分别创建不同模板。
 - 模板变量使用双大括号格式，例如 `{{pin}}`、`{{user_name}}`。
 - `params` 中声明的变量必须全部出现在 `locales.template` 中；模板内容中的变量也必须全部在 `params` 中声明。
@@ -79,14 +79,14 @@
 
 | 参数名 | 类型   | 必选 | 示例值 | 说明                            |
 | ------ | ------ | ---- | ------ | ------------------------------- |
-| name   | String | 是   | pin    | 变量名称，最大 50 字符 ，如果category=OTP,必须包含变量 {{pin}}         |
+| name   | String | 是   | pin    | 变量名称，最大 50 字符。category=OTP 时，params 中必须定义名称为 pin 的变量，并且 locales.template 中必须包含 {{pin}}。         |
 | type   | String | 是   | TEXT   | 变量数据类型，当前固定为 `TEXT` |
 
 #### locales 元素结构
 
 | 参数名   | 类型   | 必选 | 示例值                | 说明                                                |
 | -------- | ------ | ---- | --------------------- | --------------------------------------------------- |
-| lang     | String | 是   | en                    | 语言代码，ISO 639-1 二字母代码，如 `en`、`zh`、`ru` |
+| lang     | String | 是   | en                    | Viber 模板语言代码，请使用“获取消息模板语言列表”接口返回的 lang 值。 |
 | template | String | 是   | Your code is {{pin}}. | 模板内容（含占位符），长度 1-875 字符               |
 
 #### varExample 元素结构
@@ -204,7 +204,7 @@
 
 ### 响应示例  
 
-#### 多变量模板创建成功：
+#### 单变量模板创建成功：
 
 ```json
 {
@@ -282,7 +282,7 @@
 - **URL**：`https://api2.nxcloud.com/api/viber/template/get`
 - **action**：`templateGet`
 
-> 根据 `templateId` 查询模板详情及当前审核状态。
+> 根据 `templateId` 查询模板详情及当前审核状态。模板状态通过 Viber 审核回调异步更新，可能存在短暂延迟。
 
 ### 查询说明
 
@@ -351,7 +351,7 @@
 ```json
 {
     "code": 11011,
-    "message": "Viber template api error: Template not found",
+    "message": "Viber template api error: template not found or deleted",
     "traceId": "01d979456a494cc09ebfbc6e77b5a7a2"
 }
 ```
@@ -398,7 +398,6 @@
 | ------- | ------- | --------------------------------- |
 | code    | Integer | code=0 删除成功 其他值则失败      |
 | message | String  | Success/具体失败原因 |
-| data    | Object  |                                   |
 
 ### 响应示例 
 
@@ -408,7 +407,6 @@
 {
     "code": 0,
     "message": "Success",
-    "data": {},
     "traceId": "7425eff2d99042c2bc38f827ef297c1f"
 }
 ```
@@ -456,9 +454,9 @@
 | ------- | ------- | --------------------------------- |
 | code    | Integer | code=0 查询成功 其他值则失败      |
 | message | String  | Success/具体失败原因 |
-| data    | Object  | 语言列表                          |
+| data    | Array<Object>  | 支持的模板语言列表                          |
 
-- data Object
+#### data 元素结构
 
 | 参数名  | 类型    | 说明                              |
 | ------- | ------- | --------------------------------- |
