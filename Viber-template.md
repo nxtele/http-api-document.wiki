@@ -1,30 +1,36 @@
-# Viber 消息模板 API 文档
+# Viber 消息模板
 
-通过 API 管理 Viber 消息模板的创建、查询与删除。
+通过 API 管理 Viber 消息模板的创建、查询、删除与语言列表查询。模板适用于需要预先审核的 Viber 通知类消息和验证码消息；模板审核通过后，可在 Viber 消息下发接口中通过 `templateId` 引用。
+
+- 接口域名：`https://api2.nxcloud.com`
+- Method：`POST`
+- Content-Type：`application/json`
+- 需要鉴权：`是`
+
+### 使用流程
+
+1. 调用「获取模板语言列表」确认可用语言代码。
+2. 调用「创建消息模板」提交模板内容、变量定义和变量示例。
+3. 模板进入 Viber 官方审核流程，初始状态为 `PENDING`。
+4. 通过「查询消息模板」或模板审核回调获取审核结果。
+5. 模板状态为 `APPROVED` 后，在「发送 Viber 消息」接口中使用 `templateId`、`templateParams` 和 `templateLang` 下发模板消息。
+
 
 ## 功能
 
 此 API 包含 4个接口：
-
-```
-// Create template
-/api/viber/template/create
-
-// Get template
-/api/viber/template/get
-
-// Delete template
-/api/viber/template/delete
-
-// Get template language
-/api/viber/template/getLangList
-```
+| 功能             | 请求路径                          | action         |
+| ---------------- | --------------------------------- | ---------------- |
+| 创建消息模板     | `/api/viber/template/create`      | `templateCreate` |
+| 查询消息模板     | `/api/viber/template/get`         | `templateGet`    |
+| 删除消息模板     | `/api/viber/template/delete`      | `templateDelete` |
+| 获取模板语言列表 | `/api/viber/template/getLangList` | `templateLang`   |
 
 ## 鉴权机制
 
 鉴权规则请参考：[API接口调用约定](https://github.com/nxtele/http-api-document/wiki/API%E6%8E%A5%E5%8F%A3%E8%B0%83%E7%94%A8%E7%BA%A6%E5%AE%9A)
 
-### Header 参数（三个接口通用）
+### Header 参数（四个接口通用）
 
 | 参数名    | 类型   | 必选 | 示例值                           | 说明                                                         |
 | --------- | ------ | ---- | -------------------------------- | ------------------------------------------------------------ |
@@ -48,7 +54,7 @@
 | 参数名     | 类型            | 必选 | 示例值        | 说明                                                         |
 | ---------- | --------------- | ---- | ------------- | ------------------------------------------------------------ |
 | appkey     | String          | 是   | pem28kje      | 应用 appkey，用于确定客户应用及供应商 service_id             |
-| category   | String          | 是   | Transactional | 模板类型：`OTP`（验证码）/ `Transactional`（事务性）         |
+| category   | String          | 是   | Transactional | 模板类型，仅支持 `OTP`（验证码）或 `Transactional`（事务性），区分大小写         |
 | params     | Array\<Object\> | 是   | 见下方        | 动态参数列表，静态模板（无变量）传空数组 `[]`，最多 5 个     |
 | locales    | Array\<Object\> | 是   | 见下方        | 语言与模板内容，当前仅支持 1 条                              |
 | varExample | Array\<Object\> | 是   | 见下方        | 变量示例列表，与 `params` 一一对应，静态模板传空数组 `[]`，最多 5 个 |
@@ -57,7 +63,7 @@
 
 | 参数名 | 类型   | 必选 | 示例值 | 说明                            |
 | ------ | ------ | ---- | ------ | ------------------------------- |
-| name   | String | 是   | pin    | 变量名称，最大 50 字符 ，如果category=OTP,必须包含变量 {{pin}}         |
+| name   | String | 是   | pin    | 变量名称，最大 50 字符。category=OTP 时，params 中必须定义名称为 pin 的变量，模板内容中必须包含 {{pin}}         |
 | type   | String | 是   | TEXT   | 变量数据类型，当前固定为 `TEXT` |
 
 #### locales 元素结构
@@ -81,7 +87,7 @@
 ```json
 {
     "appkey": "pem28kje",
-    "category": "Transactional",
+    "category": "OTP",
     "params": [
         {
             "name": "pin",
@@ -143,7 +149,7 @@
 ```json
 {
     "appkey": "pem28kje",
-    "category": "transactional",
+    "category": "Transactional",
     "params": [],
     "locales": [
         {
@@ -168,7 +174,7 @@
 
 ### 响应示例  
 
-#### 多变量模板创建成功：
+#### 单变量模板创建成功：
 
 ```json
 {
@@ -176,7 +182,7 @@
     "message": "Success",
     "data": {
         "templateId": "gef11yb2-9c7e-4b7a-958d-961b8f03db4c",
-        "category": "Transactional",
+        "category": "OTP",
         "status": "PENDING",
         "params": [
             { "name": "pin", "type": "TEXT" }
@@ -242,7 +248,7 @@
 - **URL**：`https://api2.nxcloud.com/api/viber/template/get`
 - **action**：`templateGet`
 
-> 根据 `templateId` 查询模板详情及当前审核状态。
+> 根据 `templateId` 查询模板详情及当前审核状态。模板状态通过审核回调异步更新，可能存在短暂延迟。
 
 ### 请求参数
 
@@ -302,7 +308,7 @@
 ```json
 {
     "code": 11011,
-    "message": "Viber template api error: Template not found",
+    "message": "Viber template api error: template not found or deleted",
     "traceId": "01d979456a494cc09ebfbc6e77b5a7a2"
 }
 ```
@@ -342,7 +348,6 @@
 | ------- | ------- | --------------------------------- |
 | code    | Integer | code=0 删除成功 其他值则失败      |
 | message | String  | Success/具体失败原因 |
-| data    | Object  |                                   |
 
 ### 响应示例 
 
@@ -352,7 +357,6 @@
 {
     "code": 0,
     "message": "Success",
-    "data": {},
     "traceId": "7425eff2d99042c2bc38f827ef297c1f"
 }
 ```
@@ -390,11 +394,11 @@
 
 | 参数名  | 类型    | 说明                              |
 | ------- | ------- | --------------------------------- |
-| code    | Integer | code=0 删除成功 其他值则失败      |
+| code    | Integer | `0` 表示查询成功，其他值表示失败      |
 | message | String  | Success/具体失败原因 |
-| data    | Object  |                                   |
+| data    | Array<Object>  |       支持的模板语言列表      |
 
-- data Object
+- data 元素结构
 
 | 参数名  | 类型    | 说明                              |
 | ------- | ------- | --------------------------------- |
@@ -556,7 +560,7 @@
 | 9003       | Customer APP does not exist / Status is unavailable | 应用状态异常，联系业务人员处理                  |
 | 11010      | Viber template auth error                           | 请联系技术人员检查配置                          |
 | 11011      | Viber template api error: {0}                       | 请联系技术人员                                  |
-| 11012      | Template category must be 'OTP' or 'Transactional'  | category 不合法，仅支持 `OTP` / `Transactional` |
+| 11012      | Template category must be 'OTP' or 'Transactional'  | `category` 仅支持 `OTP` 或 `Transactional`，并且区分大小写 |
 | 11013      | Viber customer app config error                     | appkey 对应的应用配置有误                       |
 | 11014      | Do not support template maintenance                 | 不支持模板维护功能                       |
 
