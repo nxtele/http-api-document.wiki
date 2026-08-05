@@ -27,7 +27,7 @@
 -- | -- | -- | -- | --
 appkey | String | 是 | pem28kje | 应用appkey
 phone | String | 是 | 86158xxxx1795 | 消息接收方的Viber号码，需要带国码。如86158xxxx1795
-functionType | String | 是 | text | Viber消息功能类型，消息支持以下功能类型的发送：<br> 1. `text` 文本<br> 2. `image` 图片<br> 3. `text_image` 文本+图片<br> 4. `text_image_button` 文本+图片+按钮<br> 5. `text_button` 文本+按钮<br> 6. `file` 文件 <br> 7. `video` 视频 <br> 8. `video_text` 视频+文本<br>9. `video_text_button` 视频+文本+按钮<br>
+functionType | String | 是 | text | Viber消息功能类型，消息支持以下功能类型的发送：<br> 1. `text` 文本<br> 2. `image` 图片<br> 3. `text_image` 文本+图片<br> 4. `text_image_button` 文本+图片+按钮<br> 5. `text_button` 文本+按钮<br> 6. `file` 文件 <br> 7. `video` 视频 <br> 8. `video_text` 视频+文本<br>9. `video_text_button` 视频+文本+按钮<br>10. `list` Quick Replies<br>11. `carousel` 轮播消息<br>
 messageData | JsonObject | 是 | [参照请求示例](#请求示例) | Viber消息体参数
 
 #### 消息功能类型
@@ -38,11 +38,14 @@ messageData | JsonObject | 是 | [参照请求示例](#请求示例) | Viber消�
 
 参数名 | 类型 | 必选 | 示例值 | 说明
 -- | -- | -- | -- | --
-rateType | String| 是 | Transactional | 可用的计费类型（`Transactional`(验证码类型)/`Session`(会话类型)/ `OtpTemplate`(otp模板类型)/`Promotional`(营销类型)）
-text | String| 否 | Your code is 989724. | 文本消息内容（当计费类型为`Session`/`Promotional`时必填）
-templateId | String| 否 | c2cdc028-a48b-4187-bbaf-3aaa137b6e23 | 模板id(当计费类型为`Transactional`/`OtpTemplate`时必填) - [参照Otp模板说明](#Otp模板说明)
-templateParams | JsonObject| 否 | {"code":"123456"} | 模板参数(当计费类型为`Transactional`/`OtpTemplate`时必填) - [参照Otp模板说明](#Otp模板说明)
-templateLang | String | 否 | en | 模板语言(当计费类型为`Transactional`/`OtpTemplate`时必填)  - [参照Otp模板语言说明](#Otp模板语言说明)
+rateType | String| 是 | TransactionalTemplate | 可用的计费类型（`TransactionalTemplate`(事务模板类型)/`Session`(会话类型)/`OtpTemplate`(OTP模板类型)/`Promotional`(营销类型)）
+text | String| 否 | Your code is 989724. | 文本消息内容（当计费类型为`Session`/`Promotional`时必填，最大长度1000个字符）
+templateId | String| 否 | c2cdc028-a48b-4187-bbaf-3aaa137b6e23 | 模板ID（当计费类型为`TransactionalTemplate`/`OtpTemplate`时必填）。`OtpTemplate`填写[Otp模板说明](#Otp模板说明)中的模板编号
+templateParams | JsonObject| 否 | {"pin":"123456"} | 模板参数。事务模板单个参数值最大125个字符，只允许文本且不允许包含URL；内置OTP模板按模板定义传参
+templateLang | String | 否 | en | 模板语言（当计费类型为`TransactionalTemplate`/`OtpTemplate`时必填）-[参照OTP模板语言说明](#OTP模板语言说明)
+
+> 事务模板请使用[`TransactionalTemplate`](#模板说明)；普通文本请使用`Promotional`。
+
 ***
 
 2. image：
@@ -52,7 +55,8 @@ templateLang | String | 否 | en | 模板语言(当计费类型为`Transactional
 参数名 | 类型 | 必选 | 示例值 | 说明
 -- | -- | -- | -- | --
 rateType | String| 是 | Promotional | 可用的计费类型（`Promotional`(营销类型)/`Session`(会话类型)）
-image | String| 是 | https://***.jpeg | 图片链接
+image | String| 是 | https://***.jpeg | 图片或GIF链接
+imageFormat | String| 否 | gif | 图片格式：`img`(静态图片)/`gif`(动画GIF)，不传时默认按`img`处理
 
 ***
 
@@ -64,7 +68,9 @@ image | String| 是 | https://***.jpeg | 图片链接
 -- | -- | -- | -- | --
 rateType | String| 是 | Promotional | 可用的计费类型（`Promotional`(营销类型)）
 text | String| 是 | Your code is 989724. | 文本消息内容
-image | String| 是 | https://***.jpeg | 图片链接
+image | String| 是 | https://***.jpeg | 图片或GIF链接
+imageFormat | String| 否 | gif | 图片格式：`img`/`gif`
+imageAction | String| 否 | https://www.example.com/detail | 图片点击链接，仅支持HTTP/HTTPS
 
 ***
 
@@ -76,9 +82,13 @@ image | String| 是 | https://***.jpeg | 图片链接
 -- | -- | -- | -- | --
 rateType | String| 是 | Promotional | 可用的计费类型（`Promotional`(营销类型)）
 text | String| 是 | Your code is 989724. | 文本消息内容
-image | String| 是 | https://***.jpeg | 图片链接
+image | String| 是 | https://***.jpeg | 图片或GIF链接
+imageFormat | String| 否 | img | 图片格式：`img`/`gif`
+imageAction | String| 否 | https://www.example.com/detail | 图片点击链接，仅支持HTTP/HTTPS
 buttonText | String| 是 | Click me | 按钮标题
 buttonLink | String| 是 | `http://www.viber.com` | 按钮链接
+
+> 通过`imageAction`和`buttonLink`可分别配置图片和按钮的点击链接。
 
 ***
 
@@ -101,8 +111,8 @@ buttonLink | String| 是 | `http://www.viber.com` | 按钮链接
 
 参数名 | 类型 | 必选 | 示例值 | 说明
 -- | -- | -- | -- | --
-rateType | String| 是 | Transactional | 可用的计费类型（`Transactional`(验证码类型)/`Session`(会话类型)）
-fileName | String| 是 | fileName.pdf | 文件名
+rateType | String| 是 | Transactional | 可用的计费类型（`Transactional`(事务类型)/`Session`(会话类型)）
+fileName | String| 是 | fileName.pdf | 文件名，最大长度25个字符
 fileLink | String| 是 | https://***.pdf | 文件链接
 fileType | String| 是 | pdf | 文件类型（[参照支持文件类型列表](#文件类型列表)）
 
@@ -150,6 +160,7 @@ videoSize | Number| 是 | 1024 | 视频文件大小（单位：字节，不能�
 duration | Number| 是 | 10 | 视频时间（单位：秒，不能超过600s）
 text | String| 是 | Your code is 989724. | 文本消息内容
 buttonText | String| 是 | Click me | 按钮标题
+buttonLink | String| 否 | https://www.example.com/detail | 独立按钮链接，仅支持HTTP/HTTPS；不传时点击按钮播放视频
 
 ***
 
@@ -159,9 +170,10 @@ buttonText | String| 是 | Click me | 按钮标题
 
 参数名 | 类型 | 必选 | 示例值 | 说明
 -- | -- | -- | -- | --
-rateType | String| 是 | Transactional| 可用的计费类型（`Transactional`(验证类型)）
-text | String| 是 | Please select a string of numbers. | 问答文本（最大长度为85个字符）
-surveyOptions| List| 是 | ["123","456"] | 可选回复集合（长度为2-5）
+rateType | String| 是 | Session | 可用的计费类型（`Transactional`(事务类型)/`Session`(会话类型)）
+text | String| 是 | Please select a string of numbers. | 问答文本（最大长度1000个字符）
+surveyOptions| List| 是 | ["123","456"] | 可选回复集合（长度2-10，每个选项长度1-50个字符）
+listMessageUiType| Integer| 否 | 2 | 展示样式：`1` Radio Buttons/`2` Buttons，不传时默认使用`1`
 
 ***
 
@@ -172,22 +184,22 @@ surveyOptions| List| 是 | ["123","456"] | 可选回复集合（长度为2-5）
 参数名 | 类型 | 必选 | 示例值 | 说明
 -- | -- | -- | -- | --
 rateType | String| 是 | Promotional| 可用的计费类型（`Promotional`(营销类型)）
-text | String| 是 | 文本内容. | 消息文本（最大长度为1000个字符，推荐长度200）
-carouselItems| List| 是 | [查看集合元素CarouselItem对象结构](#CarouselItem参数) | 轮播项集合（长度为2-5个）
+text | String| 是 | 文本内容. | 消息文本（最大长度1000个字符，推荐长度200）
+carouselItems| List| 是 | [查看集合元素CarouselItem对象结构](#CarouselItem参数) | 轮播项集合（长度2-5个）
 ***
 - #### CarouselItem参数:
 参数名 | 类型 | 必选 | 示例值 | 说明
 -- | -- | -- | -- | --
-title| String| 是 | 这是一个轮播项的标题| 轮播项标题（字符长度为2-38）
-imageUrl| String| 是 | http://deff.com/qwdqd.png | 轮播项展示图片(图片必须为png/jpg/jpeg, 推荐尺寸:215x185)
+title| String| 是 | 这是一个轮播项的标题| 轮播项标题（字符长度2-38）
+imageUrl| String| 是 | http://deff.com/qwdqd.png | 轮播项展示图片（图片必须为png/jpg/jpeg，推荐尺寸215x185）
 primaryButton | Object| 是 | [查看Button对象结构](#Button参数) | 主要按钮
-secondaryButton| Object| 是 | [查看Button对象结构](#Button参数) | 次要按钮
+secondaryButton| Object| 否 | [查看Button对象结构](#Button参数) | 次要按钮，不传时请求中不输出该字段
 
 - #### Button参数:
 参数名 | 类型 | 必选 | 示例值 | 说明
 -- | -- | -- | -- | --
 label| String| 是 | 这是一个按钮文案| 按钮文案（在primaryButton中最大为10个字符，在secondaryButton中最大为12个字符）
-actionUrl| Object| 是 | http://www.xxxx.com | 按钮触发的url
+actionUrl| String| 是 | http://www.xxxx.com | 按钮触发的URL
 
 ## 请求示例
 
@@ -200,7 +212,7 @@ body（application/json） 参数：
     "phone": "791xxxxx730",
     "functionType": "text",
     "messageData": {
-        "rateType": "Transactional",
+        "rateType": "TransactionalTemplate",
         "templateId": "0aac888f-2ee2-4112-xxx-xxx",
         "templateParams": {
             "pin": "011008"
@@ -220,7 +232,8 @@ body（application/json） 参数：
     "functionType": "image",
     "messageData": {
         "rateType": "Promotional",
-        "image": "https://***.jpeg"
+        "image": "https://***.gif",
+        "imageFormat": "gif"
     }
 }
 ```
@@ -236,7 +249,8 @@ body（application/json） 参数：
     "messageData": {
         "rateType": "Promotional",
         "text": "Your code is 989724.",
-        "image": "https://***.jpeg"
+        "image": "https://***.jpeg",
+        "imageAction": "https://www.example.com/detail"
     }
 }
 ```
@@ -253,6 +267,8 @@ body（application/json） 参数：
         "rateType": "Promotional",
         "text": "Your code is 989724.",
         "image": "https://***.jpeg",
+        "imageFormat": "img",
+        "imageAction": "https://www.example.com/detail",
         "buttonText": "Click me",
         "buttonLink": "http://www.viber.com"
     }
@@ -345,7 +361,8 @@ body（application/json） 参数：
         "duration": 15,
         "videoLink": "https://***.mp4",
         "text": "Your code is 989724.",
-        "buttonText": "button text"
+        "buttonText": "button text",
+        "buttonLink": "https://www.example.com/detail"
     }
 }
 ```
@@ -359,8 +376,9 @@ body（application/json） 参数：
     "phone": "791xxxxx730",
     "functionType": "list",
     "messageData": {
-        "rateType": "Transactional",
+        "rateType": "Session",
         "surveyOptions": ["123","456"],
+        "listMessageUiType": 2,
         "text": "Please select a string of numbers"
     }
 }
@@ -373,7 +391,7 @@ body（application/json） 参数：
 {
     "appkey": "TexxxP6",
     "phone": "791xxxxx730",
-    "functionType": "carsoucel",
+    "functionType": "carousel",
     "messageData": {
         "rateType": "Promotional",
         "text": "消息文本",
@@ -383,10 +401,6 @@ body（application/json） 参数：
                 "imageUrl": "http://xxxx.png",
                 "primaryButton": {
                     "label": "按钮1文案",
-                    "actionUrl": "https://www.xxx.com"
-                },
-                "secondaryButton": {
-                    "label": "按钮2文案",
                     "actionUrl": "https://www.xxx.com"
                 }
             },
@@ -406,7 +420,6 @@ body（application/json） 参数：
     }
 }
 ```
-
 
 ## 响应示例
 
@@ -436,12 +449,12 @@ body（application/json） 参数：
 
 code | message | 解决办法
 -- | -- | --
-0 | Success | 
+0 | Success |
 -1 | Failure | 请联系技术人员排除问题
 1000~100X | Authentication failed | 详情查看API鉴权部分
 1100 | Customer does not exist / Status is unavailable | 账号状态异常，联系业务人员处理账号问题
 1102 | Insufficient balance | 账号余额不足，请联系业务人员充值
-9000 | Request parameter error | 参数缺失，请检查必须的参数
+9000 | Request parameter error | 参数缺失或格式错误，请检查请求参数
 9001 | System business error | 系统业务错误，请联系技术人员排除问题
 9002 | Phone number error | 非法号码，请检查号码正确性
 9003 | Customer APP does not exist / Status is unavailable | 应用状态异常，联系业务人员处理云平台应用创建/禁用问题
@@ -451,6 +464,12 @@ code | message | 解决办法
 9999 | Unknown error | 请联系技术人员排除问题
 
 # 附录
+
+## 图片/GIF说明
+
+1. `imageFormat`可选值为`img`或`gif`，GIF需要显式传`gif`才会展示动画。
+2. `imageAction`用于配置图片独立点击链接；按钮仍使用`buttonLink`。
+3. URL建议使用HTTPS，并携带正确的文件扩展名。
 
 ## 文件类型列表
 File Type | File Formats | Max File Size
@@ -462,14 +481,17 @@ Spreadsheet | .xls, .xlsx, .ods, .fods, .csv, .xlsm, .xltx | 200MB
 说明：`例如.doc格式，fileType填写doc；.xls格式，fileType填写xls`
 
 ## 模板说明
-1. 强制模板发送国家：俄罗斯(`RU`)，乌克兰(`UK`)，白俄罗斯(`BY`)
-2. 计费规则：对于`text`类型消息，必须匹配Viber注册审核成功的模板，匹配成功，`Transactional`计费；匹配失败，`Promotional`计费。
+
+1. 新事务文本需要先[新增Viber模板](https://www.nxcloud.com/document/viber/Viber-template)并通过审核。
+2. 发送时使用`rateType=TransactionalTemplate`。
+3. `templateId`和`templateLang`必填；`templateParams`必须与审核模板变量一致，单个参数值最大125个字符，只允许文本且不允许URL。
+4. 普通文本请使用`rateType=Promotional`。
 
 ## 会话说明
 1. 会话开启
 - 当终端用户主动发起对话，此时您发送会话类型的消息，将触发一个24小时的会话窗口
 2. 会话限制
-- 在终端用户没有回应的情况下，最多连续发送5条会话类型消息。
+- 在终端用户没有回应的情况下，最多连续发送10条会话类型消息。
 - 单个会话限于向用户发送60条信息。
 - 在达到60条信息的限制后，会话结束；如果用户回应，此时再发会话消息，一个新的会话将开始。
 3. 会话计费
@@ -525,10 +547,3 @@ Vietnamese | vi
 Persian | fa
 Belarusian | be
 Japanese | ja
-
-
-
-
-
-
-
