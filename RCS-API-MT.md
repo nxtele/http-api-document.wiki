@@ -28,6 +28,7 @@
 | agentCode | String | 是 | RCS Agent 编码 |
 | phone | String | 是 | 接收方手机号 |
 | functionType | String | 是 | 消息类型，text：文本，file：文件，card：单卡片，carousel：轮播卡片 |
+| ttl | int | 是 | 消息过期时间，单位秒，缺省值为48小时|
 | webhook | String | 否 | 本次消息单独指定回调地址；不传则使用应用默认 webhook，最大 256 字符 |
 | text | [Text](#Text对象) | 否 | `functionType=text` 时必填，[请求示例](#text消息示例) |
 | file | [File](#File对象) | 否 | `functionType=file` 时必填，[请求示例](#file消息示例) |
@@ -148,6 +149,7 @@ body（application/json） 参数：
   "agentCode": "brand_agent_001",
   "phone": "8613800138000",
   "functionType": "text",
+  "ttl": 60,
   "webhook": "https://example.com/rcs/webhook",
   "text": {
     "content": "hello from rcs",
