@@ -65,10 +65,12 @@ parameters | array[parameter JsonObject] | 否 | - | 组件参数列表。
 
 参数名 | 类型 | 必选 | 示例值 | 说明
 -- | -- | -- | -- | --
-type | String | 是 | - | 其中：<br>1）当component object的 type=header时，可以为image；<br>2）当component object的 type=body时，取值为text； <br>3）当component object的 type=button且sub_type=URL时，取值为text； <br>4）当component object的 type=button且sub_type= COPY_CODE时，取值为coupon_code
+type | String | 是 | - | 其中：<br>1）当component object的 type=header时，可以为text、image、video、document；<br>2）当component object的 type=body时，取值为text； <br>3）当component object的 type=button且sub_type=URL时，取值为text； <br>4）当component object的 type=button且sub_type= COPY_CODE时，取值为coupon_code
 sub_type | String | 否 | - | 所创建的按钮类型，type=button时必须，<br>可以是URL,COPY_CODE。<br> type为其它类型时无该项。
 text | String | 否 | - | 仅type= text时为必须，设置对应参数的文本内容。type为其它类型时无该项
 image | JsonObject | 否 | - | 仅type= image时为必须，设置对应参数的图片内容，image object定义参照图片消息。type为其它类型时无该项
+video | JsonObject | 否 | - | type=video时设置模板头部的视频内容，结构见下方video object参数。
+document | JsonObject | 否 | - | type=document时设置模板头部的文档内容，结构见下方document object参数。
 coupon_code | String | 否 | - | 仅type= coupon_code时为必须，设置对应参数的负载内容，coupon_code object定义COPY_CODE消息。type为其它类型时无该项
 
 - image object参数：
@@ -77,6 +79,21 @@ coupon_code | String | 否 | - | 仅type= coupon_code时为必须，设置对应
 -- | -- | -- | -- | --
 link | String | 是 | - | 图片的URL链接。必须是 HTTP/HTTPS URLs。
 
+
+- video object参数：
+
+参数名 | 类型 | 必选 | 示例值 | 说明
+-- | -- | -- | -- | --
+link | String | 是 | https://example.com/video.mp4 | 视频的HTTP/HTTPS URL链接，沿用image.link的处理方式。
+
+- document object参数：
+
+参数名 | 类型 | 必选 | 示例值 | 说明
+-- | -- | -- | -- | --
+link | String | 是 | https://example.com/document.pdf | 文档的HTTP/HTTPS URL链接，沿用image.link的处理方式。
+filename | String | 否 | document.pdf | 文档文件名，可省略。
+
+image、video、document三类媒体均仅支持通过link传入，不支持媒体id。表中link为必选表示有效媒体请求应提供链接，不表示新增本地必填校验：媒体对象缺失、为null、为空对象，或link为null/空字符串时，沿用image的发送处理，不使用模板样例补齐；是否接受由下游判断，错误处理保持不变。
 
 - component  object参数：
 
@@ -92,6 +109,7 @@ index| int| 否 | - | type=button且sub_type=url时并且url带有变量时必�
 
 
 body（application/json） 参数：
+body参数须严格按照变量顺序填写，重复多次的变量也须多次赋值；以下依次为名字、国家、国家、手机号码。
 ```json
 {
     "tenant_id" : 1,
@@ -116,25 +134,25 @@ body（application/json） 参数：
 						"link": "https://imglink"
 					}
 				}]
-			}
+			},
 			{
 				"type": "body",
-				"parameters": [    // 严格按照变量顺序填写参数,重复多次的变量也须多次赋值
+				"parameters": [
 					{
 						"type": "text",  
-						"text": "David"  // {{First Name}}
+						"text": "David"
 					},
 					{
 						"type": "text",
-						"text": "China"   // {{国家}}
+						"text": "China"
 					},
 					{
 						"type": "text",
-						"text": "China"   // {{国家}}
+						"text": "China"
 					},
                                         {
 						"type": "text",
-						"text": "86138XXX"   // {{手机号码}}
+						"text": "86138XXX"
 					}
 				]
 			}
@@ -221,6 +239,79 @@ body（application/json） 参数：
 }
 ```
 
+
+### 视频模板消息
+
+以下是完整请求体。沿用本页鉴权header，将租户、应用、发送号码、收件号码、模板名称、语言及媒体链接替换为实际值；模板及其余组件参数应与要发送的模板对应。
+
+```json
+{
+    "tenant_id": 1,
+    "appkey": "YOUR_APP_KEY",
+    "business_phone": "YOUR_BUSINESS_PHONE",
+    "messaging_product": "whatsapp",
+    "recipient_type": "individual",
+    "to": "RECIPIENT_PHONE",
+    "type": "template",
+    "template": {
+        "name": "video_template",
+        "language": {
+            "code": "en_US",
+            "policy": "deterministic"
+        },
+        "components": [
+            {
+                "type": "header",
+                "parameters": [
+                    {
+                        "type": "video",
+                        "video": {
+                            "link": "https://example.com/video.mp4"
+                        }
+                    }
+                ]
+            }
+        ]
+    }
+}
+```
+
+### 文档模板消息
+
+以下是完整请求体，使用相同的鉴权方式和占位内容替换规则。filename可省略；省略时删除该字段即可。
+
+```json
+{
+    "tenant_id": 1,
+    "appkey": "YOUR_APP_KEY",
+    "business_phone": "YOUR_BUSINESS_PHONE",
+    "messaging_product": "whatsapp",
+    "recipient_type": "individual",
+    "to": "RECIPIENT_PHONE",
+    "type": "template",
+    "template": {
+        "name": "document_template",
+        "language": {
+            "code": "en_US",
+            "policy": "deterministic"
+        },
+        "components": [
+            {
+                "type": "header",
+                "parameters": [
+                    {
+                        "type": "document",
+                        "document": {
+                            "link": "https://example.com/document.pdf",
+                            "filename": "document.pdf"
+                        }
+                    }
+                ]
+            }
+        ]
+    }
+}
+```
 
 ## 响应参数
 
