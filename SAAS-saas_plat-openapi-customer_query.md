@@ -1,6 +1,8 @@
 # 查询客户列表
 查询客户
-- URL：`https://api-hk.nxlink.ai/saas/cdp/openapi/customers/query`
+- 香港环境：`https://api-hk.nxlink.ai/saas/cdp/openapi/customers/query`
+- 印尼环境：`https://api-idn.nxlink.ai/saas/cdp/openapi/customers/query`
+- 智利环境：`https://chl-api.nxlink.ai/saas/cdp/openapi/customers/query`
 - Method：`POST`
 - Content-Type：`application/json`
 - 需要鉴权：`是`

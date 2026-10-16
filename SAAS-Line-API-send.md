@@ -2,7 +2,9 @@
 
 通过API发起line号码消息发送服务
 
-- URL：`https://api-hk.nxlink.ai/saas/line/send`
+- 香港环境：`https://api-hk.nxlink.ai/saas/line/send`
+- 印尼环境：`https://api-idn.nxlink.ai/saas/line/send`
+- 智利环境：`https://chl-api.nxlink.ai/saas/line/send`
 - Method：`POST`
 - Content-Type：`application/json`
 - 需要鉴权：`是`

@@ -1,6 +1,8 @@
 # 批量创建客户
 批量创建客户
-- URL：`https://api-hk.nxlink.ai/saas/cdp/openapi/customers/batch_create`
+- 香港环境：`https://api-hk.nxlink.ai/saas/cdp/openapi/customers/batch_create`
+- 印尼环境：`https://api-idn.nxlink.ai/saas/cdp/openapi/customers/batch_create`
+- 智利环境：`https://chl-api.nxlink.ai/saas/cdp/openapi/customers/batch_create`
 - Method：`POST`
 - Content-Type：`application/json`
 - 需要鉴权：`是`

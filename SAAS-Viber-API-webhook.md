@@ -8,7 +8,9 @@
 
 下发Viber消息后，对消息状态进行回执推送
 
-- URL：dr_webhook
+- 香港环境：客户配置的 `dr_webhook`
+- 印尼环境：客户配置的 `dr_webhook`
+- 智利环境：客户配置的 `dr_webhook`
 - Method：POST
 - Content-Type：application/json
 

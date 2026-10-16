@@ -1,6 +1,8 @@
 # 获取模板消息列表
 通过API获取模板消息列表
-- URL：`https://api-hk.nxlink.ai/saas/wa/template/{phone}?page_number={page_number}&page_size={page_size}&name={name}&tenant_id={tenant_id}`
+- 香港环境：`https://api-hk.nxlink.ai/saas/wa/template/{phone}?page_number={page_number}&page_size={page_size}&name={name}&tenant_id={tenant_id}`
+- 印尼环境：`https://api-idn.nxlink.ai/saas/wa/template/{phone}?page_number={page_number}&page_size={page_size}&name={name}&tenant_id={tenant_id}`
+- 智利环境：`https://chl-api.nxlink.ai/saas/wa/template/{phone}?page_number={page_number}&page_size={page_size}&name={name}&tenant_id={tenant_id}`
 - Method：`GET`
 - Content-Type：`application/json`
 - 需要鉴权：`是`
@@ -90,7 +92,9 @@ name| String | 否|模板名称 | 模板名称
 
 # 创建模板消息
 通过API创建模板
-- URL：`https://api-hk.nxlink.ai/saas/wa/template/{phone}`
+- 香港环境：`https://api-hk.nxlink.ai/saas/wa/template/{phone}`
+- 印尼环境：`https://api-idn.nxlink.ai/saas/wa/template/{phone}`
+- 智利环境：`https://chl-api.nxlink.ai/saas/wa/template/{phone}`
 - Method：`POST`
 - Content-Type：`application/json`
 - 需要鉴权：`是`
@@ -347,7 +351,9 @@ templateName|String | 否 | - | 模板名称，当事件类型为template时必�
 
 # 更新模板
 通过API更新模板
-- URL：`https://api-hk.nxlink.ai/saas/wa/template/{phone}`
+- 香港环境：`https://api-hk.nxlink.ai/saas/wa/template/{phone}`
+- 印尼环境：`https://api-idn.nxlink.ai/saas/wa/template/{phone}`
+- 智利环境：`https://chl-api.nxlink.ai/saas/wa/template/{phone}`
 - Method：`PUT`
 - Content-Type：`application/json`
 - 需要鉴权：`是`
@@ -449,7 +455,9 @@ templateName|String | 否 | - | 模板名称，当事件类型为template时必�
 
 # 获取模板详情
 通过API获取模板详情
-- URL：`https://api-hk.nxlink.ai/saas/wa/template/{phone}/{id}?tenant_id={tenant_id}`
+- 香港环境：`https://api-hk.nxlink.ai/saas/wa/template/{phone}/{id}?tenant_id={tenant_id}`
+- 印尼环境：`https://api-idn.nxlink.ai/saas/wa/template/{phone}/{id}?tenant_id={tenant_id}`
+- 智利环境：`https://chl-api.nxlink.ai/saas/wa/template/{phone}/{id}?tenant_id={tenant_id}`
 - Method：`GET`
 - Content-Type：`application/json`
 - 需要鉴权：`是`
@@ -983,7 +991,9 @@ buttonEvents| array [buttonEvent object ]| - | 按钮关联事件
 
 # 删除模板
 通过API删除模板
-- URL：`https://api-hk.nxlink.ai/saas/wa/template/{phone}/{id}?tenant_id=123`
+- 香港环境：`https://api-hk.nxlink.ai/saas/wa/template/{phone}/{id}?tenant_id=123`
+- 印尼环境：`https://api-idn.nxlink.ai/saas/wa/template/{phone}/{id}?tenant_id=123`
+- 智利环境：`https://chl-api.nxlink.ai/saas/wa/template/{phone}/{id}?tenant_id=123`
 - Method：`DELETE`
 - Content-Type：`application/json`
 - 需要鉴权：`是`
@@ -1011,7 +1021,9 @@ id| Long| 是 | 1| 模板Id
 
 # 获取WhatsApp表单接口
 通过API获取WhatsApp表单接口
-- URL：`https://api-hk.nxlink.ai/saas/wa/flow/{phone}?tenant_id=123`
+- 香港环境：`https://api-hk.nxlink.ai/saas/wa/flow/{phone}?tenant_id=123`
+- 印尼环境：`https://api-idn.nxlink.ai/saas/wa/flow/{phone}?tenant_id=123`
+- 智利环境：`https://chl-api.nxlink.ai/saas/wa/flow/{phone}?tenant_id=123`
 - Method：`GET`
 - Content-Type：`application/json`
 - 需要鉴权：`是`
@@ -1084,7 +1096,9 @@ tenant_id | Long| 是 | 1| 租户ID
 
 # 上传媒体(用于上传模板多媒体示例使用和上传文件至meta)接口
 用于在创建或者更新模板时,模板头部类型为富媒体时，上传文件获取媒体链接、id以及模板媒体Id等信息
-- URL：`https://api-hk.nxlink.ai/saas/wa//media/{phone}`
+- 香港环境：`https://api-hk.nxlink.ai/saas/wa//media/{phone}`
+- 印尼环境：`https://api-idn.nxlink.ai/saas/wa//media/{phone}`
+- 智利环境：`https://chl-api.nxlink.ai/saas/wa//media/{phone}`
 - Method：`POST`
 - Content-Type：`multipart/form-data`
 - 需要鉴权：`是`
