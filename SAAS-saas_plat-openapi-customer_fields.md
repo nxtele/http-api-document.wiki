@@ -1,63 +1,122 @@
-# 查询客户字段
-查询客户字段
-- 香港环境：`https://api-hk.nxlink.ai/saas/cdp/openapi/customers/fields`
-- 印尼环境：`https://api-idn.nxlink.ai/saas/cdp/openapi/customers/fields`
-- 智利环境：`https://chl-api.nxlink.ai/saas/cdp/openapi/customers/fields`
-- Method：`get`
+# 查询客户列表
+查询客户
+- 香港环境：`https://api-hk.nxlink.ai/saas/cdp/openapi/customers/query`
+- 印尼环境：`https://api-idn.nxlink.ai/saas/cdp/openapi/customers/query`
+- 智利环境：`https://chl-api.nxlink.ai/saas/cdp/openapi/customers/query`
+- Method：`POST`
 - Content-Type：`application/json`
 - 需要鉴权：`是`
+
 
 ## 请求参数
 
 ### header参数：
 
-| **参数名** | **类型** | **必选** | **示例值**               | **说明**                                                 |
-| ------------ | ------------ | ------------ | -------------------------------- | ------------------------------------------------------------ |
-| accessKey    | String       | 是           | fme2na3kdi3ki                    | 用户身份标识                                                 |
-| ts           | String       | 是           | 1655710885431                    | 当前请求的时间戳（单位是毫秒），牛信服务端允许用户端请求最大时间误差为60秒 |
-| bizType      | String       | 是           | 2                                | WhatsApp业务类型，取固定值“2”                      |
-| action       | String       | 是           | mt                               | WhatsApp业务操作，取固定值“mt”                     |
-| sign         | String       | 是           | 6e9506557d1f289501d333ee2c365826 | API入参参数签名，参考公共约定 |
+| **参数名** | **类型** | **必选** | **示例值**                       | **说明**                                                     |
+| ---------- | -------- | -------- | -------------------------------- | ------------------------------------------------------------ |
+| accessKey  | String   | 是       | fme2na3kdi3ki                    | 用户身份标识                                                 |
+| ts         | String   | 是       | 1655710885431                    | 当前请求的时间戳（单位是毫秒），牛信服务端允许用户端请求最大时间误差为60秒 |
+| bizType    | String   | 是       | 2                                | WhatsApp业务类型，取固定值“2”                                |
+| action     | String   | 是       | mt                               | WhatsApp业务操作，取固定值“mt”                               |
+| sign       | String   | 是       | 6e9506557d1f289501d333ee2c365826 | API入参参数签名 查看公共约定                                 |
 
-### Params参数：
+### body参数：
 
-参数名 | 类型 | 必选 | 示例值 | 说明
--- | -- | -- | -- | --
-tenant_id| integer| 是 | 123| 租户id
-app_key| string| 是 | Lfap8mE| appkey
-is_preset| boolean| 否 |-| 非必须，true：系统预置，false：非系统预置，不传展示全部
+| 参数名             | 类型                   | 必选 | 示例值              | 说明                                                         |
+| ------------------ | ---------------------- | ---- | ------------------- | ------------------------------------------------------------ |
+| tenant_id          | integer                | 是   | 123                 | 租户id                                                       |
+| app_key            | string                 | 是   | 46oKF=os            | appkey                                                       |
+| start_time         | string                 | 否   | 2024-05-07 00:00:00 | 开始时间                                                     |
+| end_time           | string                 | 否   | 2024-05-08 00:00:00 | 结束时间                                                     |
+| tags               | array[data JsonObject] | 否   |                     | 标签id                                                       |
+| his_tags           | array[data JsonObject] | 否   |                     | 历史标签id                                                   |
+| source_type        | Integer                | 否   | 1                   | 来源 0: 未知, 1: 新增, 2: excel导入, 3: 客户主动发起, 4: 短信群发, 5: 语音群发, 6: 第三方API, 7: callbot, 8: 客户发起-呼叫中心, 9: 邮箱渠道, 10: 表单新增, 11: 客户主动发起, 12: 客户发起-Viber, 13: 客户发起-Messenger, 14: 客户发起-Instagram, 15: 客户发起-Line |
+| name               | string                 | 否   | test                | first_name                                                   |
+| tags_logic_type    | string                 | 否   | and                 | tags列表逻辑类型。"and",且; "or",或; 不选择时传空串""        |
+| source_channel_key | string                 | 否   | xx                  | 来源通道                                                     |
+| sms_phone          | string                 | 否   | 8618593272678       | 手机号                                                       |
+| whatsApp_phone     | string                 | 否   | 8618593272678       | WhatsApp手机号码                                             |
+| whatsapp_bsuid     | string                 | 否   | CN.1212711290902357 | WhatsApp BSUID                                               |
+| email              | string                 | 否   | xxx@nxcloud.com     | email                                                        |
+| viber_phone        | string                 | 否   | 8618593272678       | viber                                                        |
+| after              | Long                   | 否   | 693324              | 向后分页游标值                                               |
+| before             | Long                   | 否   | 693324              | 向前分页游标值                                               |
+| limit              | Long                   | 是   | 25                  | 每页大小，范围1-50                                           |
+
+- data 参数：
+
+| 参数名   | 类型   | 必选 | 示例值 | 说明     |
+| -------- | ------ | ---- | ------ | -------- |
+| id       | Long   | 是   | -      | 标签id   |
+| tag_name | String | 是   | -      | 标签名称 |
 
 
+#### 消息类型
+- paging参数：
+
+| 参数名   | 类型 | 必选 | 示例值 | 说明                                                     |
+| -------- | ---- | ---- | ------ | -------------------------------------------------------- |
+| after    | Long | 是   | -      | 这是指向已返回的数据页面末尾的游标。                     |
+| before   | Long | 是   | -      | 这是指向已返回的数据页面开头的游标。                     |
+| previous | Long | 否   | -      | 上一页数据的开始游标。如果为null，则显示的是第一页数据   |
+| next     | Long | 否   | -      | 下一页数据的开始游标。如果为null，则显示的是最后一页数据 |
+
+
+
+- customers参数：
+
+| 参数名             | 类型    | 必选 | 示例值              | 说明                                                         |
+| ------------------ | ------- | ---- | ------------------- | ------------------------------------------------------------ |
+| id                 | Long    | 是   | 1021110718827683840 | 客户id，游标值                                               |
+| first_name         | String  | 否   | simon               | 姓                                                           |
+| last_name          | String  | 否   | kang                | 名                                                           |
+| full_name          | String  | 否   | simon kang          | 姓名                                                         |
+| sms_phone          | String  | 否   | 8618593271111       | 短信手机号                                                   |
+| whatsApp_phone     | String  | 否   | 8618593271111       | whatsApp_phone手机号                                         |
+| whatsapp_bsuid     | String  | 否   | CN.1212711290902357 | WhatsApp BSUID                                               |
+| viber_phone        | String  | 否   | 8618593271111       | viber_phone手机号                                            |
+| line               | String  | 否   | xxx                 | line号                                                       |
+| messenger          | String  | 否   | xxx                 | messenger号                                                  |
+| instagram          | String  | 否   | xxx                 | instagram号                                                  |
+| email              | String  | 否   | xxx                 | 邮箱                                                         |
+| country            | String  | 否   | CN                  | 国家                                                         |
+| birthday           | String  | 否   | 2024-08-01          | 生日                                                         |
+| remark             | String  | 否   | xxx                 | 备注                                                         |
+| source_type        | Integer | 否   | 1                   | 来源 0: 未知, 1: 新增, 2: excel导入, 3: 客户主动发起, 4: 短信群发, 5: 语音群发, 6: 第三方API, 7: callbot, 8: 客户发起-呼叫中心, 9: 邮箱渠道, 10: 表单新增, 11: 客户主动发起, 12: 客户发起-Viber, 13: 客户发起-Messenger, 14: 客户发起-Instagram, 15: 客户发起-Line |
+| source_channel_key | string  | 否   | xx                  | 来源通道                                                     |
+| gender             | Integer | 否   | 0                   | 0 女 1 男                                                    |
+| created_at         | String  | 是   | 2024-07-19T17:29:27 | 创建时间                                                     |
+| updated_at         | String  | 是   | 2024-07-19T17:29:27 | 更新时间                                                     |
+| status             | Integer | 否   | 1                   | 状态（0禁用、1启用）                                         |
+| whatApp_subscribe  | String  | 否   | 1                   | 是否订阅whatsApp                                             |
+| sms_subscribe      | String  | 否   | 1                   | 是否订阅sms                                                  |
+| customize_field    | String  | 否   | 1                   | 自定义字段                                                   |
+| tenant_id          | Long    | 是   | 1                   | 所属租户                                                     |
+| weight             | Long    | 否   | 1                   | 客户等级                                                     |
+| web                | String  | 否   | https://example.com | WebChat客户发起会话的网站URL                                 |
+## 请求示例
+
+### 批量发送请求示例
+body（application/json） 参数：
+```json
+{
+    "tenant_id": 123,
+    "limit": 5,
+    "after": 1022100838976413697,
+    "whatsApp_phone": "861360301975912",
+    "whatsapp_bsuid": "CN.1212711290902357",
+    "app_key": "8eos"
+}
+```
 
 ## 响应参数
 
-参数名 | 类型 | 说明
--- | -- | --
-code | Integer | 结果编码
-data | array| 请求结果
-message | String | 请求结果说明
-traceId | String | 链路追踪ID
-
-- data array参数：
-
-参数名 | 类型 | 说明
--- | -- | --
-id| Integer| id
-tenantId| Integer| 租户id
-name| String | 字段名称
-display_name| String | 显示名称
-display_en_name| String | 显示英文名称
-is_display| Boolean | 是否显示
-field_type| Integer| 字段类型
-required| Boolean | 是否必填
-sequence| String | 字段顺序
-remark| String | 备注
-field_type_info| String | 字段类型定义信息
-is_preset| Boolean | 是否系统预置 true：系统预置，false：非系统预置
-
-
-
-
+| 参数名  | 类型       | 说明         |
+| ------- | ---------- | ------------ |
+| code    | Integer    | 结果编码     |
+| data    | JsonObject | 请求结果     |
+| message | String     | 请求结果说明 |
+| traceId | String     | 链路追踪ID   |
 
 ## 响应示例
 
@@ -65,607 +124,60 @@ is_preset| Boolean | 是否系统预置 true：系统预置，false：非系统�
 ```json
 {
     "code": 0,
-    "message": "",
-    "data": [
-        {
-            "id": 4071,
-            "tenantId": 144,
-            "name": "first_name",
-            "required": false,
-            "sequence": 1,
-            "remark": null,
-            "display_name": "First Name",
-            "display_en_name": "First Name",
-            "is_display": true,
-            "field_type": 1,
-            "field_type_info": null,
-            "is_preset": true
+    "message": null,
+    "traceId": "44988d9de672422b920182d6960de0a0",
+    "data": {
+        "paging": {
+            "after": 1021110718827683840,
+            "before": 1021110718827683840,
+            "previous": null,
+            "next": null
         },
-        {
-            "id": 4072,
-            "tenantId": 144,
-            "name": "last_name",
-            "required": false,
-            "sequence": 2,
-            "remark": null,
-            "display_name": "Last Name",
-            "display_en_name": "Last Name",
-            "is_display": false,
-            "field_type": 1,
-            "field_type_info": null,
-            "is_preset": true
-        },
-        {
-            "id": 4073,
-            "tenantId": 144,
-            "name": "sms_phone",
-            "required": false,
-            "sequence": 3,
-            "remark": null,
-            "display_name": "手机号码",
-            "display_en_name": "Phone Number",
-            "is_display": true,
-            "field_type": 1,
-            "field_type_info": null,
-            "is_preset": true
-        },
-        {
-            "id": 4074,
-            "tenantId": 144,
-            "name": "whats_app_phone",
-            "required": false,
-            "sequence": 4,
-            "remark": null,
-            "display_name": "WhatsApp",
-            "display_en_name": "WhatsApp",
-            "is_display": true,
-            "field_type": 1,
-            "field_type_info": null,
-            "is_preset": true
-        },
-        {
-            "id": 4075,
-            "tenantId": 144,
-            "name": "email",
-            "required": false,
-            "sequence": 5,
-            "remark": null,
-            "display_name": "邮箱",
-            "display_en_name": "Email",
-            "is_display": true,
-            "field_type": 1,
-            "field_type_info": null,
-            "is_preset": true
-        },
-        {
-            "id": 4076,
-            "tenantId": 144,
-            "name": "tags",
-            "required": false,
-            "sequence": 6,
-            "remark": null,
-            "display_name": "标签",
-            "display_en_name": "Tag",
-            "is_display": true,
-            "field_type": 7,
-            "field_type_info": null,
-            "is_preset": true
-        },
-        {
-            "id": 4077,
-            "tenantId": 144,
-            "name": "created_at",
-            "required": false,
-            "sequence": 7,
-            "remark": null,
-            "display_name": "创建时间",
-            "display_en_name": "Updated at",
-            "is_display": true,
-            "field_type": 6,
-            "field_type_info": "{\"formatter\": \"yyyy-MM-dd HH:mm:ss\"}",
-            "is_preset": true
-        },
-        {
-            "id": 4078,
-            "tenantId": 144,
-            "name": "updated_at",
-            "required": false,
-            "sequence": 8,
-            "remark": null,
-            "display_name": "更新时间",
-            "display_en_name": "Created at",
-            "is_display": true,
-            "field_type": 6,
-            "field_type_info": "{\"formatter\": \"yyyy-MM-dd HH:mm:ss\"}",
-            "is_preset": true
-        },
-        {
-            "id": 4079,
-            "tenantId": 144,
-            "name": "country",
-            "required": false,
-            "sequence": 9,
-            "remark": null,
-            "display_name": "国家",
-            "display_en_name": "Country",
-            "is_display": false,
-            "field_type": 1,
-            "field_type_info": null,
-            "is_preset": true
-        },
-        {
-            "id": 4080,
-            "tenantId": 144,
-            "name": "time_zone",
-            "required": false,
-            "sequence": 10,
-            "remark": null,
-            "display_name": "时区",
-            "display_en_name": "Time Zone",
-            "is_display": false,
-            "field_type": 1,
-            "field_type_info": null,
-            "is_preset": true
-        },
-        {
-            "id": 4081,
-            "tenantId": 144,
-            "name": "age",
-            "required": false,
-            "sequence": 11,
-            "remark": null,
-            "display_name": "年龄",
-            "display_en_name": "Age",
-            "is_display": false,
-            "field_type": 1,
-            "field_type_info": null,
-            "is_preset": true
-        },
-        {
-            "id": 4082,
-            "tenantId": 144,
-            "name": "birthday",
-            "required": false,
-            "sequence": 12,
-            "remark": null,
-            "display_name": "出生日期",
-            "display_en_name": "The date of birth",
-            "is_display": false,
-            "field_type": 5,
-            "field_type_info": "{\"formatter\": \"yyyy-MM-dd\"}",
-            "is_preset": true
-        },
-        {
-            "id": 4083,
-            "tenantId": 144,
-            "name": "gender",
-            "required": false,
-            "sequence": 13,
-            "remark": null,
-            "display_name": "性别",
-            "display_en_name": "Gender",
-            "is_display": false,
-            "field_type": 3,
-            "field_type_info": "[{\"id\": \"1\", \"name\": \"男\", \"i18nCode\": \"saas.plat.api.11156\"}, {\"id\": \"0\", \"name\": \"女\", \"i18nCode\": \"saas.plat.api.11188\"}]",
-            "is_preset": true
-        },
-        {
-            "id": 4136,
-            "tenantId": 144,
-            "name": "customize_1_13",
-            "required": false,
-            "sequence": 14,
-            "remark": null,
-            "display_name": "文本",
-            "display_en_name": "文本",
-            "is_display": true,
-            "field_type": 1,
-            "field_type_info": null,
-            "is_preset": false
-        },
-        {
-            "id": 4137,
-            "tenantId": 144,
-            "name": "customize_1_14",
-            "required": false,
-            "sequence": 15,
-            "remark": null,
-            "display_name": "自定义字段2",
-            "display_en_name": "自定义字段2",
-            "is_display": true,
-            "field_type": 1,
-            "field_type_info": null,
-            "is_preset": false
-        },
-        {
-            "id": 4138,
-            "tenantId": 144,
-            "name": "customize_1_15",
-            "required": false,
-            "sequence": 16,
-            "remark": null,
-            "display_name": "自定义字段 3",
-            "display_en_name": "自定义字段 3",
-            "is_display": true,
-            "field_type": 1,
-            "field_type_info": null,
-            "is_preset": false
-        },
-        {
-            "id": 4139,
-            "tenantId": 144,
-            "name": "customize_2_16",
-            "required": false,
-            "sequence": 17,
-            "remark": null,
-            "display_name": "数字",
-            "display_en_name": "数字",
-            "is_display": true,
-            "field_type": 2,
-            "field_type_info": null,
-            "is_preset": false
-        },
-        {
-            "id": 4140,
-            "tenantId": 144,
-            "name": "customize_3_17",
-            "required": false,
-            "sequence": 18,
-            "remark": null,
-            "display_name": "单选",
-            "display_en_name": "单选",
-            "is_display": true,
-            "field_type": 3,
-            "field_type_info": "[{\"id\": \"1\", \"name\": \"A\"}, {\"id\": \"2\", \"name\": \"B\"}, {\"id\": \"1682407283267\", \"name\": \"C\"}]",
-            "is_preset": false
-        },
-        {
-            "id": 4141,
-            "tenantId": 144,
-            "name": "customize_4_18",
-            "required": false,
-            "sequence": 19,
-            "remark": null,
-            "display_name": "多选",
-            "display_en_name": "多选",
-            "is_display": true,
-            "field_type": 4,
-            "field_type_info": "[{\"id\": \"1\", \"name\": \"A\"}, {\"id\": \"2\", \"name\": \"B\"}, {\"id\": \"1682407301578\", \"name\": \"C\"}]",
-            "is_preset": false
-        },
-        {
-            "id": 4142,
-            "tenantId": 144,
-            "name": "customize_5_19",
-            "required": false,
-            "sequence": 20,
-            "remark": null,
-            "display_name": "日期",
-            "display_en_name": "日期",
-            "is_display": true,
-            "field_type": 5,
-            "field_type_info": "{\"formatter\": \"yyyy-MM-dd\"}",
-            "is_preset": false
-        },
-        {
-            "id": 4143,
-            "tenantId": 144,
-            "name": "customize_6_20",
-            "required": false,
-            "sequence": 21,
-            "remark": null,
-            "display_name": "时间",
-            "display_en_name": "时间",
-            "is_display": true,
-            "field_type": 6,
-            "field_type_info": "{\"formatter\": \"yyyy-MM-dd HH:mm:ss\"}",
-            "is_preset": false
-        }
-    ],
-    "traceId": "148b351a19514993951c549dc7ddd077"
+        "customer_list": [
+            {
+                "id": 1021110718827683840,
+                "first_name": "Simon",
+                "last_name": null,
+                "full_name": "Simon",
+                "sms_phone": null,
+                "whatsApp_phone": "861360301975912",
+                "whatsapp_bsuid": "CN.1212711290902357",
+                "viber_phone": null,
+                "line": null,
+                "messenger": null,
+                "instagram": null,
+                "email": null,
+                "country": "CN",
+                "birthday": null,
+                "remark": null,
+                "source_type": 3,
+                "source_channel_key": "18506008399",
+                "gender": null,
+                "created_at": "2024-07-19T17:29:27",
+                "status": 1,
+                "updated_at": "2024-07-30T17:56:39",
+                "web": "https://www.example.com",
+                "tags": [
+                    {
+                        "id": 27237,
+                        "user_id": 195,
+                        "tenant_id": 123,
+                        "group_id": 0,
+                        "group_name": null,
+                        "tag_name": "test",
+                        "note": "",
+                        "created_at": "2023-02-15T16:45:30",
+                        "updated_at": "2023-02-15T16:45:30",
+                        "customer_id": 1021110718827683840
+                    }
+                ],
+                "whatApp_subscribe": "1",
+                "sms_subscribe": "1",
+                "customize_field": "{\"customize_4_52\": [\"1\"]}",
+                "tenant_id": 123,
+                "weight": 5
+            }
+        ]
+    }
 }
 ```
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
