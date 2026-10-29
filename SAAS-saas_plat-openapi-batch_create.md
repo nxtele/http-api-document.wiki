@@ -24,10 +24,10 @@
 
 | 参数名         | 类型    | 必选 | 示例值        | 说明                                                         |
 | -------------- | ------- | ---- | ------------- | ------------------------------------------------------------ |
-| type           | integer | 是   | 1             | 0:放弃旧数据，使用新数据 1:基于旧数据更新/增加数据项目 2:保留旧数据、放弃新数据 |
+| type           | integer | 是   | 1             | 0:命中已有客户时使用新数据覆盖更新，未传或空值字段可能清空旧值；1:命中已有客户时仅使用新数据中的非空字段更新，空值字段保留旧值；2:命中已有客户时不更新，保留旧数据 |
 | tenant_id      | integer | 是   | 123           | 租户id                                                       |
 | app_key        | string  | 是   | 46oKF=os      | appkey                                                       |
-| strict_binding | boolean | 否   | false         | 是否开启客户与坐席一一对应的严格绑定模式，默认false |
+| strict_binding | boolean | 否   | false         | 是否开启严格绑定结果模式，默认false。开启后，单条客户因归属坐席不存在等校验失败时会记录到failItems中，其他记录继续处理；关闭时遇到此类错误会直接返回失败 |
 | customers      | array   | 是   | customers信息 | 批量创建,单次限制100                                         |
 #### 消息类型
 
@@ -40,6 +40,7 @@
 | last_name        | String  | 否   | -      | 名，最大长度为128字符                                        |
 | sms_phone        | String  | 否   | -      | 手机号码，最大长度为30字符，纯数字                           |
 | whats_app_phone  | String  | 否   | -      | WhatsApp号码，最大长度为30字符，纯数字                       |
+| whatsapp_bsuid   | String  | 否   | -      | WhatsApp BSUID，最大长度为130字符                            |
 | viber_phone      | String  | 否   | -      | viber phone，最大长度为30字符，纯数字                        |
 | messenger        | String  | 否   | -      | messenger，最大长度为32字符，纯数字                          |
 | instagram        | String  | 否   | -      | instagram，最大长度为32字符，纯数字                           |
@@ -58,7 +59,7 @@
 | weight           | integer | 否   | -      | 客户等级，取值范围1-5                                         |
 
 **注意：**
-- sms_phone、whats_app_phone、email、viber_phone、messenger、instagram、line、zalo不能同时为空
+- sms_phone、whats_app_phone、whatsapp_bsuid、email、viber_phone、messenger、instagram、line、zalo不能同时为空
 - 电话号码字段（sms_phone、whats_app_phone、viber_phone、messenger、instagram、zalo）必须是纯数字
 - belong_seat_user为非必填项，未填写时不做校验直接创建成功
 - 当strict_binding=true时，如果belong_seat_user不存在，该记录会记录到failItems中，其他记录继续处理
@@ -78,6 +79,7 @@ body（application/json） 参数：
             "last_name": "zhang",
             "sms_phone": "18163725558",
             "whats_app_phone": "8618163725558",
+            "whatsapp_bsuid": "CN.1212711290902357",
             "viber_phone": "8618163725558",
             "country": "China",
             "email": "zhangsan@example.com",
