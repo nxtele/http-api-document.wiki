@@ -1,5 +1,8 @@
-# 发送消息
-通过API发起WhatsApp号码消息发送服务
+# 发送WhatsApp消息
+
+通过同一个老架构接口发送已有的普通模板消息或Direct Send（DS）消息。发送号码和目标环境须已开通相应能力。
+
+## 接口信息与公共鉴权
 - 香港环境：`https://api-hk.nxlink.ai/saas/wa/send`
 - 印尼环境：`https://api-idn.nxlink.ai/saas/wa/send`
 - 智利环境：`https://chl-api.nxlink.ai/saas/wa/send`
@@ -7,9 +10,7 @@
 - Content-Type：`application/json`
 - 需要鉴权：`是`
 
-## 请求参数
-
-### header参数：
+### 请求头参数
 
 | **参数名** | **类型** | **必选** | **示例值**               | **说明**                                                 |
 | ------------ | ------------ | ------------ | -------------------------------- | ------------------------------------------------------------ |
@@ -19,7 +20,21 @@
 | action       | String       | 是           | mt                               | WhatsApp业务操作，取固定值“mt”                     |
 | sign         | String       | 是           | 6e9506557d1f289501d333ee2c365826 | API入参参数签名，公共约定 |
 
-### body参数：
+### 签名说明
+
+AccessKey / AccessSecret来自“第三方集成 → API概览与设置 → API鉴权”；appkey来自“应用信息”的WhatsApp应用卡片，二者不是同一个参数。
+
+默认签名沿用公共约定的MD5：按以下顺序拼接UTF-8字符串，再计算小写十六进制摘要作为sign。body必须是实际发送的原始JSON，不要签名后改变空格、换行、字段顺序或内容，也不要将body先做URL编码。
+
+```text
+accessKey=<AccessKey>&action=mt&bizType=2&ts=<毫秒时间戳>&body=<原始JSON请求体>&accessSecret=<AccessSecret>
+```
+
+## 发送WhatsApp普通模板消息
+
+不传category，设置type=template，通过已有模板的名称、语言和变量发送消息。普通模板沿用现有规则：to与recipient至少传一个，同时传入时to优先。
+
+### 请求参数
 
 参数名 | 类型 | 必选 | 示例值 | 说明
 -- | -- | -- | -- | --
@@ -33,7 +48,7 @@ recipient | String | 否 | HK.73374xxxx5265 | 消息接收方的BSUID，如HK.73
 type | String | 是 | template | 支持以下消息类型的发送：<br> template 模板<br>
 template | JsonObject | 是 | - | 仅type= template时为必须，模板消息内容<br>
 
-#### 消息类型
+#### 模板参数
 
 模板消息参数：
 
@@ -68,7 +83,6 @@ parameters | array[parameter JsonObject] | 否 | - | 组件参数列表。
 参数名 | 类型 | 必选 | 示例值 | 说明
 -- | -- | -- | -- | --
 type | String | 是 | - | 其中：<br>1）当component object的 type=header时，可以为text、image、video、document；<br>2）当component object的 type=body时，取值为text； <br>3）当component object的 type=button且sub_type=URL时，取值为text； <br>4）当component object的 type=button且sub_type= COPY_CODE时，取值为coupon_code
-sub_type | String | 否 | - | 所创建的按钮类型，type=button时必须，<br>可以是URL,COPY_CODE。<br> type为其它类型时无该项。
 text | String | 否 | - | 仅type= text时为必须，设置对应参数的文本内容。type为其它类型时无该项
 image | JsonObject | 否 | - | 仅type= image时为必须，设置对应参数的图片内容，image object定义参照图片消息。type为其它类型时无该项
 video | JsonObject | 否 | - | type=video时设置模板头部的视频内容，结构见下方video object参数。
@@ -101,10 +115,13 @@ image、video、document三类媒体均仅支持通过link传入，不支持媒�
 
 参数名 | 类型 | 必选 | 示例值 | 说明
 -- | -- | -- | -- | --
-index| int| 否 | - | type=button且sub_type=url时并且url带有变量时必填，位置必须要和创建模板的位置保持一致；
-## 请求示例
+sub_type | String | 提供button组件时必填 | url、COPY_CODE | 放在component对象中，与type、index同级，不放在parameters数组项中。
+index | int | 提供button组件时填写 | 0 | 对应按钮在模板中的位置，从0开始；必须与创建模板时的位置一致。
+### 请求示例
+
 <a name="mbqqsl"></a>
-## 参照请求示例
+
+#### 普通模板消息示例
 
 - 模板消息1（参数模板消息）
 ![图片](https://user-images.githubusercontent.com/38368633/229672634-ffae93c0-f9e0-475e-a710-9873262d0af8.png)
@@ -242,7 +259,7 @@ body（application/json） 参数：
 ```
 
 
-### 视频模板消息
+#### 视频模板消息
 
 以下是完整请求体。沿用本页鉴权header，将租户、应用、发送号码、收件号码、模板名称、语言及媒体链接替换为实际值；模板及其余组件参数应与要发送的模板对应。
 
@@ -278,7 +295,7 @@ body（application/json） 参数：
 }
 ```
 
-### 文档模板消息
+#### 文档模板消息
 
 以下是完整请求体，使用相同的鉴权方式和占位内容替换规则。filename可省略；省略时删除该字段即可。
 
@@ -315,7 +332,249 @@ body（application/json） 参数：
 }
 ```
 
-## 响应参数
+## 发送WhatsApp Direct Send（DS）消息
+
+与普通模板使用同一个接口、公共鉴权请求头和签名规则。调用方提交完整内容，由 NXCloud/Meta 创建或复用远端自动模板并发送，不需要预先在 NXLINK 创建模板。自动模板不会保存到 NXLINK 模板库，也不能按普通模板 ID 发送。
+
+### 请求参数与模式区分
+
+| 参数 | 类型 | 必填规则 | 说明 |
+| --- | --- | --- | --- |
+| tenant_id | Long | 是 | 必须与签名凭证所属租户一致，不需要另传租户请求头 |
+| appkey | String | 是 | 当前租户、发送号码对应的有效应用 appkey，不是 AccessKey |
+| business_phone | String | 是 | 当前租户的 WhatsApp 发送号码，带国家码 |
+| messaging_product | String | 否 | 传入时必须为whatsapp，建议显式传入 |
+| recipient_type | String | 否 | 传入时必须为individual，建议显式传入 |
+| to | String | 与recipient二选一 | 带国家码的收件手机号；Authentication必须使用to |
+| recipient | String | 与to二选一 | 仅Utility支持的上游收件人标识，不是NXLINK客户数据库ID |
+| category | String | DS必填 | 小写 utility 或 authentication，不支持marketing |
+| type | String | 是 | Utility支持text、interactive；Authentication仅支持text |
+| text | Object | type=text时必填 | 仅包含body，完整正文1至1024个字符 |
+| interactive | Object | type=interactive时必填 | 仅Utility支持，结构见下文 |
+| ttl_seconds | Integer | 否 | Utility：30至43200秒；Authentication：30至900秒，不接受小数或数字字符串 |
+| direct_send_config | Object | 否，仅Utility | 若传入，仅包含template_name，值为1至512个小写字母、数字或下划线 |
+| dr_webhook | String | 否 | 本条消息的HTTP/HTTPS状态回调URL，最长700字符；空白值按未传处理 |
+
+DS 不得混传普通模板 template；不能同时传 text 和 interactive。普通模板仍使用 type=template，不要为它附加 DS 参数。不得传入内部 source、cus_message_id、WABA 覆盖字段、api_type 或未列出的字段；不接受任意 JSON 透传。
+
+DS中的to与recipient不能同时传入，与上面的普通模板规则不同。Authentication必须使用to，且不能传recipient或direct_send_config，即使字段值为null也应直接省略。验证码由调用方在text.body中提供，不由NXLINK自动生成。
+
+### 通知类（Utility）
+
+设置category=utility。文本使用type=text、text.body。text对象不支持preview_url字段，即使其值为false也不能传入。
+
+交互消息设置 type=interactive，interactive 包含 type、body、action，以及可选 header/footer：
+
+| interactive.type | action结构 | 限制 |
+| --- | --- | --- |
+| button | buttons数组，每项为type=reply、reply.id、reply.title | 1至3个按钮；id为1至256字符，title为1至20字符；id、title分别唯一 |
+| cta_url | name=cta_url；parameters包含display_text和HTTP/HTTPS url | display_text为1至20字符 |
+| voice_call | name=voice_call；可选parameters中包含display_text、ttl_minutes | display_text为1至20字符；ttl_minutes为整数1至43200；不支持footer或媒体header，号码须已启用Calling及对应权限 |
+
+interactive.body.text 为1至1024字符。文本 header 和 footer 各不超过60字符。button/cta_url 的 header 支持 text、image、video、document；媒体对象仅提供 id 或 HTTP/HTTPS link 中的一项。媒体 header 和语音通话按钮还受账号权限限制。当前接口不接受混合 CTA/reply 按钮结构。
+
+### 身份验证类（Authentication）
+
+设置 category=authentication，仅支持 type=text、text.body。必须使用手机号 to，不能传 recipient、interactive 或 direct_send_config。没有独立 otp/code 字段，不要套用其他验证码接口参数。
+
+发送号码须已开通Authentication能力；Utility可用不代表Authentication一定可用。实际展示内容由云平台和WhatsApp客户端处理。
+
+### 有效期
+
+省略ttl_seconds时，使用云平台默认有效期，NXLINK不在本地补默认值。显式传入时必须满足上表范围。请求受理后仍可能因有效期、账号能力或内容规则异步失败，以状态回调为准。
+
+### 请求示例
+
+#### 通知类（Utility）文本示例
+
+以下为完整请求体。tenant_id、appkey、发送和收件号码必须替换；请为实际发送的原始 JSON 计算签名后提交。
+
+```json
+{
+  "tenant_id": 123,
+  "appkey": "<YOUR_APPKEY>",
+  "business_phone": "12025550123",
+  "messaging_product": "whatsapp",
+  "recipient_type": "individual",
+  "to": "447700900123",
+  "category": "utility",
+  "type": "text",
+  "ttl_seconds": 300,
+  "text": {"body": "Your requested order update is ready."},
+  "dr_webhook": "https://example.com/webhook"
+}
+```
+
+#### 身份验证类（Authentication）文本示例
+
+```json
+{
+  "tenant_id": 123,
+  "appkey": "<YOUR_APPKEY>",
+  "business_phone": "12025550123",
+  "messaging_product": "whatsapp",
+  "recipient_type": "individual",
+  "to": "447700900123",
+  "category": "authentication",
+  "type": "text",
+  "ttl_seconds": 600,
+  "text": {"body": "Your verification code is 123456."}
+}
+```
+
+#### 通知类（Utility）回复按钮示例
+
+```json
+{
+  "tenant_id": 123,
+  "appkey": "<YOUR_APPKEY>",
+  "business_phone": "12025550123",
+  "messaging_product": "whatsapp",
+  "recipient_type": "individual",
+  "to": "447700900123",
+  "category": "utility",
+  "type": "interactive",
+  "interactive": {
+    "type": "button",
+    "body": {"text": "Your order update is ready. Confirm receipt?"},
+    "action": {
+      "buttons": [
+        {"type": "reply", "reply": {"id": "order_received", "title": "Received"}}
+      ]
+    }
+  }
+}
+```
+
+#### 通知类（Utility）链接按钮示例
+
+```json
+{
+  "tenant_id": 123,
+  "appkey": "<YOUR_APPKEY>",
+  "business_phone": "12025550123",
+  "messaging_product": "whatsapp",
+  "recipient_type": "individual",
+  "to": "447700900123",
+  "category": "utility",
+  "type": "interactive",
+  "interactive": {
+    "type": "cta_url",
+    "body": {
+      "text": "Your requested order update is ready."
+    },
+    "action": {
+      "name": "cta_url",
+      "parameters": {
+        "display_text": "View order",
+        "url": "https://example.com/orders/123"
+      }
+    }
+  }
+}
+```
+
+#### 通知类（Utility）通话按钮示例
+
+需先开通WhatsApp Calling和相关账号权限。按钮可展示不等于通话一定接通，实际呼叫结果还取决于账号配置及客户端支持。
+
+```json
+{
+  "tenant_id": 123,
+  "appkey": "<YOUR_APPKEY>",
+  "business_phone": "12025550123",
+  "messaging_product": "whatsapp",
+  "recipient_type": "individual",
+  "to": "447700900123",
+  "category": "utility",
+  "type": "interactive",
+  "ttl_seconds": 300,
+  "interactive": {
+    "type": "voice_call",
+    "body": {
+      "text": "You can call us about your requested update."
+    },
+    "action": {
+      "name": "voice_call",
+      "parameters": {
+        "display_text": "Call us",
+        "ttl_minutes": 60
+      }
+    }
+  }
+}
+```
+
+#### 通知类（Utility）媒体头部示例
+
+以下示例为带视频头部的回复按钮消息。图片、视频或文档头部分别使用image、video或document；媒体对象只允许id或link其中一个，不允许额外的filename、caption等字段。此规则适用于DS，不替代上方普通模板的媒体参数。
+
+```json
+{
+  "tenant_id": 123,
+  "appkey": "<YOUR_APPKEY>",
+  "business_phone": "12025550123",
+  "messaging_product": "whatsapp",
+  "recipient_type": "individual",
+  "to": "447700900123",
+  "category": "utility",
+  "type": "interactive",
+  "interactive": {
+    "type": "button",
+    "header": {
+      "type": "video",
+      "video": {
+        "link": "https://example.com/video.mp4"
+      }
+    },
+    "body": {
+      "text": "Your requested video confirmation is ready."
+    },
+    "action": {
+      "buttons": [
+        {
+          "type": "reply",
+          "reply": {
+            "id": "video_received",
+            "title": "Video received"
+          }
+        }
+      ]
+    }
+  }
+}
+```
+
+
+## 响应与回调说明
+
+### Direct Send响应、回调与重试
+
+code=0 仅表示已受理，不表示 sent、delivered 或 read。DS 返回的 data.message_id 是 NXLINK 业务关联 ID，不保证是 wamid，也不能替换为远端模板 ID。
+
+明确拒绝返回对应业务错误。24060表示DS参数不合法；24061表示提交结果不确定，不等于明确发送失败。24061响应保留业务关联ID，后续真实回执继续更新状态：
+
+```json
+{
+  "code": 24061,
+  "message": "Direct Send submission outcome is unknown; await the status callback",
+  "data": {
+    "message_id": "NX_AI_SOURCE_DS-example",
+    "status": "send_unknown"
+  },
+  "traceId": "<TRACE_ID>"
+}
+```
+
+回调沿用现有 WhatsApp Webhook 结构和鉴权/订阅约定。优先使用本条请求的 dr_webhook，未传时使用“第三方集成 → API概览与设置 → 应用信息 → WhatsApp对应应用卡片 → Webhook”的租户默认地址。两者都未配置时，不发送外部 HTTP 通知，但内部仍处理消息状态。
+
+NXLINK 不对 DS 不确定结果自动重新提交；重复调用可能重复发送。远端复用自动模板不等于消息不会重复发送。超时或24061时先查回调，不要自动重发；未配置回调时，请联系技术支持按 message_id/traceId 排查。
+
+发送 DS 本身不主动创建、分配或激活“互动 → 数字渠道”会话。客户回复后才沿用现有会话处理流程。
+
+dr_webhook优先用于本条DS的状态通知及与原消息关联的按钮回复通知。普通文本回复继续走现有消息通知流程，不会自动携带某条DS的dr_webhook。链接按钮的点击及通话按钮的呼叫不等同于回复按钮，不会生成同样的按钮回复通知。
+
+### 响应参数
 
 参数名 | 类型 | 说明
 -- | -- | --
@@ -328,11 +587,10 @@ traceId | String | 链路追踪ID
 
 参数名 | 类型 | 说明
 -- | -- | --
-message_id | String | 消息ID
+message_id | String | 消息ID；DS返回NXLINK业务关联ID，不保证为wamid
+status | String | DS提交结果未知时返回send_unknown；成功响应不保证包含此字段
 
-## 响应示例
-
-### 成功示例
+### 普通模板成功响应示例
 ```json
 {
 	"code": 0,
@@ -344,7 +602,7 @@ message_id | String | 消息ID
 }
 ```
 
-## 响应码说明
+### 响应码说明
 
 code | message | 解决办法
 -- | -- | --
@@ -354,8 +612,8 @@ code | message | 解决办法
 21058 | 参数异常 | tenant_id 必填
 21059 | 参数异常 | app_key 必填
 21060 | 参数异常 | business_phone 必填
-21061 | 参数异常 | to (接受方号码) 必填
-21062 | 参数异常 | type 必填,可选值[template]
+21061 | 参数异常 | 普通模板的to或recipient至少传一个
+21062 | 参数异常 | 普通模板的type必须为template；DS参数错误参见24060
 21063 | 参数异常 | template 必填
 22020 | 业务异常 | 客户不存在
 22041 | 业务异常 | 云平台发送失败
@@ -373,9 +631,11 @@ code | message | 解决办法
 22126 | 业务异常 | 该whatsapp号码未绑定应用
 22141 | 业务异常 | WhatsApp发送失败，具体看message字段
 23025 | 业务异常 | 模板不存在或者质量低
+24060 | DS参数异常 | 核对category、消息结构、收件人和字段范围
+24061 | DS提交结果未知 | 使用message_id和traceId核对回调，不要自动重发
 
 <a name="mbyy"></a>
-## 模板语言
+## 附录：普通模板支持的语言
 
 语言 | 代码 |   | 语言 | 代码 |   | 语言 | 代码
 -- | -- | -- | -- | -- | -- | -- | --
@@ -401,346 +661,3 @@ Filipino | fil |   | Norwegian | nb |   | Ukrainian | uk
 Finnish | fi |   | Persian | fa |   | Urdu | ur
 French | fr |   | Polish | pl |   | Uzbek | uz
 German | de |   |   |   |   | Vietnamese | vi
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
