@@ -36,6 +36,7 @@
 | source_channel_key | string                 | 否   | xx                  | 来源通道                                                     |
 | sms_phone          | string                 | 否   | 8618593272678       | 手机号                                                       |
 | whatsApp_phone     | string                 | 否   | 8618593272678       | WhatsApp手机号码                                             |
+| whatsapp_bsuid     | string                 | 否   | CN.1212711290902357 | WhatsApp BSUID                                               |
 | email              | string                 | 否   | xxx@nxcloud.com     | email                                                        |
 | viber_phone        | string                 | 否   | 8618593272678       | viber                                                        |
 | after              | Long                   | 否   | 693324              | 向后分页游标值                                               |
@@ -72,6 +73,7 @@
 | full_name          | String  | 否   | simon kang          | 姓名                                                         |
 | sms_phone          | String  | 否   | 8618593271111       | 短信手机号                                                   |
 | whatsApp_phone     | String  | 否   | 8618593271111       | whatsApp_phone手机号                                         |
+| whatsapp_bsuid     | String  | 否   | CN.1212711290902357 | WhatsApp BSUID                                               |
 | viber_phone        | String  | 否   | 8618593271111       | viber_phone手机号                                            |
 | line               | String  | 否   | xxx                 | line号                                                       |
 | messenger          | String  | 否   | xxx                 | messenger号                                                  |
@@ -102,6 +104,7 @@ body（application/json） 参数：
     "limit": 5,
     "after": 1022100838976413697,
     "whatsApp_phone": "861360301975912",
+    "whatsapp_bsuid": "CN.1212711290902357",
     "app_key": "8eos"
 }
 ```
@@ -138,6 +141,7 @@ body（application/json） 参数：
                 "full_name": "Simon",
                 "sms_phone": null,
                 "whatsApp_phone": "861360301975912",
+                "whatsapp_bsuid": "CN.1212711290902357",
                 "viber_phone": null,
                 "line": null,
                 "messenger": null,
