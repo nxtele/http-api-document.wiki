@@ -104,6 +104,8 @@ DID号码
 * [号码检测回执](https://github.com/nxtele/http-api-document/wiki/Number-Check-API-callback)
 
 WhatsApp
+
+#### 消息与媒体
 * [发送消息](https://github.com/nxtele/http-api-document/wiki/WhatsApp-API-mt)
 * [发送otp消息](https://github.com/nxtele/http-api-document/wiki/WhatsApp-API-otp)
 * [webhook](https://github.com/nxtele/http-api-document/wiki/WhatsApp-API-webhook)
@@ -111,8 +113,21 @@ WhatsApp
 * [上传媒体文件](https://github.com/nxtele/http-api-document/wiki/WhatsApp-API-uploadMedia)
 * [获取媒体文件](https://github.com/nxtele/http-api-document/wiki/WhatsApp-API-getMedia)
 * [删除媒体文件](https://github.com/nxtele/http-api-document/wiki/WhatsApp-API-deleteMedia)
+* [查询消息记录](https://github.com/nxtele/http-api-document/wiki/WhatsApp-Cdr-query)
+* [查询回调记录](https://github.com/nxtele/http-api-document/wiki/callback)
+* [正在输入提示](https://github.com/nxtele/http-api-document/wiki/Typing-Indicator)
+* [WhatsApp 回调验签说明](https://github.com/nxtele/http-api-document/wiki/whatsapp-callback-verify)
+* [查询calling配置](https://github.com/nxtele/http-api-document/wiki/wa-calling-get)
+* [查询calling通话记录](https://github.com/nxtele/http-api-document/wiki/wa-calling-query)
+* [启用calling配置](https://github.com/nxtele/http-api-document/wiki/wa-calling-enable)
+* [禁用calling配置](https://github.com/nxtele/http-api-document/wiki/wa-calling-disable)
+* [SIP 区域](https://github.com/nxtele/http-api-document/wiki/sip-region)
+
+#### 模板与应用集成
 * [查询号码信息](https://github.com/nxtele/http-api-document/wiki/WhatsApp-API-getPhone)
 * [查询消息模板](https://github.com/nxtele/http-api-document/wiki/WhatsApp-API-getTemplate)
+* [根据模板ID查询单个模板](https://github.com/nxtele/http-api-document/wiki/getTemplateById)
+* [模板库](https://github.com/nxtele/http-api-document/wiki/template-library)
 * [创建消息模板](https://github.com/nxtele/http-api-document/wiki/WhatsApp-API-createTemplate)
 * [异步创建消息模板](https://github.com/nxtele/http-api-document/wiki/WhatsApp-API-createTemplateAsync)
 * [编辑消息模板](https://github.com/nxtele/http-api-document/wiki/WhatsApp-API-updateTemplate)
@@ -124,6 +139,10 @@ WhatsApp
 * [获取验证码](https://github.com/nxtele/http-api-document/wiki/WhatsApp-API-getCode)
 * [核验验证码](https://github.com/nxtele/http-api-document/wiki/WhatsApp-API-checkCode)
 * [创建本地客户端](https://github.com/nxtele/http-api-document/wiki/WhatsApp-API-createClient)
+* [flows-上传业务公钥](https://github.com/nxtele/http-api-document/wiki/WhatsApp-API-uploadPublicKey)
+* [查询业务公钥](https://github.com/nxtele/http-api-document/wiki/WhatsApp-API-getBusinessPublicKey)
+
+#### Flows 与业务运营
 * [flows-创建流](https://github.com/nxtele/http-api-document/wiki/WhatsApp-API-createFlow)
 * [flows-更新流](https://github.com/nxtele/http-api-document/wiki/WhatsApp-API-updateFlow)
 * [flows-根据流ID查询流信息](https://github.com/nxtele/http-api-document/wiki/WhatsApp-API-queryFlowsById)
@@ -134,30 +153,17 @@ WhatsApp
 * [flows-删除流草稿](https://github.com/nxtele/http-api-document/wiki/WhatsApp-API-deleteFlowDraft)
 * [flows-废弃已发布的流](https://github.com/nxtele/http-api-document/wiki/WhatsApp-API-deprecateFlow)
 * [flows-更新流JSON](https://github.com/nxtele/http-api-document/wiki/WhatsApp-API-updateFlowJson)
-* [flows-上传业务公钥](https://github.com/nxtele/http-api-document/wiki/WhatsApp-API-uploadPublicKey)
-* [查询业务公钥](https://github.com/nxtele/http-api-document/wiki/WhatsApp-API-getBusinessPublicKey)
 * [ads-根据公共主页ID查询绑定的数据集列表](https://github.com/nxtele/http-api-document/wiki/WhatsApp-API-getdataset)
 * [ads-根据数据集ID上报CAPI广告数据](https://github.com/nxtele/http-api-document/wiki/WhatsApp-API-uploadenvent)
 * [封锁用户](https://github.com/nxtele/http-api-document/wiki/封锁用户)
 * [业务主页](https://github.com/nxtele/http-api-document/wiki/业务主页)
-* [查询消息记录](https://github.com/nxtele/http-api-document/wiki/WhatsApp-Cdr-query)
-* [查询calling配置](https://github.com/nxtele/http-api-document/wiki/wa-calling-get)
-* [查询calling通话记录](https://github.com/nxtele/http-api-document/wiki/wa-calling-query)
-* [禁用calling配置](https://github.com/nxtele/http-api-document/wiki/wa-calling-disable)
-* [启用calling配置](https://github.com/nxtele/http-api-document/wiki/wa-calling-enable)
 * [二维码管理](https://github.com/nxtele/http-api-document/wiki/QrCode)
-* [模板库](https://github.com/nxtele/http-api-document/wiki/template-library)
-* [根据模板ID查询单个模板](https://github.com/nxtele/http-api-document/wiki/getTemplateById)
 * [预估覆盖人数和费用](https://github.com/nxtele/http-api-document/wiki/reachestimate)
 * [统计分析](https://github.com/nxtele/http-api-document/wiki/analytics)
 * [通讯录条目](https://github.com/nxtele/http-api-document/wiki/contactBook)
 * [对话组件](https://github.com/nxtele/http-api-document/wiki/Conversational-Components)
 * [业务账号（Username）管理](https://github.com/nxtele/http-api-document/wiki/username)
 * [WhatsApp 群组管理](https://github.com/nxtele/http-api-document/wiki/wa-group)
-* [查询回调记录](https://github.com/nxtele/http-api-document/wiki/callback)
-* [正在输入提示](https://github.com/nxtele/http-api-document/wiki/Typing-Indicator)
-* [SIP 区域](https://github.com/nxtele/http-api-document/wiki/sip-region)
-* [WhatsApp 回调验签说明](https://github.com/nxtele/http-api-document/wiki/whatsapp-callback-verify)
 
 WhatsApp MBA（wa-mba）
 * [总览](https://github.com/nxtele/http-api-document/wiki/01-%E6%80%BB%E8%A7%88)
