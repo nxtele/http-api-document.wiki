@@ -169,7 +169,7 @@ WhatsApp
 * [SIP 区域](https://github.com/nxtele/http-api-document/wiki/sip-region)
 * [WhatsApp 回调验签说明](https://github.com/nxtele/http-api-document/wiki/whatsapp-callback-verify)
 
-WhatsApp Business AI
+WhatsApp MBA（wa-mba）
 * [总览](https://github.com/nxtele/http-api-document/wiki/01-%E6%80%BB%E8%A7%88)
 * [接入](https://github.com/nxtele/http-api-document/wiki/02-%E6%8E%A5%E5%85%A5)
 * [知识配置](https://github.com/nxtele/http-api-document/wiki/03-%E7%9F%A5%E8%AF%86%E9%85%8D%E7%BD%AE)
