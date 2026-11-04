@@ -15,7 +15,7 @@
 
 ### 验签说明
 
-对于客户应用配置了`回执加签算法`，所有的回执请求服务端都会进行加签处理，客户端可自行对回执请求进行验签处理，验签算法请参照[签名算法](https://github.com/nxtele/http-api-document/wiki/API接口调用约定#yFiqL)
+对于客户应用配置了`回执加签算法`，所有的回执请求服务端都会进行加签处理，客户端可自行对回执请求进行验签处理，验签算法请参照[签名算法](https://github.com/nxtele/http-api-document/wiki/API%E6%8E%A5%E5%8F%A3%E8%B0%83%E7%94%A8%E7%BA%A6%E5%AE%9A#yFiqL)
 
 ### 响应参数
 
@@ -34,7 +34,7 @@ body参数：
 | ------------------------ | ------------------- | ------------------------------------------------------------ |
 | conversation             | Object              | 会话信息                                                     |
 | errors                   | array[error Object] | 错误信息                                                     |
-| recipient_id             | String              | 用户的电话号码【用户采用匿名化后，该字段可能没有值】         |
+| recipient_id             | String              | 用户的电话号码【用户采用匿名化后，该字段可能没有值】  或者是群组id       |
 | recipient_user_id        | String              | 如果您将消息发送给用户的 BSUID 或父级 BSUID，此属性会被设为该用户的 BSUID 或父级 BSUID。否则，这会被省略。 |
 | parent_recipient_user_id | String              | 如果您已启用父级 BSUID，此属性会被设为用户的父级BSUID。否则，这会被完全省略。 |
 | timestamp                | String              | 回调时间戳                                                   |
@@ -44,8 +44,11 @@ body参数：
 | meta_message_id          | String              | meta原始消息ID, 该字段不一定存在；<br> 发送引用消息时可能用到该字段值，id与meta_message_id <br>并存时使用meta_message_id作为被引用的消息id，否则使用id |
 | biz_opaque_callback_data | String              | 发送消息时携带的追踪参数                                     |
 | pricing                  | Object              | 计费模式                                                     |
-| template_id              | String              | 模板id，当使用Direct send特性，会返回实际使用的模板id              |
+| template_id              | String              | 模板id，当使用Direct send特性，会返回实际使用的模板id                                           |
 | is_bid_spec              | String              | 如果该回执属于竞价消息的状态回执(delivered/read)，则会包含该字段is_bid_spec=1              |
+| recipient_participant_id             | String              | 群聊用户的电话号码【用户采用匿名化后，该字段可能没有值】         |
+| recipient_participant_user_id        | String              | 如果您将消息发送给用户的 BSUID 或父级 BSUID，此属性会被设为该群聊用户的 BSUID 或父级 BSUID。否则，这会被省略。 |
+| recipient_type             | String              | recipient_type=group表示是群聊消息的状态回执         |
 
 
 - conversation Object参数：
@@ -60,14 +63,14 @@ body参数：
 
 | 参数名 | 类型   | 说明                                                         |
 | ------ | ------ | ------------------------------------------------------------ |
-| type   | String | 会话类型，marketing（营销会话），utility（通知会话），authentication（验证会话），service（服务会话），referral_conversion（免费会话），marketing_lite（MM Lite API会话) |
+| type   | String | 会话类型，marketing（营销会话），utility（通知会话），authentication（验证会话），service（服务会话），referral_conversion（免费会话），marketing_lite（MM Lite API会话)  ● group_marketing — 表示群组营销对话。● group_utility — 表示群组实用型对话。● group_service — 表示群组服务对话 |
 
 - pricing Object参数:
 
 | 参数名        | 类型    | 说明                                                         |
 | ------------- | ------- | ------------------------------------------------------------ |
 | billable      | boolean | 指示给定消息或对话是否计费。值因定价模型而异。1. 如果对话是从自由入口点false发起的，则此标志设置为。从免费入口点发起的对话不计费2. 对于所有其他对话，它设置为true |
-| category      | String  | authentication — 表示身份验证模板消息 authentication_international — 表示向具有身份验证国际价格的国家或地区境内的 WhatsApp 用户发送的身份验证模板消息。marketing — 表示营销模板消息utility — 表示交易相关模板消息service — 表示非模板消息 referral_conversion — 表示该消息是免费接入点对话的一部分 |
+| category      | String  | authentication — 表示身份验证模板消息 authentication_international — 表示向具有身份验证国际价格的国家或地区境内的 WhatsApp 用户发送的身份验证模板消息。marketing — 表示营销模板消息utility — 表示交易相关模板消息service — 表示非模板消息 referral_conversion — 表示该消息是免费接入点对话的一部分 ● group_marketing — 表示群组营销对话。● group_utility — 表示群组实用型对话。● group_service — 表示群组服务对话|
 | pricing_model | String  | CBP — 表示对话导向型定价适用 PMP — 表示单条消息定价适用      |
 | type          | String  | regular — 表示消息需要付费 free_customer_service — 表示消息免费，因为该消息是在客户服务时间窗内发送的交易相关模板消息或非模板消 free_entry_point — 表示消息免费，因为该消息是免费接入点对话的一部分 |
 
@@ -111,12 +114,7 @@ body参数：
 ### 响应示例
 
 
-#### 消息已发送[新版本] 
-
-场景1：用户未启用匿名化，能获得用户手机号
-
-场景2：用户虽启用匿名化，但能获得用户手机号
-
+#### 消息已发送 sent
 ```json
 {
     "app_id": "48",
@@ -175,9 +173,7 @@ body参数：
 }
 ```
 
-#### 消息已发送[新版本] 
-
-场景3：用户启用匿名化，且不能获得用户手机号  则recipient_id 和 wa_id 省略
+#### 消息已送达  delivered
 
 ```json
 {
@@ -195,6 +191,7 @@ body参数：
             "profile": {
                 "name": "test user name"
             },
+            "wa_id": "xxx",
             "user_id": "US.13491208655302741918",
             "parent_user_id": "US.ENT.506847293015824"
         }
@@ -202,10 +199,125 @@ body参数：
     "statuses": [
         {
             "conversation": {
-                "expiration_timestamp": "1750644366",
-                "id": "f9df70c0f6ec5413e57ff99d51792e41",
+                "id": "e0eea618562a40f99211ea617241b784",
                 "origin": {
                     "type": "marketing"
+                }
+            },
+            "id": "wamid.b3316b3b6d7c4dfd8f1a077aa8787140",
+            "meta_message_id": "wamid.HBgNODYxMzMyMDIzNzQ0NhUCABEYEjgwQ0Q4NTk1Q0I4RkZDMjlEMAA=",
+            "pricing": {
+                "billable": true,
+                "category": "marketing",
+                "pricing_model": "PMP",
+                "type": "regular"
+            },
+            "recipient_id": "xxx",
+            "recipient_user_id": "US.13491208655302741918",
+            "parent_recipient_user_id": "US.ENT.506847293015824",
+            "status": "delivered",
+            "timestamp": "1750644491"
+        }
+    ],
+    "wabaId": "xxx"
+}
+```
+
+
+#### 消息已读  read
+
+```json
+{
+    "app_id": "725",
+    "business_phone": "xxx",
+    "channel": 2,
+    "merchant_phone": "xxx",
+    "messaging_product": "whatsapp",
+    "metadata": {
+        "display_phone_number": "xxx",
+        "phone_number_id": "xxx"
+    },
+    "contacts": [
+        {
+            "profile": {
+                "name": "test user name"
+            },
+            "wa_id": "xxx",
+            "user_id": "US.13491208655302741918",
+            "parent_user_id": "US.ENT.506847293015824"
+        }
+    ],
+    "statuses": [
+        {
+            "id": "wamid.HBgMOTIzMzEwMTU3ODg0FQIAERgSMDhCOEYzRjA5MUYyRDBGQTY0AA==",
+            "meta_message_id": "wamid.HBgMOTIzMzEwMTU3ODg0FQIAERgSMDhCOEYzRjA5MUYyRDBGQTY0AA==",
+            "recipient_id": "xxx",
+            "recipient_user_id": "US.13491208655302741918",
+            "parent_recipient_user_id": "US.ENT.506847293015824",
+            "status": "read",
+            "timestamp": "1773993327"
+        }
+    ],
+    "wabaId": "xxx"
+}
+```
+
+#### 群聊sent回执
+```json
+{
+    "app_id": "6825",
+    "business_phone": "xxx",
+    "channel": 2,
+    "merchant_phone": "xxx",
+    "messaging_product": "whatsapp",
+    "metadata": {
+        "display_phone_number": "xxx",
+        "phone_number_id": "xxx"
+    },
+    "statuses": [
+        {
+            "id": "wamid.4df8bb1a98f4447b8b122310e4122148",
+            "meta_message_id": "wamid.HBgSMTIwMzYzNDI4NzgzMDg1MjgzFQgAERgSQURDQTdENjlDOUIyMDg2ODJDAA==",
+            "pricing": {
+                "billable": true,
+                "category": "group_marketing",
+                "pricing_model": "PMP",
+                "type": "regular"
+            },
+            "recipient_id": "Y2FwaV9ncm91cDxxxMjAzNjM0Mjg3ODMwODUyODMZD",
+            "recipient_type": "group",
+            "status": "sent",
+            "timestamp": "1787042170"
+        }
+    ],
+    "wabaId": "xxx"
+}
+```
+
+#### 群聊delivered回执
+```json
+{
+    "app_id": "6825",
+    "business_phone": "xxx",
+    "channel": 2,
+    "contacts": [
+        {
+            "user_id": "CN.xxx",
+            "wa_id": "xxx"
+        }
+    ],
+    "merchant_phone": "xxx",
+    "messaging_product": "whatsapp",
+    "metadata": {
+        "display_phone_number": "xxx",
+        "phone_number_id": "xxx"
+    },
+    "statuses": [
+        {
+            "conversation": {
+                "id": "7f61ad1b07b84a99deec36b69e28b61b",
+                "origin": {
+                    "type": "group_marketing"
                 }
             },
             "costs": [
@@ -214,298 +326,80 @@ body参数：
                     "currency": "CNY",
                     "direction": 1,
                     "foreign_price": 11,
-                    "message_id": "wamid.HBgNODYxMzMyMDIzNzQ0NhUCABEYEjA2RDk1OThCMkJGQ0FFRDJERQA="
+                    "message_id": "wamid.HBgSMTIwMzYzNDI4NzgzMDg1MjgzFQgAERgSQURDQTdENjlDOUIyMDg2ODJDAA==",
+                    "price": 1.5444
                 }
             ],
-            "id": "wamid.b6caa84cad3c401090640edf0eff7fa3",
-            "meta_message_id": "wamid.HBgNODYxMzMyMDIzNzQ0NhUCABEYEjA2RDk1OThCMkJGQ0FFRDJERQA=",
+            "id": "wamid.4df8bb1a98f4447b8b122310e4122148",
+            "meta_message_id": "wamid.HBgSMTIwMzYzNDI4NzgzMDg1MjgzFQgAERgSQURDQTdENjlDOUIyMDg2ODJDAA==",
             "pricing": {
                 "billable": true,
-                "category": "marketing",
+                "category": "group_marketing",
                 "pricing_model": "PMP",
                 "type": "regular"
             },
-            "recipient_user_id": "US.13491208655302741918",
-            "parent_recipient_user_id": "US.ENT.506847293015824",
-            "status": "sent",
-            "timestamp": "1750644366"
+            "recipient_id": "Y2FwaV9ncm91xxxjAzNjM0Mjg3ODMwODUyODMZD",
+            "recipient_participant_id": "xxx",
+            "recipient_participant_user_id": "CN.xxx",
+            "recipient_type": "group",
+            "status": "delivered",
+            "timestamp": "1787042171"
         }
     ],
     "wabaId": "xxx"
 }
 ```
 
-
-#### 消息已送达[新版本] 
-
-场景1：用户未启用匿名化，能获得用户手机号  【不会包含username】
-
+#### 群聊read回执
 ```json
 {
-    "app_id": "48",
+    "app_id": "6825",
     "business_phone": "xxx",
     "channel": 2,
+    "contacts": [
+        {
+            "user_id": "CN.xxx",
+            "wa_id": "xxx"
+        }
+    ],
     "merchant_phone": "xxx",
     "messaging_product": "whatsapp",
     "metadata": {
         "display_phone_number": "xxx",
         "phone_number_id": "xxx"
     },
-    "contacts": [
-        {
-            "profile": {
-                "name": "test user name"
-            },
-            "wa_id": "xxx",
-            "user_id": "US.13491208655302741918",
-            "parent_user_id": "US.ENT.506847293015824"
-        }
-    ],
     "statuses": [
         {
             "conversation": {
-                "id": "e0eea618562a40f99211ea617241b784",
+                "id": "7f61ad1b07b84a99deec36b69e28b61b",
                 "origin": {
-                    "type": "marketing"
+                    "type": "group_marketing"
                 }
             },
-            "id": "wamid.b3316b3b6d7c4dfd8f1a077aa8787140",
-            "meta_message_id": "wamid.HBgNODYxMzMyMDIzNzQ0NhUCABEYEjgwQ0Q4NTk1Q0I4RkZDMjlEMAA=",
+            "id": "wamid.4df8bb1a98f4447b8b122310e4122148",
+            "meta_message_id": "wamid.HBgSMTIwMzYzNDI4NzgzMDg1MjgzFQgAERgSQURDQTdENjlDOUIyMDg2ODJDAA==",
             "pricing": {
                 "billable": true,
-                "category": "marketing",
+                "category": "group_marketing",
                 "pricing_model": "PMP",
                 "type": "regular"
             },
-            "recipient_id": "xxx",
-            "recipient_user_id": "US.13491208655302741918",
-            "parent_recipient_user_id": "US.ENT.506847293015824",
-            "status": "delivered",
-            "timestamp": "1750644491"
-        }
-    ],
-    "wabaId": "xxx"
-}
-```
-
-场景2：用户虽启用匿名化，但能获得用户手机号【会包含username】
-
-```json
-{
-    "app_id": "48",
-    "business_phone": "xxx",
-    "channel": 2,
-    "merchant_phone": "xxx",
-    "messaging_product": "whatsapp",
-    "metadata": {
-        "display_phone_number": "xxx",
-        "phone_number_id": "661162737077678"
-    },
-    "contacts": [
-        {
-            "profile": {
-                "name": "test user name",
-                "username": "test user name"
-            },
-            "wa_id": "16315551111",
-            "user_id": "US.13491208655302741918",
-            "parent_user_id": "US.ENT.506847293015824"
-        }
-    ],
-    "statuses": [
-        {
-            "conversation": {
-                "id": "e0eea618562a40f99211ea617241b784",
-                "origin": {
-                    "type": "marketing"
-                }
-            },
-            "id": "wamid.b3316b3b6d7c4dfd8f1a077aa8787140",
-            "meta_message_id": "wamid.HBgNODYxMzMyMDIzNzQ0NhUCABEYEjgwQ0Q4NTk1Q0I4RkZDMjlEMAA=",
-            "pricing": {
-                "billable": true,
-                "category": "marketing",
-                "pricing_model": "PMP",
-                "type": "regular"
-            },
-            "recipient_id": "xxx",
-            "recipient_user_id": "US.13491208655302741918",
-            "parent_recipient_user_id": "US.ENT.506847293015824",
-            "status": "delivered",
-            "timestamp": "1750644491"
-        }
-    ],
-    "wabaId": "xxx"
-}
-```
-
-场景3：用户启用匿名化，且不能获得用户手机号  则recipient_id 和 wa_id 省略【会包含username】
-
-```json
-{
-    "app_id": "48",
-    "business_phone": "xxx",
-    "channel": 2,
-    "merchant_phone": "xxx",
-    "messaging_product": "whatsapp",
-    "metadata": {
-        "display_phone_number": "xxx",
-        "phone_number_id": "xxx"
-    },
-    "contacts": [
-        {
-            "profile": {
-                "name": "test user name",
-                "username": "test user name"
-            },
-            "user_id": "US.13491208655302741918",
-            "parent_user_id": "US.ENT.506847293015824"
-        }
-    ],
-    "statuses": [
-        {
-            "conversation": {
-                "id": "e0eea618562a40f99211ea617241b784",
-                "origin": {
-                    "type": "marketing"
-                }
-            },
-            "id": "wamid.b3316b3b6d7c4dfd8f1a077aa8787140",
-            "meta_message_id": "wamid.HBgNODYxMzMyMDIzNzQ0NhUCABEYEjgwQ0Q4NTk1Q0I4RkZDMjlEMAA=",
-            "pricing": {
-                "billable": true,
-                "category": "marketing",
-                "pricing_model": "PMP",
-                "type": "regular"
-            },
-            "recipient_user_id": "US.13491208655302741918",
-            "parent_recipient_user_id": "US.ENT.506847293015824",
-            "status": "delivered",
-            "timestamp": "1750644491"
-        }
-    ],
-    "wabaId": "xxx"
-}
-```
-
-
-#### 消息已送[新版本] 
-
-场景1：用户未启用匿名化，能获得用户手机号  【不会包含username】
-
-```json
-{
-    "app_id": "725",
-    "business_phone": "xxx",
-    "channel": 2,
-    "merchant_phone": "xxx",
-    "messaging_product": "whatsapp",
-    "metadata": {
-        "display_phone_number": "xxx",
-        "phone_number_id": "xxx"
-    },
-    "contacts": [
-        {
-            "profile": {
-                "name": "test user name"
-            },
-            "wa_id": "xxx",
-            "user_id": "US.13491208655302741918",
-            "parent_user_id": "US.ENT.506847293015824"
-        }
-    ],
-    "statuses": [
-        {
-            "id": "wamid.HBgMOTIzMzEwMTU3ODg0FQIAERgSMDhCOEYzRjA5MUYyRDBGQTY0AA==",
-            "meta_message_id": "wamid.HBgMOTIzMzEwMTU3ODg0FQIAERgSMDhCOEYzRjA5MUYyRDBGQTY0AA==",
-            "recipient_id": "xxx",
-            "recipient_user_id": "US.13491208655302741918",
-            "parent_recipient_user_id": "US.ENT.506847293015824",
+            "recipient_id": "Y2FwaV9ncm91xxxAzNjM0Mjg3ODMwODUyODMZD",
+            "recipient_participant_id": "xxx",
+            "recipient_participant_user_id": "CN.xxx",
+            "recipient_type": "group",
             "status": "read",
-            "timestamp": "1773993327"
+            "timestamp": "1787042321"
         }
     ],
     "wabaId": "xxx"
 }
 ```
 
-场景2：用户虽启用匿名化，但能获得用户手机号【会包含username】
-
-```json
-{
-    "app_id": "725",
-    "business_phone": "xxx",
-    "channel": 2,
-    "merchant_phone": "xxx",
-    "messaging_product": "whatsapp",
-    "metadata": {
-        "display_phone_number": "xxx",
-        "phone_number_id": "xxx"
-    },
-    "contacts": [
-        {
-            "profile": {
-                "name": "test user name",
-                "username": "@testusername"
-            },
-            "wa_id": "xxx",
-            "user_id": "US.13491208655302741918",
-            "parent_user_id": "US.ENT.506847293015824"
-        }
-    ],
-    "statuses": [
-        {
-            "id": "wamid.HBgMOTIzMzEwMTU3ODg0FQIAERgSMDhCOEYzRjA5MUYyRDBGQTY0AA==",
-            "meta_message_id": "wamid.HBgMOTIzMzEwMTU3ODg0FQIAERgSMDhCOEYzRjA5MUYyRDBGQTY0AA==",
-            "recipient_id": "xxx",
-            "recipient_user_id": "US.13491208655302741918",
-            "parent_recipient_user_id": "US.ENT.506847293015824",
-            "status": "read",
-            "timestamp": "1773993327"
-        }
-    ],
-    "wabaId": "xxx"
-}
-```
-
-场景3：用户启用匿名化，且不能获得用户手机号  则recipient_id 和 wa_id 省略【会包含username】
-
-```json
-{
-    "app_id": "725",
-    "business_phone": "xxx",
-    "channel": 2,
-    "merchant_phone": "xxx",
-    "messaging_product": "whatsapp",
-    "metadata": {
-        "display_phone_number": "xxx",
-        "phone_number_id": "xxx"
-    },
-    "contacts": [
-        {
-            "profile": {
-                "name": "test user name",
-                "username": "@testusername"
-            },
-            "user_id": "US.13491208655302741918",
-            "parent_user_id": "US.ENT.506847293015824"
-        }
-    ],
-    "statuses": [
-        {
-            "id": "wamid.HBgMOTIzMzEwMTU3ODg0FQIAERgSMDhCOEYzRjA5MUYyRDBGQTY0AA==",
-            "meta_message_id": "wamid.HBgMOTIzMzEwMTU3ODg0FQIAERgSMDhCOEYzRjA5MUYyRDBGQTY0AA==",
-            "recipient_user_id": "US.13491208655302741918",
-            "parent_recipient_user_id": "US.ENT.506847293015824",
-            "status": "read",
-            "timestamp": "1773993327"
-        }
-    ],
-    "wabaId": "xxx"
-}
-```
-
-
+如何处理 read 和 delivered 消息状态 Webhook
+消息状态若要成为 read，其必须至少为 delivered。
+在某些情况下，例如消息到达时用户正处于该聊天对话界面，消息会近乎同时被标记为 delivered 和 read。在此类和其他类似情况下，系统不会返回 delivered Webhook。这是因为，消息既然已被阅读，即暗示其已送达。
+如果某条消息产生计费，那么应该有至少一个 Webhook（sent 或 delivered 或 read）包含定价信息cost。
 
 #### 消息发送失败
 
@@ -745,6 +639,39 @@ body参数：
 }
 ```
 
+#### 群聊消息 failed
+```json
+{
+    "app_id": "6825",
+    "business_phone": "xxx",
+    "channel": 2,
+    "merchant_phone": "xxx",
+    "messaging_product": "whatsapp",
+    "metadata": {
+        "display_phone_number": "xxx",
+        "phone_number_id": "xxx"
+    },
+    "statuses": [
+        {
+            "errors": [
+                {
+                    "code": 131047,
+                    "href": "https://developers.facebook.com/docs/whatsapp/cloud-api/support/error-codes/",
+                    "title": "Re-engagement message"
+                }
+            ],
+            "id": "wamid.HBgSMTIwMzYzNDI2NzEyNzUyNDgyFQgAERgSQTUzNTAxNzk3NjYzRUU2ODU3AA==",
+            "meta_message_id": "wamid.HBgSMTIwMzYzNDI2NzEyNzUyNDgyFQgAERgSQTUzNTAxNzk3NjYzRUU2ODU3AA==",
+            "recipient_id": "Y2FwaV9ncxxxTI3NTI0ODIZD",
+            "recipient_type": "group",
+            "status": "failed",
+            "timestamp": "1787223209"
+        }
+    ],
+    "wabaId": "xxx"
+}
+```
+
 ## 消息回复 [上行消息 用户发送消息给商户]
 
 对WhatsApp用户发送消息到商户号码的场景，提供入站消息的推送情况
@@ -788,6 +715,7 @@ body参数：
 | type                | String | 支持接收的消息类型<br>1. text 文本<br>2. image  图片<br>3. video  视频<br>4. voice  语音<br>5. audio  音频<br>6. document  文件<br>7. location 位置<br>8. sticker 贴图表情<br> 9. interactive 互动消息<br> 10. order 下单消息<br>11. referral 被广告引流来的客户消息<br>12. reaction 心情消息 <br>13. button 按钮 <br> 14. 引用context <br> 15. system 系统消息 <br> 16. edit 编辑消息 <br> 17. revoke 删除消息 <br> 18. contacts 联系人|
 | context             | Object | 仅在用户回复或与您的消息之一互动时存在                       |
 | cost                | Object | 费用信息                                                     |
+| group_id                | String | 群组id                                                     |
 
 - cost object参数:
 
@@ -1007,6 +935,7 @@ body参数：
 ***
 
 
+
 11. 广告引入客户的消息参数：
 
 | 参数名   | 类型   | 说明                                                         |
@@ -1085,9 +1014,12 @@ body参数：
 | wa_id   | String | 用户的电话号码【用户采用匿名化后，该字段可能没有值】                                          |
 | user_id      | String | 将设置为用户的新 BSUID。                                      |
 | parent_user_id   | String | 如果您已启用父级 BSUID，此属性会被设为用户的父级BSUID。否则，该属性会被完全省略  |
-| type    | String | 如果 WhatsApp 用户更改了其电话号码，此属性将设为 user_changed_user_id。        |
+| previous_user_id      | String | 将设置为用户更改之前拥有的 BSUID。更改电话号码还会重新生成 BSUID，因此您可通过此方式将新身份与您已有的身份进行关联。当之前的 BSUID 不可用时省略。                                      |
+| previous_parent_user_id   | String | 如果您启用了父BSUID,则将设置为用户在更改之前拥有的父BSUID。否则，系统会省略此属性。 |
+| type    | String | 如果 WhatsApp 用户更改了其电话号码，此属性将设为 user_changed_number  。同时也将更改其bsuid. 属性值为user_changed_user_id      |
 
 18. contacts Object参数:
+
 | 参数名        | 类型   | 说明                                                         |
 | ------------- | ------ | ------------------------------------------------------------ |
 | name    | Object | 联系人名称信息 |
@@ -1095,8 +1027,8 @@ body参数：
 other — 用户直接在聊天中（而非通过 REQUEST_CONTACT_INFO 按钮）分享联系方式。                                          |
 | phones      | Array[Object] | 联系人号码信息                                      |
 
-
 name Object
+
 | 参数名        | 类型   | 说明                                                         |
 | ------------- | ------ | ------------------------------------------------------------ |
 | first_name    | String | 联系人首部名称 |
@@ -1105,12 +1037,14 @@ name Object
 | middle_name   | String | 联系人中部名称                                         |
 
 phones Arrary[Object] 参数:
+
 | 参数名        | 类型   | 说明                                                         |
 | ------------- | ------ | ------------------------------------------------------------ |
 | phone    | String | 格式化号码 |
 | type   | String | 号码类型  cell, mobile, main, iPhone, home, work等                                       |
 | wa_id   | String | 号码                                         |
 
+***
 
 ### 匿名化相关字段补充说明
 <img width="882" height="344" alt="image" src="https://github.com/user-attachments/assets/535df896-f61f-4fdb-ae31-8f9571393c6a" />
@@ -2057,7 +1991,11 @@ phones Arrary[Object] 参数:
     "wabaId": "xxx"
 }
 ```
+
 ### 系统消息   如果用户更改了其业务电话号码，则将触发系统消息回执
+电话号码更改还会重新生成 BSUID，因此现在两个系统消息类型都将报告之前的值。
+
+type=user_changed_user_id
 ```json
 {
     "app_id": "224",
@@ -2079,11 +2017,56 @@ phones Arrary[Object] 参数:
             "system": {
                 "body": "User Ooops changed from US.34534546553065465 to  US.13491208655302741918",
                 "parent_user_id": "US.ENT.13491208342343918",
+                "previous_parent_user_id": "US.ENT.1349434432340018",
                 "type": "user_changed_user_id",
                 "user_id": "US.13491208655302741918",
+                "previous_user_id": "US.13491208465402741918",
                 "wa_id": "xxx"
             },
             "timestamp": "1750030073",
+            "type": "system"
+        }
+    ],
+    "messaging_product": "whatsapp",
+    "metadata": {
+        "display_phone_number": "xxx",
+        "phone_number_id": "xxx"
+    },
+    "wabaId": "xxx"
+}
+```
+
+type=user_changed_number
+```json
+{
+    "app_id": "224",
+    "business_phone": "xxx",
+    "channel": 2,
+    "merchant_phone": "xxx",
+    "messages": [
+        {
+            "cost": {
+                "cdr_type": 1,
+                "currency": "USD",
+                "direction": 2,
+                "foreign_price": 0,
+                "message_id": "wamid.HBgMOTIzMDU1NTAxNzg2FQIAEhgKMTM0NzEyNjM2MQA=",
+                "price": 0
+            },
+            "from": "923055501786",
+            "from_user_id": "PK.27773938492239215",
+            "from_parent_user_id": "US.ENT.506847293015824",
+            "id": "wamid.HBgMOTIzMDU1NTAxNzg2FQIAEhgKMTM0NzEyNjM2MQA=",
+            "system": {
+                "body": "User A changed from 96650xxx930 to 96650xxx930",
+                "type": "user_changed_number",
+                "user_id": "SA.2118xxx38445",
+                "parent_user_id": "US.ENT.13491208342343918",
+                "previous_parent_user_id": "US.ENT.1349434432340018",
+                "previous_user_id": "US.13491208465402741918",
+                "wa_id": "96650xxx30"
+            },
+            "timestamp": "1784255642",
             "type": "system"
         }
     ],
@@ -2237,26 +2220,91 @@ phones Arrary[Object] 参数:
 }
 ```
 
-### 分享联系方式
-- 当用户分享其联系方式（通过轻触 REQUEST_CONTACT_INFO 按钮或直接在聊天中分享联系方式）时，将触发联系人 Webhook。
-- origin — 新属性。表示联系方式的分享方式。值可以是：
-- contact_request — 用户通过轻触 REQUEST_CONTACT_INFO 按钮分享了联系方式。
-- other — 用户直接在聊天中（而非通过 REQUEST_CONTACT_INFO 按钮）分享联系方式。
-- vcard — 用户的虚拟联系人卡片，采用 vCard 格式。如果 origin 为 other，此属性将设置为用户的 vCard。如果 origin 是 contact_request，则将被省略。
-
-#### 用户通过轻触 REQUEST_CONTACT_INFO 按钮分享了联系方式。
+### 群聊上行消息回执
 ```json
 {
-    "app_id": "547",
+    "app_id": "6825",
     "business_phone": "xxx",
     "channel": 2,
     "contacts": [
         {
             "profile": {
-                "name": "xxx xxx",
-                "username": "xxx"
+                "name": "Oops",
+                "username": "OopsMy"
             },
-            "user_id": "GB.3560462274116992",
+            "user_id": "CN.xxx",
+            "wa_id": "xxx"
+        }
+    ],
+    "merchant_phone": "xxx",
+    "messages": [
+        {
+            "cost": {
+                "cdr_type": 1,
+                "currency": "CNY",
+                "direction": 2,
+                "foreign_price": 0,
+                "message_id": "wamid.HBgSMTIwMzYzNDI4NzgzMDg1MjgzFQgAEhgUMkE0N0FENDg4QjU4QzAwQTE3RDUcGBJDTi43MzY2NTc1MzYyMDAzOTAVFAAA",
+                "price": 0
+            },
+            "from": "xxx",
+            "from_user_id": "CN.xxx",
+            "group_id": "Y2FwaV9ncm91cDo4NTIzODUzMzg1OToxMjAzNjM0Mjg3ODMwODUyODMZD",
+            "id": "wamid.HBgSMTIwMzYzNDI4NzgzMDg1MjgzFQgAEhgUMkE0N0FENDg4QjU4QzAwQTE3RDUcGBJDTi43MzY2NTc1MzYyMDAzOTAVFAAA",
+            "text": {
+                "body": "2333"
+            },
+            "timestamp": "1787138619",
+            "type": "text"
+        }
+    ],
+    "messaging_product": "whatsapp",
+    "metadata": {
+        "display_phone_number": "xxx",
+        "phone_number_id": "xxx"
+    },
+    "wabaId": "xxx"
+}
+```
+
+## 号码质量更新
+### 云端 API 支持的每秒收发消息总量 (mps) 最多为 80 条，但企业可通过自动升级将此上限提升至 1,000 条。
+### 当你的号码升级到更高吞吐量时，系统会触发 phone_number_quality_update Webhook，其中 event 设为 THROUGHPUT_UPGRADE，max_daily_conversations_per_business 设为 TIER_UNLIMITED。
+```json
+{
+    "field": "phone_number_quality_update",
+    "value": {
+        "business_phone": "xxx",
+        "current_limit": "TIER_UNLIMITED",
+        "display_phone_number": "xxx",
+        "event": "THROUGHPUT_UPGRADE",
+        "time": 1779143350,
+        "wabaId": "xxx"
+    }
+}
+```
+
+
+### 分享联系方式
+- 当用户分享其联系方式（通过轻触 REQUEST_CONTACT_INFO 按钮或直接在聊天中分享联系方式）时，将触发联系人 Webhook。
+- origin — 新属性。表示联系方式的分享方式。值可以是：
+- contact_request — 用户通过轻触 REQUEST_CONTACT_INFO 按钮分享了联系方式。
+- other — 用户直接在聊天中（而非通过 REQUEST_CONTACT_INFO 按钮）分享联系方式。
+- vcard — 用户的虚拟联系人卡片，采用 vCard 格式。
+
+#### 用户通过轻触 REQUEST_CONTACT_INFO 按钮分享了联系方式。
+【发送请求联系方式模板消息或者请求联系方式互动类消息】
+```json
+{
+    "app_id": "6825",
+    "business_phone": "xxx",
+    "channel": 2,
+    "contacts": [
+        {
+            "profile": {
+                "name": "xxx"
+            },
+            "user_id": "CN.748718174994326",
             "wa_id": "xxx"
         }
     ],
@@ -2266,13 +2314,14 @@ phones Arrary[Object] 参数:
             "contacts": [
                 {
                     "name": {
-                        "formatted_name": "Oranxxx"
+                        "first_name": "xxx",
+                        "formatted_name": "xxx"
                     },
                     "origin": "contact_request",
                     "phones": [
                         {
-                            "phone": "+62 895-xxx-xxx",
-                            "type": "MOBILE",
+                            "phone": "xxx",
+                            "type": "mobile",
                             "wa_id": "xxx"
                         }
                     ]
@@ -2280,23 +2329,23 @@ phones Arrary[Object] 参数:
             ],
             "cost": {
                 "cdr_type": 1,
-                "currency": "USD",
+                "currency": "CNY",
                 "direction": 2,
                 "foreign_price": 0,
-                "message_id": "wamid.HBgMNDQ3MzQ5MzIwNDk3FQIAEhggQUM5QzMzQUUxQTdEOEYwOEVENkI4OUM1MjZEQTM1NkQA",
+                "message_id": "wamid.HBgNODYxNzgxNjU0NTExORUCABIYIEFDN0I4MkIxNEJBNUFDOUIxOTIxRTJGNkU2NTI1Qzk0AA==",
                 "price": 0
             },
             "from": "xxx",
-            "from_user_id": "GB.3560462274116992",
-            "id": "wamid.HBgMNDQ3MzQ5MzIwNDk3FQIAEhggQUM5QzMzQUUxQTdEOEYwOEVENkI4OUM1MjZEQTM1NkQA",
-            "timestamp": "1779264041",
+            "from_user_id": "CN.748718174994326",
+            "id": "wamid.HBgNODYxNzgxNjU0NTExORUCABIYIEFDN0I4MkIxNEJBNUFDOUIxOTIxRTJGNkU2NTI1Qzk0AA==",
+            "timestamp": "1779325957",
             "type": "contacts"
         }
     ],
     "messaging_product": "whatsapp",
     "metadata": {
         "display_phone_number": "xxx",
-        "phone_number_id": "xxxx"
+        "phone_number_id": "xxx"
     },
     "wabaId": "xxx"
 }
@@ -2361,22 +2410,6 @@ phones Arrary[Object] 参数:
 }
 ```
 
-
-## 号码质量更新
-
-```json
-{
-    "field": "phone_number_quality_update",
-    "value": {
-        "business_phone": "xxx",
-        "current_limit": "TIER_1K",
-        "display_phone_number": "xxx",
-        "event": "ONBOARDING",
-        "time": 1760074010,
-        "wabaId": "xxx"
-    }
-}
-```
 
 ## 模板状态更新
 
@@ -2768,7 +2801,6 @@ REJECTED — 表示模板已被拒。您可以编辑模板以重新提交模板�
 }
 ```
 
-
 ### 用户恢复接收营销消息
 
 ```json
@@ -2964,3 +2996,562 @@ REJECTED — 表示模板已被拒。您可以编辑模板以重新提交模板�
 }
 ```
 
+### group_lifecycle_update
+当创建或删除群组时，会触发 group_lifecycle_update Webhook。
+
+#### 群组创建成功
+```json
+{
+    "field": "group_lifecycle_update",
+    "value": {
+        "business_phone": "xxx",
+        "groups": [
+            {
+                "timestamp": 1786954374,
+                "group_id": "Y2FwaV9ncmxxxTA3MTc4NDI0MjgZD",
+                "type": "group_create",
+                "request_id": "6F46CB321E61EDA7F728BFE1FB335886",
+                "subject": "Nxcloud & Nxai With Other",
+                "description": "NXCLOUD provides cloud communication products and messaging channels for businesses, including SMS, WhatsApp Business, Viber, and Zalo. SMS can be used for verification codes, notifications, alerts, and marketing messages.",
+                "invite_link": "https://chat.whatsapp.com/HTGKoVQxxx",
+                "join_approval_mode": "auto_approve"
+            }
+        ],
+        "messaging_product": "whatsapp",
+        "metadata": {
+            "display_phone_number": "xxx",
+            "phone_number_id": "xxx"
+        },
+        "wabaId": "xxx"
+    }
+}
+```
+
+#### 群组创建失败
+```json
+{
+  "field": "group_lifecycle_update",
+  "value": {
+    "business_phone": "xxx",
+    "groups": [
+      {
+        "timestamp": 1785487983,
+        "type": "group_create",
+        "request_id": "4C468D3D8B2F152408B012A36FB26D97",
+        "subject": "New Nxai Nxcloud",
+        "description": "NXCLOUD provides cloud communication products and messaging channels for businesses, including SMS, WhatsApp Business, Viber, and Zalo. SMS can be used for verification codes, notifications, alerts, and marketing messages.",
+        "errors": [
+          {
+            "code": 131000,
+            "title": "Something went wrong",
+            "message": "(#131000) Something went wrong",
+            "error_data": {
+              "details": "Something went wrong."
+            }
+          }
+        ]
+      }
+    ],
+    "messaging_product": "whatsapp",
+    "metadata": {
+      "display_phone_number": "xxx",
+      "phone_number_id": "xxx"
+    },
+    "wabaId": "xxx"
+  }
+}
+```
+
+#### 群组删除成功
+```json
+{
+    "field": "group_lifecycle_update",
+    "value": {
+        "business_phone": "xxx",
+        "groups": [
+            {
+                "timestamp": 1786947213,
+                "group_id": "Y2FwaV9ncm91xxxxNDgZD",
+                "type": "group_delete",
+                "request_id": "C2483A87908C1436191026074771CC93"
+            }
+        ],
+        "messaging_product": "whatsapp",
+        "metadata": {
+            "display_phone_number": "xxx",
+            "phone_number_id": "xxx"
+        },
+        "wabaId": "xxx"
+    }
+}
+```
+
+#### 群组删除失败
+```json
+{
+  "field": "group_lifecycle_update",
+  "value": {
+    "business_phone": "xxx",
+    "groups": [
+      {
+        "timestamp": 1786947213,
+        "group_id": "Y2FwaV9ncm9xxxMzEzNzYxNDgZD",
+        "type": "group_delete",
+        "request_id": "C2483A87908C1436191026074771CC93",
+        "errors": [
+          {
+            "code": 131000,
+            "title": "Something went wrong",
+            "message": "(#131000) Something went wrong",
+            "error_data": {
+              "details": "Something went wrong."
+            }
+          }
+        ]
+      }
+    ],
+    "messaging_product": "whatsapp",
+    "metadata": {
+      "display_phone_number": "xxx",
+      "phone_number_id": "xxx"
+    },
+    "wabaId": "xxx"
+  }
+}
+```
+
+
+### group_participants_update
+当 WhatsApp 用户通过邀请链接加入群组、请求加入群组、取消加入请求或者一个或多个加入请求获得批准时，将会触发 group_participants_update Webhook。
+
+#### 用户通过邀请链接成功加入群组
+```json
+{
+    "field": "group_participants_update",
+    "value": {
+        "business_phone": "xxx",
+        "groups": [
+            {
+                "timestamp": 1786954414,
+                "group_id": "Y2FwaV9ncm91cDxxxMjgZD",
+                "type": "group_participants_add",
+                "reason": "invite_link",
+                "added_participants": [
+                    {
+                        "user_id": "CN.xxx",
+                        "username": "xxx",
+                        "wa_id": "xxx"
+                    }
+                ]
+            }
+        ],
+        "messaging_product": "whatsapp",
+        "metadata": {
+            "display_phone_number": "xxx",
+            "phone_number_id": "xxx"
+        },
+        "wabaId": "xxx"
+    }
+}
+```
+
+#### 用户同意提交或取消加入请求
+对于加入请求：GROUP_REQUEST_TYPE 设为 group_join_request_created。
+对于取消请求：GROUP_REQUEST_TYPE 设为 group_join_request_revoked。
+```json
+{
+    "field": "group_participants_update",
+    "value": {
+        "business_phone": "xxx",
+        "groups": [
+            {
+                "timestamp": 1786948795,
+                "group_id": "Y2FwaV9ncm91cDo4NTIxxxMzAwMjUZD",
+                "type": "group_join_request_created",
+                "join_request_id": "Q04uNzM2NjU3NTM2MjAwMzkwOjEyMDM2MzQxMDE1NDYzMDAyNQZDZD",
+                "wa_id": "xxx",
+                "user_id": "CN.xxx",
+                "username": "xxx"
+            }
+        ],
+        "messaging_product": "whatsapp",
+        "metadata": {
+            "display_phone_number": "xxx",
+            "phone_number_id": "xxx"
+        },
+        "wabaId": "xxx"
+    }
+}
+```
+
+#### 加入请求已获批准
+```json
+{
+    "field": "group_participants_update",
+    "value": {
+        "business_phone": "xxx",
+        "groups": [
+            {
+                "timestamp": 1786954414,
+                "group_id": "Y2FwaV9ncmxxxTA3MTc4NDI0MjgZD",
+                "type": "group_participants_add",
+                "reason": "invite_link",
+                "added_participants": [
+                    {
+                        "user_id": "CN.xxx",
+                        "username": "xxx",
+                        "wa_id": "xxx"
+                    }
+                ]
+            }
+        ],
+        "messaging_product": "whatsapp",
+        "metadata": {
+            "display_phone_number": "xxx",
+            "phone_number_id": "xxx"
+        },
+        "wabaId": "xxx"
+    }
+}
+```
+
+#### 群组互动者移除成功
+```json
+{
+    "field": "group_participants_update",
+    "value": {
+        "business_phone": "xxx",
+        "groups": [
+            {
+                "timestamp": 1786953042,
+                "group_id": "Y2FwaV9ncm9xxxMTI3NTI0ODIZD",
+                "type": "group_participants_remove",
+                "request_id": "1642A058D69994DFC42814D01D5F10AE",
+                "removed_participants": [
+                    {
+                        "input": "xxx",
+                        "user_id": "CN.xxx",
+                        "username": "xxx",
+                        "wa_id": "xxx"
+                    }
+                ],
+                "initiated_by": "business"
+            }
+        ],
+        "messaging_product": "whatsapp",
+        "metadata": {
+            "display_phone_number": "xxx",
+            "phone_number_id": "xxx"
+        },
+        "wabaId": "xxx"
+    }
+}
+```
+
+#### 部分群组成员移除失败
+```json
+{
+    "field": "group_participants_update",
+    "value": {
+        "business_phone": "xxx",
+        "groups": [
+            {
+                "timestamp": 1786953050,
+                "group_id": "Y2FwaV9ncm91xxxjM0MjY3MTI3NTI0ODIZD",
+                "type": "group_participants_remove",
+                "request_id": "73432246F2615D2EE43E59214BE7ECA6",
+                "removed_participants": [
+                    {
+                        "input": "xxx",
+                        "user_id": "CN.xxx",
+                        "username": "xxx",
+                        "wa_id": "xxx"
+                    }
+                ],
+                "failed_participants": [
+                    {
+                        "input": "xxx",
+                        "errors": [
+                            {
+                                "code": 131212,
+                                "title": "Participant is not a part of the group.",
+                                "message": "(#131212) Participant is not a part of the group.",
+                                "error_data": {
+                                    "details": "Participant is not present in the group."
+                                }
+                            }
+                        ]
+                    }
+                ],
+                "initiated_by": "business",
+                "errors": [
+                    {
+                        "code": 131201,
+                        "title": "Not all participant-level operations in the request succeeded.",
+                        "message": "(#131201) Not all participant-level operations in the request succeeded.",
+                        "error_data": {
+                            "details": "Failed to add some participants to the group"
+                        }
+                    }
+                ]
+            }
+        ],
+        "messaging_product": "whatsapp",
+        "metadata": {
+            "display_phone_number": "xxx",
+            "phone_number_id": "xxx"
+        },
+        "wabaId": "xxx"
+    }
+}
+```
+
+#### 群组成员移除失败
+```json
+{
+  "field": "group_participants_update",
+  "value": {
+    "business_phone": "xxx",
+    "groups": [
+      {
+        "timestamp": 1786953050,
+        "group_id": "Y2FwaV9ncm91xxxjM0MjY3MTI3NTI0ODIZD",
+        "type": "group_participants_remove",
+        "request_id": "73432246F2615D2EE43E59214BE7ECA6",
+        "failed_participants": [
+          {
+            "input": "xxx",
+            "errors": [
+              {
+                "code": 131212,
+                "title": "Participant is not a part of the group.",
+                "message": "(#131212) Participant is not a part of the group.",
+                "error_data": {
+                  "details": "Participant is not present in the group."
+                }
+              }
+            ]
+          }
+        ],
+        "initiated_by": "business",
+        "errors": [
+          {
+            "code": 131201,
+            "title": "Not all participant-level operations in the request succeeded.",
+            "message": "(#131201) Not all participant-level operations in the request succeeded.",
+            "error_data": {
+              "details": "Failed to add some participants to the group"
+            }
+          }
+        ]
+      }
+    ],
+    "messaging_product": "whatsapp",
+    "metadata": {
+      "display_phone_number": "xxx",
+      "phone_number_id": "xxx"
+    },
+    "wabaId": "xxx"
+  }
+}
+```
+
+#### 群组成员主动退出
+initiated_by = participant
+当群组成员退出群组时，将会发送此 Webhook。initiated_by 字段以及仅 removed_participants 列表中的 wa_id 将指向退出群组的成员。
+```json
+{
+    "field": "group_participants_update",
+    "value": {
+        "business_phone": "xxx",
+        "groups": [
+            {
+                "timestamp": 1787017472,
+                "group_id": "Y2FwaV9ncm91cDxxxI0MjgZD",
+                "type": "group_participants_remove",
+                "removed_participants": [
+                    {
+                        "user_id": "CN.xxx",
+                        "username": "xxx",
+                        "wa_id": "xxx"
+                    }
+                ],
+                "initiated_by": "participant"
+            }
+        ],
+        "messaging_product": "whatsapp",
+        "metadata": {
+            "display_phone_number": "xxx",
+            "phone_number_id": "xxx"
+        },
+        "wabaId": "xxx"
+    }
+}
+```
+
+### group_settings_update
+若你管理的群组被暂时停用，你可能会收到 Webhook 通知。若你管理的被暂停群组解除了暂时停用状态，你也可能会收到 Webhook。
+
+#### 群组设置更新成功
+- 更新头像
+```json
+{
+    "field": "group_settings_update",
+    "value": {
+        "business_phone": "xxx",
+        "groups": [
+            {
+                "timestamp": 1786954449,
+                "group_id": "Y2FwaV9ncm91xxxDI0MjgZD",
+                "type": "group_settings_update",
+                "request_id": "7047903CDF6ACDA36B8E0BBDC4E0D4A7",
+                "profile_picture": {
+                    "mime_type": "image/jpeg",
+                    "update_successful": true,
+                    "sha256": "odX9hAVc3IDn4wX+HmLImeG6gekgWdCTG9/OxNPFV+c="
+                }
+            }
+        ],
+        "messaging_product": "whatsapp",
+        "metadata": {
+            "display_phone_number": "xxx",
+            "phone_number_id": "xxx"
+        },
+        "wabaId": "xxx"
+    }
+}
+```
+
+- 更新群内容等其他信息
+```json
+{
+    "field": "group_settings_update",
+    "value": {
+        "business_phone": "xxx",
+        "groups": [
+            {
+                "timestamp": 1786951856,
+                "group_id": "Y2FwaV9ncm91xxxTQ2MzAwMjUZD",
+                "type": "group_settings_update",
+                "request_id": "E7488624BCAE18048B51F2630EB519B3",
+                "group_subject": {
+                    "text": "NXCLOUD & NXAI PROJECT",
+                    "update_successful": true
+                },
+                "group_description": {
+                    "text": "Reach target consumers promptly and precisely through text, voice, video, files, and short links to promote company products or services, ensuring cost-effective customer acquisition.",
+                    "update_successful": true
+                }
+            }
+        ],
+        "messaging_product": "whatsapp",
+        "metadata": {
+            "display_phone_number": "xxx",
+            "phone_number_id": "xxx"
+        },
+        "wabaId": "xxx"
+    }
+}
+```
+
+#### 群组设置更新部分失败
+```json
+{
+    "field": "group_settings_update",
+    "value": {
+        "business_phone": "xxx",
+        "groups": [
+            {
+                "timestamp": 1786951856,
+                "group_id": "Y2FwaV9ncm91xxxTQ2MzAwMjUZD",
+                "type": "group_settings_update",
+                "request_id": "E7488624BCAE18048B51F2630EB519B3",
+                "group_subject": {
+                    "text": "Test Subject",
+                    "update_successful": false,
+                    "errors": [
+                        {
+                            "code": "ERROR_CODE",
+                            "message": "ERROR_MESSAGE",
+                            "title": "ERROR_TITLE",
+                            "error_data": {
+                                "details": "ERROR_DETAILS"
+                            }
+                        }
+                    ]
+                },
+                "group_description": {
+                    "text": "Reach target consumers promptly and precisely through text, voice, video, files, and short links to promote company products or services, ensuring cost-effective customer acquisition.",
+                    "update_successful": true
+                },
+                "errors": [
+                    {
+                        "code": "ERROR_CODE",
+                        "message": "ERROR_MESSAGE",
+                        "title": "ERROR_TITLE",
+                        "error_data": {
+                            "details": "ERROR_DETAILS"
+                        }
+                    }
+                ]
+            }
+        ],
+        "messaging_product": "whatsapp",
+        "metadata": {
+            "display_phone_number": "xxx",
+            "phone_number_id": "xxx"
+        },
+        "wabaId": "xxx"
+    }
+}
+```
+
+### group_status_update
+
+#### 群组暂时停用
+"type": "group_suspend"
+```json
+{
+    "field": "group_status_update",
+    "value": {
+        "business_phone": "xxx",
+        "groups": [
+            {
+                "timestamp": "1786951856",
+                "type": "group_suspend",
+                "group_id": "xxx"
+            }
+        ],
+        "messaging_product": "whatsapp",
+        "metadata": {
+            "display_phone_number": "xxx",
+            "phone_number_id": "xxx"
+        },
+        "wabaId": "xxx"
+    }
+}
+```
+
+#### 群组暂时停用状态已解除
+"type": "group_suspend_cleared"
+```json
+{
+    "field": "group_status_update",
+    "value": {
+        "business_phone": "xxx",
+        "groups": [
+            {
+                "timestamp": "1786951856",
+                "type": "group_suspend_cleared",
+                "group_id": "xxx"
+            }
+        ],
+        "messaging_product": "whatsapp",
+        "metadata": {
+            "display_phone_number": "xxx",
+            "phone_number_id": "xxx"
+        },
+        "wabaId": "xxx"
+    }
+}
+```

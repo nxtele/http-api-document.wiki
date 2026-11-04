@@ -19,7 +19,7 @@
 | ts         | String   | 是       | 1655710885431 | 当前请求的时间戳（单位是毫秒），牛信服务端允许用户端请求最大时间误差为60秒                                       |
 | bizType    | String   | 是       | 2             | WhatsApp业务类型，取固定值“2”                                                         |
 | action     | String   | 是       | mt            | WhatsApp业务操作，取固定值“mt”                                                        |
-| sign       | String   | 是       | 6e95xxx826    | API入参参数签名，[签名算法](https://github.com/nxtele/http-api-document/wiki/API接口调用约定) |
+| sign       | String   | 是       | 6e95xxx826    | API入参参数签名，[签名算法](https://github.com/nxtele/http-api-document/wiki/API%E6%8E%A5%E5%8F%A3%E8%B0%83%E7%94%A8%E7%BA%A6%E5%AE%9A) |
 
 ### body参数：
 
@@ -28,7 +28,7 @@
 | appkey             | String  | 是   | xxx              | 牛信云WhatsApp应用的appkey        |
 | business_phone     | String  | 是   | xxx              | 商户的WhatsApp号码，需要带国码         |
 | messaging_product  | String  | 是   | whatsapp         | 发送消息通道，值必须为“whatsapp”       | 
-| bid_spec           | Integer | 否   | 1                | 如需返回竞价消息配置可传 `1` 【针对竞价消息模板】 |
+| optimization_spec           | Integer | 否   | 1                | 如需返回竞价消息配置可传 `1` 【针对竞价消息模板】 |
 | template_id        | String  | 是   | 1723376129022277 | 模板ID                        |
 
 ## 请求示例
@@ -59,12 +59,13 @@ body（application/json）参数：
 | category         | string                  | 模板类型                                                     |
 | language         | string                  | 模板语言                                                     |
 | name             | string                  | 模板名称                                                     |
+| library_template_name             | string                  | 模板库名称【通过模板库创建的模板】                                                     |
 | status           | string                  | 审核状态                                                     |
 | rejected_reason  | string                  | 拒绝原因                                                     |
 | quality_score    | object                  | 模板质量                                                     |
 | components       | array[component object] | 模板组件                                                     |
 | parameter_format | string                  | 变量类型：`POSITIONAL`（数字）/`NAMED`（名称）               |
-| bid_spec         | object                  | 竞价消息配置（仅在传入 `bid_spec=1` 且模板支持时返回）      |
+| optimization_spec         | object                  | 竞价消息配置（仅在传入 `optimization_spec=1` 且模板支持时返回）      |
 
 - quality_score object参数：
 
@@ -105,12 +106,14 @@ body（application/json）参数：
 | flow_action     | string        | 当type =Flow时有值, navigate 或 data_exchange 默认：navigate                                                                                                                                 |
 | navigate_screen | string        | 当type =Flow时有值, 仅在 flow_action 为 navigate 时，此为必要项。流程的第一个屏幕的.                                                                                                                         |
 
-- bid_spec object参数:
+- optimization_spec object参数:
 
 | 参数名       | 类型    | 是否必须 | 说明                           |
 | ------------ | ------- | -------- | ------------------------------ |
 | bid_amount   | Integer | 必须     | 每 1,000 次消息送达的最高价格  |
 | bid_strategy | string  | 必须     | 固定值LOWEST_COST_WITH_BID_CAP |
+bid_country_multiplier_overrides | Object | 非必须 | 目的地国家地图到竞价乘数,设置在optimization_spec内。键是 ISO 3166-1 alpha-2 国家/地区代码；每个值都是发送到该国家/地区的 bid_amount 应用的乘数。未列出的国家/地区使用 1.0 倍（未修改的 bid_amount）。关于bid_country_multiplier_overrides的限制最多 50 个条目。每个调整系数必须大于0，且最多为10。键必须是有效的 ISO 3166-1 alpha-2 国家/地区代码（例如 MX、IN、BR）。示例值 { "IN": 1.2, "MX": 0.8 }
+
 
 ## 响应示例
 
@@ -210,5 +213,5 @@ body（application/json）参数：
 ## 对接注意事项
 
 1. `template_id` 为必填，不能为空。
-2. 如果要返回竞价消息配置，需传入 `bid_spec=1`。
+2. 如果要返回竞价消息配置，需传入 `optimization_spec=1`。
 3. 建议业务成功判定：`code == 0` 且 `data.error` 不存在。

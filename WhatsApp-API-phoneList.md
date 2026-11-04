@@ -1,4 +1,4 @@
-# 集成商查询客户应用的号码列表（仅供集成商使用）
+## 集成商查询客户应用的号码列表（仅供集成商使用）
 通过API查询客户应用的号码列表
 - URL：`https://api2.nxcloud.com/api/wa/integrator/embedded/register/phoneList`
 - Method：`POST`
@@ -17,7 +17,7 @@
 | ts           | String       | 是           | 1655710885431                    | 当前请求的时间戳（单位是毫秒），牛信服务端允许用户端请求最大时间误差为60秒 |
 | bizType      | String       | 是           | 2                                | WhatsApp业务类型，取固定值“2”                      |
 | action       | String       | 是           | phoneList                               | WhatsApp业务操作，取固定值“phoneList”                     |
-| sign         | String       | 是           | 6e95xxx826 | API入参参数签名，[签名算法](https://github.com/nxtele/http-api-document/wiki/API接口调用约定) |
+| sign         | String       | 是           | 6e95xxx826 | API入参参数签名，[签名算法](https://github.com/nxtele/http-api-document/wiki/API%E6%8E%A5%E5%8F%A3%E8%B0%83%E7%94%A8%E7%BA%A6%E5%AE%9A) |
 
 ### body参数：
 

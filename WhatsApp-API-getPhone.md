@@ -17,7 +17,7 @@
 | ts           | String       | 是           | 1655710885431                    | 当前请求的时间戳（单位是毫秒），牛信服务端允许用户端请求最大时间误差为60秒 |
 | bizType      | String       | 是           | 2                                | WhatsApp业务类型，取固定值“2”                      |
 | action       | String       | 是           | getPhone                               | WhatsApp业务操作，取固定值“getPhone”                     |
-| sign         | String       | 是           | 6e95xxx826 | API入参参数签名，[签名算法](https://github.com/nxtele/http-api-document/wiki/API接口调用约定) |
+| sign         | String       | 是           | 6e95xxx826 | API入参参数签名，[签名算法](https://github.com/nxtele/http-api-document/wiki/API%E6%8E%A5%E5%8F%A3%E8%B0%83%E7%94%A8%E7%BA%A6%E5%AE%9A) |
 
 ### body参数：
 
@@ -67,6 +67,7 @@ code_verification_status | string | 号码验证状态枚举<br> 枚举值:<br> 
 waba_id| string |WABA唯一ID
 waba_name | string | WABA名称
 on_biz_app | boolean | true=是smb共存号码 false=不是sms共存号码
+throughput | String | STANDAND 意味着号码发送等级为80mps, HIGH意味着号码发送等级为1000mps。NOT_APPLICABLE 意味着不适用。云端 API 支持的每秒收发消息总量 (mps) 最多为 80 条，但企业可通过自动升级将此上限提升至 1,000 条。
 
 ## 响应示例
 ### 成功示例
@@ -86,6 +87,7 @@ on_biz_app | boolean | true=是smb共存号码 false=不是sms共存号码
                 "verified_name": "GLORY JACK",
                 "code_verification_status": "VERIFIED",
                 "current_limit": "",
+                "throughput": "STANDAND",
                 "status": "CONNECTED"
             }
         ],
@@ -101,6 +103,7 @@ on_biz_app | boolean | true=是smb共存号码 false=不是sms共存号码
                 "on_biz_app": false,
                 "code_verification_status": "NOT_VERIFIED",
                 "current_limit": "",
+                "throughput": "HIGH",
                 "status": "CONNECTED"
             }
         ]

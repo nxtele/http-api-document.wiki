@@ -1,4 +1,4 @@
-# 发送WhatsApp消息
+# 发送消息
 通过API发起WhatsApp号码消息发送服务
 - URL：`https://api2.nxcloud.com/api/wa/mt`
 - Method：`POST`
@@ -19,7 +19,7 @@
 | ts           | String       | 是           | 1655710885431                    | 当前请求的时间戳（单位是毫秒），牛信服务端允许用户端请求最大时间误差为60秒 |
 | bizType      | String       | 是           | 2                                | WhatsApp业务类型，取固定值“2”                      |
 | action       | String       | 是           | mt                               | WhatsApp业务操作，取固定值“mt”                     |
-| sign         | String       | 是           | 6e9506557d1f289501d333ee2c365826 | API入参参数签名，[签名算法](https://github.com/nxtele/http-api-document/wiki/API接口调用约定) |
+| sign         | String       | 是           | 6e9506557d1f289501d333ee2c365826 | API入参参数签名，[签名算法](https://github.com/nxtele/http-api-document/wiki/API%E6%8E%A5%E5%8F%A3%E8%B0%83%E7%94%A8%E7%BA%A6%E5%AE%9A) |
 
 ### body参数：
 
@@ -28,16 +28,18 @@
 appkey | String | 是 | pem28kje | 应用appkey
 business_phone | String | 是 | 86158xxxx1795 | 消息发送方的WhatsApp号码，需要带国码。如86158xxxx1795
 messaging_product | String | 是 | whatsapp | 发送消息的通道，应用于WhatsApp消息的发送时，值必须为“whatsapp”
-recipient_type | String | 是 | individual | 消息接收方类型，应用于WhatsApp消息的发送时，值必须为“individual”
-to | String | 否 | 86158xxxx1795 | 消息接收方的WhatsApp号码，需要带国码。如86158xxxx1795。可以在请求中加入 to（电话号码）或 recipient（BSUID 或父级 BSUID）。如果同时包含，则 to（电话号码）优先。
+recipient_type | String | 是 | individual | 消息接收方类型，应用于WhatsApp消息的发送时，值必须为“individual” ，应用于WhatsApp群组消息的发送时，值必须为“group” （且'to'用于设置群组id的值）
+to | String | 否 | 86158xxxx1795 | 消息接收方的WhatsApp号码，需要带国码。如86158xxxx1795。可以在请求中加入 to（电话号码）或 recipient（BSUID 或父级 BSUID）。如果同时包含，则 to（电话号码）优先。或者值为groupId 发送群聊消息
 recipient | String | 否 | HK.73374xxx5265 | 消息接收方的BSUID，如HK.73374xxx5265。可以在请求中加入 to（电话号码）或 recipient（BSUID 或父级 BSUID）。如果同时包含，则 to（电话号码）优先。
 type | String | 是 | text | 支持以下消息类型的发送：<br> 1. text 文本<br> 2. image 图片<br> 3. video 视频<br> 4. audio 音频<br> 5. document 文档<br> 6. location 位置<br> 7. sticker 贴图表情<br> 8. template 模板<br> 9. interactive 互动消息<br> 10. reacticon心情消息<br>
-cus_message_id | String | 否 | wamid.HBgLODUyNTUzMTE3MDUVAgARGBI | 自定义消息id，将会在提交消息成功<br>和消息状态回调里作为消息id返回，请保持全局唯一
+cus_message_id | String | 否 | wamid.HBgLODUyNTUzMTE3MDUVAgARGBI | 自定义消息id，将会在提交消息成功<br>和消息状态回调里作为消息id返回，请保持全局唯一 且长度不能超过100个字符
 dr_webhook | String | 否 | https://test.com/webhook| 消息状态回调会优先推送到该地址，<br>不填则推送到应用webhook上，webhook接口返回的http状态码必须为200
 biz_opaque_callback_data | String | 否 | | 有助于追踪的任意字符串。<br>例如，您可以在此字段中传递消息模板编号，以从您发送的第一条消息开始追踪客户体验历程。然后，您可以追踪不同消息模板类型的投资回报 (ROI)，以找出最有效的类型。<br> 此字符串包含在 Webhooks 负载的 statuses 对象中，因此任何已在 WhatsApp Business 商业帐号中订阅 messages Webhooks 字段的应用均可获取此字符串。<br> 此字段不会被处理，只会将其作为已发送/已送达/已读消息 Webhooks 的一部分返回。
-category | String | 否 | utility | Direct Send category: "utility" (仅支持text和interactive类型)用于触发Direct Send 
+category | String | 否 | utility | Direct Send category: "utility" (仅支持text和interactive类型) ；"authentication" (仅支持text) 用于触发Direct Send 
 ttl_seconds | Integer | 否 | 60 | Direct Send ttl_seconds设置。默认值 30天。可设定的最小值:30s 可设定的最大值43200s (12小时)
+direct_send_config | Object | 否 |  | Direct Send direct_send_config 设置自定义模板名称
 bid_spec | Object | 否 | | 竞价消息在发送时应用乘数，以调整个别消息的模板级别最高价格。这样您就可以在不编辑模板的情况下提高或降低最高价格。
+
 
 
 #### 消息类型
@@ -218,7 +220,7 @@ interactive | JsonObject| 否 | [参照请求示例](#互动消息请求示例) 
 
 参数名 | 类型 | 必选 | 示例值 | 说明
 -- | -- | -- | -- | --
-type | String | 是 | - | 互动消息类型，可以是</br>button（快速回复）</br>list（列表）</br>catalog_message（目录）</br>product（商品）</br>product_list（商品列表）</br> cta_url (访问网址) </br> flow(表单) </br>  call_permission_request(通话权限申请)
+type | String | 是 | - | 互动消息类型，可以是</br>button（快速回复）</br>list（列表）</br>catalog_message（目录）</br>product（商品）</br>product_list（商品列表）</br> cta_url (访问网址) </br> flow(表单) </br>  call_permission_request(通话权限申请)</br> request_contact_info(请求分享联系方式)
 header | JsonObject | 否 | - | 头部；type=product_list必填
 body | JsonObject | 否 | - | 主体
 footer | JsonObject | 否 | - | 尾部
@@ -289,7 +291,7 @@ emoji| String | 是 | - | 表情 例如:"❤️"
 
 11. 发送互动-支付类消息 
 
-[Brazil API](https://github.com/nxtele/nxcloud-doc-en/wiki/Send-order-payments-API-%E2%80%90-Brazil)
+[Brazil API](/document-en/whats-app/Send-order-payments-API)
 
 12. 竞价消息
 - bid_spec object参数：
@@ -298,11 +300,16 @@ emoji| String | 是 | - | 表情 例如:"❤️"
 -- | -- | -- | -- | --
 per_message_bid_multiplier | Double | 否 | 1.1 | 非必要。默认：1。应用于模板 bid_amount 的正乘数。例如，1.5 将最高价格提高 50%；0.5 将最高价格降低 50%；1（默认）使用模板原有的最高价格，不作任何调整。
 
+13. direct_send_config 自定义模板参数名称
+- direct_send_config Object 参数:
+
+参数名 | 类型 | 必选 | 示例值 | 说明
+-- | -- | -- | -- | --
+template_name | String | 是 | order_shipment_update | 文本
 
 ## 请求示例
 
-
-### 文本消息请求示例 【通过recipient】下述案例类似
+### 文本消息请求示例 【通过recipient】下述案例类似  
 body（application/json） 参数：
 ```json
 {
@@ -318,6 +325,7 @@ body（application/json） 参数：
     }
 }
 ```
+
 
 ### 通过 recipient 发送请求联系方式 模板消息
 body（application/json） 参数：
@@ -633,6 +641,93 @@ body（application/json） 参数：
 	}
 }
 ```
+
+- 请求联系方式 模板消息
+```json
+{
+    "appkey": "xxx",
+    "business_phone": "xxx",
+    "messaging_product": "whatsapp",
+    "recipient_type": "individual",
+    "recipient": "CN.736657536200390",
+    "type": "template",
+    "template": {
+        "name": "contact_info",
+        "language": {
+            "policy": "deterministic",
+            "code": "en"
+        },
+        "components": []
+    }
+}
+```
+
+- 限时优惠消息
+```json
+{
+    "appkey": "xxx",
+    "business_phone": "xxx",
+    "messaging_product": "whatsapp",
+    "recipient_type": "individual",
+    "to": "xxx",
+    "type": "template",
+    "template": {
+        "name": "limited_time_offer_caribbean_pkg_2023",
+        "language": {
+            "code": "en_US"
+        },
+        "components": [
+            {
+                "type": "body",
+                "parameters": [
+                    {
+                        "type": "text",
+                        "text": "Pablo"
+                    },
+                    {
+                        "type": "text",
+                        "text": "CARIBE25"
+                    }
+                ]
+            },
+            {
+                "type": "limited_time_offer",
+                "parameters": [
+                    {
+                        "type": "limited_time_offer",
+                        "limited_time_offer": {
+                            "expiration_time_ms": 1758876236000
+                        }
+                    }
+                ]
+            },
+            {
+                "type": "button",
+                "sub_type": "copy_code",
+                "index": 0,
+                "parameters": [
+                    {
+                        "type": "coupon_code",
+                        "coupon_code": "CARIBE25"
+                    }
+                ]
+            },
+            {
+                "type": "button",
+                "sub_type": "url",
+                "index": 1,
+                "parameters": [
+                    {
+                        "type": "text",
+                        "text": "n3mtql"
+                    }
+                ]
+            }
+        ]
+    }
+}
+```
+
  - 访问网址[动态网址] 模板消息
 ```json
 {
@@ -1211,7 +1306,7 @@ body（application/json） 参数：
 
 ```
 
-### 复制优惠码消息请求示例
+### 复制优惠码消息[券码]请求示例
 body（application/json） 参数：
 ```json
 {
@@ -1231,7 +1326,7 @@ body（application/json） 参数：
             {
                 "type": "button",
                 "sub_type": "COPY_CODE",
-                "index": 4,
+                "index": 0,
                 "parameters": [
                     {
                         "type": "coupon_code",
@@ -1525,6 +1620,38 @@ body（application/json） 参数：
     }
 }
 ```
+### Direct send 【authentication 自定义验证码otp内容】
+```json
+{
+    "appkey": "xxx",
+    "business_phone": "xxx",
+    "messaging_product": "whatsapp",
+    "recipient_type": "individual",
+    "to": "xxx",
+    "type": "text",
+    "text": {
+        "body": "This is you code: 809304,Dont share with anyone else."
+    },
+    "category": "authentication"
+}
+```
+
+### Direct send 【text纯文本】
+```json
+{
+    "appkey": "xxx",
+    "business_phone": "xxx",
+    "messaging_product": "whatsapp",
+    "recipient_type": "individual",
+    "to": "xxx",
+    "type": "text",
+    "text": {
+        "body": "Hello, this is your new package. Please kindly check and receive it."
+    },
+    "category": "utility",
+    "ttl_seconds": 600
+}
+```
 
 ### Direct send 【text纯文本+link】
 但link不支持设置preview_url 参数
@@ -1545,7 +1672,6 @@ body（application/json） 参数：
 ```
 
 ### Direct send 【button多个快捷回复按钮】
-最多添加三个快捷回复按钮
 ```json
 {
     "appkey": "xxx",
@@ -1559,6 +1685,12 @@ body（application/json） 参数：
         "type": "button",
         "body": {
             "text": "如果让你重来人生你会愿意吗？"
+        },
+        "header": {
+            "type": "image",
+            "image": {
+                "link": "https://xxx.jpg"
+            }
         },
         "action": {
             "buttons": [
@@ -1615,6 +1747,60 @@ body（application/json） 参数：
 }
 ```
 
+### Direct send 【cta_url】header.image
+```json
+{
+    "appkey": "xxx",
+    "business_phone": "xxx",
+    "messaging_product": "whatsapp",
+    "recipient_type": "individual",
+    "category": "utility",
+    "to": "xxx",
+    "type": "interactive",
+    "interactive": {
+        "type": "cta_url",
+        "header": {
+            "type": "image",
+            "image": {
+                "link": "https://xxx.jpg"
+            }
+        },
+        "body": {
+            "text": " Drive international success for your business through our trusted industry leading partners. "
+        },
+        "footer": {
+            "text": "nxcloud"
+        },
+        "action": {
+            "name": "cta_url",
+            "parameters": {
+                "display_text": "NXCloud",
+                "url": "https://www.nxcloud.com"
+            }
+        }
+    }
+}
+```
+
+### Direct send  自定义模板名称
+```json
+{
+    "appkey": "xxx",
+    "business_phone": "xxx",
+    "messaging_product": "whatsapp",
+    "recipient_type": "individual",
+    "to": "xxx",
+    "type": "text",
+    "text": {
+        "body": "Hello, this is your new package. Please kindly check and receive it."
+    },
+    "category": "utility",
+    "direct_send_config": {
+        "template_name": "order_shipment_update"
+    }
+}
+```
+
 ### 竞价消息【动态调整最高出价】
 在此示例中，1.5 的乘数将模板的 bid_amount 提高了 50%。bid_amount 为 2000，则此消息的有效最高价格为 3000。
 ```json
@@ -1639,6 +1825,27 @@ body（application/json） 参数：
 }
 ```
 
+### 群聊消息
+只支持 1.文字消息  2.媒体消息  3.文字类消息模板  4.媒体类消息模板
+不支持的消息类型：1.通话  2.限时消息  3.身份验证  4.互动消息
+```json
+{
+    "appkey": "8eoKFyos",
+    "business_phone": "85238533859",
+    "messaging_product": "whatsapp",
+    "recipient_type": "group",
+    "to": "Y2FwaV9ncm91cDo4NTIzODUzMzg1OToxMjAzNjM0Mjg3ODMwODUyODMZD",
+    "type": "template",
+    "template": {
+        "name": "chooi_maxis",
+        "language": {
+            "policy": "deterministic",
+            "code": "en"
+        },
+        "components": []
+    }
+}
+```
 
 ## 响应参数
 
@@ -1705,16 +1912,10 @@ code | message | 解决办法
 9001 | System business error | 系统业务错误，请联系技术人员排除问题
 9002 | Phone number error | 非法号码，请检查号码正确性
 9003 | Customer APP does not exist / Status is unavailable | 应用状态异常（不存在/禁用），联系业务人员处理云平台应用创建/禁用问题
-9004 | Customer APP does not have quotation | 应用没有对应国家报价，联系业务人员处理应用报价问题
+9004 | Destination not enabled on your rate plan. | 应用没有对应国家报价，联系业务人员处理应用报价问题
 9017 | App sending frequency exceeded the threshold | 应用发送频率超出阈值
 10003 | WhatsApp business phone is not bind app | 该whatsapp号码未绑定应用，请联系业务人员处理应用和手机号绑定操作
 10005 | WhatsApp Template does not exist or low quality | WhatsApp 模板不存在或者质量低
-10017 | Direct Send category must be 'utility' | Direct Send category参数错误
-10018 | Direct Send only supports 'text' and 'interactive' message types | Direct Send消息类型不支持
-10019 | Direct Send ttl_seconds must be between 30 and 43200 | Direct Send TTL参数错误
-10020 | Direct Send text message not empty or does not support 'preview_url' field | Direct Send不支持preview_url
-10021 | Direct Send interactive only supports 'cta_url' and 'button' types | Direct Send interactive子类型不支持
-10022 | to or recipient all is empty | 送达方信息缺失
 
 ## 模板语言
 

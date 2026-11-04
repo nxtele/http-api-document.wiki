@@ -3,8 +3,8 @@
 通过 API 触发 WhatsApp “正在输入”提示能力。
 收到消息 Webhook表示已收到上行消息回执时，您可以使用 message.id 值将消息标记为已读并显示“正在输入”提示，以便 WhatsApp 用户知道您正准备回复。如果您需要几秒钟才能回复，这将是一种很好的做法。
 
-<img width="394" height="88" alt="image" src="https://github.com/user-attachments/assets/6500c718-11ad-4714-ab10-53b26e567005" />
-<img width="438" height="80" alt="image" src="https://github.com/user-attachments/assets/be26a0b3-a17a-4f56-8cbc-2ae5f0676050" />
+<img width="300" height="88" alt="image" src="https://github.com/user-attachments/assets/6500c718-11ad-4714-ab10-53b26e567005" />
+<img width="300" height="80" alt="image" src="https://github.com/user-attachments/assets/be26a0b3-a17a-4f56-8cbc-2ae5f0676050" />
 
 
 在您回复后或 25 秒后（以先发生者为准），“正在输入”提示将关闭。为了避免糟糕的用户体验，仅在您要做出回复时，才显示“正在输入”提示。

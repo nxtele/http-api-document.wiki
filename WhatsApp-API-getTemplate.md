@@ -14,7 +14,7 @@
 | ts           | String       | 是           | 1655710885431                    | 当前请求的时间戳（单位是毫秒），牛信服务端允许用户端请求最大时间误差为60秒 |
 | bizType      | String       | 是           | 2                                | WhatsApp业务类型，取固定值“2”                      |
 | action       | String       | 是           | getTemplate                      | WhatsApp业务操作，取固定值“getTemplate”                     |
-| sign         | String       | 是           | 6e95xxx826 | API入参参数签名，[签名算法](https://github.com/nxtele/http-api-document/wiki/API接口调用约定) |
+| sign         | String       | 是           | 6e95xxx826 | API入参参数签名，[签名算法](https://github.com/nxtele/http-api-document/wiki/API%E6%8E%A5%E5%8F%A3%E8%B0%83%E7%94%A8%E7%BA%A6%E5%AE%9A) |
 
 ### body参数：
 参数名 | 类型 | 必选 | 示例值 | 说明
@@ -27,7 +27,7 @@ before| String | 否 | | 向前分页游标值
 limit| integer| 否 | | 每页模板数量 (为空 limit则默认值为20)
 name| String | 否 | | 模板名称(会返回同名的不同语言模板)
 source| String | 否 | | 模板来源  source=AUTO_GENERATED 表示查询自动创建的模板，自动创建的模板不支持删除和编辑；source=MANUAL 手动创建的模板
-bid_spec| Integer | 否 | 1 | 如果想要获得竞价消息的竞价数据配置。则传入参数bid_spec=1,查询结果或返回竞价数据配置
+optimization_spec| Integer | 否 | 1 | 如果想要获得竞价消息的竞价数据配置。则传入参数optimization_spec=1,查询结果或返回竞价数据配置
 ####  同一名称下的多个不同语言版本，视为1个模板
 ## 请求示例
 body（application/json） 参数：
@@ -62,12 +62,12 @@ id      | string | 模板ID
 category| string | 模板类型
 language| string | 模板语言
 name    | string | 模板名称
+library_template_name    | string | 模板库名称【通过模板库创建的模板】
 status  | string | 审核状态枚举 <br>枚举值: <br>APPROVED: 使用中 IN_APPEAL: 已提出上诉 <br>PENDING: 待处理 REJECTED: 已拒绝 <br>PENDING_DELETION: 待删除 DELETED: 已删除 <br>DISABLED: 不可用 PAUSED: 暂时停用 LIMIT_EXCEEDED: 超出限制
 rejected_reason| string | 拒绝原因
 quality_score| object| 模板质量
 components| array[component object] | 模板组件
 parameter_format|  string| 变量类型  POSITIONAL(数字)/NAMED(名称)
-bid_spec|  Object| 竞价消息配置
 
 - quality_score object参数:
 
@@ -107,12 +107,13 @@ flow_id| string | 当type =Flow时有值, WhatsApp 提供的流程的唯一标�
 flow_action| string | 当type =Flow时有值, navigate 或 data_exchange 默认：navigate
 navigate_screen| string | 当type =Flow时有值, 仅在 flow_action 为 navigate 时，此为必要项。流程的第一个屏幕的.
 
-- bid_spec object参数: 
+- optimization_spec object参数: 
 
 参数名 | 类型 | 是否必须|说明
 -- | --| -- | --
 bid_amount | Integer | 必须 | 每 1,000 次消息送达的最高价格
 bid_strategy | string | 必须 | 固定值LOWEST_COST_WITH_BID_CAP
+bid_country_multiplier_overrides | Object | 非必须 | 目的地国家地图到竞价乘数,设置在optimization_spec内。键是 ISO 3166-1 alpha-2 国家/地区代码；每个值都是发送到该国家/地区的 bid_amount 应用的乘数。未列出的国家/地区使用 1.0 倍（未修改的 bid_amount）。关于bid_country_multiplier_overrides的限制最多 50 个条目。每个调整系数必须大于0，且最多为10。键必须是有效的 ISO 3166-1 alpha-2 国家/地区代码（例如 MX、IN、BR）。示例值 { "IN": 1.2, "MX": 0.8 }
 
 - paging object参数:
 
@@ -238,7 +239,7 @@ after| string| 游标值(下一页)
                 "name": "bid_spec",
                 "language": "en",
                 "id": "1819239772816403",
-                "bid_spec": {
+                "optimization_spec": {
                     "bid_amount": 95000.0,
                     "bid_strategy": "LOWEST_COST_WITH_BID_CAP"
                 },

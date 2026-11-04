@@ -154,6 +154,27 @@ WhatsApp
 * [禁用calling配置](https://github.com/nxtele/http-api-document/wiki/wa-calling-disable)
 * [启用calling配置](https://github.com/nxtele/http-api-document/wiki/wa-calling-enable)
 * [二维码管理](https://github.com/nxtele/http-api-document/wiki/QrCode)
+* [模板库](https://github.com/nxtele/http-api-document/wiki/template-library)
+* [根据模板ID查询单个模板](https://github.com/nxtele/http-api-document/wiki/getTemplateById)
+* [预估覆盖人数和费用](https://github.com/nxtele/http-api-document/wiki/reachestimate)
+* [统计分析](https://github.com/nxtele/http-api-document/wiki/analytics)
+* [通讯录条目](https://github.com/nxtele/http-api-document/wiki/contactBook)
+* [对话组件](https://github.com/nxtele/http-api-document/wiki/Conversational-Components)
+* [业务账号（Username）管理](https://github.com/nxtele/http-api-document/wiki/username)
+* [WhatsApp 群组管理](https://github.com/nxtele/http-api-document/wiki/wa-group)
+* [查询回调记录](https://github.com/nxtele/http-api-document/wiki/callback)
+* [正在输入提示](https://github.com/nxtele/http-api-document/wiki/Typing-Indicator)
+* [SIP 区域](https://github.com/nxtele/http-api-document/wiki/sip-region)
+* [WhatsApp 回调验签说明](https://github.com/nxtele/http-api-document/wiki/whatsapp-callback-verify)
+
+WhatsApp Business AI
+* [总览](https://github.com/nxtele/http-api-document/wiki/01-%E6%80%BB%E8%A7%88)
+* [接入](https://github.com/nxtele/http-api-document/wiki/02-%E6%8E%A5%E5%85%A5)
+* [知识配置](https://github.com/nxtele/http-api-document/wiki/03-%E7%9F%A5%E8%AF%86%E9%85%8D%E7%BD%AE)
+* [连接器工具](https://github.com/nxtele/http-api-document/wiki/04-%E8%BF%9E%E6%8E%A5%E5%99%A8%E5%B7%A5%E5%85%B7)
+* [运作](https://github.com/nxtele/http-api-document/wiki/05-%E8%BF%90%E4%BD%9C)
+* [Webhook 回执](https://github.com/nxtele/http-api-document/wiki/06-webhook%E5%9B%9E%E6%89%A7)
+* [用户案例](https://github.com/nxtele/http-api-document/wiki/07-%E7%94%A8%E6%88%B7%E6%A1%88%E4%BE%8B)
 
 
 Viber

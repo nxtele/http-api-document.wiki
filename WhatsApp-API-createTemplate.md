@@ -19,7 +19,7 @@
 | ts           | String       | 是           | 1655710885431                    | 当前请求的时间戳（单位是毫秒），牛信服务端允许用户端请求最大时间误差为60秒 |
 | bizType      | String       | 是           | 2                                | WhatsApp业务类型，取固定值“2”                      |
 | action       | String       | 是           | createTemplate                      | WhatsApp业务操作，取固定值“createTemplate”                     |
-| sign         | String       | 是           | 6e95xxx826 | API入参参数签名，[签名算法](https://github.com/nxtele/http-api-document/wiki/API接口调用约定) |
+| sign         | String       | 是           | 6e95xxx826 | API入参参数签名，[签名算法](https://github.com/nxtele/http-api-document/wiki/API%E6%8E%A5%E5%8F%A3%E8%B0%83%E7%94%A8%E7%BA%A6%E5%AE%9A) |
 
 ### body参数：
 
@@ -34,9 +34,7 @@ name| String | 是 | | 模板名称
 message_send_ttl_seconds| int | 否 | | 模板发送的过期时间.<br>针对身份验证模板，将该参数设为 30 到 900 秒(即 30秒 到 15 分钟)；<br>针对交易相关模板，将该参数设为 30 至 43200 秒(30 秒至 12 小时);<br>针对营销相关模板，将该参数设为 43200 至 2592000 秒(12 小时至 30 天) |
 components| array[component object]| 是 | | 模板组件
 parameter_format| String| 否 | | 变量类型 POSITIONAL(数字)/NAMED(名称)  为空则默认是POSITIONAL
-bid_spec | bid_spec Object| 否 | | 设置竞价消息的最高价格
-
-
+optimization_spec | optimization_spec Object| 否 | | 设置竞价消息的最高价格
 
 - component object参数:
 
@@ -70,7 +68,7 @@ body_text| array[array[string]]| 必须/无 |当BODY内容文本中配置了变�
 
 参数名 | 类型 | 是否必须|说明
 -- | --| -- | --
-type| string | 必须/无 | 按钮类型，包括QUICK_REPLY, URL , PHONE_NUMBER,COPY_CODE，FLOW . <br>1. QUICK_REPLY即快速回复按钮；<br>2. URL即行动号召url按钮;<br>3. PHONE_NUMBER即行动号召phone_number按钮;<br> 4. COPY_CODE 复制优化码 <br> 5. FLOW
+type| string | 必须/无 | 按钮类型，包括QUICK_REPLY, URL , PHONE_NUMBER,COPY_CODE，FLOW . <br>1. QUICK_REPLY即快速回复按钮；<br>2. URL即行动号召url按钮;<br>3. PHONE_NUMBER即行动号召phone_number按钮;<br> 4. COPY_CODE 复制优惠码 <br> 5. FLOW
 text| string | 必须/无 | 按钮的显示文字
 url| string | 必须/无 | 行动号召按钮上配置的网址，仅type=URL时为必须项。如果是动态url，则需带上后缀变量{{1}}。
 phone_number| string | 必须/无 | 行动号召按钮上配置的电话，仅type= PHONE_NUMBER时为必须项
@@ -86,16 +84,34 @@ navigate_screen| string | 必须/无 | 当type =Flow时有值, 仅在 flow_actio
 参数名 | 类型 | 是否必须|说明
 -- | --| -- | --
 package_name| string | 必须/无 | 安卓包名，
-signature_hash| string | 必须/无 | 应用hash，
+signature_hash| string | 必须/无 | 应用hash
 
-- bid_spec object参数: 
+
+- optimization_spec object参数: 
 
 参数名 | 类型 | 是否必须|说明
 -- | --| -- | --
-bid_amount | Integer | 必须 | 每 1,000 次消息送达的最高价格
+bid_amount | Integer | 必须 | 每 1,000 次消息送达的最高价格 [货币的最小单位（对于美元为美分，对于印度卢比为派萨）表示]
 bid_strategy | string | 必须 | 固定值LOWEST_COST_WITH_BID_CAP
+bid_country_multiplier_overrides | Object | 非必须 | 目的地国家地图到竞价乘数,设置在optimization_spec内。键是 ISO 3166-1 alpha-2 国家/地区代码；每个值都是发送到该国家/地区的 bid_amount 应用的乘数。未列出的国家/地区使用 1.0 倍（未修改的 bid_amount）。关于bid_country_multiplier_overrides的限制最多 50 个条目。每个调整系数必须大于0，且最多为10。键必须是有效的 ISO 3166-1 alpha-2 国家/地区代码（例如 MX、IN、BR）。示例值 { "IN": 1.2, "MX": 0.8 }
+
+bid_amount 示例：如要设置每次送达的最高价格为 0.05 美元：
+转换为美分：$0.05 = 5 美分
+乘以 1,000：5 x 1,000 = 5,000
+
+示例
+模板的 bid_amount = 1000（每 1,000 次送达，以 WABA 货币的最小单位计）为 0.01 美元，并且具有以下覆盖规则：
+"bid_country_multiplier_overrides": { "IN": 1.2, "MX": 0.8 }
+有效出价取决于每条消息发送的地方：
+
+| 接受国 | 应用的乘数 | 有效出价（每送达1,000条消息） |
+|---|---:|---:|
+| 印度（IN） | 1.2 | 1000 x 1.2 = 1,200 |
+| 墨西哥（MX） | 0.8 | 1000 x 0.8 = 800 |
+| 巴西（BR）— 未列出 | 1.0（默认） | 1000 x 1.0 = 1,000 |
 
 ## 请求示例
+
 - 请求用户提供电话号码 
 - 为了更方便地向 WhatsApp 用户请求电话号码，新增了一种按钮 REQUEST_CONTACT_INFO，可以添加到 utility 和 marketing 模板中。
 如果用户轻触此按钮，他们的虚拟联系人卡片和 WhatsApp 电话号码将在消息对话中共享，并将触发联系人 Webhook，其中包含用户的电话号码和虚拟联系人卡片 (vcard)。
@@ -120,8 +136,7 @@ body（application/json） 参数：
             "type": "BUTTONS",
             "buttons": [
                 {
-                    "type": "REQUEST_CONTACT_INFO",
-                    "text": "Share Contact Info"
+                    "type": "REQUEST_CONTACT_INFO"
                 }
             ]
         }
@@ -324,7 +339,7 @@ body（application/json） 参数：
     ]
 }
 ```
-- 复制优化码
+- 复制优惠码[券码]
 ```json
 {
     "appkey": "xxx",
@@ -344,6 +359,56 @@ body（application/json） 参数：
                 {
                 "type": "COPY_CODE",
                 "example": "250FF"
+                }
+            ]
+        }
+    ]
+}
+```
+
+- 限时优惠模板
+```json
+{
+    "appkey": "xxx",
+    "business_phone": "xxx",
+    "messaging_product": "whatsapp",
+    "name": "limited_time_offer_caribbean_pkg_2023",
+    "language": "en_US",
+    "category": "MARKETING",
+    "components": [
+        {
+            "type": "limited_time_offer",
+            "limited_time_offer": {
+                "text": "Expiring offer!",
+                "has_expiration": true
+            }
+        },
+        {
+            "type": "body",
+            "text": "Good news, {{1}}! Use code {{2}} to get 25% off all Caribbean Destination packages!",
+            "example": {
+                "body_text": [
+                    [
+                        "Pablo",
+                        "CARIBE25"
+                    ]
+                ]
+            }
+        },
+        {
+            "type": "buttons",
+            "buttons": [
+                {
+                    "type": "copy_code",
+                    "example": "CARIBE25"
+                },
+                {
+                    "type": "url",
+                    "text": "Book now!",
+                    "url": "https://awesomedestinations.com/offers?code={{1}}",
+                    "example": [
+                        "https://awesomedestinations.com/offers?ref=n3mtql"
+                    ]
                 }
             ]
         }
@@ -538,10 +603,6 @@ body（application/json） 参数：
                         {
                             "package_name": "com.example.myapplication",
                             "signature_hash": "K8a/AINcGX9"
-                        },
-                        {
-                            "package_name": "com.example.myapplication",
-                            "signature_hash": "K8a/AINcGX0"
                         }
                     ]
                 }
@@ -571,6 +632,37 @@ body（application/json） 参数：
             "buttons": [
                 {
                     "type": "URL",
+                    "text": "Visit website",
+                    "url": "https://www.nxcloud.com?data={{1}}",
+                    "example": [
+                        "9090"
+                    ]
+                }
+            ]
+        }
+    ]
+}
+```
+
+- 创建动态网址
+```json
+{
+    "appkey": "xxx",
+    "messaging_product": "whatsapp",
+    "business_phone": "xxx",
+    "name": "website_url_demo",
+    "category": "UTILITY",
+    "language": "en",
+    "components": [
+        {
+            "type": "body",
+            "text": "Hello, this is website url demo."
+        },
+        {
+            "type": "buttons",
+            "buttons": [
+                {
+                    "type": "URL",
                     "text": "Visit website to me",
                     "url": "https://www.nxcloud.com/"
                 },
@@ -579,7 +671,7 @@ body（application/json） 参数：
                     "text": "Visit website",
                     "url": "https://www.nxcloud.com/{{1}}",
                     "example": [
-                        "https://www.nxcloud.com/login"
+                        "login"
                     ]
                 }
             ]
@@ -871,13 +963,13 @@ body（application/json） 参数：
             ]
         }
     ],
-    "bid_spec": {
+    "optimization_spec": {
         "bid_amount": 86000,
-        "bid_strategy": "LOWEST_COST_WITH_BID_CAP"
+        "bid_strategy": "LOWEST_COST_WITH_BID_CAP",
+        "bid_country_multiplier_overrides": { "IN": 1.2, "MX": 0.8 }
     }
 }
 ```
-
 
 ## 响应参数
 

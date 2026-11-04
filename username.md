@@ -84,7 +84,7 @@
 | appkey            | String | 是   | xxx     | 应用 appkey |
 | business_phone    | String | 是   | xxx  | 商户 WhatsApp 号码（需带国码） |
 | messaging_product | String | 是   | whatsapp     | 固定值 `whatsapp` |
-| username          | String | 是   | nxcxxx      | 目标业务账号 |
+| username          | String | 是   | nxclxxx      | 目标业务账号 |
 
 ### 请求示例
 
@@ -93,7 +93,7 @@
   "appkey": "xxx",
   "business_phone": "xxx",
   "messaging_product": "whatsapp",
-  "username": "nxclxxx"
+  "username": "xxx"
 }
 ```
 ### 响应结果
@@ -108,7 +108,9 @@
 
 | 参数      | 描述                                                         |
 | --------- | ------------------------------------------------------------ |
-| `success` | 布尔值。设置成功时返回 `true`                                |
+| `status` |  最近一次请求的账号的状态。值可以是：
+approved — 请求的账号已通过审核，并将在账号功能可用后向 WhatsApp 用户显示。
+reserved — 请求的账号已被预留和批准，但尚未向 WhatsApp 用户显示。当此功能面向所有人开放后，它将向 WhatsApp 用户显示。                            |
 | `error`   | 错误对象。失败场景返回，常见字段有 `code`、`message`、`type`、`fbtrace_id`、`is_transient` |
 
 
@@ -117,11 +119,11 @@
 
 ```json
 {
-  "code": 0,
-  "data": {
-    "success": true
-  },
-  "message": "success"
+    "code": 0,
+    "data": {
+        "status": "approved"
+    },
+    "message": "success"
 }
 ```
 
@@ -186,7 +188,9 @@
 | 参数       | 描述                                 |
 | ---------- | ------------------------------------ |
 | `username` | 当前生效的业务账号                   |
-| `status`   | 账号状态（例如 `ACTIVE`）            |
+| `status`   | status — 账号状态。值可以是：
+approved — 账号已通过审核并对 WhatsApp 用户可见。
+reserved — 账号是为业务电话号码预留的，但对 WhatsApp 用户不可见。账号功能对所有人开放后，该账号就会变为可见。            |
 
 
 ### 响应示例
@@ -197,7 +201,7 @@
   "code": 0,
   "data": {
     "username": "nxcxxx",
-    "status": "ACTIVE"
+    "status": "approved"
   },
   "message": "success"
 }
@@ -268,9 +272,9 @@
   "data": {
     "username_suggestions": [
       "nxcxxx",
-      "nxclxxxt",
-      "nxxx",
-      "nxclxxxxd"
+      "nxcxxxt",
+      "nxaxxxx",
+      "nxcxxxxd"
     ]
   },
   "message": "success"
@@ -321,7 +325,7 @@
 
 | 参数      | 描述                                                         |
 | --------- | ------------------------------------------------------------ |
-| `success` | 布尔值。删除成功时返回 `true`                                |
+| `success` | 布尔值。如果账号删除成功，此值将设为 true，否则将设为 false。                                |
 | `error`   | 错误对象。失败场景返回，常见字段有 `code`、`message`、`type`、`fbtrace_id`、`is_transient` |
 
 

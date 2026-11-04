@@ -19,7 +19,7 @@
 | ts           | String       | 是           | 1655710885431                    | 当前请求的时间戳（单位是毫秒），牛信服务端允许用户端请求最大时间误差为60秒 |
 | bizType      | String       | 是           | 2                                | WhatsApp业务类型，取固定值“2”                      |
 | action       | String       | 是           | updateTemplate                      | WhatsApp业务操作，取固定值“updateTemplate”                     |
-| sign         | String       | 是           | 6e95xxx826 | API入参参数签名，[签名算法](https://github.com/nxtele/http-api-document/wiki/API接口调用约定) |
+| sign         | String       | 是           | 6e95xxx826 | API入参参数签名，[签名算法](https://github.com/nxtele/http-api-document/wiki/API%E6%8E%A5%E5%8F%A3%E8%B0%83%E7%94%A8%E7%BA%A6%E5%AE%9A) |
 
 ### body参数：
 
@@ -31,7 +31,7 @@ messaging_product | String | 是 | whatsapp | 发送消息的通道，应用于W
 category| String | 否 |MARKETING| 模板类型，模板被拒时可修改类型 <br>枚举值: <br>"MARKETING" : "包括促销或优惠、信息更新或邀请客户回应/采取行动的信息。任何不符合效用或身份验证用途均为营销",<br>"UTILITY" : "促成商定的某个具体请求或交易，或向客户提供与进行中的交易相关的最新信息，包括售后通知和定期账单",<br>"AUTHENTICATION" ："使商家可以使用一次性密码验证用户身份，可能会在登录过程的多个步骤中出现（如帐号认证、帐号找回、诚信挑战）"
 template_id| String | 是 | | 模板id
 components| array[component object]| 是 | | 模板组件
-bid_spec | bid_spec Object| 否 | | 设置竞价消息的最高价格
+optimization_spec | optimization_spec Object| 否 | | 设置竞价消息的最高价格
 
 - component object参数:
 
@@ -78,12 +78,13 @@ flow_id| string | 必须/无 | 当type =Flow时有值, WhatsApp 提供的流程�
 flow_action| string | 必须/无 | 当type =Flow时有值, navigate 或 data_exchange 默认：navigate
 navigate_screen| string | 必须/无 | 当type =Flow时有值, 仅在 flow_action 为 navigate 时，此为必要项。流程的第一个屏幕的.
 
-- bid_spec object参数: 
+- optimization_spec object参数: 
 
 参数名 | 类型 | 是否必须|说明
 -- | --| -- | --
 bid_amount | Integer | 必须 | 每 1,000 次消息送达的最高价格
 bid_strategy | string | 必须 | 固定值LOWEST_COST_WITH_BID_CAP
+bid_country_multiplier_overrides | Object | 非必须 | 目的地国家地图到竞价乘数,设置在optimization_spec内。键是 ISO 3166-1 alpha-2 国家/地区代码；每个值都是发送到该国家/地区的 bid_amount 应用的乘数。未列出的国家/地区使用 1.0 倍（未修改的 bid_amount）。关于bid_country_multiplier_overrides的限制最多 50 个条目。每个调整系数必须大于0，且最多为10。键必须是有效的 ISO 3166-1 alpha-2 国家/地区代码（例如 MX、IN、BR）。示例值 { "IN": 1.2, "MX": 0.8 }
 
 ## 请求示例
 body（application/json） 参数：
@@ -109,6 +110,7 @@ body（application/json） 参数：
     ]
 }
 ```
+
 
 - 更新模板 并更新竞价消息配置
 ```json
@@ -141,7 +143,7 @@ body（application/json） 参数：
             "type": "BUTTONS"
         }
     ],
-    "bid_spec": {
+    "optimization_spec": {
         "bid_amount": 96000,
         "bid_strategy": "LOWEST_COST_WITH_BID_CAP"
     }
@@ -149,8 +151,8 @@ body（application/json） 参数：
 ```
 
 - 更新模板 只更新竞价消息配置
-1. 您可以对最初创建时已设置最高价格的模板更新 bid_spec。适用相同的参数。
-您不能向创建时没有设置最高价格的现有模板添加 bid_spec。您必须创建包含 bid_spec 的新模板。每小时最多编辑 100 次，每天最多 2,400 次
+1. 您可以对最初创建时已设置最高价格的模板更新 optimization_spec。适用相同的参数。
+您不能向创建时没有设置最高价格的现有模板添加 optimization_spec。您必须创建包含 optimization_spec 的新模板。每小时最多编辑 100 次，每天最多 2,400 次
 2. 移除最高出价：最高出价一旦设置后不可移除。若想按平台报价费率计费，请创建一个不带最高出价的新模板
 ```json
 {
@@ -158,9 +160,23 @@ body（application/json） 参数：
     "appkey": "xxx",
     "business_phone": "xxx",
     "template_id": "1819239772816403",
-    "bid_spec": {
+    "optimization_spec": {
         "bid_amount": 95000,
         "bid_strategy": "LOWEST_COST_WITH_BID_CAP"
+    }
+}
+```
+
+```json
+{
+    "messaging_product": "whatsapp",
+    "appkey": "xxx",
+    "business_phone": "xxx",
+    "template_id": "1819239772816403",
+    "optimization_spec": {
+        "bid_amount": 95000,
+        "bid_strategy": "LOWEST_COST_WITH_BID_CAP",
+        "bid_country_multiplier_overrides": { "IN": 1.4, "MX": 0.9 }
     }
 }
 ```
