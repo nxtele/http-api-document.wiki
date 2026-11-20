@@ -82,12 +82,13 @@ parameters | array[parameter JsonObject] | 否 | - | 组件参数列表。
 
 参数名 | 类型 | 必选 | 示例值 | 说明
 -- | -- | -- | -- | --
-type | String | 是 | - | 其中：<br>1）当component object的 type=header时，可以为text、image、video、document；<br>2）当component object的 type=body时，取值为text； <br>3）当component object的 type=button且sub_type=URL时，取值为text； <br>4）当component object的 type=button且sub_type= COPY_CODE时，取值为coupon_code
+type | String | 是 | - | 其中：<br>1）当component object的 type=header时，可以为text、image、video、document；<br>2）当component object的 type=body时，取值为text； <br>3）当component object的 type=button且sub_type=URL时，取值为text； <br>4）当component object的 type=button且sub_type= COPY_CODE时，取值为coupon_code；<br>5）当component object的 type=button且sub_type=flow时，取值为action
 text | String | 否 | - | 仅type= text时为必须，设置对应参数的文本内容。type为其它类型时无该项
 image | JsonObject | 否 | - | 仅type= image时为必须，设置对应参数的图片内容，image object定义参照图片消息。type为其它类型时无该项
 video | JsonObject | 否 | - | type=video时设置模板头部的视频内容，结构见下方video object参数。
 document | JsonObject | 否 | - | type=document时设置模板头部的文档内容，结构见下方document object参数。
 coupon_code | String | 否 | - | 仅type= coupon_code时为必须，设置对应参数的负载内容，coupon_code object定义COPY_CODE消息。type为其它类型时无该项
+action | JsonObject | 否 | - | 当 button 组件 `sub_type=flow` 且本项 `type=action` 时必填，结构见下方 action object 参数。
 
 - image object参数：
 
@@ -111,12 +112,21 @@ filename | String | 否 | document.pdf | 文档文件名，可省略。
 
 image、video、document三类媒体均仅支持通过link传入，不支持媒体id。表中link为必选表示有效媒体请求应提供链接，不表示新增本地必填校验：媒体对象缺失、为null、为空对象，或link为null/空字符串时，沿用image的发送处理，不使用模板样例补齐；是否接受由下游判断，错误处理保持不变。
 
+- action object参数（仅 Flow 按钮）：
+
+参数名 | 类型 | 必选 | 示例值 | 说明
+-- | -- | -- | -- | --
+flow_token | String | 是 | customer-order-20261022-001 | 由调用方自行生成的业务关联标识。不要求 UUID，不校验长度、格式、唯一性或生命周期；有效值原样透传，不 trim。缺失、null、空串或全空白时，接口在外部查询前返回业务码 23029。
+
 - component  object参数：
 
 参数名 | 类型 | 必选 | 示例值 | 说明
 -- | -- | -- | -- | --
-sub_type | String | 提供button组件时必填 | url、COPY_CODE | 放在component对象中，与type、index同级，不放在parameters数组项中。
-index | int | 提供button组件时填写 | 0 | 对应按钮在模板中的位置，从0开始；必须与创建模板时的位置一致。
+sub_type | String | 提供button组件时必填 | url、COPY_CODE、flow | 放在component对象中，与type、index同级，不放在parameters数组项中。Flow 按钮使用 `flow`（大小写不敏感）。
+index | Integer | Flow 时必填；其他 button 按需填写 | 0 | 按模板 buttons 的排序填写，从 0 开始（第一个按钮为 0，第二个为 1，以此类推）。平台仅校验 Flow 的 index 非空且 `>= 0`，**不**校验是否与模板真实位置匹配；位置填错时请求可能仍被受理，但下游 Meta 可能失败（联调中见过 `131009 Components sub_type invalid`）。
+
+仅当组件显式声明 `sub_type=flow` 时，增加本地校验（大小写不敏感）：`type` 必须为 `button`；`index` 必填且 `>= 0`；`parameters` 非空，每项非 null 且 `type=action`；`action` 与 `action.flow_token` 必填，且 token 不能为 null、空串或仅空白字符。校验失败统一返回业务码 `23029`，发生在查询号码配置、客户及发送请求之前。未声明 Flow 的组件不增加上述校验；平台不自动生成 token、不识别模板 Flow 绑定、不追加 Flow 组件，也不改写客户传入的 index / type / sub_type / flow_token（有效值原样透传，不 trim）。有效 Flow 字段沿现有 `template.components` 结构透传。
+
 ### 请求示例
 
 <a name="mbqqsl"></a>
@@ -323,6 +333,55 @@ body（application/json） 参数：
                         "document": {
                             "link": "https://example.com/document.pdf",
                             "filename": "document.pdf"
+                        }
+                    }
+                ]
+            }
+        ]
+    }
+}
+```
+
+#### Flow 模板消息
+
+在普通模板 `components` 中传入 Flow 按钮参数。客户自行按模板 buttons 排序填写真实 `index`（从 0 开始）与 `flow_token`；平台沿现有 components 结构透传，不新增顶层 token 字段。以下示例含图片头部，且 **Flow 为第 1 个按钮（`index=0`）**；若 Flow 在后续按钮位置，请改为对应序号。账号、模板、媒体链接与 token 请替换为实际值。
+
+```json
+{
+    "tenant_id": 1,
+    "appkey": "YOUR_APP_KEY",
+    "business_phone": "YOUR_BUSINESS_PHONE",
+    "messaging_product": "whatsapp",
+    "recipient_type": "individual",
+    "to": "RECIPIENT_PHONE",
+    "type": "template",
+    "template": {
+        "name": "image_flow_template",
+        "language": {
+            "code": "en_US",
+            "policy": "deterministic"
+        },
+        "components": [
+            {
+                "type": "header",
+                "parameters": [
+                    {
+                        "type": "image",
+                        "image": {
+                            "link": "https://example.com/image.png"
+                        }
+                    }
+                ]
+            },
+            {
+                "type": "button",
+                "sub_type": "flow",
+                "index": 0,
+                "parameters": [
+                    {
+                        "type": "action",
+                        "action": {
+                            "flow_token": "customer-order-20261022-001"
                         }
                     }
                 ]
@@ -631,6 +690,7 @@ code | message | 解决办法
 22126 | 业务异常 | 该whatsapp号码未绑定应用
 22141 | 业务异常 | WhatsApp发送失败，具体看message字段
 23025 | 业务异常 | 模板不存在或者质量低
+23029 | 参数异常 | Flow 按钮参数不合法：核对 sub_type=flow 时 type=button、index>=0、parameters 非空且每项 type=action，以及 action.flow_token 非空白
 24060 | DS参数异常 | 核对category、消息结构、收件人和字段范围
 24061 | DS提交结果未知 | 使用message_id和traceId核对回调，不要自动重发
 
