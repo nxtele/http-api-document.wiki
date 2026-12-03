@@ -39,8 +39,8 @@ minCallsAnsweredRate | double | 否 | 50.0 | 最小接通率，范围0.0-100.0
 maxCallsAnsweredRate | double | 否 | 100.0 | 最大接通率，范围0.0-100.0
 minTaskTotalQuantity | integer | 否 | 100 | 最小客户数
 maxTaskTotalQuantity | integer | 否 | 1000 | 最大客户数
-pageNumber | integer | 是 | 1 | 页码，默认1
-pageSize | integer | 是 | 10 | 每页大小，默认10，最大1000
+pageNumber | integer | 否 | 1 | 页码，从 1 开始，省略时默认 1
+pageSize | integer | 否 | 10 | 每页大小，范围 1–1000，省略时默认 10
 
 
 
@@ -50,10 +50,6 @@ pageSize | integer | 是 | 10 | 每页大小，默认10，最大1000
 {
   "createStartTs": 1746583929,
   "createEndTs": 1746583929,
-  "minCallsAnsweredRate": "",
-  "maxCallsAnsweredRate": "",
-  "minTaskTotalQuantity": "",
-  "maxTaskTotalQuantity": "",
   "pageNumber": 1,
   "pageSize": 10
 }
@@ -67,6 +63,15 @@ pageSize | integer | 是 | 10 | 每页大小，默认10，最大1000
 code | Integer | 结果编码
 message | String | 请求结果说明
 traceId | String | 链路追踪ID
+data | Object | 分页数据
+
+### data 对象
+
+参数名 | 类型 | 说明
+-- | -- | --
+code | Integer | 分页对象的结果字段，可能为空，以外层 `code` 为准
+message | String | 分页对象的结果说明，可能为空
+traceId | String | 分页对象的链路追踪 ID，可能为空
 total | Integer | 总记录数
 pageNumber | Integer | 当前页码
 pageSize | Integer | 每页大小
@@ -88,10 +93,12 @@ taskName | String | 任务名称
 taskDesc | String | 任务描述
 taskKeep | Integer | 任务是否保活，0:不保活，1:保活
 startupType | Integer | 启动方式，0:none,1:手动启动,2:定时启动,3:立即启动
-startupAt | Long | 谁启动，startup_type=2时候启动时间戳
-shutdownAt | Long | startup_type=2 定时任务暂停时间戳
+startupAt | Long | 定时启动时间戳（秒）
+shutdownAt | Long | 定时停止时间戳（秒）
 startupBy | String | 谁启动，startup_type=1时候启动人
 routeId | String | 任务选择的路由
+zoneSecond | Integer | 任务工作时区偏移（秒）
+weekDay | String | 允许拨打星期的位掩码，以十进制字符串表示。最低位代表周一，例如 `"31"` 表示周一至周五
 maxCall | Integer | 最大并发
 importType | Integer | 导入用户的类型
 funcFlag | Integer | 功能标志
@@ -100,8 +107,8 @@ strategyId | String | 策略id
 agentGroupId | String | 坐席组id
 taskCallbackUrl | String | 回调url
 createTs | Long | 创建秒级时间戳
-orderMaxCall | Long | 拨打次数
-replayInterval | Long | 重播时间
+orderMaxCall | Long | 每位联系人的最大拨打次数，包含首次拨打
+replayInterval | Long | 重拨间隔（秒）
 statInfo | Object | 统计信息
 
 ### statInfo对象
@@ -123,7 +130,7 @@ manualAnswerCount | Integer | 转人工接听通话数量
 manualFailCount | Integer | 转人工失败通话数量
 createTs | Long | 创建秒级时间戳
 answerRate | String | 接通率 (已接通通话数/总通话数)
-dialProgress | String | 外呼进度 (已拨打订单数/总订单数)
+dialProgress | String | 外呼进度，完成订单数 ÷ 总订单数
 finishRate | String | 完成率 (完成订单数/总订单数)
 manualAnswerRate | String | 人工转接成功率 (转人工接听通话数/(转人工接听通话数+转人工失败通话数))
 avgCallDuration | Integer | 平均通话时长(秒) (通话总时长/接通通话数)
@@ -137,61 +144,65 @@ avgManualDuration | Integer | 平均人工通话时长(秒) (转人工通话总�
     "code": 0,
     "message": "success",
     "traceId": "3287f5aa-b8db-4dd7-97b0-03fabac2f4c7",
-    "total": 20,
-    "pageNumber": 1,
-    "pageSize": 10,
-    "list": [
-        {
-            "id": 74,
-            "taskId": "52145b00-abc9-4a87-94c2-ed1e1e42ec1c",
-            "saasUserId": 203,
-            "userTaskId": "",
-            "other": "task-batch-20260325",
-            "autoFlowId": 158,
-            "taskStatus": 5,
-            "pauseReason": null,
-            "taskName": "update_task_name_xxx1",
-            "taskDesc": "update_task_desc_xxx2",
-            "taskKeep": 0,
-            "startupType": 2,
-            "startupAt": 1731581880,
-            "shutdownAt": null,
-            "startupBy": "",
-            "routeId": "CJq6rtX2lg",
-            "maxCall": 0,
-            "importType": 0,
-            "funcFlag": 0,
-            "maxRingTime": 0,
-            "strategyId": "",
-            "agentGroupId": "",
-            "taskCallbackUrl": "",
-            "createTs": 1731663717,
-            "statInfo": {
-                "id": 72,
+    "data": {
+        "code": null,
+        "message": null,
+        "traceId": null,
+        "total": 20,
+        "pageNumber": 1,
+        "pageSize": 10,
+        "list": [
+            {
+                "id": 74,
                 "taskId": "52145b00-abc9-4a87-94c2-ed1e1e42ec1c",
+                "userTaskId": "",
+                "other": "task-batch-20260325",
                 "autoFlowId": 158,
-                "answerOrderCount": 0,
-                "finishOrderCount": 0,
-                "totalOrderCount": 0,
-                "dialedOrderCount": 0,
-                "totalCallElapsed": 0,
-                "answerCallCount": 0,
-                "totalCallCount": 0,
-                "manualElapsed": 0,
-                "manualAnswerCount": 0,
-                "manualFailCount": 0,
+                "taskStatus": 5,
+                "pauseReason": null,
+                "taskName": "update_task_name_xxx1",
+                "taskDesc": "update_task_desc_xxx2",
+                "taskKeep": 0,
+                "startupType": 2,
+                "startupAt": 1731581880,
+                "shutdownAt": null,
+                "startupBy": "",
+                "routeId": "CJq6rtX2lg",
+                "maxCall": 0,
+                "importType": 0,
+                "funcFlag": 0,
+                "maxRingTime": 0,
+                "strategyId": "",
+                "agentGroupId": "",
+                "taskCallbackUrl": "",
                 "createTs": 1731663717,
-                "answerRate": null,
-                "dialProgress": null,
-                "finishRate": null,
-                "manualAnswerRate": null,
-                "avgCallDuration": null,
-                "avgManualDuration": null
-            },
-            "orderMaxCall": null,
-            "replayInterval": null
-        }  
-    ]
+                "statInfo": {
+                    "id": 72,
+                    "taskId": "52145b00-abc9-4a87-94c2-ed1e1e42ec1c",
+                    "autoFlowId": 158,
+                    "answerOrderCount": 0,
+                    "finishOrderCount": 0,
+                    "totalOrderCount": 0,
+                    "dialedOrderCount": 0,
+                    "totalCallElapsed": 0,
+                    "answerCallCount": 0,
+                    "totalCallCount": 0,
+                    "manualElapsed": 0,
+                    "manualAnswerCount": 0,
+                    "manualFailCount": 0,
+                    "createTs": 1731663717,
+                    "answerRate": null,
+                    "dialProgress": null,
+                    "finishRate": null,
+                    "manualAnswerRate": null,
+                    "avgCallDuration": null,
+                    "avgManualDuration": null
+                },
+                "orderMaxCall": null,
+                "replayInterval": null
+            }
+        ]
+    }
 }
 ```
 

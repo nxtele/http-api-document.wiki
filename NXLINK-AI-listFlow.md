@@ -32,8 +32,8 @@ NXLink 在全球部署了多个服务区域，请根据您的业务所在地选�
 参数名 | 类型 | 必选 | 示例值 | 说明
 -- | -- | -- | -- | --
 name | String | 否 | "快递通知" | AI Agent 名称，支持模糊匹配
-pageNumber | Integer | 是 | 1 | 页码，默认1
-pageSize | Integer | 是 | 10 | 每页大小，默认10，最大1000
+pageNumber | Integer | 否 | 1 | 页码，从 1 开始，省略时默认 1
+pageSize | Integer | 否 | 10 | 每页大小，范围 1–1000，省略时默认 10
 
 ### 说明
 
@@ -80,11 +80,11 @@ status | Integer | 流程开关/草稿标识，`0`：关闭，`1`：开启，`2`
 engineModel | Integer | 引擎模式，`0`：普通引擎，`1`：AI 引擎（见 `EngineTypeEnum`）
 engineVersion | String | AI 引擎版本档位，取值：`basic`、`standard`、`pro`
 language | String | 语言
-voiceId | Integer | 声音id
+voiceId | Long | 声音 ID
 voiceName | String | 声音名称
 version | Integer | 版本号
-userId | Long | 创建人id
-userName | String | 创建人账号
+userId | Long | 创建人 ID，当前接口留空
+userName | String | 创建人账号，当前接口留空
 createTime | String | 创建时间
 updateTime | String | 更新时间
 
@@ -123,8 +123,8 @@ engineVersion | `basic` / `standard` / `pro` | AI 引擎版本档位
         "voiceId": 9,
         "voiceName": "中文-男-浑厚音",
         "version": 134,
-        "userId": 10001,
-        "userName": "demo_user_001",
+        "userId": null,
+        "userName": null,
         "createTime": "2025-06-05 14:26:41",
         "updateTime": "2026-03-25 11:29:05"
       },
@@ -139,8 +139,8 @@ engineVersion | `basic` / `standard` / `pro` | AI 引擎版本档位
         "voiceId": 9,
         "voiceName": "中文-女-亲和音",
         "version": 132,
-        "userId": 10002,
-        "userName": "demo_user_002",
+        "userId": null,
+        "userName": null,
         "createTime": "2025-03-01 10:00:00",
         "updateTime": "2026-03-25 09:00:00"
       }

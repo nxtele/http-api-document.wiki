@@ -34,14 +34,14 @@ NXLink 在全球部署了多个服务区域，请根据您的业务所在地选�
 -- | -- | -- | -- | --
 taskId | String | 否 | "52145b00-abc9-4a87-94c2-ed1e1e42ec1c" | 任务ID，服务系统内部任务id；与 `userTaskId` 二选一至少传一个；同时传时优先使用 `userTaskId`
 userTaskId | String | 否 | "EXT-TASK-202603250001" | 调用方任务id；建议优先传入；与 `taskId` 二选一至少传一个
-startTs| Integer | 否 | 1736215928 | 开始时间戳（单位秒）
-endTs| Integer | 否 | 1746583929| 结束时间戳（单位秒）
+startTs | Integer | 否 | 1736215928 | 按通话开始时间筛选，包含下界（Unix 秒）
+endTs | Integer | 否 | 1746583929 | 按通话开始时间筛选，包含上界（Unix 秒）
 callId | String | 否 | "call_2023112501234" | 通话ID
 phone | String | 否 | "1380xxxxx" | 电话号码
 callResult | Integer | 否 | 1 | 通话结果：1-正常结束-已沟通,2-人声，3-正常结束-AI坐席挂断，6-呼出未接-坐席速挂，7-呼出未接-用户速挂，8-呼出未接-用户响铃拒接，9-呼出未接-超时未接，10-呼出未接-黑名单号码，11-呼出未接-呼叫限制号码，12-无法接通-无法接通，13-无法接通-呼叫拒绝，14-无法接通-暂时无法接通，15-无法接通-线路繁忙，16-无法接通-呼叫异常，17-正常结束-用户挂断，18-语音信箱，19-正常结束-早媒体语音信箱，20-静音，21-系统异常
-userIntent | String | 否 | "感兴趣" | 会话标签（当callResult为1,3,17,21时会有数据）
+userIntent | String | 否 | "感兴趣" | 会话标签。支持中英文逗号分隔，任一标签精确匹配
 pageNumber | Integer | 是 | 1 | 页码
-pageSize | Integer | 是 | 10 | 每页大小
+pageSize | Integer | 是 | 10 | 每页大小，范围 10–1000
 minElapsed | Long | 否 | 60 | 最小通话时长(秒)
 maxElapsed | Long | 否 | 300 | 最大通话时长(秒)
 
@@ -53,10 +53,7 @@ maxElapsed | Long | 否 | 300 | 最大通话时长(秒)
   "userTaskId": "EXT-TASK-202603250001",
   "startTs": 1736238951,
   "endTs": 1746606952,
-  "callId": "",
-  "phone": "",
-  "callResult": "",
-  "userIntent": "",
+  "userIntent": "感兴趣,需回访",
   "pageNumber": 1,
   "pageSize": 10,
   "minElapsed": 0,
@@ -80,6 +77,9 @@ data | Object | 响应数据主体
 
 参数名 | 类型 | 说明
 -- | -- | --
+code | Integer | 分页对象的结果字段，可能为空，以外层 `code` 为准
+message | String | 分页对象的结果说明，可能为空
+traceId | String | 分页对象的链路追踪 ID，可能为空
 total | Integer | 总记录数
 pageNumber | Integer | 当前页码
 pageSize | Integer | 每页大小
@@ -215,6 +215,9 @@ value | String | 参数值
     "message": "success",
     "traceId": null,
     "data": {
+        "code": null,
+        "message": null,
+        "traceId": null,
         "total": 4,
         "pageNumber": 1,
         "pageSize": 10,

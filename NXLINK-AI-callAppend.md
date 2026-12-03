@@ -44,7 +44,7 @@ list | Array | 是 | | 追加号码用户信息
 
 参数名 | 类型 | 必选 | 示例值 | 说明
 -- | -- | -- | -- | --
-contactId| String | 是 |  "52145b00-abc9-4a87-94c2-ed1e1e42x4rfvmh" |名单id(全局唯一)
+contactId | String | 是 | "52145b00-abc9-4a87-94c2-ed1e1e42x4rfvmh" | 联系人 ID，在任务内唯一
 other | String | 否 | "contact-ext-001" | 名单透传字段，会在通话记录回调中原样返回
 name| String | 是 |  "Jones" |用户名称
 phoneNumber| String | 是 |  "86130XXXX" |用户号码
@@ -57,13 +57,16 @@ params | Array | 否 | | 变量信息
 参数名 | 类型 | 必选 | 示例值 | 说明
 -- | -- | -- | -- | --
 name | String | 是 |  "key1" |变量名称(必须和流程中已存在的变量名称一致)
-value| object| 否 |  "value1" |变量值
+value | String | 否 | "value1" | 变量值，传字符串
 
 ### 说明
 
 1. `callCallbackUrl` 优先使用本次API请求传入的值；如果未传，则使用页面配置；如果页面也未配置，则不回调。
 2. `taskId` 为服务系统内部任务id，`userTaskId` 为调用方任务id；如果同时传入两者，优先使用 `userTaskId` 定位任务。
 3. `taskId` 和 `userTaskId` 二选一至少传一个。
+4. 仅任务状态为准备就绪（`1`）、进行中（`2`）或已暂停（`5`）时可追加。请求内联系人 ID 重复，或联系人 ID 已存在于该任务时，整个请求失败。
+5. 个别号码导入失败时，请读取 `data.successCount` 和 `data.errList` 核对导入结果。
+6. 流程从联系人变量读取转人工技能组时，每条可导入记录都需要解析出有效的技能组 ID（Omni）或坐席组编号（旧版 CC）。变量值为空、格式有误、当前租户无权使用或无法验证时，整批导入失败。
 
 
 ### 请求示例

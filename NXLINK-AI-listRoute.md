@@ -32,8 +32,8 @@ NXLink 在全球部署了多个服务区域，请根据您的业务所在地选�
 参数名 | 类型 | 必选 | 示例值 | 说明
 -- | -- | -- | -- | --
 routeName | String | 否 | "MX-Router" | 路由名称，支持模糊匹配
-pageNumber | Integer | 是 | 1 | 页码，默认1
-pageSize | Integer | 是 | 100 | 每页大小，默认100，最大1000
+pageNumber | Integer | 否 | 1 | 页码，从 1 开始，省略时默认 1
+pageSize | Integer | 否 | 100 | 每页大小，范围 1–1000，省略时默认 100
 
 ### 说明
 

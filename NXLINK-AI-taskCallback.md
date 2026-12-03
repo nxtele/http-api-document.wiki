@@ -1,6 +1,6 @@
 任务状态回调
 
-- URL：优先回调到API创建任务时传入的 `taskCallbackUrl`；如果未传，则回调到nxlink管理菜单中配置的ai agent任务状态回调地址；如果页面也未配置，则不回调
+- URL：优先使用创建任务时传入的 `taskCallbackUrl`。创建任务及平台管理操作产生的事件在未填写时可使用控制台配置的任务状态回调地址。定时启动、自动完成等调度事件使用任务自身的 `taskCallbackUrl`。
 - 接口描述：接收任务状态变化的回调通知
 - 请求方式：POST
 - Content-Type：`application/json`
@@ -30,7 +30,10 @@ autoFlowId | Long | 机器人id
 autoFlowName | String | 机器人名称
 taskName | String | 任务名称
 taskDesc | String | 任务描述
+previousTaskStatus | Integer | 变更前的任务状态，首次创建时可能为空
 taskStatus | Integer | 任务状态，详见下方枚举说明
+statusEventKey | String | 任务状态事件标识，可用于去重。历史事件可能为空
+statusEventTs | Long | 状态事件时间（Unix 毫秒），历史事件可能为空
 pauseReason | Integer | 暂停原因，非暂停状态可能为空
 taskKeep | Integer | 任务是否保活，0:不保活，1:保活
 startupType | Integer | 启动方式，1:手动启动，2:定时启动，3:立即启动
@@ -38,7 +41,7 @@ startupAt | Long | 定时启动时间戳（秒），`startupType=2` 时有值
 shutdownAt | Long | 定时停止时间戳（秒），`startupType=2` 时有值
 routeId | String | 任务选择的路由
 createTs | Long | 任务创建秒级时间戳
-statInfo | Object | 任务统计信息快照
+statInfo | Object | 发送前读取的任务统计信息
 
 ### statInfo对象
 
@@ -56,7 +59,7 @@ manualAnswerCount | Integer | 转人工接听通话数量
 manualFailCount | Integer | 转人工失败通话数量
 createTs | Long | 统计信息创建秒级时间戳
 answerRate | String | 接通率
-dialProgress | String | 外呼进度
+dialProgress | String | 外呼进度，已拨打订单数 ÷ 总订单数
 finishRate | String | 完成率
 manualAnswerRate | String | 人工转接成功率
 avgCallDuration | Integer | 平均通话时长（秒）
@@ -76,7 +79,7 @@ avgManualDuration | Integer | 平均人工通话时长（秒）
 ### 说明
 
 1. `taskStatus` 与查询任务列表接口中的任务状态取值保持一致。
-2. `statInfo` 为回调触发时刻的任务统计快照。
+2. 状态字段来自事件。统计信息在发送前读取，可能比状态事件更新。
 3. 如果客户开启了签名校验，可按标准 AI Agent OpenAPI 的 header 规则校验本回调请求。
 
 ## 请求body示例
@@ -92,7 +95,10 @@ avgManualDuration | Integer | 平均人工通话时长（秒）
   "autoFlowName": "快速通知",
   "taskName": "客户回访任务-0325",
   "taskDesc": "针对已下单客户进行满意度回访",
+  "previousTaskStatus": 1,
   "taskStatus": 2,
+  "statusEventKey": "task-status-event-example",
+  "statusEventTs": 1746583929000,
   "pauseReason": null,
   "taskKeep": 0,
   "startupType": 2,
@@ -122,31 +128,6 @@ avgManualDuration | Integer | 平均人工通话时长（秒）
 }
 ```
 
-### 返回body参数：
+## 回调确认
 
-| 参数名 | 类型 | 必选 | 示例值 | 说明 |
-|--------|------|------|--------|------|
-| code | int | 是 | 0 | 返回业务码，`0` 表示成功 |
-| data | object | 否 | "" | 业务数据 |
-
-## 返回参数实例
-
-### body示例
-
-```json
-{
-  "code": 0,
-  "data": ""
-}
-```
-
-## 错误码
-
-值 | 说明
--- | --
-1001 | Authentication failed (missing public parameters)
-1002 | Authentication failed (parameter error)
-1003 | Authentication failed (invalid signature)
-1004 | Authentication failed (timestamp expired)
-1005 | Authentication failed (insufficient authority)
-20000 | Business Error
+收到并处理回调后，请返回 HTTP `200 OK`，响应体可以为空。系统忽略响应体，其他 HTTP 状态码会被视为失败并可能触发重试。事件标识可用时，接收方应使用 `statusEventKey` 去重。

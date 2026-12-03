@@ -37,7 +37,7 @@ taskId | String | 否 | "52145b00-abc9-4a87-94c2-ed1e1e42ec1c" | 任务id，服�
 userTaskId | String | 否 | "EXT-TASK-202603250001" | 调用方任务id；建议优先传入；与 `taskId` 二选一至少传一个
 contactId | String | 是 | "52145b00-abc9-4a87-94c2-56hu4rfo" | 名单id
 
-注意：只能删除待开始类型的通话。
+联系人已完成或没有待拨打记录时，请求失败。成功时删除该联系人的待拨打记录，并将联系人标记为手动停止。
 
 ### 说明
 
@@ -64,15 +64,7 @@ body（application/json） 参数：
 code | Integer | 结果编码
 message | String | 请求结果说明
 traceId | String | 链路追踪ID
-data | Array | 响应数据，返回UUID数组
-
-
-
-data元素
-参数名 | 类型 | 说明
--- | -- | --
---| Integer | callId
-
+data | Null | 成功时为空
 
 ## 响应示例
 ### 成功示例
