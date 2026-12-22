@@ -26,14 +26,14 @@
 tenant_id | Long| 是 | 1| 租户ID
 appkey| String| 是 | pem2****kje | 应用appkey
 channel| integer| 是|渠道 | 2：WhatsApp 目前只支持2
+start_time| String| 是|2025-01-01 00:00:00 | 开始时间，格式：yyyy-MM-dd HH:mm:ss
+end_time| String| 是|2025-01-01 23:59:59 | 结束时间，格式：yyyy-MM-dd HH:mm:ss（查询时间范围不能超过1天）
 page_number| integer| 是 | 1| 页数
 page_size| integer| 是 | 10| 每页个数,最大100
 business_channel_id| String| 否|10086 | 商户通道ID
 customer_id| String| 否 | 1| 客户ID
 saas_conversation_id| String| 否|会话ID | 会话ID
 agent_account| String| 否|10086@qq.com |坐席账号
-start_time| String| 否|2025-01-01 00:00:00 | 开始时间，格式：yyyy-MM-dd HH:mm:ss
-end_time| String| 否|2025-01-01 23:59:59 | 结束时间，格式：yyyy-MM-dd HH:mm:ss
 order_by| String| 否|desc | 排序方式，asc:升序 desc:降序，不传默认降序
 
 
